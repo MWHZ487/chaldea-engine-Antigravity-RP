@@ -1,0 +1,23 @@
+# Agent 草稿、调研、缓存与临时脚本（仅本地保留，严禁提交）
+AGENT WORK/
+
+# 本地官方版权素材（立绘、背景、音频、CG 仅本地存放，不提交）
+asset/portraits/
+asset/background/
+asset/audio/
+asset/cg/
+
+# 运行态存档与日志
+data/run_log*
+data/saves/
+
+# Python / Node / 系统环境缓存
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db

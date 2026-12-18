@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chaldea Engine - 满月剑冢 · 世界初始化读条 v2</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: #06080f;
+      color: #e6ecf8;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      user-select: none;
+    }
+
+    /* 模拟第 1 幕正式舞台（读条结束后自然显露） */
+    #act1-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(30, 44, 78, 0.45) 0%, #070911 75%);
+      text-align: center;
+      padding: 24px;
+    }
+    #act1-stage h1 {
+      font-size: 22px;
+      letter-spacing: 0.24em;
+      color: #dbeafe;
+      margin-bottom: 12px;
+    }
+    #act1-stage p {
+      font-size: 14px;
+      color: #8b98b8;
+      letter-spacing: 0.1em;
+    }
+
+    /* =====================================================================
+       【正式接入区 CSS】满月剑冢 · 世界初始化全屏读条层（拷进 style.css）
+       ===================================================================== */
+    #genesis-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      opacity: 0;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 34%, #101930 0%, #070a14 58%, #030408 100%);
+      transition: opacity 0.6s ease;
+    }
+    #genesis-overlay.active {
+      display: block;
+      opacity: 1;
+    }
+    #genesis-overlay.mode-despair {
+      background: radial-gradient(ellipse at 50% 34%, #2c0b16 0%, #100509 58%, #040204 100%);
+    }
+
+    /* 可选外部/本地贴图混叠层 */
+    .genesis-texture-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.32;
+      mix-blend-mode: screen;
+      filter: saturate(0.85) contrast(1.1);
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    /* 主场景 SVG（满月 + 魔术阵 + 剑冢） */
+    #genesis-scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 慢速旋转动画 */
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+    @keyframes mistDrift {
+      0%, 100% { transform: translateX(-2%); opacity: 0.45; }
+      50%      { transform: translateX(2%);  opacity: 0.72; }
+    }
+    @keyframes emberRise {
+      0%   { transform: translateY(0) scale(1); opacity: 0; }
+      18%  { opacity: 0.95; }
+      100% { transform: translateY(-280px) scale(0.2); opacity: 0; }
+    }
+
+    .magic-ring-cw {
+      transform-origin: 800px 330px;
+      animation: spinCW 54s linear infinite;
+    }
+    .magic-ring-ccw {
+      transform-origin: 800px 330px;
+      animation: spinCCW 38s linear infinite;
+    }
+    .mist-layer {
+      animation: mistDrift 12s ease-in-out infinite;
+    }
+
+    /* 剑冢武器基础与点亮态 */
+    .sword-unit {
+      transition: filter 0.7s ease, opacity 0.7s ease;
+      opacity: 0.78;
+    }
+    .sword-unit .blade-core {
+      transition: stroke 0.7s ease, stroke-opacity 0.7s ease, fill 0.7s ease;
+      stroke-opacity: 0.18;
+    }
+    .sword-unit.ignited {
+      opacity: 1;
+      filter: url(#weapon-glow);
+    }
+    .sword-unit.ignited .blade-core {
+      stroke-opacity: 0.95;
+    }
+
+    /* 全屏完成白/赤闪层 */
+    #genesis-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 65;
+    }
+
+    /* 底部读条与后台状态终端 */
+    .genesis-hud-bottom {
+      position: absolute;
+      bottom: 4.8vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 88vw);
+      z-index: 62;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .genesis-worldline-tag {
+      font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      color: #93c5fd;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.75), 0 1px 4px #000;
+      margin-bottom: 8px;
+    }
+    .mode-despair .genesis-worldline-tag {
+      color: #fda4af;
+      text-shadow: 0 0 12px rgba(225, 29, 72, 0.85), 0 1px 4px #000;
+    }
+
+    .genesis-phase-title {
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #f8fafc;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(56, 189, 248, 0.6);
+      margin-bottom: 14px;
+      min-height: 1.5em;
+    }
+    .mode-despair .genesis-phase-title {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(225, 29, 72, 0.78);
+    }
+
+    /* 进度条轨道 */
+    .progress-track {
+      position: relative;
+      height: 3px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 2px;
+      overflow: visible;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 65%, #fef08a 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mode-despair .progress-fill {
+      background: linear-gradient(90deg, #881337 0%, #e11d48 65%, #fbbf24 100%);
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.95);
+    }
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: -3px;
+      width: 9px;
+      height: 9px;
+      background: #ffffff;
+      transform: rotate(45deg);
+      box-shadow: 0 0 12px #ffffff, 0 0 20px #38bdf8;
+    }
+    .mode-despair .progress-fill::after {
+      box-shadow: 0 0 12px #ffffff, 0 0 20px #e11d48;
+    }
+
+    /* 后台 AI + 脚本协同日志行 */
+    .genesis-log-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, "JetBrains Mono", Consolas, monospace;
+      font-size: 12px;
+      color: rgba(216, 226, 246, 0.82);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+    }
+    .genesis-log-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 82%;
+      text-align: left;
+    }
+    .genesis-pct {
+      font-weight: 600;
+      color: #e2d1a0;
+      letter-spacing: 0.08em;
+    }
+
+    /* =====================================================================
+       【仅本地调试台 CSS】接入项目时删掉即可
+       ===================================================================== */
+    .dev-panel {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 99;
+      width: 320px;
+      padding: 14px 16px;
+      background: rgba(11, 14, 24, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border-radius: 5px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      color: #d8e0f0;
+    }
+    .dev-panel h3 { font-size: 12px; color: #7dd3fc; margin-bottom: 10px; letter-spacing: 0.06em; }
+    .dev-row { margin-bottom: 10px; }
+    .dev-row label { display: block; color: #8c98b3; font-size: 11px; margin-bottom: 5px; }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .dev-btn {
+      flex: 1;
+      padding: 6px 8px;
+      background: #181e30;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #dce4f5;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .dev-btn:hover { border-color: #38bdf8; color: #fff; }
+    .dev-btn.active { background: rgba(56, 189, 248, 0.24); border-color: #38bdf8; color: #fff; }
+    .btn-primary { background: linear-gradient(135deg, #0369a1, #0ea5e9); border-color: #bae6fd; color: #fff; font-weight: 600; }
+    .btn-danger  { background: linear-gradient(135deg, #881337, #e11d48); border-color: #fda4af; color: #fff; font-weight: 600; }
+    .btn-done    { background: linear-gradient(135deg, #92400e, #d97706); border-color: #fde68a; color: #fff; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- 模拟第 1 幕舞台（初始化读条结束后显现） -->
+  <main id="act1-stage">
+    <h1>【 第 1 幕 · 圣杯战争开幕 】</h1>
+    <p>后台 Python 状态锁单与 AI 侧面裁决均已完成，已无缝切入正篇舞台。</p>
+  </main>
+
+  <!-- 【正式项目挂载点】满月剑冢初始化读条层 -->
+  <div id="genesis-overlay">
+    <div class="genesis-texture-bg" id="genesis-texture-bg"></div>
+    <div id="genesis-flash"></div>
+
+    <!-- 1600x900 宽屏响应式场景：苍月/血月 + 星环魔术阵 + 三层英灵剑冢 -->
+    <svg id="genesis-scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- 月面陨石坑程序化贴图滤镜（无外链也能有真实月球质感） -->
+        <filter id="moon-surface" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="5" seed="11" result="noise" />
+          <feColorMatrix type="matrix" in="noise" result="crater" values="
+            0.35 0 0 0 0.55
+            0 0.35 0 0 0.58
+            0 0 0.35 0 0.65
+            0 0 0 0.32 0" />
+          <feComposite in="crater" in2="SourceGraphic" operator="atop" />
+        </filter>
+
+        <!-- 月晕柔光 -->
+        <radialGradient id="moon-halo-summon" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+          <stop offset="32%" stop-color="#38bdf8" stop-opacity="0.34" />
+          <stop offset="68%" stop-color="#1d4ed8" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="moon-halo-despair" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe4e6" stop-opacity="0.9" />
+          <stop offset="32%" stop-color="#e11d48" stop-opacity="0.42" />
+          <stop offset="68%" stop-color="#881337" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#040204" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- 月体渐变 -->
+        <radialGradient id="moon-body-summon" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="62%" stop-color="#dbeafe" />
+          <stop offset="100%" stop-color="#7dd3fc" />
+        </radialGradient>
+        <radialGradient id="moon-body-despair" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fecdd3" />
+          <stop offset="55%" stop-color="#e11d48" />
+          <stop offset="100%" stop-color="#4c0519" />
+        </radialGradient>
+
+        <!-- 魔术阵与武器辉光滤镜 -->
+        <filter id="magic-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="3.5" result="b1" />
+          <feGaussianBlur stdDeviation="10" result="b2" />
+          <feMerge>
+            <feMergeNode in="b2" />
+            <feMergeNode in="b1" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="weapon-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="w1" />
+          <feMerge>
+            <feMergeNode in="w1" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <!-- 地平线薄雾渐变 -->
+        <linearGradient id="horizon-mist-summon" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+          <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#050811" stop-opacity="0.96" />
+        </linearGradient>
+        <linearGradient id="horizon-mist-despair" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e11d48" stop-opacity="0" />
+          <stop offset="55%" stop-color="#be123c" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#080305" stop-opacity="0.96" />
+        </linearGradient>
+      </defs>
+
+      <!-- 1. 星空点缀层（由 JS 随机生成微星） -->
+      <g id="starfield-layer"></g>
+
+      <!-- 2. 满月与光晕层 -->
+      <g id="moon-layer">
+        <circle id="moon-halo" cx="800" cy="330" r="370" fill="url(#moon-halo-summon)" />
+        <circle id="moon-disc" cx="800" cy="330" r="142" fill="url(#moon-body-summon)" filter="url(#moon-surface)" />
+      </g>
+
+      <!-- 3. 环绕满月的巨型双层旋转魔术星环 -->
+      <g id="magic-circle-layer" filter="url(#magic-glow)" opacity="0.72">
+        <g class="magic-ring-cw">
+          <circle id="mc-outer" cx="800" cy="330" r="268" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="14 8 4 8" />
+          <circle id="mc-mid"   cx="800" cy="330" r="236" fill="none" stroke="#e2d1a0" stroke-width="1" stroke-dasharray="3 11" />
+          <!-- 大星芒外三角 -->
+          <polygon id="mc-tri1" points="800,82 1015,454 585,454" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.65" />
+          <polygon id="mc-tri2" points="800,578 585,206 1015,206" fill="none" stroke="#e2d1a0" stroke-width="1" opacity="0.55" />
+        </g>
+        <g class="magic-ring-ccw">
+          <circle id="mc-inner" cx="800" cy="330" r="188" fill="none" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="48 16 12 16" />
+          <rect id="mc-sq1" x="668" y="198" width="264" height="264" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.45" />
+          <rect id="mc-sq2" x="668" y="198" width="264" height="264" fill="none" stroke="#e2d1a0" stroke-width="0.9" opacity="0.45" transform="rotate(45 800 330)" />
+        </g>
+      </g>
+
+      <!-- 4. 完成时触发的中央圣剑贯天光柱 -->
+      <polygon id="completion-pillar" points="800,0 845,760 755,760" fill="#ffffff" opacity="0" filter="url(#magic-glow)" />
+
+      <!-- 5. 远景荒原山丘与远处剑林剪影 -->
+      <g id="far-hill-layer" opacity="0.72">
+        <path d="M 0,680 Q 260,615 540,645 T 1080,635 T 1600,670 L 1600,900 L 0,900 Z" fill="#080c16" />
+        <!-- 远景细小斜插长剑剪影 -->
+        <g stroke="#1b263b" stroke-width="2.5" stroke-linecap="round">
+          <line x1="120" y1="540" x2="132" y2="665" /><line x1="108" y1="564" x2="136" y2="561" />
+          <line x1="285" y1="530" x2="274" y2="650" /><line x1="270" y1="556" x2="296" y2="559" />
+          <line x1="465" y1="555" x2="472" y2="655" /><line x1="455" y1="575" x2="479" y2="573" />
+          <line x1="1125" y1="545" x2="1116" y2="650" /><line x1="1110" y1="568" x2="1136" y2="571" />
+          <line x1="1310" y1="528" x2="1322" y2="658" /><line x1="1298" y1="553" x2="1326" y2="550" />
+          <line x1="1475" y1="548" x2="1464" y2="670" /><line x1="1461" y1="572" x2="1487" y2="575" />
+        </g>
+      </g>
+
+      <!-- 6. 中景地平线薄雾 -->
+      <rect id="horizon-mist" class="mist-layer" x="-40" y="470" width="1680" height="430" fill="url(#horizon-mist-summon)" />
+
+      <!-- 7. 近景主角级「英灵剑冢」武器群（随读条进度逐把点亮符文！） -->
+      <g id="weapons-layer">
+        <!-- 武器 1（左外·螺旋古剑/乖离剑风） -->
+        <g class="sword-unit" data-threshold="15" transform="translate(210, 695) rotate(-14)">
+          <path d="M -12,-220 L 0,-255 L 12,-220 L 16,-40 L 32,-26 L 14,-14 L 8,16 L -8,16 L -14,-14 L -32,-26 L -16,-40 Z"
+                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M -8,-185 L 8,-175 M -10,-135 L 10,-125 M -12,-85 L 12,-75 M 0,-238 L 0,-35"
+                fill="none" stroke="#f59e0b" stroke-width="2.4" />
+        </g>
+
+        <!-- 武器 2（左中·逆棘魔枪 Gáe Bolg / 圣枪风） -->
+        <g class="sword-unit" data-threshold="32" transform="translate(415, 710) rotate(11)">
+          <path d="M 0,-325 L 14,-255 L 6,-242 L 15,-222 L 5,-210 L 5,20 L -5,20 L -5,-210 L -15,-222 L -6,-242 L -14,-255 Z"
+                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 0,-312 L 0,-185" fill="none" stroke="#fb7185" stroke-width="2.6" />
+        </g>
+
+        <!-- 武器 3（左近·弧刃太刀/物干竿风） -->
+        <g class="sword-unit" data-threshold="48" transform="translate(585, 725) rotate(-7)">
+          <path d="M -5,-270 Q 10,-150 4,15 L -6,15 Q 0,-150 -12,-265 Z" fill="#0b101d" stroke="#475569" stroke-width="1.4" />
+          <rect x="-15" y="-58" width="28" height="6" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.2" />
+          <path class="blade-core" d="M -3,-258 Q 6,-155 1,-62" fill="none" stroke="#7dd3fc" stroke-width="2" />
+        </g>
+
+        <!-- 武器 4（正中主剑·誓约圣剑 Excalibur 风格，插于满月正下方） -->
+        <g class="sword-unit" id="hero-excalibur" data-threshold="65" transform="translate(800, 745)">
+          <!-- 剑柄与配重球 -->
+          <polygon points="0,-378 11,-362 7,-348 7,-288 -7,-288 -7,-348 -11,-362" fill="#0c1222" stroke="#94a3b8" stroke-width="1.6" />
+          <!-- 翼状华丽护手 -->
+          <path d="M -62,-282 L -20,-294 L 0,-282 L 20,-294 L 62,-282 L 42,-264 L 18,-270 L 0,-254 L -18,-270 L -42,-264 Z"
+                fill="#0f172a" stroke="#e2d1a0" stroke-width="1.8" />
+          <!-- 宽刃圣剑身（深插入丘） -->
+          <polygon points="-17,-264 17,-264 14,35 -14,35" fill="#0b1120" stroke="#94a3b8" stroke-width="1.6" />
+          <!-- 中央发光圣剑符文槽 -->
+          <path class="blade-core" d="M 0,-252 L 0,20 M -44,-276 L 0,-266 L 44,-276" fill="none" stroke="#fef08a" stroke-width="3" />
+        </g>
+
+        <!-- 武器 5（右近·双刃弯刀/干将莫邪风） -->
+        <g class="sword-unit" data-threshold="78" transform="translate(1025, 725) rotate(13)">
+          <path d="M 0,-230 C 18,-170 20,-105 8,-45 L 18,-38 L 6,-26 L 6,15 L -6,15 L -6,-35 C -14,-105 -12,-170 0,-230 Z"
+                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 2,-212 C 10,-160 10,-105 2,-48" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+        </g>
+
+        <!-- 武器 6（右中·骑士大剑/圣剑亚种） -->
+        <g class="sword-unit" data-threshold="90" transform="translate(1205, 712) rotate(-12)">
+          <polygon points="0,-290 13,-250 11,-42 36,-42 36,-32 10,-32 8,16 -8,16 -10,-32 -36,-32 -36,-42 -11,-42 -13,-250"
+                   fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 0,-275 L 0,-44" fill="none" stroke="#e2d1a0" stroke-width="2.4" />
+        </g>
+
+        <!-- 武器 7（右外·重型战戟/长枪） -->
+        <g class="sword-unit" data-threshold="98" transform="translate(1390, 700) rotate(9)">
+          <path d="M 0,-315 L 12,-245 L 34,-215 L 10,-195 L 6,18 L -6,18 L -6,-205 L -24,-222 L -10,-245 Z"
+                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 0,-300 L 0,-185 M 8,-228 L 26,-215" fill="none" stroke="#93c5fd" stroke-width="2.2" />
+        </g>
+      </g>
+
+      <!-- 8. 前景岩石丘陵剪影（压住剑身底部，营造真实插地感） -->
+      <path d="M 0,720 Q 340,670 800,695 T 1600,725 L 1600,900 L 0,900 Z" fill="#05070d" />
+      <path d="M 0,770 Q 450,735 840,765 T 1600,760 L 1600,900 L 0,900 Z" fill="#030408" />
+
+      <!-- 9. 上升灵子余烬容器 -->
+      <g id="embers-layer"></g>
+    </svg>
+
+    <!-- 底部读条与后台状态日志 -->
+    <div class="genesis-hud-bottom">
+      <div class="genesis-worldline-tag" id="g-worldline">A.D.2004 // FUYUKI 5TH HGW · GENESIS</div>
+      <div class="genesis-phase-title" id="g-phase">正在建立世界线坐标与魔力回路……</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="g-bar-fill"></div>
+      </div>
+      <div class="genesis-log-row">
+        <span class="genesis-log-text" id="g-log">[SYSTEM] 等待后端初始化引擎响应...</span>
+        <span class="genesis-pct" id="g-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 【仅本地调试台】模拟后端 AI + Python 脚本分阶段推送 -->
+  <aside class="dev-panel">
+    <h3>后台协同初始化 · 读条调试台</h3>
+
+    <div class="dev-row">
+      <label>1. 模式切换（苍白满月 vs 绝望血月）</label>
+      <div class="btn-group" id="mode-picker">
+        <button class="dev-btn active" data-mode="summon">常规 · 苍月剑冢</button>
+        <button class="dev-btn" data-mode="despair">绝望 · 血月剑冢</button>
+      </div>
+    </div>
+
+    <div class="dev-row">
+      <label>2. 模拟后台运行（长读条，直到 AI 落盘才结束）</label>
+      <div class="btn-group">
+        <button class="dev-btn btn-primary" id="btn-auto-sim">完整模拟 (约9秒)</button>
+        <button class="dev-btn" id="btn-step">手动推进 +1 步</button>
+      </div>
+    </div>
+
+    <div class="dev-row">
+      <label>3. 直接测试完成揭幕 / 重新打开</label>
+      <div class="btn-group">
+        <button class="dev-btn btn-done" id="btn-finish-now">触发 AI 完毕揭幕</button>
+        <button class="dev-btn" id="btn-reopen">重新进入读条</button>
+      </div>
+    </div>
+
+    <div class="dev-row" style="margin-bottom:0;">
+      <label>4. 可选：叠加本地剑冢/星空贴图测试</label>
+      <input type="file" id="bg-file-input" accept="image/*" style="width:100%;font-size:11px;color:#94a3b8;" />
+    </div>
+  </aside>
+
+  <script>
+    /* =====================================================================
+       【正式接入区 JS】GenesisLoader 控制器（挂载到 SSE 事件即可驱动）
+       ===================================================================== */
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    const GenesisLoader = (() => {
+      const overlay = document.getElementById("genesis-overlay");
+      const flashEl = document.getElementById("genesis-flash");
+      const texBg = document.getElementById("genesis-texture-bg");
+      const worldlineEl = document.getElementById("g-worldline");
+      const phaseEl = document.getElementById("g-phase");
+      const logEl = document.getElementById("g-log");
+      const pctEl = document.getElementById("g-pct");
+      const barFill = document.getElementById("g-bar-fill");
+      const pillar = document.getElementById("completion-pillar");
+      const swords = Array.from(document.querySelectorAll(".sword-unit"));
+      const embersLayer = document.getElementById("embers-layer");
+      const starLayer = document.getElementById("starfield-layer");
+
+      let currentPct = 0;
+      let targetPct = 0;
+      let creepTimer = null;
+      let emberTimer = null;
+      let isDespair = false;
+      let isRunning = false;
+
+      // 初始化背景微星（只生成一次）
+      (function initStars() {
+        for (let i = 0; i < 95; i++) {
+          const c = document.createElementNS(SVG_NS, "circle");
+          c.setAttribute("cx", (Math.random() * 1600).toFixed(1));
+          c.setAttribute("cy", (Math.random() * 580).toFixed(1));
+          c.setAttribute("r", (0.6 + Math.random() * 1.5).toFixed(1));
+          c.setAttribute("fill", "#ffffff");
+          c.setAttribute("opacity", (0.18 + Math.random() * 0.65).toFixed(2));
+          starLayer.appendChild(c);
+        }
+      })();
+
+      function applyTheme(despairMode) {
+        isDespair = despairMode;
+        overlay.classList.toggle("mode-despair", despairMode);
+
+        const main = despairMode ? "#e11d48" : "#38bdf8";
+        const sub  = despairMode ? "#fbbf24" : "#e2d1a0";
+
+        document.getElementById("moon-halo").setAttribute("fill", `url(#moon-halo-${despairMode ? "despair" : "summon"})`);
+        document.getElementById("moon-disc").setAttribute("fill", `url(#moon-body-${despairMode ? "despair" : "summon"})`);
+        document.getElementById("horizon-mist").setAttribute("fill", `url(#horizon-mist-${despairMode ? "despair" : "summon"})`);
+
+        ["mc-outer", "mc-tri1", "mc-inner", "mc-sq1"].forEach(id =>
+          document.getElementById(id).setAttribute("stroke", main)
+        );
+        ["mc-mid", "mc-tri2", "mc-sq2"].forEach(id =>
+          document.getElementById(id).setAttribute("stroke", sub)
+        );
+      }
+
+      function renderProgress(pct) {
+        currentPct = Math.max(0, Math.min(100, pct));
+        barFill.style.width = `${currentPct.toFixed(1)}%`;
+        pctEl.textContent = `${Math.floor(currentPct)}%`;
+
+        // 随进度逐把点亮剑冢里的英灵武器
+        swords.forEach(sw => {
+          const th = Number(sw.dataset.threshold || 100);
+          sw.classList.toggle("ignited", currentPct >= th);
+        });
+      }
+
+      function spawnAmbientEmber() {
+        if (!isRunning) return;
+        const x = 160 + Math.random() * 1280;
+        const y = 660 + Math.random() * 130;
+        const sz = 2 + Math.random() * 3.8;
+        const p = document.createElementNS(SVG_NS, "polygon");
+        p.setAttribute("points", `${x},${y - sz} ${x + sz * 0.65},${y} ${x},${y + sz} ${x - sz * 0.65},${y}`);
+        p.setAttribute("fill", Math.random() > 0.35 ? (isDespair ? "#fb7185" : "#7dd3fc") : "#fef08a");
+        p.style.animation = `emberRise ${(2.8 + Math.random() * 2.6).toFixed(2)}s ease-out forwards`;
+        embersLayer.appendChild(p);
+        setTimeout(() => p.remove(), 5600);
+      }
+
+      return {
+        /**
+         * 1. 启动读条（对应 SSE: genesis_start）
+         */
+        start({ mode = "summon", worldline = "A.D.2004 // FUYUKI 5TH HGW", bgTextureUrl = "" } = {}) {
+          clearInterval(creepTimer);
+          clearInterval(emberTimer);
+
+          applyTheme(mode === "despair");
+          worldlineEl.textContent = worldline;
+          phaseEl.textContent = "正在校准世界线坐标与灵脉拓扑……";
+          logEl.textContent = "[PYTHON] 启动初始化流程，锁定 commit_turn 写入门禁";
+          if (bgTextureUrl) texBg.style.backgroundImage = `url("${bgTextureUrl}")`;
+
+          pillar.setAttribute("opacity", "0");
+          swords.forEach(s => s.classList.remove("ignited"));
+          currentPct = 0;
+          targetPct = 8;
+          renderProgress(3);
+
+          overlay.style.opacity = "1";
+          overlay.classList.add("active");
+          isRunning = true;
+
+          // 后台 AI 思考耗时较长时，进度条在当前目标附近极慢呼吸蠕动，绝不假死，但永远不会自己冲到 100%
+          creepTimer = setInterval(() => {
+            if (!isRunning) return;
+            const cap = Math.min(96, targetPct + 7);
+            if (currentPct < cap) {
+              renderProgress(currentPct + 0.35);
+            }
+          }, 300);
+
+          emberTimer = setInterval(spawnAmbientEmber, 180);
+        },
+
+        /**
+         * 2. 更新后台实时进度（对应 SSE: genesis_progress）
+         */
+        setProgress(percent, phaseTitle, logLine) {
+          if (!isRunning) return;
+          targetPct = Math.min(96, Math.max(currentPct, percent));
+          renderProgress(targetPct);
+          if (phaseTitle) phaseEl.textContent = phaseTitle;
+          if (logLine) logEl.textContent = logLine;
+        },
+
+        /**
+         * 3. 可选：运行时切换本地/自定义贴图背景
+         */
+        setTexture(url) {
+          texBg.style.backgroundImage = url ? `url("${url}")` : "none";
+        },
+
+        /**
+         * 4. 仅在后台 AI 与 Python 全部初始化完毕时调用（对应 SSE: genesis_complete）
+         */
+        finish({ title = "世界线构建完毕 · 契约成立", log = "[ENGINE] state.json 已锁单，正在切入第 1 幕舞台..." } = {}) {
+          if (!isRunning) return;
+          isRunning = false;
+          clearInterval(creepTimer);
+          clearInterval(emberTimer);
+
+          renderProgress(100);
+          phaseEl.textContent = title;
+          logEl.textContent = log;
+
+          // 中央圣剑爆发贯天光柱
+          pillar.setAttribute("fill", isDespair ? "#ffe4e6" : "#ffffff");
+          pillar.animate([
+            { opacity: 0 },
+            { opacity: 0.95, offset: 0.25 },
+            { opacity: 0.85, offset: 0.65 },
+            { opacity: 0 }
+          ], { duration: 1150, easing: "ease-out", fill: "forwards" });
+
+          // 短促高光白/赤闪后优雅淡出，露出第 1 幕
+          flashEl.style.background = isDespair
+            ? "radial-gradient(circle at 50% 45%, #fff1f2 0%, rgba(225,29,72,0.75) 65%, transparent 100%)"
+            : "radial-gradient(circle at 50% 45%, #ffffff 0%, rgba(56,189,248,0.65) 65%, transparent 100%)";
+
+          setTimeout(() => {
+            flashEl.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.3 }, { opacity: 0 }], {
+              duration: 750, easing: "ease-out"
+            });
+            overlay.style.opacity = "0";
+          }, 550);
+
+          setTimeout(() => {
+            overlay.classList.remove("active");
+          }, 1200);
+        }
+      };
+    })();
+
+    /* =====================================================================
+       【仅本地调试台逻辑】模拟 Python 脚本 + AI 协同初始化的 6 个真实步骤
+       ===================================================================== */
+    const SIM_STEPS = [
+      { pct: 15, phase: "正在载入城市拓扑与灵脉节点……", log: "[PYTHON] 加载 data/maps/fuyuki_city.json (10 个灵脉节点)" },
+      { pct: 32, phase: "正在执行圣杯战争召唤裁决……", log: "[PYTHON] 校验七职阶与 hero_root 灵基防撞车通过" },
+      { pct: 50, phase: "正在构建多侧面角色索引菜单……", log: "[PYTHON] list_facets() 提取摩根/呆毛/闪闪等侧面摘要" },
+      { pct: 68, phase: "AI 正在依据剧本与触媒裁决从者侧面……", log: "[AGENT] 思考中：为冬木五战筛选最契合的英灵现界侧面..." },
+      { pct: 86, phase: "正在写入五维羁绊矩阵与 7 部位初态……", log: "[PYTHON] finalize_genesis() 落盘 state.json 与暗箱档案" },
+      { pct: 100, done: true }
+    ];
+
+    let curMode = "summon";
+    let stepIdx = 0;
+    let simTimers = [];
+
+    function clearSim() {
+      simTimers.forEach(clearTimeout);
+      simTimers = [];
+    }
+
+    function startFresh() {
+      clearSim();
+      stepIdx = 0;
+      GenesisLoader.start({
+        mode: curMode,
+        worldline: curMode === "despair"
+          ? "A.D.2004 // FUYUKI 5TH HGW · DESPAIR PROTOCOL"
+          : "A.D.2004 // FUYUKI 5TH HGW · STANDARD"
+      });
+    }
+
+    function runAutoSim() {
+      startFresh();
+      const delays = [900, 2100, 3400, 4800, 7400, 8800]; // 刻意在 AI 选侧面阶段停顿 2.6 秒模拟真实等待
+      SIM_STEPS.forEach((st, i) => {
+        const t = setTimeout(() => {
+          stepIdx = i + 1;
+          if (st.done) {
+            GenesisLoader.finish({
+              title: curMode === "despair" ? "无从者生存协议已启动" : "契约成立 · 圣杯战争开幕"
+            });
+          } else {
+            GenesisLoader.setProgress(st.pct, st.phase, st.log);
+          }
+        }, delays[i]);
+        simTimers.push(t);
+      });
+    }
+
+    document.querySelectorAll("#mode-picker .dev-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mode-picker .dev-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        curMode = btn.dataset.mode;
+        startFresh();
+      });
+    });
+
+    document.getElementById("btn-auto-sim").addEventListener("click", runAutoSim);
+    document.getElementById("btn-reopen").addEventListener("click", startFresh);
+
+    document.getElementById("btn-step").addEventListener("click", () => {
+      clearSim();
+      if (stepIdx >= SIM_STEPS.length) { startFresh(); return; }
+      const st = SIM_STEPS[stepIdx++];
+      if (st.done) {
+        GenesisLoader.finish();
+      } else {
+        GenesisLoader.setProgress(st.pct, st.phase, st.log);
+      }
+    });
+
+    document.getElementById("btn-finish-now").addEventListener("click", () => {
+      clearSim();
+      GenesisLoader.finish();
+    });
+
+    // 允许主人直接选一张本地剑冢/星空图看叠层效果
+    document.getElementById("bg-file-input").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      GenesisLoader.setTexture(url);
+    });
+
+    // 打开即自动跑一遍完整的 9 秒后台协同模拟
+    runAutoSim();
+  </script>
+</body>
+</html>

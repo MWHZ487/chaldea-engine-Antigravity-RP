@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宝具特效预览 · CHALDEA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1016;color:#eef3fa;font:14px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;--mint:#75ead4;--line:#29313d;--dim:#99a8bb;color-scheme:dark}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,input[type=range],input[type=color],input[type=checkbox]{cursor:pointer}
+button,select,textarea{border:1px solid var(--line);background:#1a212c;border-radius:7px}
+button{padding:8px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+button:hover,select:hover{background:#273240}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+svg{display:block}
+button svg,.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+h1,h2,p{margin:0}
+h1{font-size:17px;letter-spacing:1px}
+h2{font-size:15px;letter-spacing:.06em}
+.row,header,.bar,.transport,.tools,.heading{display:flex;align-items:center;gap:12px}
+.row,.bar,header,.heading{justify-content:space-between}
+.mono,output,time{font:12px/1.5 Consolas,monospace;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.muted,small,footer{color:var(--dim)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand strong{font-size:14px;letter-spacing:.18em}
+.brand i{height:18px;width:1px;background:#38414e;margin:0 5px}
+.brand svg{color:var(--mint)}
+header{height:70px;border-bottom:1px solid var(--line)}
+main,header{width:min(1460px,94%);margin:auto}
+#source{font-size:12px;color:var(--dim)}
+#source:before{content:'';display:inline-block;background:var(--mint);width:6px;height:6px;border-radius:50%;margin:0 9px 2px 0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:22px;margin-top:24px}
+.player,aside,.tile{background:#131922;border:1px solid var(--line);border-radius:12px}
+.player{overflow:hidden}
+.bar{padding:13px 18px}
+.bar h2{font-size:17px}
+.tag{font-size:11px;color:var(--mint);background:#183331;padding:3px 8px;border-radius:4px}
+.switch{display:flex;padding:3px;background:#0b1017;border-radius:8px}
+.switch button{border:0;background:none;font-size:12px;color:var(--dim);padding:6px 12px}
+.switch [aria-pressed=true]{color:white;background:#293344}
+.switch svg{width:15px;height:15px}
+.screen{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:repeating-conic-gradient(#66707d 0 25%,#515a66 0 50%) 0 0/32px 32px}
+.screen>svg,#vfx-layer{position:absolute;inset:0;width:100%;height:100%}
+#vfx-layer{pointer-events:none;background:transparent;overflow:hidden;container-type:inline-size}
+#vfx-layer .vfx-chant{font-size:clamp(12px,2.2cqw,29px)!important}
+.grid #landscape{display:none}
+.timeline{padding:10px 18px 15px}
+.transport{margin-top:8px;gap:7px}
+.transport button{height:36px;padding:8px;border-color:transparent;background:transparent;color:#b5c2d3}
+.transport button:hover{background:#25303f;color:white}
+#play{background:var(--mint);color:#10251f;padding:8px 16px;font-weight:650}
+#play:hover{background:#a7f4e7}
+.transport select{font-size:12px;padding:5px 6px;margin-left:auto}
+.transport time{margin-left:6px}
+.check{display:inline-flex;align-items:center;gap:7px;font-size:13px;cursor:pointer;white-space:nowrap}
+input{accent-color:var(--mint);margin:0}
+input[type=range]{width:100%;display:block;height:18px;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:6px;background:linear-gradient(to right,var(--mint) var(--pct),#303c4c var(--pct))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#c8fff5;margin-top:-4px}
+aside{padding:21px;align-self:start}
+.plain{padding:3px;background:none;border:none;font-size:12px;color:var(--dim)}
+.plain svg{width:15px;height:15px}
+fieldset{min-width:0;margin:19px 0 0;padding:20px 0 0;border:none;border-top:1px solid var(--line)}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swatches span{display:flex;align-items:center;gap:8px;border:1px solid #333c48;background:#0e131b;padding:8px;border-radius:7px;margin-top:9px}
+.swatches input{padding:0;width:26px;height:26px;background:none;border:0;flex-shrink:0}
+.swatches input::-webkit-color-swatch-wrapper{padding:0}
+.swatches input::-webkit-color-swatch{border:0;border-radius:5px}
+#duration{margin:12px 0 4px}
+#ms{color:var(--mint)}
+textarea{display:block;resize:vertical;width:100%;margin-top:13px;background:#0e131b;padding:10px 12px;line-height:1.7;font-size:13px}
+textarea:disabled{opacity:.45}
+.toggle{appearance:none;width:35px;height:20px;background:#3d4858;border-radius:15px;padding:3px}
+.toggle:checked{background:var(--mint)}
+.toggle:before{content:'';display:block;width:14px;height:14px;background:#fff;border-radius:50%}
+.toggle:checked:before{transform:translateX(15px);background:#11302d}
+.hint{color:var(--dim);font-size:13px;line-height:1.85;margin-top:9px}
+.eyebrow{color:var(--mint);font-size:12px;letter-spacing:.1em}
+.library{margin-top:21px}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}
+.tile{position:relative;overflow:hidden;flex-direction:column;gap:7px;padding:10px 3px 12px;border-radius:9px;white-space:normal;font-size:13px}
+.tile svg{width:100%;height:56px;stroke:none}
+.tile[aria-pressed=true]{border-color:var(--mint);background:#16282c;color:#b6fff1}
+.tile .mono{position:absolute;top:6px;left:9px;color:#8493a9;font-size:10px}
+.tile[aria-pressed=true] .mono{color:var(--mint)}
+footer{grid-column:1/-1;font-size:12px;margin-bottom:19px}
+kbd{border:1px solid #354050;padding:2px 5px;border-radius:4px;color:#c7d1dd}
+#error{color:#ffc598;white-space:pre-wrap}
+#error:empty{display:none}
+
+@media(min-width:1051px){
+main,header{max-width: min(1460px, calc(158vh + 20px))}
+}
+
+@media(max-width:1050px){
+main{grid-template-columns:1fr}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:15px 25px}
+aside .heading{grid-column:1/-1}
+fieldset{margin:0;padding-top:13px}
+.tile{padding:6px 2px 10px}
+}
+
+@media(max-width:650px){
+.brand strong,.brand i,footer,.transport .step,.bar .tag{display:none}
+main{margin-top:12px;gap:14px}
+header{height:55px}
+.bar{padding:9px 10px}
+.bar h2{font-size:14px}
+.switch button{padding:5px 7px}
+.timeline{padding:6px 9px 11px}
+.transport{gap:3px;flex-wrap:wrap}
+.transport button{padding:5px;height:32px}
+#play{padding:6px 9px}
+.transport time{font-size:10px;margin:0}
+.transport select{padding:3px 1px}
+.check{font-size:12px;gap:3px}
+.tile{font-size:12px}
+.tile .mono{left:5px;top:3px}
+.tile svg{height:40px;margin-top:6px}
+.tiles{gap:4px}
+aside{display:block;padding:16px}
+fieldset{margin-top:15px}
+.library{margin-top:14px}
+}
+
+
+.lab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 16px;border-top:1px solid var(--line);background:#10161e}
+.lab[hidden]{display:none}.lab select{padding:5px 7px;font-size:12px}.lab label{display:flex;gap:6px;align-items:center;color:#c0cfdf;font-size:12px}
+#stats{margin-left:auto;color:var(--mint);font-size:11px;white-space:nowrap}.lab button{padding:5px 10px;font-size:12px}
+#beats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#beats[hidden]{display:none}#beats button{padding:6px 9px;font-size:12px;flex:auto}
+#landscape{filter:brightness(.67) saturate(.89)}.tile svg{stroke-linecap:butt;stroke-linejoin:miter}
+@media(max-width:650px){.lab{gap:7px;padding:8px}.lab select{max-width:110px}#stats{margin-left:0}}
+</style>
+<header><div class="brand"><svg width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 1 30 18 16 35 2 18Z M16 8 24 18 16 28 8 18Z M16 1V35 M0 18H32"/><path fill="currentColor" d="m16 10 3 8-3 8-3-8Z"/></svg><strong>CHALDEA</strong><i></i><h1>宝具特效预览</h1></div><span id="source">载入母版中</span></header>
+<main>
+<section style="min-width:0">
+<div class="player">
+<div class="bar"><div class="tools"><h2 id="title">光炮贯穿</h2><span class="tag" id="kind">战斗</span></div>
+<div class="switch"><button id="stage" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M1 17 8 5 12 12 15 8 19 17Z"/><circle cx="14" cy="4" r="2"/></svg>模拟舞台</button><button id="grid" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M1 1H15V15H1Z"/><path fill="currentColor" d="M1 1H8V8H1ZM8 8H15V15H8Z"/></svg>棋盘格</button></div></div>
+<div class="screen" id="screen">
+<svg id="landscape" viewBox="0 0 1280 720" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b122a"/><stop offset=".38" stop-color="#263958"/><stop offset=".66" stop-color="#796783"/><stop offset=".77" stop-color="#cca28f"/><stop offset="1" stop-color="#354861"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="#abd8ff" stop-opacity=".45"/><stop offset="1" stop-color="#9dcaff" stop-opacity="0"/></radialGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#647693"/><stop offset="1" stop-color="#111c30"/></linearGradient>
+<linearGradient id="rock"><stop stop-color="#0c1425"/><stop offset=".8" stop-color="#18243b"/><stop offset="1" stop-color="#30405a"/></linearGradient>
+<g id="column" fill="url(#rock)"><path d="M-32 0V-19H-26V-32H-21V-280L-10 -292 3 -285 21 -306V-32H26V-19H32V0Z"/><path d="M-13 -279V-32M-5 -280V-32M5 -276V-32M15 -287V-32" stroke="#080f20" opacity=".45" stroke-width="4"/><path d="M-26 -31H26M-31 -18H31" stroke="#6d7c93" opacity=".5"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1280V720H0Z"/><g id="stars" fill="#e9f6ff"/>
+<circle cx="943" cy="133" r="255" fill="url(#aura)"/><circle cx="943" cy="133" r="44" fill="#e3effb"/><path d="M770 153 1003 139 1085 146 1280 128V135L969 157Z M0 201 283 217 440 258 159 221Z" fill="#98add1" opacity=".22"/>
+<path fill="#4d546f" d="M0 380 116 316 221 355 368 293 421 322 476 309 695 431 846 332 901 352 1108 248 1280 364V554H0Z"/>
+<path fill="#788099" opacity=".55" d="M256 343 368 293 421 322 367 307 335 335 337 322Z M937 335 1108 248 1163 285 1109 266 1064 303 1069 284Z"/>
+<path fill="#303d59" d="M0 248 168 356 222 346 326 419 401 407 524 485 769 484 881 426 966 398 1003 408 1171 303 1280 250V544H0Z"/>
+<path fill="#202e48" d="M0 377 222 451 297 446 460 510 679 523 887 491 1086 435 1280 384V540H0Z"/>
+<path fill="url(#lake)" d="M0 531H1280V720H0Z"/><g id="ripples" stroke="#ccdafa"/>
+<path fill="#18253b" d="M0 424 140 497 238 512 288 548 480 556 308 570H0Z M1280 450 1100 499 1018 541 887 554 1180 571H1280Z"/>
+<use href="#column" transform="translate(184 553) scale(.59)"/><use href="#column" transform="translate(1086 549) scale(-.71 .71)"/><use href="#column" transform="translate(1167 584) scale(-1.15 1.15)"/>
+<path fill="#101a2c" d="M0 490 104 533 121 566 241 574 259 590 358 605 451 621 0 699Z M1280 511 1151 545 1103 572 1034 580 976 606 848 620 1280 678Z"/>
+<use href="#column" transform="translate(47 622) scale(1.66)"/><use href="#column" transform="translate(1241 618) scale(-1.83 1.83)"/>
+<path fill="#0c1423" d="M0 597 177 629 313 618 433 604 814 604 1011 620 1280 583V720H0Z"/>
+<path d="M90 720 437 604H815L1190 720M314 720 502 604M966 720 765 604M0 692H1280M154 648H1126M295 622H990" fill="none" stroke="#24334a" stroke-width="2"/>
+</svg>
+<div id="vfx-layer"></div></div>
+<div id="lab" class="lab">
+<select id="variant" aria-label="母版版本"><option value="new">精修版</option><option value="old">原版 · SVG</option></select>
+<select id="layers" aria-label="显示图层"><option value="both">完整合成</option><option value="svg">仅 SVG</option><option value="canvas">仅 Canvas</option></select>
+<label>画质<select id="quality"><option value="high">高</option><option value="medium" selected>中</option><option value="low">低</option></select></label>
+<button id="seed" title="更换粒子分布，重播时保持不变">种子 137</button>
+<output id="stats" class="mono" aria-live="off"></output></div>
+<div class="timeline"><input type="range" id="seek" min="0" max="10000" value="0" aria-label="播放进度">
+<div class="transport">
+<button id="play"><svg viewBox="0 0 20 20"><path id="playIcon" fill="currentColor" stroke="none" d="M4 2 18 10 4 18Z"/></svg><span id="verb">播放</span></button>
+<button id="replay" title="从头播放 (R)" aria-label="从头播放"><svg viewBox="0 0 20 20"><path d="M3 3V8H8M3 8A7.5 7.5 0 1 1 4 15"/></svg></button>
+<button id="prev" class="step" title="后退 1/60 秒 (←)" aria-label="后退一帧"><svg viewBox="0 0 20 20"><path d="M4 3V17 M16 4 7 10 16 16Z"/></svg></button><button id="next" class="step" title="前进 1/60 秒 (→)" aria-label="前进一帧"><svg viewBox="0 0 20 20"><path d="M16 3V17 M4 4 13 10 4 16Z"/></svg></button>
+<time><span id="now">0.00</span><span class="muted"> / <span id="total"></span> s</span></time>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<label class="check"><input id="loop" type="checkbox" checked>循环</label></div></div></div>
+<p id="error" role="alert"></p>
+<section class="library"><div class="heading"><h2>通用母版</h2><span class="mono muted" id="count"></span></div><div class="tiles" id="tiles"></div></section>
+</section>
+<aside><div class="heading"><h2>演出参数</h2><button class="plain" id="reset"><svg viewBox="0 0 20 20"><path d="M3 3V8H8M3 8A7.5 7.5 0 1 1 4 15"/></svg>恢复默认</button></div>
+<fieldset class="swatches"><label>主色<span><input id="main" type="color" aria-label="主色"><output for="main" id="mainHex"></output></span></label><label>辅色<span><input id="sub" type="color" aria-label="辅色"><output for="sub" id="subHex"></output></span></label></fieldset>
+<fieldset><label class="row" for="duration">演出时长<output id="ms" for="duration"></output></label><input id="duration" type="range" min="500" max="6000" step="50"><div class="row mono muted"><span>0.5 s</span><span>6.0 s</span></div></fieldset>
+<fieldset><label class="row" for="chantOn">吟唱字幕<input id="chantOn" class="toggle" type="checkbox"></label><textarea rows="3" id="chant" aria-label="吟唱内容" placeholder="输入吟唱词，留空隐藏字幕" disabled>星光汇聚，照彻长夜。</textarea></fieldset>
+<fieldset><div class="eyebrow">观察重点</div><p class="hint" id="hint"></p><button id="keyframe" style="width:100%;margin-top:15px">定位关键帧</button><div id="beats"></div></fieldset>
+</aside>
+<footer><kbd>Space</kbd> 播放 / 暂停　 <kbd>←</kbd> <kbd>→</kbd> 逐帧查看　 <kbd>R</kbd> 重播　 <kbd>1</kbd> – <kbd>5</kbd> 切换母版</footer>
+</main>
+<!-- OFFLINE_START -->
+<!-- 由 sync-preview.mjs 从本地模块生成 -->
+<script>
+const offlineRegistry=[{"vfx_id":"beam","kind":"combat","module":"./templates/beam.js","default_colors":{"mainColor":"#28B8FF","subColor":"#FFF3BA"},"duration_ms":2800},{"vfx_id":"barrage","kind":"combat","module":"./templates/barrage.js","default_colors":{"mainColor":"#FF8A32","subColor":"#FFE799"},"duration_ms":2500},{"vfx_id":"domain","kind":"combat","module":"./templates/domain.js","default_colors":{"mainColor":"#9670FF","subColor":"#94F6FF"},"duration_ms":3000},{"vfx_id":"slash","kind":"combat","module":"./templates/slash.js","default_colors":{"mainColor":"#FF305D","subColor":"#FFD1A3"},"duration_ms":1550},{"vfx_id":"buff","kind":"support","module":"./templates/buff.js","default_colors":{"mainColor":"#32E5B0","subColor":"#FFE598"},"duration_ms":2700}];
+const offlinePlay = {};
+const active = new WeakMap();
+let sequence = 0;
+
+function add(parent, tag, attrs = {}) {
+  const node = parent.ownerDocument.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  parent.append(node);
+  return node;
+}
+
+const group = (parent, transform = "") => add(parent, "g", transform ? { transform } : {});
+const path = (parent, d, attrs) => add(parent, "path", { d, ...attrs });
+const ring = (parent, r, stroke, width = 1, dash = "none") =>
+  add(parent, "circle", { r, stroke, "stroke-width": width, "stroke-dasharray": dash });
+
+function glint(parent, x, y, size, fill = "white") {
+  return path(parent, "M0 -1 Q.06 -.1 .72 0 Q.06 .1 0 1 Q-.06 .1 -.72 0 Q-.06 -.1 0 -1Z", {
+    transform: `translate(${x} ${y}) scale(${size})`, fill
+  });
+}
+
+function paint(svg, main, sub) {
+  const defs = add(svg, "defs");
+  const id = `np-light-${++sequence}`;
+  const gradient = add(defs, "radialGradient", { id });
+  for (const [offset, color, opacity] of [[0, "white", 1], [.12, sub, .92], [.36, main, .56], [1, main, 0]]) {
+    add(gradient, "stop", { offset, "stop-color": color, "stop-opacity": opacity });
+  }
+  // 以透明渐变限定光晕范围，避免对整幅舞台做模糊运算。
+  function halo(parent, rx, ry = rx, opacity = 1) {
+    return add(parent, "ellipse", { rx, ry, opacity, fill: `url(#${id})` });
+  }
+  return { main, sub, group, path, ring, halo, glint };
+}
+
+function color(value, fallback) {
+  return typeof value === "string" && CSS.supports("color", value) && !/var\(|url\(/i.test(value)
+    ? value : fallback;
+}
+
+// 同一时间轴驱动暂停的 WAAPI 轨道、Canvas 采样和逐字字幕。
+// 返回值既是清理函数，也是可选的预览控制器：seek(ms), resume(), setRate(rate)。
+function playTemplate(container, opts, defaults, draw) {
+  if (container?.id !== 'vfx-layer') throw new TypeError('需要 #vfx-layer 容器');
+  const main = color(opts.mainColor, defaults.mainColor);
+  const sub = color(opts.subColor, defaults.subColor);
+  const duration = Number.isFinite(opts.durationMs) && opts.durationMs > 0 ? opts.durationMs : defaults.durationMs;
+  const chant = typeof opts.chant === 'string' ? opts.chant.trim() : '';
+  active.get(container)?.();
+  Object.assign(container.style, {pointerEvents:'none', background:'transparent'});
+  const svg = add(container, 'svg', {
+    'data-vfx':defaults.id, 'aria-hidden':'true', viewBox:'0 0 1280 720',
+    width:'100%',height:'100%',fill:'none','pointer-events':'none',
+    style:'position:absolute;inset:0;overflow:visible;background:transparent'
+  });
+  const tracks = [];
+  const layers = [];
+  let caption, effect, frame, observer, last, pos = 0, rate = 1, playing = false;
+  const centerY = chant ? 334 : 360;
+  function animate(node, start, end, frames, easing='linear') {
+    const a=node.animate(frames,{delay:start*duration,duration:(end-start)*duration,fill:'both',easing});
+    a.pause();
+    tracks.push(a);
+  }
+  function canvas(behind, maxWidth) {
+    const el=container.ownerDocument.createElement('canvas');
+    const ctx=el.getContext('2d',{alpha:true});
+    if(!ctx)return null;
+    el.setAttribute('aria-hidden','true');
+    el.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+    container.insertBefore(el,behind?svg:null);
+    layers.push({el,ctx,maxWidth});
+    return ctx;
+  }
+  function resize() {
+    const w=container.clientWidth||1280, h=container.clientHeight||720;
+    for(const {el,ctx,maxWidth} of layers) {
+      const ratio=Math.min(window.devicePixelRatio||1,maxWidth/w,maxWidth/h);
+      el.width=Math.max(1,Math.round(w*ratio)); el.height=Math.max(1,Math.round(h*ratio));
+      const s=Math.min(el.width/1280,el.height/720);
+      ctx.setTransform(s,0,0,s,el.width/2,el.height/2+(centerY-360)*s);
+    }
+  }
+  function cleanup() {
+    if(active.get(container)!==cleanup)return;
+    active.delete(container);
+    playing=false;cancelAnimationFrame(frame);observer?.disconnect();
+    for(const a of tracks)a.cancel();
+    for(const {el} of layers){el.remove();el.width=el.height=0}
+    svg.remove();caption?.remove();
+  }
+  active.set(container,cleanup);
+  function sample(ms,interval=0) {
+    pos=Math.min(duration,Math.max(0,ms));
+    for(const a of tracks) a.currentTime=pos;
+    for(const {ctx,el} of layers){
+      ctx.save();ctx.resetTransform();ctx.clearRect(0,0,el.width,el.height);ctx.restore();
+    }
+    const count=effect?.(pos/duration)??0;
+    opts.onFrame?.(pos,count,interval);
+  }
+  function tick(now) {
+    if(!playing || active.get(container)!==cleanup)return;
+    const delta=last==null?0:Math.max(0,now-last);
+    last=now;
+    try { sample(pos+delta*rate,delta); } catch(e) { cleanup();throw e; }
+    if(active.get(container)!==cleanup || !playing)return;
+    if(pos>=duration){
+      cleanup();
+      if(typeof opts.onDone==='function')opts.onDone();
+    } else frame=requestAnimationFrame(tick);
+  }
+  cleanup.seek=ms=>{
+    if(active.get(container)!==cleanup)return;
+    playing=false;cancelAnimationFrame(frame);sample(ms);
+  };
+  cleanup.resume=()=>{
+    if(playing||active.get(container)!==cleanup)return;
+    if(pos>=duration)sample(0);
+    playing=true;last=null;frame=requestAnimationFrame(tick);
+  };
+  cleanup.setRate=value=>{if(Number.isFinite(value)&&value>0)rate=value};
+  try {
+    const scene=group(svg,`translate(640 ${centerY})`);
+    effect=draw({scene,svg,add,animate,canvas,opts,...paint(svg,main,sub)});
+    if(chant){
+      caption=container.ownerDocument.createElement('div');
+      caption.className='vfx-chant';
+      caption.setAttribute('aria-label',chant);
+      Object.assign(caption.style,{
+        position:'absolute',bottom:'7%',left:'5%',right:'5%',textAlign:'center',
+        color:'white',whiteSpace:'pre-line',pointerEvents:'none',overflowWrap:'anywhere',
+        font:'600 clamp(16px,2.2vw,29px)/1.55 var(--font-serif,serif)',letterSpacing:'.14em',
+        textShadow:`0 1px 4px #172037,0 0 10px ${main}`
+      });
+      container.append(caption);
+      const chars=Array.from(chant);
+      // 长文本按小组点亮，限制同时创建的动画数量。
+      const stride=Math.ceil(chars.length/96);
+      for(let i=0;i<chars.length;i+=stride){
+        const span=container.ownerDocument.createElement('span');
+        span.textContent=chars.slice(i,i+stride).join('');caption.append(span);
+        const t=.02+.42*i/chars.length;
+        animate(span,t,t+.115,[{opacity:0,color:main},{opacity:1,color:sub,offset:.48,textShadow:`0 0 14px ${sub},0 0 5px white`},{opacity:1,color:'white'}]);
+      }
+      animate(caption,.81,1,[{opacity:1},{opacity:0}]);
+    }
+    animate(svg,0,1,[{opacity:0},{opacity:1,offset:.07},{opacity:1,offset:.87},{opacity:0}]);
+    if(layers.length){
+      resize();
+      if(typeof ResizeObserver!=='undefined'){
+        observer=new ResizeObserver(()=>{if(active.get(container)===cleanup){resize();sample(pos)}});
+        observer.observe(container);
+      }
+    }
+    sample(0);
+    if(!opts.paused)cleanup.resume();
+    return cleanup;
+  } catch(e){cleanup();throw e}
+}
+
+// 固定初值的随机序列只在创建时消耗，拖动和重放不依赖上一帧。
+function randomSource(seed) {
+  let state=seed>>>0;
+  return () => {
+    state=(Math.imul(1664525,state)+1013904223)>>>0;
+    return state/4294967296;
+  };
+}
+
+// 烘焙小型透明辉光精灵，避免每一颗火星都触发 shadowBlur。
+function glowSprite(doc, color, hot=false) {
+  const tile=doc.createElement('canvas');
+  tile.width=tile.height=128;
+  const ctx=tile.getContext('2d');
+  const gradient=ctx.createRadialGradient(64,64,0,64,64,64);
+  gradient.addColorStop(0,hot?'white':color);
+  gradient.addColorStop(.09,color);
+  gradient.addColorStop(1,'transparent');
+  ctx.fillStyle=gradient;ctx.fillRect(0,0,128,128);
+  ctx.globalCompositeOperation='destination-in';
+  ctx.fillRect(0,0,128,128);
+  return tile;
+}
+
+function glow(ctx,sprite,x,y,rx,ry,alpha){
+  if(alpha<=0 || rx<=0 || ry<=0)return;
+  ctx.globalAlpha=Math.min(1,alpha);
+  ctx.drawImage(sprite,x-rx,y-ry,rx*2,ry*2);
+}
+
+function ramp(a,b,x) {
+  const f=Math.max(0,Math.min(1,(x-a)/(b-a)));
+  return f*f*(3-2*f);
+}
+
+// 在同一份 1280 × 720 坐标系里叠加粒子。随机数只在建池时消耗。
+function luminousPass({svg,canvas,opts,main,sub}, build) {
+  if(opts.canvas===false)return;
+  const [density,width]=({low:[.32,960],medium:[.65,1440],high:[1,1920]})[opts.quality]??[.65,1440];
+  const back=canvas(true,width), front=canvas(false,width);
+  if(!front||!back)return;
+  if(opts.svg===false)svg.style.visibility='hidden';
+  const rand=randomSource(opts.seed??137);
+  const cool=glowSprite(svg.ownerDocument,main), hot=glowSprite(svg.ownerDocument,sub,true);
+  const tau=2*Math.PI;
+  const pool=Array.from({length:Math.round(840*density)},(_,i)=>{
+    const a=tau*rand();
+    return {i,a,c:Math.cos(a),s:Math.sin(a),u:rand(),v:rand(),w:rand(),z:rand()};
+  });
+  let count=0;
+  function light(ctx,x,y,rx,ry,alpha,warm=false){
+    glow(ctx,warm?hot:cool,x,y,rx,ry,alpha);
+  }
+  function spark(x,y,dx,dy,r,alpha,warm=false){
+    if(alpha<.012)return;
+    count++;
+    front.globalAlpha=Math.min(1,alpha);
+    front.lineWidth=Math.max(.6,r*.46);
+    front.strokeStyle=warm?sub:main;
+    front.beginPath();front.moveTo(x+dx,y+dy);front.lineTo(x,y);front.stroke();
+    light(front,x,y,r*2.6,r*2.6,alpha*.82,warm);
+    if(r>2.1){front.fillStyle='white';front.globalAlpha=Math.min(1,alpha);front.fillRect(x-r*.26,y-r*.26,r*.52,r*.52)}
+  }
+  function arc(ctx,x,y,rx,ry,start,end,color,thickness,alpha){
+    if(alpha<=0||rx<=0||ry<=0)return;
+    ctx.strokeStyle=color;ctx.lineWidth=thickness;ctx.globalAlpha=Math.min(1,alpha);
+    ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,start,end);ctx.stroke();
+  }
+  const render=build({back,front,pool,light,spark,arc,tau});
+  return t=>{
+    count=0;
+    if(t<=0||t>=1)return 0;
+    back.save();front.save();
+    back.globalCompositeOperation=front.globalCompositeOperation='lighter';
+    render(t);
+    front.restore();back.restore();
+    return count;
+  };
+}
+
+offlinePlay["beam"] = (()=>{
+
+
+const beam = { id: 'beam', mainColor: '#28B8FF', subColor: '#FFF3BA', durationMs: 2800 };
+function play(container, opts = {}) {
+  return playTemplate(container, opts, beam, drawBeam);
+}
+
+function drawBeam({scene,svg,group,path,ring,animate,main,sub,halo,canvas,opts}) {
+  const axis=group(scene,'translate(-337 49) rotate(-8)');
+  // 透视星盘：外层以十六个刻度扇区分节，内层反向旋转，留出中心通道。
+  for(const [x,r,squash,spin] of [[-45,232,.56,73],[36,161,.43,-135]]){
+    const gate=group(group(axis,`translate(${x} 0) scale(${squash} 1)`));
+    const dial=group(gate);
+    ring(dial,r,main,8,'73 5 7 5').setAttribute('opacity',.62);
+    ring(dial,r+6,sub,1.5);ring(dial,r-8,'white',1.4);
+    ring(dial,r-19,sub,9,'1.6 5.8');ring(dial,r-37,main,3);
+    ring(dial,r*.56,sub,2,'52 8');ring(dial,r*.52,main,4);
+    const marks=group(dial,`scale(${r/220})`);
+    for(let j=0;j<16;j++){
+      const sector=group(marks,`rotate(${22.5*j})`);
+      path(sector,'M-31 -173 L0 -124 31 -173 M-15 -179 L0 -153 15 -179', {stroke:main,'stroke-width':2});
+      path(sector,'M-6 -183 L0 -199 6 -183 0 -162Z',{fill:sub});
+      if(j%2)continue;
+      path(sector,'M0 -207 L-12 -228 0 -263 12 -228Z M0 -220 L-6 -229 0 -249 6 -229Z',{
+        fill:sub,'fill-rule':'evenodd',stroke:main,'stroke-width':1.2
+      });
+      path(sector,'M-127 -127 L0 -82 127 -127 M-24 -221 L0 -238 24 -221',{stroke:sub,'stroke-width':1.6});
+    }
+    animate(dial,0,.9,[{transform:'rotate(0deg)'},{transform:`rotate(${spin}deg)`}]);
+    animate(gate,x<0?0:.06,.9,[
+      {transform:'scale(.1)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.24},
+      {transform:'scale(.77)',opacity:1,offset:.385},{transform:'scale(1.05)',opacity:1,offset:.47},
+      {transform:'scale(.93)',opacity:.8,offset:.78},{transform:'scale(1.29)',opacity:0}
+    ]);
+  }
+  const source=group(axis);
+  halo(source,168);halo(source,245,12);
+  path(source,'M-84 0 -9 -9 0 -107 9 -9 84 0 9 9 0 107 -9 9Z',{fill:'white'});
+  animate(source,0,.87,[{transform:'scale(0)'},{transform:'scale(1)',offset:.31},
+    {transform:'scale(.32)',offset:.403},{transform:'scale(1.52)',offset:.46},{transform:'scale(.95)',offset:.8},{transform:'scale(0)'}]);
+  const body=group(axis);
+  for(const [w,fill,opacity] of [[94,main,.33],[70,main,.87],[47,sub,.93],[33,'white',1]]){
+    path(body,`M0 0 Q38 ${-w*.81} 315 ${-w*.68} L1740 ${-w*1.3} V${w*1.3} L315 ${w*.68} Q38 ${w*.81} 0 0Z`,{fill,opacity});
+  }
+  animate(body,.337,.86,[{transform:'scale(0,.025)'},{transform:'scale(1,.035)',offset:.087},
+    {transform:'scale(1,.08)',offset:.12},{transform:'scale(1,1.56)',offset:.19},
+    {transform:'scale(1,.84)',offset:.29},{transform:'scale(1,1.04)',offset:.51},
+    {transform:'scale(1,1.24)',offset:.63},{transform:'scale(1,.62)',offset:.765},
+    {transform:'scale(1,.022)',offset:.89},{transform:'scale(1,0)'}]);
+  if(opts.svg===false)svg.style.visibility='hidden';
+  if(opts.canvas===false)return;
+  const [density,width]=({low:[.32,960],medium:[.65,1440],high:[1,1920]})[opts.quality]??[.65,1440];
+  const back=canvas(true,width),front=canvas(false,width);
+  if(!back||!front){svg.style.visibility='visible';return}
+  const rng=randomSource(opts.seed??137);
+  const blue=glowSprite(svg.ownerDocument,main),gold=glowSprite(svg.ownerDocument,sub,true);
+  const particles=[];
+  // 吸积、抛射、束流、余烬。不同档位截取同一个粒子池，主运动保持一致。
+  for(const [type,n] of [[0,510],[1,670],[2,570],[3,320]]){
+    for(let i=0;i<n;i++){
+      const a=rng()*Math.PI*2;
+      const start=[rng()*.27-.045,.373+rng()*.066,.375+rng()*.34,.57+rng()*.24][type];
+      const life=[.113+rng()*.072,.13+rng()*.28,.065+rng()*.089,.13+rng()*.22][type];
+      const p={type,start,life,c:Math.cos(a),s:Math.sin(a),u:rng(),v:rng(),w:rng(),warm:rng()<.41};
+      if(i<n*density)particles.push(p);
+    }
+  }
+  const rays=Array.from({length:58},()=>[rng()*6.283,100+rng()*625,.3+rng()**4*10]);
+  const tau=Math.PI*2;
+  return t=>{
+    const charge=ramp(0,.27,t)*(1-ramp(.29,.357,t));
+    const flash=ramp(.365,.407,t)*(1-ramp(.407,.545,t));
+    const power=ramp(.367,.424,t)*(1-ramp(.697,.827,t));
+    const echo=ramp(.568,.664,t)*(1-ramp(.664,.755,t));
+    const fade=1-ramp(.845,1,t);
+    for(const ctx of [back,front]){
+      ctx.save();ctx.translate(-337,49);ctx.rotate(-8*Math.PI/180);ctx.globalCompositeOperation='lighter';
+    }
+    glow(back,blue,0,0,356,356,.53*charge+.85*power);
+    glow(back,blue,496,0,936,244+72*flash,.93*power);
+    glow(back,gold,550,0,810,128,.6*power);
+    glow(back,blue,0,0,680,540,.64*flash);
+    glow(back,gold,0,0,435,306,.78*flash+.38*echo);
+    for(const [a,len,w] of rays){
+      const intensity=.34*charge+.77*flash+.26*echo;
+      if(intensity<.01)break;
+      back.save();back.rotate(a+.18*t);back.globalAlpha=intensity*(.5+w*.035);
+      back.fillStyle=w>3?main:sub;back.beginPath();back.moveTo(18,-w);
+      back.lineTo(len*(.35+flash*.68),0);back.lineTo(18,w);back.fill();back.restore();
+    }
+    if(power>0){
+      // 两侧的细丝有不同波速和振幅，避免整束光像刚性矩形一样平移。
+      for(let j=0;j<16;j++){
+        const sign=j%2?1:-1;
+        front.strokeStyle=j%3?main:sub;front.globalAlpha=power*(.38+.16*(j%4));front.lineWidth=1+j%4;
+        front.beginPath();front.moveTo(0,0);
+        for(let x=22;x<=1640;x+=22){
+          const y=(33+4*j+12*Math.sin(x*.013-57*t+j)+6*Math.sin(x*.039-86*t+j*4))*(1-Math.exp(-x/98));
+          front.lineTo(x,sign*y*(.7+.00045*x)*power);
+        }
+        front.stroke();
+      }
+      for(let i=0;i<4;i++){
+        const k=(t-.374-i*.082)/.225;
+        if(k<=0||k>=1)continue;
+        const x=25+k*1050, r=60+224*Math.sqrt(k);
+        for(let j=0;j<3;j++){
+          front.strokeStyle=j===1?sub:main;front.lineWidth=[11,2.8,1][j];
+          front.globalAlpha=Math.sin(k*Math.PI)*[.28,.97,.7][j];
+          front.beginPath();front.ellipse(x-j*9,0,r*.26,r+j*5,0,0,tau);front.stroke();
+        }
+      }
+    }
+    let alive=0;
+    for(const p of particles){
+      const k=(t-p.start)/p.life;
+      if(k<=0||k>=1||!fade)continue;
+      let x,y,dx,dy;
+      const {u,v,w,c,s,type,warm}=p;
+      if(type===0){
+        const d=(1-k*k)*(105+u*365);
+        x=c*d-s*58*(1-k);y=s*d+c*58*(1-k);dx=c*k*42;dy=s*k*42;
+      }else if(type===1){
+        const d=(1-(1-k)**3)*(100+u*620);
+        x=c*d+80*k;y=s*d+82*k*k;dx=-c*68*(1-k)**2;dy=-s*68*(1-k)**2;
+      }else if(type===2){
+        x=k*1410;y=(v>.5?1:-1)*(31+u*u*143)*(.5+k);dx=-Math.min(x,25+184*w);dy=-y*.08;
+      }else{
+        x=u*1250-125+89*k*c;y=s*(38+138*v)-k*149+17*Math.sin(k*8+u*24);dx=-c*4;dy=6;
+      }
+      alive++;
+      const alpha=Math.min(1,k*8)*(1-k**2)*fade*(.47+.53*w)*(type===0?ramp(0,.07,t):1);
+      front.globalAlpha=alpha;front.strokeStyle=warm?sub:main;front.lineWidth=.55+2*w*w;
+      front.beginPath();front.moveTo(x,y);front.lineTo(x+dx,y+dy);front.stroke();
+      const size=2+8*w*w;
+      glow(front,warm?gold:blue,x,y,size,size,alpha);
+      if(w>.75){front.globalAlpha=alpha;front.fillStyle='white';front.fillRect(x-1,y-1,2,2)}
+    }
+    const flare=charge*.65+flash+power*.46+echo*.44;
+    glow(front,gold,0,0,280,28,flare);glow(front,blue,0,0,32,286,flare);
+    glow(front,gold,0,0,119,119,flare);
+    front.restore();back.restore();
+    return alive;
+  };
+}
+
+return play;
+})();
+offlinePlay["barrage"] = (()=>{
+
+
+const barrage = { id: "barrage", mainColor: "#FF8A32", subColor: "#FFE799", durationMs: 2500 };
+
+function play(container, opts = {}) {
+  return playTemplate(container, opts, barrage, drawBarrage);
+}
+
+function drawBarrage(fx) {
+  const { scene, main, sub, group, path, ring, halo, glint, animate } = fx;
+  const shots=[];
+  const gates = group(scene);
+  const bolts = group(scene);
+  const impacts = group(scene);
+  // 三排射口由远到近。每束以独立的局部 X 轴连接射口和落点。
+  const origins = [
+    [-458, -40], [-277, -208], [-58, -253], [159, -224],
+    [-498, 77], [-369, -110], [-173, -166], [58, -170],
+    [-431, 179], [-323, 21], [-199, -59], [-55, -101]
+  ];
+  origins.forEach(([x, y], i) => {
+    const row = Math.floor(i / 4);
+    const tx = 235 + ((i * 83) % 209) - 104;
+    const ty = 108 + ((i * 53) % 125) - 62;
+    const length = Math.hypot(tx - x, ty - y);
+    const angle = Math.atan2(ty - y, tx - x) * 180 / Math.PI;
+    const axis = `translate(${x} ${y}) rotate(${angle})`;
+    const open = row * .134 + (i % 4) * .022;
+    const fire = open + .172;
+    const hit = fire + .12 + length / 3900;
+
+    const gate = group(group(gates, `${axis} scale(.52 1)`));
+    halo(gate, 70);
+    ring(gate, 35, main, 4);
+    ring(gate, 42, sub, 2, "24 4 1 4");
+    path(gate, "M-29 0 0 -29 29 0 0 29Z M-21 -21 H21 V21 H-21Z", { stroke: sub, "stroke-width": 1.5 });
+    glint(gate, 0, 0, 25);
+    ring(gate, 51, main, 3, '4 6');
+    for(let j=0;j<4;j++)path(gate,'M-5 -44 0 -61 5 -44 0 -37Z',{transform:'rotate('+j*90+')',fill:sub});
+    animate(gate, open, fire + .14, [
+      { transform: "rotate(-75deg) scale(0)", opacity: 0 },
+      { transform: "rotate(0deg) scale(1)", opacity: .88, offset: .39 },
+      { transform: "rotate(18deg) scale(.84)", opacity: 1, offset: .54 },
+      { transform: "rotate(30deg) scale(1.42)", opacity: 0 }
+    ]);
+
+    const shot = group(group(bolts, axis));
+    const tail = Math.round(length * .48);
+    shots.push({x,y,tx,ty,open,fire,hit,length,tail});
+    halo(group(shot, `translate(${-tail / 2} 0)`), tail * .56, 16, .64);
+    path(shot, `M-${tail} 0 L-32 -11 L0 0 L-32 11Z`, { fill: main, opacity: .73 });
+    path(shot, `M-${tail} -9 L-42 -4 M-${tail - 60} 10 L-32 4`, { stroke: main, "stroke-width": 1.5 });
+    path(shot, `M-${tail} 0 L-35 -3 L-47 -11 L0 0 L-47 11 L-35 3Z`, { fill: sub });
+    halo(shot, 51, 19);
+    path(shot, "M-136 0 L-22 -3 L7 0 L-22 3Z", { fill: "white" });
+    animate(shot, fire, hit, [
+      { transform: "translateX(0) scaleX(0)", opacity: 0 },
+      { transform: `translateX(${tail}px) scaleX(1)`, opacity: 1, offset: .55 },
+      { transform: `translateX(${length}px) scaleX(1)`, opacity: 1, offset: .94 },
+      { transform: `translateX(${length}px) scaleX(0)`, opacity: 0 }
+    ]);
+
+    const flash = group(group(impacts, `translate(${tx} ${ty}) rotate(${angle})`));
+    halo(flash, 95, 85);
+    ring(group(flash, "scale(.55 1)"), 52, sub, 2.5, "46 9");
+    for (let j = 0; j < 7; j++) {
+      const reach = 42 + (i * 37 + j * 29) % 68;
+      path(flash, `M0 -5 L${reach} 0 0 5Z`, {
+        fill: j % 2 ? main : sub, transform: `rotate(${i * 23 + j * 51})`
+      });
+    }
+    halo(flash, 42);
+    animate(flash, hit - .025, hit + .13, [
+      { transform: "scale(0)", opacity: 0 }, { transform: "scale(1)", opacity: 1, offset: .19 },
+      { transform: "scale(1.4)", opacity: 0 }
+    ]);
+  });
+
+  // 最后一排命中后，碎光从落点向外迸散。
+  const burst = group(impacts, "translate(236 105)");
+  for (let i = 0; i < 19; i++) {
+    const shard = group(group(burst, `rotate(${i * 137.5})`));
+    path(shard, "M0 0 L59 -2 L79 0 L59 2Z", { fill: i % 3 ? sub : main });
+    const start = .62 + (i % 6) * .021;
+    animate(shard, start, start + .24, [
+      { transform: "translateX(15px) scaleX(.2)", opacity: 0 }, { opacity: 1, offset: .16 },
+      { transform: `translateX(${150 + (i * 37) % 200}px) scaleX(1.3)`, opacity: 0 }
+    ], "ease-out");
+  }
+
+  return luminousPass(fx,({back,front,pool,light,spark,arc,tau})=>{
+    // 取 SVG 弹头的实际关键帧，尾焰与它一起加速，到达时再引爆。
+    return t=>{
+      for(const shot of shots){
+        const {x,y,tx,ty,fire,hit,open,length,tail}=shot;
+        const k=Math.max(0,Math.min(1,(t-fire)/(hit-fire)));
+        const d=k<.55?tail*k/.55:tail+(length-tail)*Math.min(1,(k-.55)/.39);
+        shot.xNow=x+(tx-x)*d/length;
+        shot.yNow=y+(ty-y)*d/length;
+        const charge=ramp(open,fire,t)*(1-ramp(fire,fire+.1,t));
+        light(back,x,y,105,105,charge*.81);
+        if(k>0&&k<1){
+          const strength=ramp(0,.38,k)*(1-ramp(.94,1,k));
+          back.save();back.translate(shot.xNow,shot.yNow);back.rotate(Math.atan2(ty-y,tx-x));
+          light(back,-d*.19,0,d*.38,25,.86*strength);
+          light(back,0,0,84,33,strength,true);back.restore();
+        }
+        const age=(t-hit+.016)/.19;
+        if(age>0&&age<1){
+          const flash=ramp(0,.12,age)*(1-age)**2;
+          light(back,tx,ty,182,148,flash);light(front,tx,ty,184,10,flash,true);
+          arc(front,tx,ty,115*Math.sqrt(age),84*Math.sqrt(age),0,tau,sub,1.8,flash);
+        }
+      }
+      for(const p of pool){
+        const q=shots[p.i%shots.length];
+        if(p.i%5<2){
+          const k=(t-q.fire)/(q.hit-q.fire);
+          if(k<=0||k>=1)continue;
+          const lag=p.u*Math.min(.39,k), dx=q.x-q.tx, dy=q.y-q.ty;
+          spark(q.xNow+dx*lag+p.c*18,q.yNow+dy*lag+p.s*18,dx*.035,dy*.035,1+p.v*2,Math.sin(k*Math.PI)*(1-p.u*.8),p.w>.55);
+        }else{
+          const k=(t-q.hit+.014)/(.11+.14*p.v);
+          if(k<=0||k>=1)continue;
+          const d=(1-(1-k)**3)*(38+192*p.u);
+          spark(q.tx+d*p.c+62*k,q.ty+d*p.s+79*k*k,-p.c*33*(1-k),-p.s*33*(1-k),1+p.w*3,(1-k)*ramp(0,.08,k)*(1-ramp(.86,1,t)),p.z>.28);
+        }
+      }
+    };
+  });
+}
+
+return play;
+})();
+offlinePlay["domain"] = (()=>{
+
+
+const domain = { id: "domain", mainColor: "#9670FF", subColor: "#94F6FF", durationMs: 3000 };
+
+function play(container, opts = {}) {
+  return playTemplate(container, opts, domain, drawDomain);
+}
+
+function drawDomain(fx) {
+  const { scene, main, sub, group, path, ring, halo, glint, animate } = fx;
+  // 把同一套圆阵投影到地面，横向展开后再沿经线抬起穹顶。
+  const field = group(group(scene, "translate(0 130)"));
+  animate(field, 0, 1, [
+    { transform: "scale(.03)" }, { transform: "scale(1.04)", offset: .32 },
+    { transform: "scale(1)", offset: .42 }, { transform: "scale(1)", offset: .83 },
+    { transform: "scale(1.18)" }
+  ]);
+  const plane = group(field, "scale(1 .27)");
+  halo(plane, 515, 496, .46);
+  const rim = group(plane);
+  ring(rim, 457, sub, 4);
+  ring(rim, 444, main, 16, "90 6 14 6");
+  ring(rim, 423, sub, 9, "2 9");
+  ring(rim, 394, main, 4);
+  animate(rim, 0, 1, [{ transform: "rotate(-85deg)" }, { transform: "rotate(37deg)" }]);
+
+  const lattice = group(plane);
+  for (let i = 0; i < 12; i++) {
+    const sector = group(lattice, `rotate(${i * 30})`);
+    path(sector, "M0 -409 L191 -108 0 -168 -191 -108Z", { stroke: main, "stroke-width": 4 });
+    path(sector, "M0 -384 L16 -350 0 -301 -16 -350Z M0 -274 V-218", { stroke: sub, "stroke-width": 5 });
+    path(sector, "M0 -364 L7 -350 0 -330 -7 -350Z", { fill: sub });
+  }
+  ring(lattice, 215, sub, 5);
+  ring(lattice, 199, main, 14, "45 7");
+  ring(lattice, 163, sub, 3);
+  animate(lattice, .04, 1, [{ transform: "rotate(24deg)" }, { transform: "rotate(-70deg)" }]);
+
+  const dome = group(field);
+  animate(dome, .18, .98, [
+    { transform: "scaleY(.01)", opacity: 0 }, { transform: "scaleY(1.03)", opacity: .94, offset: .44 },
+    { transform: "scaleY(1)", opacity: 1, offset: .56 }, { transform: "scaleY(1)", opacity: 1, offset: .84 },
+    { transform: "scaleY(1.1)", opacity: 0 }
+  ]);
+  path(dome, "M-457 0 A457 390 0 0 1 457 0", { stroke: main, "stroke-width": 7, opacity: .65 });
+  path(dome, "M-465 0 A465 398 0 0 1 465 0", { stroke: sub, "stroke-width": 1.6, "stroke-dasharray": "70 6 4 6" });
+  for (let i = 0; i < 12; i++) {
+    const angle = i * Math.PI / 6;
+    const x = 457 * Math.cos(angle);
+    const y = 123 * Math.sin(angle);
+    const near = y >= 0;
+    // 三次曲线近似四分之一椭圆，所有经线交于顶端同一点。
+    path(dome, `M${x} ${y} C${x} ${y - 215} ${x * .552} -390 0 -390`, {
+      stroke: near ? sub : main, "stroke-width": near ? 1.8 : 1, opacity: near ? .65 : .43
+    });
+    const pillar = group(group(field, `translate(${x} ${y})`));
+    const height = 70 + (i % 3) * 31;
+    path(pillar, `M-8 0 L0 -${height} L8 0Z`, { fill: main, opacity: .72 });
+    path(pillar, `M0 -${height + 22} l8 13 -8 13 -8 -13Z`, { fill: sub });
+    halo(pillar, 54, 28);
+    animate(pillar, .13 + i * .016, .92, [
+      { transform: "scaleY(0)", opacity: 0 }, { transform: "scaleY(1)", opacity: 1, offset: .25 },
+      { transform: "scaleY(.62)", opacity: .9, offset: .86 }, { transform: "scaleY(1.6)", opacity: 0 }
+    ]);
+  }
+  for (let i = 0; i < 3; i++) {
+    const hoop = group(dome);
+    ring(hoop, 457, i === 1 ? main : sub, 2.5, i === 1 ? "58 7" : "none");
+    animate(hoop, .23 + i * .12, .64 + i * .12, [
+      { transform: "translateY(0) scale(1, .27)", opacity: 0 },
+      { transform: "translateY(-149px) scale(.924, .25)", opacity: .94, offset: .25 },
+      { transform: "translateY(-276px) scale(.707, .19)", opacity: .86, offset: .5 },
+      { transform: "translateY(-360px) scale(.383, .1)", opacity: .7, offset: .75 },
+      { transform: "translateY(-390px) scale(0, 0)", opacity: 0 }
+    ]);
+  }
+  const keystone = group(group(field, "translate(0 -390)"));
+  halo(keystone, 170, 58);
+  glint(keystone, 0, 0, 46);
+  animate(keystone, .51, .96, [
+    { transform: "scale(0)" }, { transform: "scale(1.45)", offset: .21 },
+    { transform: "scale(.68)", offset: .42 }, { transform: "scale(0)" }
+  ]);
+
+  return luminousPass(fx,({back,front,pool,light,spark,arc,tau})=>{
+    // 地面与穹顶共享投影中心。前半球亮、后半球暗，中心保留透明空间。
+    return t=>{
+      const strength=ramp(.04,.26,t)*(1-ramp(.8,.985,t));
+      const size=t<.32?.03+1.01*t/.32:t<.42?1.04-.04*(t-.32)/.1:1+.18*Math.max(0,t-.83)/.17;
+      const height=t<.18?.01:t<.532?.01+1.02*(t-.18)/.352:t<.628?1.03-.03*(t-.532)/.096:1;
+      for(const ctx of [back,front]){ctx.translate(0,130);ctx.scale(size,size)}
+      light(back,0,0,615,156,.49*strength);
+      for(let j=0;j<12;j++){
+        const a=j*tau/12, x=457*Math.cos(a), y=123*Math.sin(a);
+        const h=ramp(.13+j*.016,.31+j*.016,t)*strength;
+        light(back,x,y-56,23,178,h*.74);light(front,x,y,66,18,h*.82,true);
+      }
+      for(let j=0;j<3;j++){
+        const k=(t-.23-j*.12)/.41;
+        if(k<=0||k>=1)continue;
+        const a=k*Math.PI/2, r=457*Math.cos(a), y=-390*Math.sin(a)*height;
+        arc(back,0,y,r,r*.27*height,0,tau,main,14,.18*Math.sin(k*Math.PI));
+        arc(front,0,y,r,r*.27*height,0,Math.PI,sub,2,.78*Math.sin(k*Math.PI));
+      }
+      for(const p of pool){
+        const floor=p.i%3===0;
+        const k=floor?0:Math.max(0,Math.min(1,(t-.135-.39*p.u)/(.28+.18*p.v)));
+        const lat=k*Math.PI/2, a=p.a+t*(floor?1.42:.38);
+        const r=floor?260+p.z*202:457*Math.cos(lat);
+        const x=r*Math.cos(a), y=(r*.27*Math.sin(a)-390*Math.sin(lat))*(floor?1:height);
+        const power=floor?.7:Math.sin(k*Math.PI)*(.58+.42*Math.sin(a));
+        spark(x,y,Math.sin(a)*5,floor?-2:4+13*p.z,1+2*p.w,strength*power*(.55+.44*Math.sin(p.u*50+19*t)),p.v>.5);
+      }
+      const crown=ramp(.49,.59,t)*(1-ramp(.6,.87,t));
+      light(front,0,-390*height,275,15,crown,true);light(back,0,-390*height,189,96,crown);
+    };
+  });
+}
+
+return play;
+})();
+offlinePlay["slash"] = (()=>{
+
+
+const slash = { id: "slash", mainColor: "#FF305D", subColor: "#FFD1A3", durationMs: 1550 };
+
+function play(container, opts = {}) {
+  return playTemplate(container, opts, slash, drawSlash);
+}
+
+function drawSlash(fx) {
+  const { scene, main, sub, group, path, ring, halo, animate } = fx;
+  // 四角向内合拢，准星消失的瞬间刀锋抵达中心。
+  const target = group(scene);
+  ring(target, 85, main, 2, "95 38.52");
+  ring(target, 72, sub, 1.5, "3 8.31");
+  for (let i = 0; i < 4; i++) {
+    const corner = group(target, `rotate(${i * 90})`);
+    path(corner, "M-15 -112 L0 -60 15 -112 0 -95Z", { fill: main });
+    path(corner, "M0 -136 V-62", { stroke: sub, "stroke-width": 2 });
+  }
+  animate(target, 0, .36, [
+    { transform: "rotate(-65deg) scale(2.2)", opacity: 0 },
+    { transform: "rotate(0deg) scale(.83)", opacity: 1, offset: .62 },
+    { transform: "rotate(0deg) scale(.83)", opacity: 1, offset: .78 },
+    { transform: "rotate(0deg) scale(.05)", opacity: 0 }
+  ]);
+
+  const axis = group(scene, "rotate(-24)");
+  const blade = group(group(axis, "translate(-820 0)"));
+  // 入刃端固定，先扫过中心，短暂停顿后两侧刃光分开消散。
+  path(blade, "M0 0 Q820 -98 1640 0 Q820 43 0 0Z", { fill: main, opacity: .63 });
+  path(blade, "M0 0 Q820 -37 1640 0 Q820 22 0 0Z", { fill: sub });
+  path(blade, "M0 0 L801 -7 1640 0 820 5Z", { fill: "white" });
+  animate(blade, .235, .91, [
+    { transform: "scale(0, .15)" }, { transform: "scale(.5, .19)", offset: .13 },
+    { transform: "scale(1, .27)", offset: .22 }, { transform: "scale(1, 1.7)", offset: .27 },
+    { transform: "scale(1, .52)", offset: .41 }, { transform: "scale(1, .05)", offset: .7 },
+    { transform: "scale(1, 0)" }
+  ]);
+  for (const sign of [-1, 1]) {
+    const edge = group(group(axis, `scale(1 ${sign})`));
+    path(edge, "M-810 0 Q-80 13 809 0 Q180 44 -810 0Z", { fill: main });
+    path(edge, "M-511 11 Q-20 52 620 12", { stroke: sub, "stroke-width": 1.4 });
+    animate(edge, .36, .78, [
+      { transform: "translateY(0)", opacity: 0 }, { opacity: .95, offset: .1 },
+      { transform: "translateY(64px)", opacity: 0 }
+    ], "ease-out");
+  }
+
+  const contact = group(axis);
+  halo(contact, 315, 100);
+  path(contact, "M-28 -232 L10 -18 28 -45 16 0 45 197 -6 12 -27 64 -16 0Z", { fill: sub });
+  path(contact, "M-223 0 L-12 -7 -17 -116 7 -7 226 0 13 5 23 142 -7 6Z", { fill: "white" });
+  animate(contact, .308, .76, [
+    { transform: "scale(0)" }, { transform: "scale(1.26)", offset: .12 },
+    { transform: "scale(.69)", offset: .31 }, { transform: "scale(0)" }
+  ]);
+  const shock = group(axis);
+  ring(shock, 168, main, 4);
+  ring(shock, 185, sub, 1.5, "187 7");
+  animate(shock, .34, .77, [
+    { transform: "scale(.02, .1)", opacity: 0 }, { opacity: 1, offset: .15 },
+    { transform: "scale(.56, 1.85)", opacity: 0 }
+  ], "ease-out");
+
+  for (let i = 0; i < 26; i++) {
+    const angle = (i % 2) * 180 + 24 + (i * 47) % 128;
+    const chip = group(group(axis, `rotate(${angle})`));
+    const distance = 125 + (i * 73) % 238;
+    const width = 2 + i % 5;
+    path(chip, `M0 0 L${34 + (i % 5) * 11} -${width} L92 0 L67 ${width}Z`, { fill: i % 3 ? main : sub });
+    const t = .32 + (i % 5) * .013;
+    animate(chip, t, t + .4 + (i % 4) * .054, [
+      { transform: "translateX(0) rotate(0deg) scale(.2)", opacity: 0 },
+      { transform: `translateX(${distance * .47}px) rotate(0deg) scale(1)`, opacity: 1, offset: .17 },
+      { transform: `translateX(${distance}px) rotate(${i % 3 ? 17 : -33}deg) scale(.07)`, opacity: 0 }
+    ]);
+  }
+
+  return luminousPass(fx,({front,back,pool,light,spark,arc,tau})=>{
+    return t=>{
+      for(const ctx of [front,back])ctx.rotate(-24*Math.PI/180);
+      const lock=ramp(0,.16,t)*(1-ramp(.25,.33,t));
+      const flash=ramp(.31,.358,t)*(1-ramp(.39,.57,t));
+      const edge=ramp(.315,.38,t)*(1-ramp(.43,.81,t));
+      for(let j=0;j<4;j++){
+        const a=j*tau/4+2*t;
+        arc(front,0,0,101,101,a,a+.84,sub,2,lock*.87);
+      }
+      // 斜切过心后留一瞬停顿，双侧的飞屑再向画面外展开。
+      const head=Math.min(1,Math.max(0,(t-.235)/.149));
+      light(front,-820+1640*(head<.59?.5*head/.59:.5+.5*(head-.59)/.41),0,159,32,Math.sin(head*Math.PI),true);
+      light(back,0,0,985,118,edge*.89);light(front,0,0,445,9,edge,true);
+      light(back,0,0,334,292,flash);light(front,0,0,44,290,flash,true);
+      const age=Math.max(0,t-.354);
+      for(const p of pool){
+        if(p.i%4===0){
+          const k=(t-.235-p.u*.145)/.22;
+          if(k<=0||k>=1)continue;
+          const sign=p.i%8?-1:1;
+          spark(-820+1640*p.u+100*k,sign*(k*85*p.v+5),-55*p.z,sign*-3,1+2*p.w,(1-k)*.89,true);
+          continue;
+        }
+        const k=(age-.04*p.z)/(.15+.39*p.w);
+        if(k<=0||k>=1)continue;
+        const d=1-(1-k)**3, side=p.i%2?-1:1;
+        const dx=p.c*(65+385*p.u),dy=side*(55+312*p.v);
+        const x=dx*d+52*p.s,y=dy*d+64*k*k;
+        const b=(1-k)**2*.16;
+        spark(x,y,-dx*b,-dy*b,1+3*p.z,(1-k)*(.54+.44*Math.sin(p.a+k*13)),p.w>.59);
+        if(p.i%17===0){
+          front.fillStyle=p.w>.5?sub:main;front.globalAlpha=(1-k)*.83;
+          front.save();front.translate(x,y);front.rotate(p.a+k*3);
+          front.beginPath();front.moveTo(-12,0);front.lineTo(6,-3);front.lineTo(16,1);front.closePath();front.fill();front.restore();
+        }
+      }
+    };
+  });
+}
+
+return play;
+})();
+offlinePlay["buff"] = (()=>{
+
+
+const buff = { id: "buff", mainColor: "#32E5B0", subColor: "#FFE598", durationMs: 2700 };
+
+function play(container, opts = {}) {
+  return playTemplate(container, opts, buff, drawBuff);
+}
+
+function drawBuff(fx) {
+  const { scene, main, sub, group, path, ring, halo, glint, animate } = fx;
+  const base = group(scene, "translate(0 181)");
+  const pool = group(group(base, "scale(1 .21)"));
+  halo(pool, 357, 357, .84);
+  ring(pool, 270, main, 5);
+  ring(pool, 295, sub, 3, "96 7");
+  ring(pool, 243, sub, 9, "3 18");
+  animate(pool, 0, .94, [
+    { transform: "rotate(0deg) scale(.12)", opacity: 0 },
+    { transform: "rotate(26deg) scale(1)", opacity: .96, offset: .24 },
+    { transform: "rotate(81deg) scale(.91)", opacity: .8, offset: .79 },
+    { transform: "rotate(97deg) scale(.63)", opacity: 0 }
+  ]);
+
+  // 光丝与星屑分层升起，中心留给徽记。
+  for (let i = 0; i < 24; i++) {
+    const x = (i % 2 ? 1 : -1) * (49 + (i * 79) % 248);
+    const y = 24 * Math.sin(i * 2.4);
+    const mote = group(group(base, `translate(${x} ${y})`));
+    const size = 5 + (i * 7) % 13;
+    const color = i % 3 ? main : sub;
+    path(mote, `M-1 0 L0 ${size * 9} L1 0Z`, { fill: color, opacity: .72 });
+    halo(mote, size * 1.7, size * 2.4, .64);
+    glint(mote, 0, 0, size, color);
+    const start = .04 + (i * .137) % .49;
+    animate(mote, start, start + .43, [
+      { transform: "translate(0, 0) scale(.3)", opacity: 0 }, { opacity: .92, offset: .28 },
+      { opacity: .76, offset: .62 },
+      { transform: `translate(${x * .23}px, -${310 + (i * 29) % 175}px) scale(1.1)`, opacity: 0 }
+    ], "ease-out");
+  }
+
+  const crest = group(scene);
+  animate(crest, .09, 1, [
+    { transform: "translateY(128px) scale(.54)", opacity: 0 },
+    { transform: "translateY(-19px) scale(1.02)", opacity: 1, offset: .39 },
+    { transform: "translateY(-15px) scale(1)", opacity: 1, offset: .72 },
+    { transform: "translateY(-96px) scale(.86)", opacity: 0 }
+  ]);
+  halo(crest, 330, 262, .51);
+  // 两侧依次展开的叶羽，根部始终贴合盾缘。
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 4; i++) {
+      const feather = group(group(crest, `scale(${side} 1) translate(${[98, 92, 83, 70][i]} ${-15 + i * 24}) rotate(${i * 14 - 13})`));
+      const length = 238 - 32 * i;
+      path(feather, `M0 0 Q${length * .59} -10 ${length} -95 Q${length * .74} -6 0 16Z`, {
+        fill: main, "fill-opacity": .28, stroke: main, "stroke-width": 2
+      });
+      path(feather, `M0 5 Q${length * .6} -10 ${length} -95 Q${length * .55} -15 0 9Z`, { fill: sub });
+      glint(feather, length, -95, 10 - i, sub);
+      animate(feather, .18 + i * .048, .84 + i * .032, [
+        { transform: "rotate(48deg) scale(0)", opacity: 0 },
+        { transform: "rotate(-4deg) scale(1)", opacity: 1, offset: .35 },
+        { transform: "rotate(0deg) scale(.96)", opacity: .9, offset: .76 },
+        { transform: "rotate(-18deg) scale(1.09)", opacity: 0 }
+      ]);
+    }
+  }
+  const shield = "M0 -120 Q45 -81 106 -76 Q111 66 0 135 Q-111 66 -106 -76 Q-45 -81 0 -120Z";
+  path(crest, shield, { stroke: main, "stroke-width": 6, fill: main, "fill-opacity": .1 });
+  path(crest, shield, { transform: "scale(.87)", stroke: sub, "stroke-width": 2.5 });
+  const tracery=group(crest);
+  for(const side of [-1,1]){
+    path(tracery,'M0 109 Q72 56 77 -46 L52 -26 M0 -88 Q35 -56 69 -55 L41 -41 M0 99 L21 60 43 45',{
+      transform:'scale('+side+' 1)',stroke:sub,'stroke-width':1.6
+    });
+  }
+  const heart = group(crest);
+  path(heart, "M0 -73 L16 -16 54 0 16 16 0 76 -16 16 -54 0 -16 -16Z", { fill: sub });
+  halo(heart, 92, 110);
+  glint(heart, 0, 0, 55);
+  animate(heart, .21, .94, [
+    { transform: "scale(0)" }, { transform: "scale(1.22)", offset: .32 },
+    { transform: "scale(.8)", offset: .51 }, { transform: "scale(1)", offset: .78 },
+    { transform: "scale(.4)" }
+  ]);
+  const crown = group(group(crest, "translate(0 -159) scale(1 .22)"));
+  ring(crown, 91, sub, 7);
+  ring(crown, 105, main, 3, "6 6");
+  animate(crown, .32, .94, [
+    { transform: "scale(0)", opacity: 0 }, { transform: "scale(1)", opacity: 1, offset: .32 },
+    { transform: "scale(1.1)", opacity: 1, offset: .74 }, { transform: "scale(1.4)", opacity: 0 }
+  ]);
+
+  return luminousPass(fx,({back,front,pool,light,spark,arc,tau})=>{
+    return t=>{
+      const breath=ramp(.09,.37,t)*(1-ramp(.7,.975,t));
+      const bloom=ramp(.32,.49,t)*(1-ramp(.5,.75,t));
+      light(back,0,179,443,87,breath*.76);
+      light(back,0,-26,304,320,breath*.53);light(front,0,-15,140,12,bloom*.84,true);
+      // 环带后半段穿到盾后，前半段从盾面前方升起。
+      for(let j=0;j<3;j++){
+        const k=(t-.13-j*.116)/.55;
+        if(k<=0||k>=1)continue;
+        const y=184-k*393,r=242-93*k+42*Math.sin(k*Math.PI),alpha=Math.sin(k*Math.PI);
+        arc(back,0,y,r,r*.23,Math.PI,tau,main,4,alpha*.7);
+        arc(front,0,y,r,r*.23,0,Math.PI,sub,1.6,alpha*.67);
+        for(const side of [-1,1])light(front,side*r,y,31,8,alpha,true);
+      }
+      for(let j=0;j<14;j++){
+        const x=47+19*j, y=135-242*((t*1.45+j*.31)%1);
+        for(const sign of [-1,1])light(back,sign*x,y,12,202,breath*.22);
+      }
+      for(const p of pool){
+        const k=(t-.025-p.u*.48)/(.31+p.v*.24);
+        if(k<=0||k>=1)continue;
+        const a=p.a+k*3.9,r=111+160*p.w+45*Math.sin(k*Math.PI);
+        const x=r*Math.cos(a), y=181-k*(330+145*p.z)+r*.22*Math.sin(a);
+        const alpha=Math.sin(k*Math.PI)*(.58+.41*Math.cos(20*k+p.a))*(1-ramp(.83,1,t));
+        if(Math.sin(a)<0 && Math.abs(x)<100)continue;
+        const size=1.1+p.z**4*2.6;
+        spark(x,y,Math.sin(a)*7,5+p.z*8,size,alpha,p.w>.48);
+        if(p.i%16===0){
+          light(front,x,y,3,21,alpha,true);light(front,x,y,13,2,alpha,true);
+        }
+      }
+    };
+  });
+}
+
+return play;
+})();
+</script>
+<!-- OFFLINE_END -->
+<script type="module">
+function drawReference({ scene, main, sub, group, path, ring, halo, animate, add }) {
+  const axis = group(scene, "translate(-380 40) rotate(-6)");
+  // 聚能环的近端和远端以不同角速度咬合。
+  for (const [x, r, speed] of [[-45, 154, 105], [28, 118, -155]]) {
+    const iris = group(group(axis, `translate(${x} 0) scale(.34 1)`));
+    ring(iris, r, main, 6, "82 9 10 9");
+    ring(iris, r - 11, sub, 2);
+    ring(iris, r + 12, sub, 9, "2 13");
+    animate(iris, 0, .87, [
+      { transform: "rotate(0deg) scale(.12)", opacity: 0 },
+      { transform: `rotate(${speed * .6}deg) scale(1.09)`, opacity: 1, offset: .29 },
+      { transform: `rotate(${speed}deg) scale(.9)`, opacity: 1, offset: .8 },
+      { transform: `rotate(${speed * 1.1}deg) scale(1.24)`, opacity: 0 }
+    ]);
+  }
+  for (let i = 0; i < 16; i++) {
+    const ray = group(group(axis, `rotate(${i * 22.5})`));
+    path(ray, "M0 0 L54 -1.6 L111 0 L54 1.6Z", { fill: i % 2 ? main : sub });
+    animate(ray, (i % 5) * .028, .32, [
+      { transform: "translateX(265px) scaleX(1)", opacity: 0 }, { opacity: 1, offset: .45 },
+      { transform: "translateX(0) scaleX(.05)", opacity: 0 }
+    ], "ease-in");
+  }
+  // 炮口叠在束身之上，掩去束身起点的截面。
+  const beamBody = group(axis);
+  const source = group(axis);
+  halo(source, 170);
+  for (const angle of [0, 60, 120]) {
+    path(source, "M-154 0 L0 -4 154 0 0 4Z", { transform: `rotate(${angle})`, fill: sub });
+  }
+  ring(source, 61, main, 5, "42 6");
+  ring(source, 50, sub, 2);
+  halo(source, 80);
+  add(source, "circle", { r: 32, fill: "white" });
+  animate(source, 0, .94, [
+    { transform: "scale(.03)" }, { transform: "scale(.84)", offset: .24 },
+    { transform: "scale(.48)", offset: .32 }, { transform: "scale(1.55)", offset: .37 },
+    { transform: "scale(.92)", offset: .71 }, { transform: "scale(0)" }
+  ]);
+
+  // 光头先贯穿，再撑开束身，收束时只留一线余辉。
+  halo(group(beamBody, "translate(670 0)"), 795, 132);
+  path(beamBody, "M0 -29 Q470 -49 1580 -55 V55 Q470 49 0 29Z", { fill: main, opacity: .63 });
+  path(beamBody, "M0 -13 L1580 -33 V33 L0 13Z", { fill: sub });
+  path(beamBody, "M0 -8 L1580 -26 V26 L0 8Z", { fill: "white" });
+  for (const side of [-1, 1]) {
+    const edge = group(beamBody, `scale(1 ${side})`);
+    path(edge, "M0 0 Q235 85 682 51 T1520 78 Q910 44 682 55 T0 0Z", { fill: main });
+    path(edge, "M0 0 Q125 73 700 63 T1520 82", { stroke: sub, "stroke-width": 1.4, opacity: .88 });
+  }
+  animate(beamBody, .31, .96, [
+    { transform: "scale(0, .06)" }, { transform: "scale(1, .2)", offset: .16 },
+    { transform: "scale(1, 1.36)", offset: .23 }, { transform: "scale(1, .82)", offset: .4 },
+    { transform: "scale(1, 1)", offset: .61 }, { transform: "scale(1, .042)", offset: .82 },
+    { transform: "scale(1, 0)" }
+  ]);
+  for (let i = 0; i < 18; i++) {
+    const y = (i % 2 ? -1 : 1) * (37 + (i * 23) % 70);
+    const streak = group(group(axis, `translate(0 ${y})`));
+    path(streak, `M0 0 L${115 + (i % 4) * 55} -1.5 L390 0Z`, { fill: i % 3 ? main : sub });
+    const t = .36 + i * .021;
+    animate(streak, t, t + .17, [
+      { transform: "translateX(0)", opacity: 0 }, { opacity: .95, offset: .25 },
+      { transform: "translateX(1120px)", opacity: 0 }
+    ]);
+  }
+  for (const t of [.38, .51, .64]) {
+    const wave = group(axis);
+    ring(wave, 112, sub, 3);
+    ring(wave, 123, main, 2, "76 15");
+    animate(wave, t, t + .27, [
+      { transform: "translateX(40px) scale(.08, .3)", opacity: 0 }, { opacity: .98, offset: .21 },
+      { transform: "translateX(900px) scale(.5, 1.95)", opacity: 0 }
+    ], "ease-out");
+  }
+}
+
+const $ = id => document.getElementById(id);
+const layer = $('vfx-layer');
+function oldBarrage({ scene, main, sub, group, path, ring, halo, glint, animate }) {
+  const gates = group(scene);
+  const bolts = group(scene);
+  const impacts = group(scene);
+  // 三排射口由远到近。每束以独立的局部 X 轴连接射口和落点。
+  const origins = [
+    [-458, -40], [-277, -208], [-58, -253], [159, -224],
+    [-498, 77], [-369, -110], [-173, -166], [58, -170],
+    [-431, 179], [-323, 21], [-199, -59], [-55, -101]
+  ];
+  origins.forEach(([x, y], i) => {
+    const row = Math.floor(i / 4);
+    const tx = 235 + ((i * 83) % 209) - 104;
+    const ty = 108 + ((i * 53) % 125) - 62;
+    const length = Math.hypot(tx - x, ty - y);
+    const angle = Math.atan2(ty - y, tx - x) * 180 / Math.PI;
+    const axis = `translate(${x} ${y}) rotate(${angle})`;
+    const open = row * .134 + (i % 4) * .022;
+    const fire = open + .172;
+    const hit = fire + .12 + length / 3900;
+
+    const gate = group(group(gates, `${axis} scale(.52 1)`));
+    halo(gate, 70);
+    ring(gate, 35, main, 4);
+    ring(gate, 42, sub, 2, "24 4 1 4");
+    path(gate, "M-29 0 0 -29 29 0 0 29Z M-21 -21 H21 V21 H-21Z", { stroke: sub, "stroke-width": 1.5 });
+    glint(gate, 0, 0, 25);
+    animate(gate, open, fire + .14, [
+      { transform: "rotate(-75deg) scale(0)", opacity: 0 },
+      { transform: "rotate(0deg) scale(1)", opacity: .88, offset: .39 },
+      { transform: "rotate(18deg) scale(.84)", opacity: 1, offset: .54 },
+      { transform: "rotate(30deg) scale(1.42)", opacity: 0 }
+    ]);
+
+    const shot = group(group(bolts, axis));
+    const tail = Math.round(length * .48);
+    halo(group(shot, `translate(${-tail / 2} 0)`), tail * .56, 16, .64);
+    path(shot, `M-${tail} 0 L-32 -11 L0 0 L-32 11Z`, { fill: main, opacity: .73 });
+    path(shot, `M-${tail} -9 L-42 -4 M-${tail - 60} 10 L-32 4`, { stroke: main, "stroke-width": 1.5 });
+    path(shot, `M-${tail} 0 L-35 -3 L-47 -11 L0 0 L-47 11 L-35 3Z`, { fill: sub });
+    halo(shot, 51, 19);
+    path(shot, "M-136 0 L-22 -3 L7 0 L-22 3Z", { fill: "white" });
+    animate(shot, fire, hit, [
+      { transform: "translateX(0) scaleX(0)", opacity: 0 },
+      { transform: `translateX(${tail}px) scaleX(1)`, opacity: 1, offset: .55 },
+      { transform: `translateX(${length}px) scaleX(1)`, opacity: 1, offset: .94 },
+      { transform: `translateX(${length}px) scaleX(0)`, opacity: 0 }
+    ]);
+
+    const flash = group(group(impacts, `translate(${tx} ${ty}) rotate(${angle})`));
+    halo(flash, 95, 85);
+    ring(group(flash, "scale(.55 1)"), 52, sub, 2.5, "46 9");
+    for (let j = 0; j < 7; j++) {
+      const reach = 42 + (i * 37 + j * 29) % 68;
+      path(flash, `M0 -5 L${reach} 0 0 5Z`, {
+        fill: j % 2 ? main : sub, transform: `rotate(${i * 23 + j * 51})`
+      });
+    }
+    halo(flash, 42);
+    animate(flash, hit - .025, hit + .13, [
+      { transform: "scale(0)", opacity: 0 }, { transform: "scale(1)", opacity: 1, offset: .19 },
+      { transform: "scale(1.4)", opacity: 0 }
+    ]);
+  });
+
+  // 最后一排命中后，碎光从落点向外迸散。
+  const burst = group(impacts, "translate(236 105)");
+  for (let i = 0; i < 19; i++) {
+    const shard = group(group(burst, `rotate(${i * 137.5})`));
+    path(shard, "M0 0 L59 -2 L79 0 L59 2Z", { fill: i % 3 ? sub : main });
+    const start = .62 + (i % 6) * .021;
+    animate(shard, start, start + .24, [
+      { transform: "translateX(15px) scaleX(.2)", opacity: 0 }, { opacity: 1, offset: .16 },
+      { transform: `translateX(${150 + (i * 37) % 200}px) scaleX(1.3)`, opacity: 0 }
+    ], "ease-out");
+  }
+}
+
+function oldDomain({ scene, main, sub, group, path, ring, halo, glint, animate }) {
+  // 把同一套圆阵投影到地面，横向展开后再沿经线抬起穹顶。
+  const field = group(group(scene, "translate(0 130)"));
+  animate(field, 0, 1, [
+    { transform: "scale(.03)" }, { transform: "scale(1.04)", offset: .32 },
+    { transform: "scale(1)", offset: .42 }, { transform: "scale(1)", offset: .83 },
+    { transform: "scale(1.18)" }
+  ]);
+  const plane = group(field, "scale(1 .27)");
+  halo(plane, 515, 496, .46);
+  const rim = group(plane);
+  ring(rim, 457, sub, 4);
+  ring(rim, 444, main, 16, "90 6 14 6");
+  ring(rim, 423, sub, 9, "2 9");
+  ring(rim, 394, main, 4);
+  animate(rim, 0, 1, [{ transform: "rotate(-85deg)" }, { transform: "rotate(37deg)" }]);
+
+  const lattice = group(plane);
+  for (let i = 0; i < 12; i++) {
+    const sector = group(lattice, `rotate(${i * 30})`);
+    path(sector, "M0 -409 L191 -108 0 -168 -191 -108Z", { stroke: main, "stroke-width": 4 });
+    path(sector, "M0 -384 L16 -350 0 -301 -16 -350Z M0 -274 V-218", { stroke: sub, "stroke-width": 5 });
+    path(sector, "M0 -364 L7 -350 0 -330 -7 -350Z", { fill: sub });
+  }
+  ring(lattice, 215, sub, 5);
+  ring(lattice, 199, main, 14, "45 7");
+  ring(lattice, 163, sub, 3);
+  animate(lattice, .04, 1, [{ transform: "rotate(24deg)" }, { transform: "rotate(-70deg)" }]);
+
+  const dome = group(field);
+  animate(dome, .18, .98, [
+    { transform: "scaleY(.01)", opacity: 0 }, { transform: "scaleY(1.03)", opacity: .94, offset: .44 },
+    { transform: "scaleY(1)", opacity: 1, offset: .56 }, { transform: "scaleY(1)", opacity: 1, offset: .84 },
+    { transform: "scaleY(1.1)", opacity: 0 }
+  ]);
+  path(dome, "M-457 0 A457 390 0 0 1 457 0", { stroke: main, "stroke-width": 7, opacity: .65 });
+  path(dome, "M-465 0 A465 398 0 0 1 465 0", { stroke: sub, "stroke-width": 1.6, "stroke-dasharray": "70 6 4 6" });
+  for (let i = 0; i < 12; i++) {
+    const angle = i * Math.PI / 6;
+    const x = 457 * Math.cos(angle);
+    const y = 123 * Math.sin(angle);
+    const near = y >= 0;
+    // 三次曲线近似四分之一椭圆，所有经线交于顶端同一点。
+    path(dome, `M${x} ${y} C${x} ${y - 215} ${x * .552} -390 0 -390`, {
+      stroke: near ? sub : main, "stroke-width": near ? 1.8 : 1, opacity: near ? .65 : .43
+    });
+    const pillar = group(group(field, `translate(${x} ${y})`));
+    const height = 70 + (i % 3) * 31;
+    path(pillar, `M-8 0 L0 -${height} L8 0Z`, { fill: main, opacity: .72 });
+    path(pillar, `M0 -${height + 22} l8 13 -8 13 -8 -13Z`, { fill: sub });
+    halo(pillar, 54, 28);
+    animate(pillar, .13 + i * .016, .92, [
+      { transform: "scaleY(0)", opacity: 0 }, { transform: "scaleY(1)", opacity: 1, offset: .25 },
+      { transform: "scaleY(.62)", opacity: .9, offset: .86 }, { transform: "scaleY(1.6)", opacity: 0 }
+    ]);
+  }
+  for (let i = 0; i < 3; i++) {
+    const hoop = group(dome);
+    ring(hoop, 457, i === 1 ? main : sub, 2.5, i === 1 ? "58 7" : "none");
+    animate(hoop, .23 + i * .12, .64 + i * .12, [
+      { transform: "translateY(0) scale(1, .27)", opacity: 0 },
+      { transform: "translateY(-149px) scale(.924, .25)", opacity: .94, offset: .25 },
+      { transform: "translateY(-276px) scale(.707, .19)", opacity: .86, offset: .5 },
+      { transform: "translateY(-360px) scale(.383, .1)", opacity: .7, offset: .75 },
+      { transform: "translateY(-390px) scale(0, 0)", opacity: 0 }
+    ]);
+  }
+  const keystone = group(group(field, "translate(0 -390)"));
+  halo(keystone, 170, 58);
+  glint(keystone, 0, 0, 46);
+  animate(keystone, .51, .96, [
+    { transform: "scale(0)" }, { transform: "scale(1.45)", offset: .21 },
+    { transform: "scale(.68)", offset: .42 }, { transform: "scale(0)" }
+  ]);
+}
+
+function oldSlash({ scene, main, sub, group, path, ring, halo, animate }) {
+  // 四角向内合拢，准星消失的瞬间刀锋抵达中心。
+  const target = group(scene);
+  ring(target, 85, main, 2, "95 38.52");
+  ring(target, 72, sub, 1.5, "3 8.31");
+  for (let i = 0; i < 4; i++) {
+    const corner = group(target, `rotate(${i * 90})`);
+    path(corner, "M-15 -112 L0 -60 15 -112 0 -95Z", { fill: main });
+    path(corner, "M0 -136 V-62", { stroke: sub, "stroke-width": 2 });
+  }
+  animate(target, 0, .36, [
+    { transform: "rotate(-65deg) scale(2.2)", opacity: 0 },
+    { transform: "rotate(0deg) scale(.83)", opacity: 1, offset: .62 },
+    { transform: "rotate(0deg) scale(.83)", opacity: 1, offset: .78 },
+    { transform: "rotate(0deg) scale(.05)", opacity: 0 }
+  ]);
+
+  const axis = group(scene, "rotate(-24)");
+  const blade = group(group(axis, "translate(-820 0)"));
+  // 入刃端固定，先扫过中心，短暂停顿后两侧刃光分开消散。
+  path(blade, "M0 0 Q820 -98 1640 0 Q820 43 0 0Z", { fill: main, opacity: .63 });
+  path(blade, "M0 0 Q820 -37 1640 0 Q820 22 0 0Z", { fill: sub });
+  path(blade, "M0 0 L801 -7 1640 0 820 5Z", { fill: "white" });
+  animate(blade, .235, .91, [
+    { transform: "scale(0, .15)" }, { transform: "scale(.5, .19)", offset: .13 },
+    { transform: "scale(1, .27)", offset: .22 }, { transform: "scale(1, 1.7)", offset: .27 },
+    { transform: "scale(1, .52)", offset: .41 }, { transform: "scale(1, .05)", offset: .7 },
+    { transform: "scale(1, 0)" }
+  ]);
+  for (const sign of [-1, 1]) {
+    const edge = group(group(axis, `scale(1 ${sign})`));
+    path(edge, "M-810 0 Q-80 13 809 0 Q180 44 -810 0Z", { fill: main });
+    path(edge, "M-511 11 Q-20 52 620 12", { stroke: sub, "stroke-width": 1.4 });
+    animate(edge, .36, .78, [
+      { transform: "translateY(0)", opacity: 0 }, { opacity: .95, offset: .1 },
+      { transform: "translateY(64px)", opacity: 0 }
+    ], "ease-out");
+  }
+
+  const contact = group(axis);
+  halo(contact, 315, 100);
+  path(contact, "M-28 -232 L10 -18 28 -45 16 0 45 197 -6 12 -27 64 -16 0Z", { fill: sub });
+  path(contact, "M-223 0 L-12 -7 -17 -116 7 -7 226 0 13 5 23 142 -7 6Z", { fill: "white" });
+  animate(contact, .308, .76, [
+    { transform: "scale(0)" }, { transform: "scale(1.26)", offset: .12 },
+    { transform: "scale(.69)", offset: .31 }, { transform: "scale(0)" }
+  ]);
+  const shock = group(axis);
+  ring(shock, 168, main, 4);
+  ring(shock, 185, sub, 1.5, "187 7");
+  animate(shock, .34, .77, [
+    { transform: "scale(.02, .1)", opacity: 0 }, { opacity: 1, offset: .15 },
+    { transform: "scale(.56, 1.85)", opacity: 0 }
+  ], "ease-out");
+
+  for (let i = 0; i < 26; i++) {
+    const angle = (i % 2) * 180 + 24 + (i * 47) % 128;
+    const chip = group(group(axis, `rotate(${angle})`));
+    const distance = 125 + (i * 73) % 238;
+    const width = 2 + i % 5;
+    path(chip, `M0 0 L${34 + (i % 5) * 11} -${width} L92 0 L67 ${width}Z`, { fill: i % 3 ? main : sub });
+    const t = .32 + (i % 5) * .013;
+    animate(chip, t, t + .4 + (i % 4) * .054, [
+      { transform: "translateX(0) rotate(0deg) scale(.2)", opacity: 0 },
+      { transform: `translateX(${distance * .47}px) rotate(0deg) scale(1)`, opacity: 1, offset: .17 },
+      { transform: `translateX(${distance}px) rotate(${i % 3 ? 17 : -33}deg) scale(.07)`, opacity: 0 }
+    ]);
+  }
+}
+
+function oldBuff({ scene, main, sub, group, path, ring, halo, glint, animate }) {
+  const base = group(scene, "translate(0 181)");
+  const pool = group(group(base, "scale(1 .21)"));
+  halo(pool, 357, 357, .84);
+  ring(pool, 270, main, 5);
+  ring(pool, 295, sub, 3, "96 7");
+  ring(pool, 243, sub, 9, "3 18");
+  animate(pool, 0, .94, [
+    { transform: "rotate(0deg) scale(.12)", opacity: 0 },
+    { transform: "rotate(26deg) scale(1)", opacity: .96, offset: .24 },
+    { transform: "rotate(81deg) scale(.91)", opacity: .8, offset: .79 },
+    { transform: "rotate(97deg) scale(.63)", opacity: 0 }
+  ]);
+
+  // 光丝与星屑分层升起，中心留给徽记。
+  for (let i = 0; i < 24; i++) {
+    const x = (i % 2 ? 1 : -1) * (49 + (i * 79) % 248);
+    const y = 24 * Math.sin(i * 2.4);
+    const mote = group(group(base, `translate(${x} ${y})`));
+    const size = 5 + (i * 7) % 13;
+    const color = i % 3 ? main : sub;
+    path(mote, `M-1 0 L0 ${size * 9} L1 0Z`, { fill: color, opacity: .72 });
+    halo(mote, size * 1.7, size * 2.4, .64);
+    glint(mote, 0, 0, size, color);
+    const start = .04 + (i * .137) % .49;
+    animate(mote, start, start + .43, [
+      { transform: "translate(0, 0) scale(.3)", opacity: 0 }, { opacity: .92, offset: .28 },
+      { opacity: .76, offset: .62 },
+      { transform: `translate(${x * .23}px, -${310 + (i * 29) % 175}px) scale(1.1)`, opacity: 0 }
+    ], "ease-out");
+  }
+
+  const crest = group(scene);
+  animate(crest, .09, 1, [
+    { transform: "translateY(128px) scale(.54)", opacity: 0 },
+    { transform: "translateY(-19px) scale(1.02)", opacity: 1, offset: .39 },
+    { transform: "translateY(-15px) scale(1)", opacity: 1, offset: .72 },
+    { transform: "translateY(-96px) scale(.86)", opacity: 0 }
+  ]);
+  halo(crest, 330, 262, .51);
+  // 两侧依次展开的叶羽，根部始终贴合盾缘。
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 4; i++) {
+      const feather = group(group(crest, `scale(${side} 1) translate(${[98, 92, 83, 70][i]} ${-15 + i * 24}) rotate(${i * 14 - 13})`));
+      const length = 238 - 32 * i;
+      path(feather, `M0 0 Q${length * .59} -10 ${length} -95 Q${length * .74} -6 0 16Z`, {
+        fill: main, "fill-opacity": .28, stroke: main, "stroke-width": 2
+      });
+      path(feather, `M0 5 Q${length * .6} -10 ${length} -95 Q${length * .55} -15 0 9Z`, { fill: sub });
+      glint(feather, length, -95, 10 - i, sub);
+      animate(feather, .18 + i * .048, .84 + i * .032, [
+        { transform: "rotate(48deg) scale(0)", opacity: 0 },
+        { transform: "rotate(-4deg) scale(1)", opacity: 1, offset: .35 },
+        { transform: "rotate(0deg) scale(.96)", opacity: .9, offset: .76 },
+        { transform: "rotate(-18deg) scale(1.09)", opacity: 0 }
+      ]);
+    }
+  }
+  const shield = "M0 -120 Q45 -81 106 -76 Q111 66 0 135 Q-111 66 -106 -76 Q-45 -81 0 -120Z";
+  path(crest, shield, { stroke: main, "stroke-width": 6, fill: main, "fill-opacity": .1 });
+  path(crest, shield, { transform: "scale(.87)", stroke: sub, "stroke-width": 2.5 });
+  const heart = group(crest);
+  path(heart, "M0 -73 L16 -16 54 0 16 16 0 76 -16 16 -54 0 -16 -16Z", { fill: sub });
+  halo(heart, 92, 110);
+  glint(heart, 0, 0, 55);
+  animate(heart, .21, .94, [
+    { transform: "scale(0)" }, { transform: "scale(1.22)", offset: .32 },
+    { transform: "scale(.8)", offset: .51 }, { transform: "scale(1)", offset: .78 },
+    { transform: "scale(.4)" }
+  ]);
+  const crown = group(group(crest, "translate(0 -159) scale(1 .22)"));
+  ring(crown, 91, sub, 7);
+  ring(crown, 105, main, 3, "6 6");
+  animate(crown, .32, .94, [
+    { transform: "scale(0)", opacity: 0 }, { transform: "scale(1)", opacity: 1, offset: .32 },
+    { transform: "scale(1.1)", opacity: 1, offset: .74 }, { transform: "scale(1.4)", opacity: 0 }
+  ]);
+}
+
+const references={beam:drawReference,barrage:oldBarrage,domain:oldDomain,slash:oldSlash,buff:oldBuff};
+const moments={
+  beam:[['聚能',.255],['贯穿',.383],['光爆',.44],['余烬',.84]],
+  barrage:[['开阵',.21],['齐射',.39],['交汇',.55],['落点',.74]],
+  domain:[['地阵',.24],['升起',.41],['封顶',.61],['消散',.87]],
+  slash:[['锁定',.2],['过心',.325],['迸裂',.417],['残光',.61]],
+  buff:[['浮现',.23],['展翼',.45],['加护',.56],['升华',.78]]
+};
+const notes = {
+  beam: ['光炮贯穿', .44, '点下方节拍暂停，再切换精修版与原版对比。拖动进度条或按方向键查看同一批粒子。'],
+  barrage: ['弹幕齐射', .52, '看三排射口的发射顺序，以及弹道和落点碎光能否分辨。'],
+  domain: ['结界展开', .61, '看旋转圆阵与穹顶经线的衔接。开启字幕，检查底部留白。'],
+  slash: ['斩击突刺', .412, '看准星收拢与刀锋过心的时差。用方向键检查刃光分离。'],
+  buff: ['加护强化', .56, '看双翼与护盾的衔接，以及上升的星屑是否遮挡中心徽记。']
+};
+// 固定的星空与水面纹理，便于逐次对照。
+for (let i=1;i<=155;i++) {
+  const star = i<=105;
+  const node=document.createElementNS('http://www.w3.org/2000/svg',star?'circle':'path');
+  const attrs=star ? {cx:(i*293)%1280,cy:(i*i*13)%290,r:.45+i%4*.33} :
+    {d:`M${265+(i*i*31)%690} ${534+(i*29)%76}h${6+i%13*4}`};
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  node.setAttribute('opacity',(.25+i%7*.1)*(star?1:.46));
+  $(star?'stars':'ripples').append(node);
+}
+function setBackdrop(grid) {
+  $('screen').classList.toggle('grid',grid);
+  $('grid').setAttribute('aria-pressed',grid);
+  $('stage').setAttribute('aria-pressed',!grid);
+}
+$('stage').onclick=()=>setBackdrop(false);
+$('grid').onclick=()=>setBackdrop(true);
+
+// 缩略图从实际母版的暂停帧取样，再复制静态 SVG，避免后台动画和重复 ID。
+function thumbnail(entry) {
+  const stop=entry.play(layer,{paused:true,canvas:false});
+  try {
+    stop.seek(entry.duration_ms*entry.highlight);
+    const svg=layer.querySelector('svg');
+    const copy=svg.cloneNode(true);
+    const nodes=[copy,...copy.querySelectorAll('*')];
+    [svg,...svg.querySelectorAll('*')].forEach((el,i)=>{
+      if(!el.getAnimations().length) return;
+      const style=getComputedStyle(el);
+      nodes[i].style.transform=style.transform;
+      nodes[i].style.opacity=style.opacity;
+    });
+    copy.removeAttribute('style');
+    copy.removeAttribute('data-vfx');
+    copy.style.fill='none';copy.style.stroke='none';
+    return copy;
+  } finally {stop()}
+}
+let entries=[], current, cleanup, running=false, loopTimer=0;
+let seed=137, elapsed=0, frames=0, fps='—', frameMs='—';
+function metrics(count){
+  $('stats').textContent=`${fps} FPS · ${frameMs} ms · ${count} 粒子`;
+}
+function onFrame(ms,count,interval){
+  showTime(ms);
+
+  if(interval>0 && interval<300){elapsed+=interval;frames++}
+  if(elapsed>=250){
+    fps=Math.round(1000*frames/elapsed);frameMs=(elapsed/frames).toFixed(1);
+    frames=elapsed=0;
+  }
+  if(!running||interval===0){fps=frameMs='—';frames=elapsed=0}
+  metrics(count);
+}
+let position=0;
+function paintRange(el) {
+  el.style.setProperty('--pct',`${100*(el.value-el.min)/(el.max-el.min)}%`);
+}
+function showTime(ms) {
+  position=Math.max(0,Math.min(current.durationMs,ms));
+  $('seek').value=Math.round(10000*position/current.durationMs);
+  paintRange($('seek'));
+  $('now').textContent=(position/1000).toFixed(2);
+  $('seek').setAttribute('aria-valuetext',`${Math.round(position)} 毫秒`);
+}
+function status(moving) {
+  running=moving;
+  $('verb').textContent=moving?'暂停':'播放';
+  $('playIcon').setAttribute('d',moving?'M4 3H8V17H4ZM12 3H16V17H12Z':'M4 2 18 10 4 18Z');
+}
+function clear(){
+  clearTimeout(loopTimer);
+  cleanup?.();cleanup=null;
+}
+function finish(){
+  clear();showTime(current.durationMs);fps=frameMs='—';metrics(0);
+  if(running && $('loop').checked)loopTimer=setTimeout(()=>mount(0,true),360);
+  else status(false);
+}
+function mount(ms,moving){
+  clear();
+  const old=$('variant').value==='old';
+  $('layers').disabled=old;
+  $('quality').disabled=$('seed').disabled=old||$('layers').value==='svg';
+  const opts={mainColor:current.mainColor,subColor:current.subColor,durationMs:current.durationMs,
+    chant:$('chantOn').checked?$('chant').value:'',paused:true,seed,quality:$('quality').value,
+    svg:old||$('layers').value!=='canvas',canvas:!old&&$('layers').value!=='svg',onFrame,onDone:finish};
+  cleanup=old?playTemplate(layer,opts,{id:current.vfx_id},references[current.vfx_id]):current.play(layer,opts);
+  cleanup.setRate(Number($('speed').value));
+  setTime(ms,moving);
+}
+function setTime(ms,moving=false){
+  if(!cleanup)return mount(ms,moving);
+  status(moving);cleanup.seek(ms);
+  if(moving)cleanup.resume();
+}
+function toggle(){
+  if(running&&!cleanup){clear();status(false);return}
+  setTime(!running&&position>=current.durationMs?0:position,!running);
+}
+function step(direction){setTime(position+direction*1000/60)}
+function refreshControls() {
+  $('main').value=current.mainColor;$('sub').value=current.subColor;
+  $('mainHex').textContent=current.mainColor.toUpperCase();$('subHex').textContent=current.subColor.toUpperCase();
+  $('duration').value=current.durationMs;paintRange($('duration'));
+  $('ms').textContent=`${current.durationMs} ms`;
+  $('total').textContent=(current.durationMs/1000).toFixed(2);
+}
+function selectEntry(index,autoplay=true) {
+  current=entries[index];
+  $('beats').replaceChildren();
+  for(const [label,at] of moments[current.vfx_id]){
+    const button=document.createElement('button');button.textContent=label;
+    button.onclick=()=>setTime(at*current.durationMs);$('beats').append(button);
+  }
+  $('title').textContent=current.name;
+  $('kind').textContent=current.kind==='combat'?'战斗':'辅助';
+  $('hint').textContent=current.hint;
+  $('count').textContent=`0${index+1} / 0${entries.length}`;
+  entries.forEach(e=>e.button.setAttribute('aria-pressed',e===current));
+  refreshControls();
+  mount(autoplay?0:current.durationMs*current.highlight,autoplay);
+}
+function update(reset=false) {
+  const fraction=position/current.durationMs;
+  Object.assign(current,reset?{...current.default_colors,durationMs:current.duration_ms}:{
+    mainColor:$('main').value,subColor:$('sub').value,durationMs:Number($('duration').value)
+  });
+  refreshControls();
+  mount(current.durationMs*(fraction>=1?(running?0:current.highlight):fraction),running);
+}
+function connect() {
+  $('play').onclick=toggle;
+  $('replay').onclick=()=>mount(0,true);
+  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+  $('keyframe').onclick=()=>setTime(current.highlight*current.durationMs);
+  $('seek').oninput=()=>setTime($('seek').value/10000*current.durationMs);
+  $('loop').onchange=()=>{
+    if(!cleanup && running){clear();status(false)}
+    if(!cleanup && $('loop').checked)mount(0,true);
+  };
+  $('speed').onchange=()=>cleanup?.setRate(Number($('speed').value));
+  for(const name of ['variant','layers','quality']) $(name).onchange=()=>update();
+  $('seed').onclick=()=>{seed=(seed+1)%10000;$('seed').textContent=`种子 ${seed}`;update()};
+  for(const key of ['main','sub','duration','chant']) $(key).oninput=()=>update();
+  $('chantOn').onchange=()=>{$('chant').disabled=!$('chantOn').checked;update()};
+  $('reset').onclick=()=>{
+    {
+      $('layers').value='both';$('variant').value='new';$('quality').value='medium';
+      seed=137;$('seed').textContent='种子 137';
+    }
+    update(true);
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.isComposing||e.target.matches('input,select,textarea'))return;
+    if(e.code==='Space' && !e.target.closest('button'))toggle();
+    else if(e.key==='ArrowLeft')step(-1);
+    else if(e.key==='ArrowRight')step(1);
+    else if(e.code==='KeyR')mount(0,true);
+    else if(/^[1-5]$/.test(e.key)&&entries[e.key-1])selectEntry(e.key-1);
+    else return;
+    e.preventDefault();
+  });
+}
+async function init() {
+  const local=location.protocol==='file:';
+  let registry=offlineRegistry;
+  if(!local) {
+    const response=await fetch('./registry.json',{cache:'no-store'});
+    if(!response.ok)throw Error(`registry.json · ${response.status}`);
+    registry=await response.json();
+  }
+  for(const item of registry) {
+    if(!Object.hasOwn(notes,item.vfx_id))continue;
+    const [name,highlight,hint]=notes[item.vfx_id];
+    const play=local?offlinePlay[item.vfx_id]:(await import(item.module)).play;
+    const entry={...item,...item.default_colors,durationMs:item.duration_ms,play,name,highlight,hint};
+    const index=entries.length;
+    const button=document.createElement('button');button.className='tile';
+    const number=document.createElement('span');number.className='mono';number.textContent=`0${index+1}`;
+    button.append(number,thumbnail(entry),name);button.onclick=()=>selectEntry(index);
+    entry.button=button;entries.push(entry);$('tiles').append(button);
+  }
+  if(!entries.length)throw Error('注册表中没有可用的通用母版');
+  $('source').textContent=local?'离线副本':'本地模块';
+  // 鼠标点击后让空格继续控制播放器，键盘导航仍保留按钮焦点。
+  document.addEventListener('click',e=>{
+    if(e.detail>0) e.target.closest('button')?.blur();
+  });
+  connect();
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('loop').checked=!reduced;
+  selectEntry(0,!reduced);
+}
+init().catch(err=>{clear();status(false);$('source').textContent='载入失败';$('error').textContent=err.message;});
+</script>
+</html>

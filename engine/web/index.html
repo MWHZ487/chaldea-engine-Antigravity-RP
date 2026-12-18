@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chaldea Engine · Stage</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body data-mode="novel">
+
+  <!-- 1. 背景空镜层 -->
+  <div id="stage-bg" class="stage-bg">
+    <div id="stage-bg-image" class="stage-bg-image"></div>
+    <div class="stage-vignette"></div>
+  </div>
+
+  <!-- 2. 角色立绘层 -->
+  <div id="portrait-layer" class="portrait-layer" aria-hidden="true">
+    <img id="portrait-img" class="portrait-img" alt="" />
+  </div>
+
+  <!-- 3. 文本阅读层（Novel / ADV / Battle 共用同一份结构化数据） -->
+  <main id="reader-layer" class="reader-layer">
+    <!-- 小说模式：纵向滚动阅读与历史回看 -->
+    <section id="novel-container" class="novel-container" aria-label="小说阅读器">
+      <div id="novel-empty" class="novel-empty">
+        <p class="empty-kicker">CHALDEA ENGINE // STAGE READY</p>
+        <p class="empty-sub">等待左栏导演终端推进剧情……</p>
+      </div>
+      <div id="novel-stream" class="novel-stream"></div>
+    </section>
+
+    <!-- ADV / Battle 模式：底部对话框 / 极简字幕 -->
+    <section id="adv-box" class="adv-box" aria-label="对话舞台">
+      <div id="adv-speaker" class="adv-speaker"></div>
+      <div id="adv-text" class="adv-text"></div>
+      <div class="adv-footer">
+        <span id="adv-progress" class="adv-progress"></span>
+        <span class="adv-hint">点击继续</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. 右上角极简 3 按键悬浮 HUD -->
+  <nav class="hud-top-right" aria-label="舞台控制">
+    <div class="hud-seal-wrap">
+      <button type="button" id="hud-seal-btn" class="hud-btn hud-seal" aria-pressed="false" title="点击切换令咒待命态（不立即扣减）">
+        <span class="hud-icon">❖</span>
+        <span id="hud-seal-label">令咒</span>
+        <span id="hud-seal-count" class="hud-badge">3</span>
+      </button>
+      <!-- 待命态下浮现的极简意图选择条（可选，不挡视野） -->
+      <div id="seal-intent-bar" class="seal-intent-bar" hidden aria-label="令咒意图（可选）">
+        <button type="button" class="seal-intent-chip" data-intent="command" title="绝对命令">命令</button>
+        <button type="button" class="seal-intent-chip" data-intent="boost" title="强行强化">强化</button>
+        <button type="button" class="seal-intent-chip" data-intent="save" title="紧急保命">保命</button>
+      </div>
+    </div>
+    <button type="button" id="hud-status-btn" class="hud-btn" title="状态与体况">
+      <span>状态</span>
+    </button>
+    <button type="button" id="hud-settings-btn" class="hud-btn" title="阅读与舞台设置">
+      <span>设置</span>
+    </button>
+  </nav>
+
+  <!-- 瞬时拦截提示条（信息迷雾轻分支：不进历史回看） -->
+  <div id="intercept-toast" class="intercept-toast" role="alert" aria-live="polite"></div>
+
+  <!-- 5. 动态 SVG 特效层（令咒破碎、白闪等，播完自动销毁 DOM） -->
+  <div id="vfx-layer"></div>
+
+  <!-- 6. 满月剑冢 · 创世初始化全屏读条层（SSE: genesis_start / progress / complete） -->
+  <div id="genesis-overlay">
+    <div class="genesis-texture-bg" id="genesis-texture-bg"></div>
+    <div id="genesis-flash"></div>
+
+    <svg id="genesis-scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="moon-surface" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="5" seed="11" result="noise" />
+          <feColorMatrix type="matrix" in="noise" result="crater" values="
+            0.35 0 0 0 0.55
+            0 0.35 0 0 0.58
+            0 0.35 0 0 0.65
+            0 0 0 0.32 0" />
+          <feComposite in="crater" in2="SourceGraphic" operator="atop" />
+        </filter>
+        <radialGradient id="moon-halo-summon" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+          <stop offset="32%" stop-color="#38bdf8" stop-opacity="0.34" />
+          <stop offset="68%" stop-color="#1d4ed8" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="moon-halo-despair" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe4e6" stop-opacity="0.9" />
+          <stop offset="32%" stop-color="#e11d48" stop-opacity="0.42" />
+          <stop offset="68%" stop-color="#881337" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#040204" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="moon-body-summon" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="62%" stop-color="#dbeafe" />
+          <stop offset="100%" stop-color="#7dd3fc" />
+        </radialGradient>
+        <radialGradient id="moon-body-despair" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#fecdd3" />
+          <stop offset="55%" stop-color="#e11d48" />
+          <stop offset="100%" stop-color="#4c0519" />
+        </radialGradient>
+        <filter id="magic-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="3.5" result="b1" />
+          <feGaussianBlur stdDeviation="10" result="b2" />
+          <feMerge>
+            <feMergeNode in="b2" />
+            <feMergeNode in="b1" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="weapon-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="w1" />
+          <feMerge>
+            <feMergeNode in="w1" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <linearGradient id="horizon-mist-summon" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+          <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#050811" stop-opacity="0.96" />
+        </linearGradient>
+        <linearGradient id="horizon-mist-despair" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e11d48" stop-opacity="0" />
+          <stop offset="55%" stop-color="#be123c" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#080305" stop-opacity="0.96" />
+        </linearGradient>
+      </defs>
+
+      <g id="starfield-layer"></g>
+
+      <g id="moon-layer">
+        <circle id="moon-halo" cx="800" cy="330" r="370" fill="url(#moon-halo-summon)" />
+        <circle id="moon-disc" cx="800" cy="330" r="142" fill="url(#moon-body-summon)" filter="url(#moon-surface)" />
+      </g>
+
+      <g id="magic-circle-layer" filter="url(#magic-glow)" opacity="0.72">
+        <g class="magic-ring-cw">
+          <circle id="mc-outer" cx="800" cy="330" r="268" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="14 8 4 8" />
+          <circle id="mc-mid"   cx="800" cy="330" r="236" fill="none" stroke="#e2d1a0" stroke-width="1" stroke-dasharray="3 11" />
+          <polygon id="mc-tri1" points="800,82 1015,454 585,454" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.65" />
+          <polygon id="mc-tri2" points="800,578 585,206 1015,206" fill="none" stroke="#e2d1a0" stroke-width="1" opacity="0.55" />
+        </g>
+        <g class="magic-ring-ccw">
+          <circle id="mc-inner" cx="800" cy="330" r="188" fill="none" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="48 16 12 16" />
+          <rect id="mc-sq1" x="668" y="198" width="264" height="264" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.45" />
+          <rect id="mc-sq2" x="668" y="198" width="264" height="264" fill="none" stroke="#e2d1a0" stroke-width="0.9" opacity="0.45" transform="rotate(45 800 330)" />
+        </g>
+      </g>
+
+      <polygon id="completion-pillar" points="800,0 845,760 755,760" fill="#ffffff" opacity="0" filter="url(#magic-glow)" />
+
+      <g id="far-hill-layer" opacity="0.72">
+        <path d="M 0,680 Q 260,615 540,645 T 1080,635 T 1600,670 L 1600,900 L 0,900 Z" fill="#080c16" />
+        <g stroke="#1b263b" stroke-width="2.5" stroke-linecap="round">
+          <line x1="120" y1="540" x2="132" y2="665" /><line x1="108" y1="564" x2="136" y2="561" />
+          <line x1="285" y1="530" x2="274" y2="650" /><line x1="270" y1="556" x2="296" y2="559" />
+          <line x1="465" y1="555" x2="472" y2="655" /><line x1="455" y1="575" x2="479" y2="573" />
+          <line x1="1125" y1="545" x2="1116" y2="650" /><line x1="1110" y1="568" x2="1136" y2="571" />
+          <line x1="1310" y1="528" x2="1322" y2="658" /><line x1="1298" y1="553" x2="1326" y2="550" />
+          <line x1="1475" y1="548" x2="1464" y2="670" /><line x1="1461" y1="572" x2="1487" y2="575" />
+        </g>
+      </g>
+
+      <rect id="horizon-mist" class="mist-layer" x="-40" y="470" width="1680" height="430" fill="url(#horizon-mist-summon)" />
+
+      <g id="weapons-layer">
+        <g class="sword-unit" data-threshold="15" transform="translate(210, 695) rotate(-14)">
+          <path d="M -12,-220 L 0,-255 L 12,-220 L 16,-40 L 32,-26 L 14,-14 L 8,16 L -8,16 L -14,-14 L -32,-26 L -16,-40 Z"
+                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M -8,-185 L 8,-175 M -10,-135 L 10,-125 M -12,-85 L 12,-75 M 0,-238 L 0,-35"
+                fill="none" stroke="#f59e0b" stroke-width="2.4" />
+        </g>
+        <g class="sword-unit" data-threshold="32" transform="translate(415, 710) rotate(11)">
+          <path d="M 0,-325 L 14,-255 L 6,-242 L 15,-222 L 5,-210 L 5,20 L -5,20 L -5,-210 L -15,-222 L -6,-242 L -14,-255 Z"
+                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 0,-312 L 0,-185" fill="none" stroke="#fb7185" stroke-width="2.6" />
+        </g>
+        <g class="sword-unit" data-threshold="48" transform="translate(585, 725) rotate(-7)">
+          <path d="M -5,-270 Q 10,-150 4,15 L -6,15 Q 0,-150 -12,-265 Z" fill="#0b101d" stroke="#475569" stroke-width="1.4" />
+          <rect x="-15" y="-58" width="28" height="6" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.2" />
+          <path class="blade-core" d="M -3,-258 Q 6,-155 1,-62" fill="none" stroke="#7dd3fc" stroke-width="2" />
+        </g>
+        <g class="sword-unit" id="hero-excalibur" data-threshold="65" transform="translate(800, 745)">
+          <polygon points="0,-378 11,-362 7,-348 7,-288 -7,-288 -7,-348 -11,-362" fill="#0c1222" stroke="#94a3b8" stroke-width="1.6" />
+          <path d="M -62,-282 L -20,-294 L 0,-282 L 20,-294 L 62,-282 L 42,-264 L 18,-270 L 0,-254 L -18,-270 L -42,-264 Z"
+                fill="#0f172a" stroke="#e2d1a0" stroke-width="1.8" />
+          <polygon points="-17,-264 17,-264 14,35 -14,35" fill="#0b1120" stroke="#94a3b8" stroke-width="1.6" />
+          <path class="blade-core" d="M 0,-252 L 0,20 M -44,-276 L 0,-266 L 44,-276" fill="none" stroke="#fef08a" stroke-width="3" />
+        </g>
+        <g class="sword-unit" data-threshold="78" transform="translate(1025, 725) rotate(13)">
+          <path d="M 0,-230 C 18,-170 20,-105 8,-45 L 18,-38 L 6,-26 L 6,15 L -6,15 L -6,-35 C -14,-105 -12,-170 0,-230 Z"
+                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 2,-212 C 10,-160 10,-105 2,-48" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+        </g>
+        <g class="sword-unit" data-threshold="90" transform="translate(1205, 712) rotate(-12)">
+          <polygon points="0,-290 13,-250 11,-42 36,-42 36,-32 10,-32 8,16 -8,16 -10,-32 -36,-32 -36,-42 -11,-42 -13,-250"
+                   fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 0,-275 L 0,-44" fill="none" stroke="#e2d1a0" stroke-width="2.4" />
+        </g>
+        <g class="sword-unit" data-threshold="98" transform="translate(1390, 700) rotate(9)">
+          <path d="M 0,-315 L 12,-245 L 34,-215 L 10,-195 L 6,18 L -6,18 L -6,-205 L -24,-222 L -10,-245 Z"
+                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 0,-300 L 0,-185 M 8,-228 L 26,-215" fill="none" stroke="#93c5fd" stroke-width="2.2" />
+        </g>
+      </g>
+
+      <path d="M 0,720 Q 340,670 800,695 T 1600,725 L 1600,900 L 0,900 Z" fill="#05070d" />
+      <path d="M 0,770 Q 450,735 840,765 T 1600,760 L 1600,900 L 0,900 Z" fill="#030408" />
+
+      <g id="embers-layer"></g>
+    </svg>
+
+    <div class="genesis-hud-bottom">
+      <div class="genesis-worldline-tag" id="g-worldline">CHALDEA ENGINE // GENESIS</div>
+      <div class="genesis-phase-title" id="g-phase">正在建立世界线坐标与魔力回路……</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="g-bar-fill"></div>
+      </div>
+      <div class="genesis-log-row">
+        <span class="genesis-log-text" id="g-log">[SYSTEM] 等待后端初始化引擎响应...</span>
+        <span class="genesis-pct" id="g-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 1：状态与 7 部位体况（只读渲染） -->
+  <div id="modal-status" class="modal-backdrop" hidden>
+    <div class="modal-panel modal-wide">
+      <div class="modal-head">
+        <h3>STATUS // 舞台状态终端</h3>
+        <button type="button" class="modal-close" data-close="modal-status">×</button>
+      </div>
+      <div id="status-meta" class="status-meta"></div>
+      <div id="status-body-list" class="status-body-list">
+        <p class="muted-note">暂无角色体况数据。</p>
+      </div>
+      <div id="status-command-log" class="status-command-log" hidden>
+        <div class="status-subhead">COMMAND LOG // 令咒行使记录</div>
+        <ul id="status-command-log-list" class="command-log-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：阅读与舞台设置 -->
+  <div id="modal-settings" class="modal-backdrop" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>SYSTEM // 舞台设置</h3>
+        <button type="button" class="modal-close" data-close="modal-settings">×</button>
+      </div>
+
+      <div class="setting-row">
+        <label class="field-label">阅读模式</label>
+        <div class="seg-group" id="mode-switch">
+          <button type="button" class="seg-btn" data-mode="novel">小说模式</button>
+          <button type="button" class="seg-btn" data-mode="adv">ADV 模式</button>
+          <button type="button" class="seg-btn" data-mode="battle">演出模式</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label class="field-label" for="typewriter-speed">ADV 打字机速度（<span id="speed-val">26</span> ms/字）</label>
+        <input id="typewriter-speed" type="range" min="0" max="60" step="2" value="26" />
+      </div>
+
+      <div class="setting-row">
+        <label class="field-label">令咒款式（五选一）</label>
+        <div class="seal-grid" id="settings-seal-picker"></div>
+      </div>
+
+      <div class="setting-row setting-conn">
+        <span class="muted-note">SSE 连接状态：<strong id="sse-status-label">连接中…</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

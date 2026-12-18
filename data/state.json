@@ -1,0 +1,14 @@
+{
+    "glo_turn": 0,
+    "glo_location": "",
+    "glo_time": "深夜",
+    "command_seals": 3,
+    "seal_style": "fujimaru",
+    "seal_armed": false,
+    "seal_intent": null,
+    "command_log": [],
+    "alive_servents": ["berserker", "lancer", "archer", "rider", "caster", "assassin", "saber"],
+    "alive_masters": ["Rin", "Sakura", "Kirei", "Shirou"],
+    "death_servents": [],
+    "death_masters": []
+}

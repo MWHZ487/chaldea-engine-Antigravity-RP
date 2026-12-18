@@ -1,0 +1,175 @@
+/**
+ * Chaldea Engine · 满月剑冢初始化读条控制器
+ * 抽自 asset/vfx/previews/initial_anime.html 正式接入区
+ * 对接 SSE 事件：genesis_start / genesis_progress / genesis_complete
+ */
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+export function createGenesisLoader() {
+  const overlay = document.getElementById("genesis-overlay");
+  const flashEl = document.getElementById("genesis-flash");
+  const texBg = document.getElementById("genesis-texture-bg");
+  const worldlineEl = document.getElementById("g-worldline");
+  const phaseEl = document.getElementById("g-phase");
+  const logEl = document.getElementById("g-log");
+  const pctEl = document.getElementById("g-pct");
+  const barFill = document.getElementById("g-bar-fill");
+  const pillar = document.getElementById("completion-pillar");
+  const swords = Array.from(document.querySelectorAll(".sword-unit"));
+  const embersLayer = document.getElementById("embers-layer");
+  const starLayer = document.getElementById("starfield-layer");
+
+  let currentPct = 0;
+  let targetPct = 0;
+  let creepTimer = null;
+  let emberTimer = null;
+  let isDespair = false;
+  let isRunning = false;
+
+  // 初始化背景微星（只生成一次）
+  if (starLayer && starLayer.childElementCount === 0) {
+    for (let i = 0; i < 95; i++) {
+      const c = document.createElementNS(SVG_NS, "circle");
+      c.setAttribute("cx", (Math.random() * 1600).toFixed(1));
+      c.setAttribute("cy", (Math.random() * 580).toFixed(1));
+      c.setAttribute("r", (0.6 + Math.random() * 1.5).toFixed(1));
+      c.setAttribute("fill", "#ffffff");
+      c.setAttribute("opacity", (0.18 + Math.random() * 0.65).toFixed(2));
+      starLayer.appendChild(c);
+    }
+  }
+
+  function applyTheme(despairMode) {
+    isDespair = despairMode;
+    overlay.classList.toggle("mode-despair", despairMode);
+
+    const main = despairMode ? "#e11d48" : "#38bdf8";
+    const sub = despairMode ? "#fbbf24" : "#e2d1a0";
+
+    document.getElementById("moon-halo").setAttribute("fill", `url(#moon-halo-${despairMode ? "despair" : "summon"})`);
+    document.getElementById("moon-disc").setAttribute("fill", `url(#moon-body-${despairMode ? "despair" : "summon"})`);
+    document.getElementById("horizon-mist").setAttribute("fill", `url(#horizon-mist-${despairMode ? "despair" : "summon"})`);
+
+    ["mc-outer", "mc-tri1", "mc-inner", "mc-sq1"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute("stroke", main);
+    });
+    ["mc-mid", "mc-tri2", "mc-sq2"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute("stroke", sub);
+    });
+  }
+
+  function renderProgress(pct) {
+    currentPct = Math.max(0, Math.min(100, pct));
+    barFill.style.width = `${currentPct.toFixed(1)}%`;
+    pctEl.textContent = `${Math.floor(currentPct)}%`;
+
+    swords.forEach(sw => {
+      const th = Number(sw.dataset.threshold || 100);
+      sw.classList.toggle("ignited", currentPct >= th);
+    });
+  }
+
+  function spawnAmbientEmber() {
+    if (!isRunning) return;
+    const x = 160 + Math.random() * 1280;
+    const y = 660 + Math.random() * 130;
+    const sz = 2 + Math.random() * 3.8;
+    const p = document.createElementNS(SVG_NS, "polygon");
+    p.setAttribute("points", `${x},${y - sz} ${x + sz * 0.65},${y} ${x},${y + sz} ${x - sz * 0.65},${y}`);
+    p.setAttribute("fill", Math.random() > 0.35 ? (isDespair ? "#fb7185" : "#7dd3fc") : "#fef08a");
+    p.style.animation = `emberRise ${(2.8 + Math.random() * 2.6).toFixed(2)}s ease-out forwards`;
+    embersLayer.appendChild(p);
+    setTimeout(() => p.remove(), 5600);
+  }
+
+  return {
+    /** 1. 启动读条（对应 SSE: genesis_start） */
+    start({ mode = "summon", worldline = "A.D.2004 // FUYUKI 5TH HGW", bgTextureUrl = "" } = {}) {
+      clearInterval(creepTimer);
+      clearInterval(emberTimer);
+
+      applyTheme(mode === "despair");
+      worldlineEl.textContent = worldline;
+      phaseEl.textContent = "正在校准世界线坐标与灵脉拓扑……";
+      logEl.textContent = "[PYTHON] 启动初始化流程，锁定 commit_turn 写入门禁";
+      if (bgTextureUrl) texBg.style.backgroundImage = `url("${bgTextureUrl}")`;
+
+      pillar.setAttribute("opacity", "0");
+      swords.forEach(s => s.classList.remove("ignited"));
+      currentPct = 0;
+      targetPct = 8;
+      renderProgress(3);
+
+      overlay.style.opacity = "1";
+      overlay.classList.add("active");
+      isRunning = true;
+
+      // 后台 AI 思考耗时较长时极慢呼吸蠕动，绝不假死，但永远不会自行冲到 100%
+      creepTimer = setInterval(() => {
+        if (!isRunning) return;
+        const cap = Math.min(96, targetPct + 7);
+        if (currentPct < cap) {
+          renderProgress(currentPct + 0.35);
+        }
+      }, 300);
+
+      emberTimer = setInterval(spawnAmbientEmber, 180);
+    },
+
+    /** 2. 更新后台实时进度（对应 SSE: genesis_progress） */
+    setProgress(percent, phaseTitle, logLine) {
+      if (!isRunning) return;
+      targetPct = Math.min(96, Math.max(currentPct, Number(percent) || 0));
+      renderProgress(targetPct);
+      if (phaseTitle) phaseEl.textContent = phaseTitle;
+      if (logLine) logEl.textContent = logLine;
+    },
+
+    /** 3. 可选：运行时切换背景贴图 */
+    setTexture(url) {
+      texBg.style.backgroundImage = url ? `url("${url}")` : "none";
+    },
+
+    /** 4. 仅在后台初始化完毕落盘后调用（对应 SSE: genesis_complete） */
+    finish({ title = "世界线构建完毕 · 契约成立", log = "[ENGINE] state.json 已锁单，正在切入第 1 幕舞台..." } = {}) {
+      if (!isRunning) return;
+      isRunning = false;
+      clearInterval(creepTimer);
+      clearInterval(emberTimer);
+
+      renderProgress(100);
+      phaseEl.textContent = title;
+      logEl.textContent = log;
+
+      pillar.setAttribute("fill", isDespair ? "#ffe4e6" : "#ffffff");
+      pillar.animate([
+        { opacity: 0 },
+        { opacity: 0.95, offset: 0.25 },
+        { opacity: 0.85, offset: 0.65 },
+        { opacity: 0 }
+      ], { duration: 1150, easing: "ease-out", fill: "forwards" });
+
+      flashEl.style.background = isDespair
+        ? "radial-gradient(circle at 50% 45%, #fff1f2 0%, rgba(225,29,72,0.75) 65%, transparent 100%)"
+        : "radial-gradient(circle at 50% 45%, #ffffff 0%, rgba(56,189,248,0.65) 65%, transparent 100%)";
+
+      setTimeout(() => {
+        flashEl.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.3 }, { opacity: 0 }], {
+          duration: 750, easing: "ease-out"
+        });
+        overlay.style.opacity = "0";
+      }, 550);
+
+      setTimeout(() => {
+        overlay.classList.remove("active");
+      }, 1200);
+    },
+
+    isRunning() {
+      return isRunning;
+    }
+  };
+}
