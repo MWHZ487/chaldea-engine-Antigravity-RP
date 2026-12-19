@@ -6,85 +6,114 @@
   <title>Chaldea Engine · Stage</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
-<body data-mode="novel">
+<body data-mode="vn">
 
-  <!-- 1. 背景空镜与实时 CG 层 -->
-  <div id="stage-bg" class="stage-bg">
-    <div id="stage-bg-image" class="stage-bg-image"></div>
-    <div id="stage-cg-image" class="stage-cg-image" aria-hidden="true"></div>
-    <div class="stage-vignette"></div>
-  </div>
-
-  <!-- 2. 角色立绘层 -->
-  <div id="portrait-layer" class="portrait-layer" aria-hidden="true">
-    <img id="portrait-img" class="portrait-img" alt="" />
-  </div>
-
-  <!-- 3. 文本阅读层（Novel / ADV / Battle 共用同一份结构化数据） -->
-  <main id="reader-layer" class="reader-layer">
-    <!-- 小说模式：纵向滚动阅读与历史回看 -->
-    <section id="novel-container" class="novel-container" aria-label="小说阅读器">
-      <div id="novel-empty" class="novel-empty">
-        <p class="empty-kicker">CHALDEA ENGINE // STAGE READY</p>
-        <p class="empty-sub">等待左栏导演终端推进剧情……</p>
-      </div>
-      <div id="novel-stream" class="novel-stream"></div>
-    </section>
-
-    <!-- ADV / Battle 模式：底部对话框 / 极简字幕 -->
-    <section id="adv-box" class="adv-box" aria-label="对话舞台">
-      <div id="adv-speaker" class="adv-speaker"></div>
-      <div id="adv-text" class="adv-text"></div>
-      <div class="adv-footer">
-        <span id="adv-progress" class="adv-progress"></span>
-        <span class="adv-hint">点击继续</span>
-      </div>
-    </section>
-  </main>
-
-  <!-- 4. 右上角极简 3 按键悬浮 HUD -->
-  <nav class="hud-top-right" aria-label="舞台控制">
-    <div class="hud-seal-wrap">
-      <button type="button" id="hud-seal-btn" class="hud-btn hud-seal" aria-pressed="false" title="点击切换令咒待命态（不立即扣减）">
-        <span class="hud-icon">❖</span>
-        <span id="hud-seal-label">令咒</span>
-        <span id="hud-seal-count" class="hud-badge">3</span>
-      </button>
-      <!-- 待命态下浮现的极简意图选择条（可选，不挡视野） -->
-      <div id="seal-intent-bar" class="seal-intent-bar" hidden aria-label="令咒意图（可选）">
-        <button type="button" class="seal-intent-chip" data-intent="command" title="绝对命令">命令</button>
-        <button type="button" class="seal-intent-chip" data-intent="boost" title="强行强化">强化</button>
-        <button type="button" class="seal-intent-chip" data-intent="save" title="紧急保命">保命</button>
-      </div>
+  <!-- 舞台视口容器（默认全屏；开启 16:9 适配时居中锁定舒适比例） -->
+  <div id="stage-viewport" class="stage-viewport">
+    <!-- 1. 背景空镜与实时异步 CG 层 -->
+    <div id="stage-bg" class="stage-bg">
+      <div id="stage-bg-image" class="stage-bg-image"></div>
+      <div id="stage-cg-image" class="stage-cg-image" aria-hidden="true"></div>
+      <div id="stage-tint" class="stage-tint" aria-hidden="true"></div>
+      <div class="stage-vignette"></div>
     </div>
-    <button type="button" id="hud-status-btn" class="hud-btn" title="状态与体况">
-      <span>状态</span>
-    </button>
-    <button type="button" id="hud-settings-btn" class="hud-btn" title="阅读与舞台设置">
-      <span>设置</span>
-    </button>
-  </nav>
 
-  <!-- 瞬时拦截提示条（信息迷雾轻分支：不进历史回看） -->
-  <div id="intercept-toast" class="intercept-toast" role="alert" aria-live="polite"></div>
+    <!-- 2. 角色立绘层（策略待定，静默预留） -->
+    <div id="portrait-layer" class="portrait-layer" aria-hidden="true">
+      <img id="portrait-img" class="portrait-img" alt="" />
+    </div>
 
-  <!-- 5. 动态 SVG 特效层（令咒破碎、白闪等，播完自动销毁 DOM） -->
-  <div id="vfx-layer"></div>
+    <!-- 3. 居中阅读层（纯《魔夜》全屏透明 VN / 纯净零演出小说） -->
+    <main id="reader-layer" class="reader-layer">
+      <section id="novel-container" class="novel-container" aria-label="纯净小说阅读器">
+        <div id="novel-stream" class="novel-stream"></div>
+      </section>
 
-  <!-- 6. 满月剑冢 · 创世初始化全屏读条层（SSE: genesis_start / progress / complete） -->
+      <section id="vn-overlay" class="vn-overlay" aria-label="视觉小说阅读舞台" tabindex="0">
+        <div class="vn-scrim" aria-hidden="true"></div>
+        <div class="vn-content">
+          <div id="vn-speaker" class="vn-speaker"></div>
+          <div id="vn-text" class="vn-text"></div>
+          <div id="vn-cue" class="vn-cue" aria-hidden="true">◆</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. 统一极简 3 角标（无圆形边框、无背景底盘、无数字） -->
+    <nav class="hud-top-left" aria-label="系统与档案菜单">
+      <button type="button" id="hud-gear-btn" class="corner-icon-btn" title="菜单与设置" aria-label="菜单与设置">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+
+      <button type="button" id="hud-book-btn" class="corner-icon-btn" title="图书馆与收藏（EXTRA / GLOSSARY）" aria-label="图书馆与收藏">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v14.5a1.5 1.5 0 0 0-1.5-1.5H4.5A2.5 2.5 0 0 0 2 20.5z" />
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v14.5a1.5 1.5 0 0 1 1.5-1.5h6a2.5 2.5 0 0 1 2.5 2.5z" />
+        </svg>
+      </button>
+    </nav>
+
+    <nav class="hud-top-right" aria-label="令咒控制">
+      <div class="hud-seal-wrap">
+        <button type="button" id="hud-seal-btn" class="corner-seal-btn" aria-label="行使令咒" title="点击行使令咒">
+          <svg id="hud-seal-svg" viewBox="0 0 500 500" width="82" height="82" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 右下角：个人状态/物品裸图标 + 极简无框 SAVE / LOAD 快捷入口 -->
+    <nav class="hud-bottom-right" aria-label="个人状态与快捷存取">
+      <button type="button" id="hud-personal-btn" class="corner-icon-btn corner-personal-btn" title="个人状态、物品与地图" aria-label="个人状态、物品与地图">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M5 19.5c0-3.4 3.1-5.8 7-5.8s7 2.4 7 5.8" />
+        </svg>
+      </button>
+      <div class="corner-sl-row">
+        <button type="button" id="hud-save-btn" class="corner-text-btn" title="存档">SAVE</button>
+        <span class="corner-sl-sep" aria-hidden="true">/</span>
+        <button type="button" id="hud-load-btn" class="corner-text-btn" title="读档">LOAD</button>
+      </div>
+    </nav>
+
+    <!-- 令咒漏点开关 · 回合内阻塞确认卡 -->
+    <aside id="seal-confirm-card" class="seal-confirm-card" role="dialog" aria-modal="false" aria-labelledby="seal-confirm-title" hidden>
+      <div class="seal-confirm-head">
+        <span id="seal-confirm-title" class="seal-confirm-title">❖ 是否行使令咒？</span>
+        <span id="seal-confirm-timer" class="seal-confirm-timer">60s</span>
+      </div>
+      <p id="seal-confirm-reason" class="seal-confirm-reason">检测到你在对话中表达了使用令咒，但尚未点亮右上角待命开关。</p>
+      <div class="seal-confirm-intent-row">
+        <button type="button" class="seal-intent-chip" data-confirm-intent="command">绝对命令</button>
+        <button type="button" class="seal-intent-chip" data-confirm-intent="boost">强行强化</button>
+        <button type="button" class="seal-intent-chip" data-confirm-intent="save">紧急保命</button>
+      </div>
+      <div class="seal-confirm-actions">
+        <button type="button" id="seal-confirm-cancel" class="btn-ghost">取消</button>
+        <button type="button" id="seal-confirm-ok" class="btn-crimson">确认使用</button>
+      </div>
+      <div class="seal-confirm-track"><div id="seal-confirm-bar" class="seal-confirm-bar"></div></div>
+    </aside>
+
+    <!-- 瞬时信息迷雾拦截提示（仅 VN 模式） -->
+    <div id="intercept-toast" class="intercept-toast" role="alert" aria-live="polite"></div>
+
+    <!-- 5. 动态 VFX 透明特效层（仅 VN 模式播放） -->
+    <div id="vfx-layer"></div>
+  </div>
+
+  <!-- 6. 满月剑冢 · 创世初始化全屏读条层 -->
   <div id="genesis-overlay">
     <div class="genesis-texture-bg" id="genesis-texture-bg"></div>
     <div id="genesis-flash"></div>
-
     <svg id="genesis-scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
       <defs>
         <filter id="moon-surface" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="5" seed="11" result="noise" />
-          <feColorMatrix type="matrix" in="noise" result="crater" values="
-            0.35 0 0 0 0.55
-            0 0.35 0 0 0.58
-            0 0.35 0 0 0.65
-            0 0 0 0.32 0" />
+          <feColorMatrix type="matrix" in="noise" result="crater" values="0.35 0 0 0 0.55  0 0.35 0 0 0.58  0 0.35 0 0 0.65  0 0 0 0.32 0" />
           <feComposite in="crater" in2="SourceGraphic" operator="atop" />
         </filter>
         <radialGradient id="moon-halo-summon" cx="50%" cy="50%" r="50%">
@@ -112,18 +141,11 @@
         <filter id="magic-glow" x="-40%" y="-40%" width="180%" height="180%">
           <feGaussianBlur stdDeviation="3.5" result="b1" />
           <feGaussianBlur stdDeviation="10" result="b2" />
-          <feMerge>
-            <feMergeNode in="b2" />
-            <feMergeNode in="b1" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
+          <feMerge><feMergeNode in="b2" /><feMergeNode in="b1" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <filter id="weapon-glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="4" result="w1" />
-          <feMerge>
-            <feMergeNode in="w1" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
+          <feMerge><feMergeNode in="w1" /><feMergeNode in="SourceGraphic" /></feMerge>
         </filter>
         <linearGradient id="horizon-mist-summon" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
@@ -136,18 +158,15 @@
           <stop offset="100%" stop-color="#080305" stop-opacity="0.96" />
         </linearGradient>
       </defs>
-
       <g id="starfield-layer"></g>
-
       <g id="moon-layer">
         <circle id="moon-halo" cx="800" cy="330" r="370" fill="url(#moon-halo-summon)" />
         <circle id="moon-disc" cx="800" cy="330" r="142" fill="url(#moon-body-summon)" filter="url(#moon-surface)" />
       </g>
-
       <g id="magic-circle-layer" filter="url(#magic-glow)" opacity="0.72">
         <g class="magic-ring-cw">
           <circle id="mc-outer" cx="800" cy="330" r="268" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="14 8 4 8" />
-          <circle id="mc-mid"   cx="800" cy="330" r="236" fill="none" stroke="#e2d1a0" stroke-width="1" stroke-dasharray="3 11" />
+          <circle id="mc-mid" cx="800" cy="330" r="236" fill="none" stroke="#e2d1a0" stroke-width="1" stroke-dasharray="3 11" />
           <polygon id="mc-tri1" points="800,82 1015,454 585,454" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.65" />
           <polygon id="mc-tri2" points="800,578 585,206 1015,206" fill="none" stroke="#e2d1a0" stroke-width="1" opacity="0.55" />
         </g>
@@ -157,76 +176,24 @@
           <rect id="mc-sq2" x="668" y="198" width="264" height="264" fill="none" stroke="#e2d1a0" stroke-width="0.9" opacity="0.45" transform="rotate(45 800 330)" />
         </g>
       </g>
-
       <polygon id="completion-pillar" points="800,0 845,760 755,760" fill="#ffffff" opacity="0" filter="url(#magic-glow)" />
-
       <g id="far-hill-layer" opacity="0.72">
         <path d="M 0,680 Q 260,615 540,645 T 1080,635 T 1600,670 L 1600,900 L 0,900 Z" fill="#080c16" />
-        <g stroke="#1b263b" stroke-width="2.5" stroke-linecap="round">
-          <line x1="120" y1="540" x2="132" y2="665" /><line x1="108" y1="564" x2="136" y2="561" />
-          <line x1="285" y1="530" x2="274" y2="650" /><line x1="270" y1="556" x2="296" y2="559" />
-          <line x1="465" y1="555" x2="472" y2="655" /><line x1="455" y1="575" x2="479" y2="573" />
-          <line x1="1125" y1="545" x2="1116" y2="650" /><line x1="1110" y1="568" x2="1136" y2="571" />
-          <line x1="1310" y1="528" x2="1322" y2="658" /><line x1="1298" y1="553" x2="1326" y2="550" />
-          <line x1="1475" y1="548" x2="1464" y2="670" /><line x1="1461" y1="572" x2="1487" y2="575" />
-        </g>
       </g>
-
       <rect id="horizon-mist" class="mist-layer" x="-40" y="470" width="1680" height="430" fill="url(#horizon-mist-summon)" />
-
       <g id="weapons-layer">
-        <g class="sword-unit" data-threshold="15" transform="translate(210, 695) rotate(-14)">
-          <path d="M -12,-220 L 0,-255 L 12,-220 L 16,-40 L 32,-26 L 14,-14 L 8,16 L -8,16 L -14,-14 L -32,-26 L -16,-40 Z"
-                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
-          <path class="blade-core" d="M -8,-185 L 8,-175 M -10,-135 L 10,-125 M -12,-85 L 12,-75 M 0,-238 L 0,-35"
-                fill="none" stroke="#f59e0b" stroke-width="2.4" />
-        </g>
-        <g class="sword-unit" data-threshold="32" transform="translate(415, 710) rotate(11)">
-          <path d="M 0,-325 L 14,-255 L 6,-242 L 15,-222 L 5,-210 L 5,20 L -5,20 L -5,-210 L -15,-222 L -6,-242 L -14,-255 Z"
-                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
-          <path class="blade-core" d="M 0,-312 L 0,-185" fill="none" stroke="#fb7185" stroke-width="2.6" />
-        </g>
-        <g class="sword-unit" data-threshold="48" transform="translate(585, 725) rotate(-7)">
-          <path d="M -5,-270 Q 10,-150 4,15 L -6,15 Q 0,-150 -12,-265 Z" fill="#0b101d" stroke="#475569" stroke-width="1.4" />
-          <rect x="-15" y="-58" width="28" height="6" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.2" />
-          <path class="blade-core" d="M -3,-258 Q 6,-155 1,-62" fill="none" stroke="#7dd3fc" stroke-width="2" />
-        </g>
-        <g class="sword-unit" id="hero-excalibur" data-threshold="65" transform="translate(800, 745)">
-          <polygon points="0,-378 11,-362 7,-348 7,-288 -7,-288 -7,-348 -11,-362" fill="#0c1222" stroke="#94a3b8" stroke-width="1.6" />
-          <path d="M -62,-282 L -20,-294 L 0,-282 L 20,-294 L 62,-282 L 42,-264 L 18,-270 L 0,-254 L -18,-270 L -42,-264 Z"
-                fill="#0f172a" stroke="#e2d1a0" stroke-width="1.8" />
-          <polygon points="-17,-264 17,-264 14,35 -14,35" fill="#0b1120" stroke="#94a3b8" stroke-width="1.6" />
-          <path class="blade-core" d="M 0,-252 L 0,20 M -44,-276 L 0,-266 L 44,-276" fill="none" stroke="#fef08a" stroke-width="3" />
-        </g>
-        <g class="sword-unit" data-threshold="78" transform="translate(1025, 725) rotate(13)">
-          <path d="M 0,-230 C 18,-170 20,-105 8,-45 L 18,-38 L 6,-26 L 6,15 L -6,15 L -6,-35 C -14,-105 -12,-170 0,-230 Z"
-                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
-          <path class="blade-core" d="M 2,-212 C 10,-160 10,-105 2,-48" fill="none" stroke="#38bdf8" stroke-width="2.2" />
-        </g>
-        <g class="sword-unit" data-threshold="90" transform="translate(1205, 712) rotate(-12)">
-          <polygon points="0,-290 13,-250 11,-42 36,-42 36,-32 10,-32 8,16 -8,16 -10,-32 -36,-32 -36,-42 -11,-42 -13,-250"
-                   fill="#0b101d" stroke="#475569" stroke-width="1.5" />
-          <path class="blade-core" d="M 0,-275 L 0,-44" fill="none" stroke="#e2d1a0" stroke-width="2.4" />
-        </g>
-        <g class="sword-unit" data-threshold="98" transform="translate(1390, 700) rotate(9)">
-          <path d="M 0,-315 L 12,-245 L 34,-215 L 10,-195 L 6,18 L -6,18 L -6,-205 L -24,-222 L -10,-245 Z"
-                fill="#0b101d" stroke="#475569" stroke-width="1.5" />
-          <path class="blade-core" d="M 0,-300 L 0,-185 M 8,-228 L 26,-215" fill="none" stroke="#93c5fd" stroke-width="2.2" />
-        </g>
+        <g class="sword-unit" data-threshold="15" transform="translate(210, 695) rotate(-14)"><path d="M -12,-220 L 0,-255 L 12,-220 L 16,-40 L 32,-26 L 14,-14 L 8,16 L -8,16 L -14,-14 L -32,-26 L -16,-40 Z" fill="#0b101d" stroke="#475569" stroke-width="1.5" /><path class="blade-core" d="M 0,-238 L 0,-35" fill="none" stroke="#f59e0b" stroke-width="2.4" /></g>
+        <g class="sword-unit" data-threshold="48" transform="translate(585, 725) rotate(-7)"><path d="M -5,-270 Q 10,-150 4,15 L -6,15 Q 0,-150 -12,-265 Z" fill="#0b101d" stroke="#475569" stroke-width="1.4" /><path class="blade-core" d="M -3,-258 Q 6,-155 1,-62" fill="none" stroke="#7dd3fc" stroke-width="2" /></g>
+        <g class="sword-unit" id="hero-excalibur" data-threshold="65" transform="translate(800, 745)"><polygon points="0,-378 11,-362 7,-348 7,-288 -7,-288 -7,-348 -11,-362" fill="#0c1222" stroke="#94a3b8" stroke-width="1.6" /><polygon points="-17,-264 17,-264 14,35 -14,35" fill="#0b1120" stroke="#94a3b8" stroke-width="1.6" /><path class="blade-core" d="M 0,-252 L 0,20" fill="none" stroke="#fef08a" stroke-width="3" /></g>
+        <g class="sword-unit" data-threshold="90" transform="translate(1205, 712) rotate(-12)"><polygon points="0,-290 13,-250 11,-42 36,-42 36,-32 10,-32 8,16 -8,16 -10,-32 -36,-32 -36,-42 -11,-42 -13,-250" fill="#0b101d" stroke="#475569" stroke-width="1.5" /><path class="blade-core" d="M 0,-275 L 0,-44" fill="none" stroke="#e2d1a0" stroke-width="2.4" /></g>
       </g>
-
       <path d="M 0,720 Q 340,670 800,695 T 1600,725 L 1600,900 L 0,900 Z" fill="#05070d" />
-      <path d="M 0,770 Q 450,735 840,765 T 1600,760 L 1600,900 L 0,900 Z" fill="#030408" />
-
       <g id="embers-layer"></g>
     </svg>
-
     <div class="genesis-hud-bottom">
       <div class="genesis-worldline-tag" id="g-worldline">CHALDEA ENGINE // GENESIS</div>
       <div class="genesis-phase-title" id="g-phase">正在建立世界线坐标与魔力回路……</div>
-      <div class="progress-track">
-        <div class="progress-fill" id="g-bar-fill"></div>
-      </div>
+      <div class="progress-track"><div class="progress-fill" id="g-bar-fill"></div></div>
       <div class="genesis-log-row">
         <span class="genesis-log-text" id="g-log">[SYSTEM] 等待后端初始化引擎响应...</span>
         <span class="genesis-pct" id="g-pct">0%</span>
@@ -234,32 +201,316 @@
     </div>
   </div>
 
-  <!-- 弹窗 1：状态终端与 ARCHIVE CG 图鉴（只读渲染） -->
-  <div id="modal-status" class="modal-backdrop" hidden>
+  <!-- 弹窗 A1：齿轮点击后呼出的苍蓝渐变侧栏菜单（参考图 3） -->
+  <div id="modal-menu" class="menu-backdrop" hidden>
+    <aside class="vn-side-menu" aria-label="主菜单">
+      <button type="button" id="menu-btn-log" class="vn-menu-row">阅读历史</button>
+      <button type="button" id="menu-btn-save" class="vn-menu-row">存档</button>
+      <button type="button" id="menu-btn-load" class="vn-menu-row">读档</button>
+      <button type="button" id="menu-btn-config" class="vn-menu-row">环境设置</button>
+      <button type="button" id="menu-btn-title" class="vn-menu-row">返回标题</button>
+      <div id="menu-feedback" class="menu-feedback" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <!-- 弹窗 A2：环境设置全屏浮层（参考图 1 & 图 2：深海夜蓝底 + 菱形发光青色滑块 + －/＋ + 数值框） -->
+  <div id="modal-settings" class="config-overlay" hidden>
+    <div class="config-canvas">
+      <header class="config-header">
+        <span class="config-kicker">ENVIRONMENT CONFIG</span>
+        <button type="button" class="config-close-btn" data-close="modal-settings" aria-label="关闭环境设置">×</button>
+      </header>
+
+      <!-- 分组 1：音量（图 1 风格） -->
+      <section class="cfg-section">
+        <h2 class="cfg-section-title">音量</h2>
+
+        <div class="cfg-row">
+          <div class="cfg-label">
+            <strong>背景音乐</strong>
+            <span>MUSIC</span>
+          </div>
+          <div class="cfg-slider-wrap">
+            <button type="button" class="cfg-step-btn" data-step-target="bgm" data-step="-5" aria-label="降低背景音乐">−</button>
+            <input id="bgm-volume-slider" class="diamond-slider" type="range" min="0" max="100" step="1" value="70" />
+            <button type="button" class="cfg-step-btn" data-step-target="bgm" data-step="5" aria-label="提高背景音乐">+</button>
+          </div>
+          <div class="cfg-value-group">
+            <input id="bgm-vol-num" class="cfg-num-box" type="number" min="0" max="100" value="70" aria-label="背景音乐百分比" />
+            <span class="cfg-unit">%</span>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div class="cfg-label">
+            <strong>音效</strong>
+            <span>SOUND EFFECTS</span>
+          </div>
+          <div class="cfg-slider-wrap">
+            <button type="button" class="cfg-step-btn" data-step-target="sfx" data-step="-5" aria-label="降低音效">−</button>
+            <input id="sfx-volume-slider" class="diamond-slider" type="range" min="0" max="100" step="1" value="85" />
+            <button type="button" class="cfg-step-btn" data-step-target="sfx" data-step="5" aria-label="提高音效">+</button>
+          </div>
+          <div class="cfg-value-group">
+            <input id="sfx-vol-num" class="cfg-num-box" type="number" min="0" max="100" value="85" aria-label="音效百分比" />
+            <span class="cfg-unit">%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分组 2：文字与自动阅读（图 2 风格） -->
+      <section class="cfg-section">
+        <h2 class="cfg-section-title">文字与自动阅读</h2>
+
+        <div class="cfg-row cfg-row-buttons">
+          <div class="cfg-label">
+            <strong>文字速度</strong>
+            <span>TEXT SPEED</span>
+          </div>
+          <div class="cfg-preset-group" id="speed-preset-group">
+            <button type="button" class="cfg-preset-btn" data-speed="25">作品默认</button>
+            <button type="button" class="cfg-preset-btn" data-speed="55">慢</button>
+            <button type="button" class="cfg-preset-btn" data-speed="25" data-preset="mid">适中</button>
+            <button type="button" class="cfg-preset-btn" data-speed="10">快</button>
+            <button type="button" class="cfg-preset-btn" data-speed="0">立即</button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div class="cfg-label">
+            <strong>字间隔</strong>
+            <span>沿用场景设置 · 0 为立即显示</span>
+          </div>
+          <div class="cfg-slider-wrap">
+            <button type="button" class="cfg-step-btn" data-step-target="charDelay" data-step="-5" aria-label="减少字间隔">−</button>
+            <input id="char-delay-slider" class="diamond-slider" type="range" min="0" max="100" step="1" value="25" />
+            <button type="button" class="cfg-step-btn" data-step-target="charDelay" data-step="5" aria-label="增加字间隔">+</button>
+          </div>
+          <div class="cfg-value-group">
+            <input id="char-delay-num" class="cfg-num-box" type="number" min="0" max="100" value="25" aria-label="字间隔毫秒" />
+            <span class="cfg-unit">ms</span>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div class="cfg-label">
+            <strong>文字淡入</strong>
+            <span>沿用场景设置 · 逐字淡入</span>
+          </div>
+          <div class="cfg-slider-wrap">
+            <button type="button" class="cfg-step-btn" data-step-target="textFade" data-step="-20" aria-label="减少文字淡入">−</button>
+            <input id="text-fade-slider" class="diamond-slider" type="range" min="0" max="400" step="5" value="160" />
+            <button type="button" class="cfg-step-btn" data-step-target="textFade" data-step="20" aria-label="增加文字淡入">+</button>
+          </div>
+          <div class="cfg-value-group">
+            <input id="text-fade-num" class="cfg-num-box" type="number" min="0" max="400" value="160" aria-label="文字淡入毫秒" />
+            <span class="cfg-unit">ms</span>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div class="cfg-label">
+            <strong>自动阅读间隔</strong>
+            <span>AUTO READ</span>
+          </div>
+          <div class="cfg-slider-wrap">
+            <button type="button" class="cfg-step-btn" data-step-target="autoRead" data-step="-0.5" aria-label="缩短自动阅读间隔">−</button>
+            <input id="auto-read-slider" class="diamond-slider" type="range" min="0.5" max="8" step="0.1" value="1.5" />
+            <button type="button" class="cfg-step-btn" data-step-target="autoRead" data-step="0.5" aria-label="延长自动阅读间隔">+</button>
+          </div>
+          <div class="cfg-value-group">
+            <input id="auto-read-num" class="cfg-num-box" type="number" min="0.5" max="8" step="0.1" value="1.5" aria-label="自动阅读秒数" />
+            <span class="cfg-unit">秒</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 极简辅助行：双模式切换 / 自动阅读开关 / 16:9 适配 -->
+      <section class="cfg-footer-row">
+        <div class="cfg-footer-group">
+          <span class="cfg-footer-label">阅读形式</span>
+          <div id="mode-switch" class="cfg-inline-group">
+            <button type="button" class="cfg-preset-btn" data-mode="vn">视觉小说</button>
+            <button type="button" class="cfg-preset-btn" data-mode="novel">纯净小说</button>
+          </div>
+        </div>
+        <div class="cfg-footer-group">
+          <button type="button" id="act-auto" class="cfg-preset-btn" aria-pressed="false">自动阅读：关</button>
+          <button type="button" id="act-mute" class="cfg-preset-btn" aria-pressed="false">静音：关</button>
+          <button type="button" id="act-ratio-16-9" class="cfg-preset-btn" aria-pressed="false" title="在侧栏内锁定 16:9 比例画幅（Antigravity 不允许网页强改原生分栏宽度）">16:9 适配：关</button>
+        </div>
+        <div id="viewport-hint" class="viewport-hint"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 弹窗 B：左上角书本（纯图书馆 & 跨局收藏：GLOSSARY / GALLERY / SOUND / SCENE） -->
+  <div id="modal-book" class="modal-backdrop" hidden>
+    <div class="fate-shell">
+      <header class="fate-topbar">
+        <div class="fate-topbar-title">EXTRA<span>图书馆与收藏</span></div>
+        <button type="button" class="modal-close" data-close="modal-book" aria-label="关闭">×</button>
+      </header>
+
+      <div class="fate-body">
+        <aside class="fate-sidebar" id="collection-nav">
+          <button type="button" class="fate-nav-item active" data-pane="gallery">
+            <span class="fate-nav-en">GALLERY</span>
+            <span class="fate-nav-zh">CG 回想 <em id="archive-count-badge" class="inline-count">0</em></span>
+          </button>
+          <button type="button" class="fate-nav-item" data-pane="music">
+            <span class="fate-nav-en">SOUND</span>
+            <span class="fate-nav-zh">音乐室</span>
+          </button>
+          <button type="button" class="fate-nav-item" data-pane="lore">
+            <span class="fate-nav-en">GLOSSARY</span>
+            <span class="fate-nav-zh">用语辞典</span>
+          </button>
+          <button type="button" class="fate-nav-item" data-pane="chronicle">
+            <span class="fate-nav-en">SCENE</span>
+            <span class="fate-nav-zh">历代记录</span>
+          </button>
+        </aside>
+
+        <section class="fate-detail">
+          <div id="collection-pane-gallery" class="fate-pane">
+            <div class="fate-pane-title">GALLERY</div>
+            <div id="cg-archive-grid" class="cg-archive-grid">
+              <p class="muted-note">尚无已收录的剧情 CG。</p>
+            </div>
+          </div>
+
+          <div id="collection-pane-music" class="fate-pane" hidden>
+            <div class="fate-pane-title">SOUND</div>
+            <div class="music-toolbar">
+              <input id="music-search" class="field-input music-search" type="search" placeholder="检索曲名或标签…" />
+              <button type="button" id="music-toggle-btn" class="btn-ghost">暂停 / 续播</button>
+              <button type="button" id="music-import-btn" class="btn-ghost" disabled title="规划于 V0.4：支持导入本地 .mp3/.ogg 并自动打标">＋ 添加音乐（V0.4）</button>
+            </div>
+            <div id="music-now-playing" class="music-now-playing">当前未播放曲目</div>
+            <div id="music-tag-bar" class="music-tag-bar"></div>
+            <div id="music-track-list" class="music-track-list">
+              <p class="muted-note">正在读取本地音乐库…</p>
+            </div>
+          </div>
+
+          <div id="collection-pane-lore" class="fate-pane" hidden>
+            <div class="fate-pane-title">GLOSSARY</div>
+            <p class="muted-note lore-fog-note">仅收录本局已揭示之公开资料，隐藏参数与未解锁记忆受信息迷雾锁控。</p>
+            <div id="lore-revealed-list" class="lore-revealed-list"></div>
+          </div>
+
+          <div id="collection-pane-chronicle" class="fate-pane" hidden>
+            <div class="fate-pane-title">SCENE</div>
+            <div class="empty-fate-card">
+              <p>尚无已结案的世界线记录。</p>
+              <p class="muted-note">V0.3 实装终局总结后，历代档案将收录于此，并可用于创世「继承档案」开局。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 B2：右下角个人状态独立窗口（STATUS / ITEMS / MAP，与左上统一深海夜蓝配色） -->
+  <div id="modal-personal" class="modal-backdrop" hidden>
+    <div class="fate-shell">
+      <header class="fate-topbar">
+        <div class="fate-topbar-title">STATUS<span>个人状态与物品</span></div>
+        <button type="button" class="modal-close" data-close="modal-personal" aria-label="关闭">×</button>
+      </header>
+
+      <div class="fate-body">
+        <aside class="fate-sidebar" id="personal-nav">
+          <button type="button" class="fate-nav-item active" data-pane="status">
+            <span class="fate-nav-en">MASTER / SERVANT</span>
+            <span class="fate-nav-zh">体况与状态</span>
+          </button>
+          <button type="button" class="fate-nav-item" data-pane="items">
+            <span class="fate-nav-en">ITEMS</span>
+            <span class="fate-nav-zh">随身物品</span>
+          </button>
+          <button type="button" class="fate-nav-item" data-pane="map">
+            <span class="fate-nav-en">MAP</span>
+            <span class="fate-nav-zh">局内地图</span>
+          </button>
+        </aside>
+
+        <section class="fate-detail">
+          <div id="personal-pane-status" class="fate-pane">
+            <div class="fate-pane-title">STATUS</div>
+            <div id="status-meta" class="status-meta"></div>
+            <div id="status-body-list" class="status-body-list">
+              <p class="muted-note">暂无角色体况数据。</p>
+            </div>
+            <div id="status-command-log" class="status-command-log" hidden>
+              <div class="status-subhead">COMMAND SEAL</div>
+              <ul id="status-command-log-list" class="command-log-list"></ul>
+            </div>
+          </div>
+
+          <div id="personal-pane-items" class="fate-pane" hidden>
+            <div class="fate-pane-title">ITEMS</div>
+            <div id="items-list" class="items-list">
+              <p class="muted-note">当前尚未持有特殊道具、礼装或圣遗物。</p>
+            </div>
+          </div>
+
+          <div id="personal-pane-map" class="fate-pane" hidden>
+            <div class="fate-pane-title">MAP</div>
+            <div id="map-current-banner" class="map-current-banner"></div>
+            <div class="map-canvas-wrap">
+              <svg id="fuyuki-map-svg" viewBox="0 0 680 340" aria-label="局内节点地图"></svg>
+            </div>
+            <div id="map-node-list" class="map-node-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 D：令咒行使窗口（点击右上角令咒打开 -> 选默认意图/自定义台词 -> 确认即碎一划） -->
+  <div id="modal-seal" class="modal-backdrop" hidden>
+    <div class="modal-panel seal-modal-panel">
+      <div class="modal-head">
+        <h3>行使令咒</h3>
+        <button type="button" class="modal-close" data-close="modal-seal">×</button>
+      </div>
+      <div class="seal-modal-preview">
+        <svg id="modal-seal-svg" viewBox="0 0 500 500" width="96" height="96" aria-hidden="true"></svg>
+      </div>
+      <div class="seal-preset-row" id="seal-preset-row">
+        <button type="button" class="seal-preset-btn" data-intent="command">命令</button>
+        <button type="button" class="seal-preset-btn" data-intent="boost">强化</button>
+        <button type="button" class="seal-preset-btn" data-intent="save">保命</button>
+      </div>
+      <input id="seal-chant-input" class="field-input seal-chant-input" type="text" maxlength="60" placeholder="输入敕令台词（可点击上方默认项或留空）…" />
+      <div class="seal-modal-actions">
+        <button type="button" class="btn-ghost" data-close="modal-seal">取消</button>
+        <button type="button" id="seal-execute-btn" class="btn-crimson">确定行使</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 C：阅读历史（LOG）与 存档/读档（SAVE / LOAD） -->
+  <div id="modal-backlog" class="modal-backdrop" hidden>
     <div class="modal-panel modal-wide">
       <div class="modal-head">
-        <h3>STATUS // 舞台状态与图鉴</h3>
-        <button type="button" class="modal-close" data-close="modal-status">×</button>
+        <h3>阅读历史</h3>
+        <button type="button" class="modal-close" data-close="modal-backlog">×</button>
       </div>
-      <div class="seg-group status-tabs" id="status-tabs">
-        <button type="button" class="seg-btn active" data-tab="body">体况与状态</button>
-        <button type="button" class="seg-btn" data-tab="archive">ARCHIVE 图鉴 <span id="archive-count-badge" class="hud-badge">0</span></button>
+      <div id="backlog-list" class="backlog-list"></div>
+    </div>
+  </div>
+
+  <div id="modal-slots" class="modal-backdrop" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="slots-modal-title">存档</h3>
+        <button type="button" class="modal-close" data-close="modal-slots">×</button>
       </div>
-      <div id="status-pane-body">
-        <div id="status-meta" class="status-meta"></div>
-        <div id="status-body-list" class="status-body-list">
-          <p class="muted-note">暂无角色体况数据。</p>
-        </div>
-        <div id="status-command-log" class="status-command-log" hidden>
-          <div class="status-subhead">COMMAND LOG // 令咒行使记录</div>
-          <ul id="status-command-log-list" class="command-log-list"></ul>
-        </div>
-      </div>
-      <div id="status-pane-archive" hidden>
-        <div id="cg-archive-grid" class="cg-archive-grid">
-          <p class="muted-note">尚无已解锁的剧情 CG。</p>
-        </div>
-      </div>
+      <p class="muted-note" style="margin-bottom: 16px;">注：仅保存与恢复前端阅读记录快照；局内真值仍由后端 <code>data/state.json</code> 管辖。</p>
+      <div id="slots-list" class="slots-list"></div>
     </div>
   </div>
 
@@ -268,52 +519,6 @@
     <button type="button" id="cg-lightbox-close" class="cg-lightbox-close" aria-label="关闭大图">×</button>
     <img id="cg-lightbox-img" class="cg-lightbox-img" alt="" />
     <div id="cg-lightbox-caption" class="cg-lightbox-caption"></div>
-  </div>
-
-  <!-- 弹窗 3：阅读与舞台设置 -->
-  <div id="modal-settings" class="modal-backdrop" hidden>
-    <div class="modal-panel">
-      <div class="modal-head">
-        <h3>SYSTEM // 舞台设置</h3>
-        <button type="button" class="modal-close" data-close="modal-settings">×</button>
-      </div>
-
-      <div class="setting-row">
-        <label class="field-label">阅读模式</label>
-        <div class="seg-group" id="mode-switch">
-          <button type="button" class="seg-btn" data-mode="novel">小说模式</button>
-          <button type="button" class="seg-btn" data-mode="adv">ADV 模式</button>
-          <button type="button" class="seg-btn" data-mode="battle">演出模式</button>
-        </div>
-      </div>
-
-      <div class="setting-row">
-        <label class="field-label" for="typewriter-speed">ADV 打字机速度（<span id="speed-val">26</span> ms/字）</label>
-        <input id="typewriter-speed" type="range" min="0" max="60" step="2" value="26" />
-      </div>
-
-      <div class="setting-row">
-        <div class="audio-head-row">
-          <label class="field-label" for="bgm-volume-slider">BGM 音量（<span id="bgm-vol-val">70</span>%）</label>
-          <button type="button" id="audio-mute-btn" class="btn-mini-mute" aria-pressed="false">静音</button>
-        </div>
-        <input id="bgm-volume-slider" type="range" min="0" max="100" step="5" value="70" />
-      </div>
-
-      <div class="setting-row">
-        <label class="field-label" for="sfx-volume-slider">SFX 音效音量（<span id="sfx-vol-val">85</span>%）</label>
-        <input id="sfx-volume-slider" type="range" min="0" max="100" step="5" value="85" />
-      </div>
-
-      <div class="setting-row">
-        <label class="field-label">令咒款式（五选一）</label>
-        <div class="seal-grid" id="settings-seal-picker"></div>
-      </div>
-
-      <div class="setting-row setting-conn">
-        <span class="muted-note">SSE 连接状态：<strong id="sse-status-label">连接中…</strong> ｜ 音频：<strong id="audio-status-label">待点击解锁</strong></span>
-      </div>
-    </div>
   </div>
 
   <script type="module" src="./app.js"></script>

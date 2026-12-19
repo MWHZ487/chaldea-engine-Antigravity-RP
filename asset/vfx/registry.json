@@ -68,5 +68,55 @@
       "subColor": "#FFABDF"
     },
     "duration_ms": 5200
+  },
+  {
+    "vfx_id": "aesc_rain_arcade",
+    "kind": "combat",
+    "module": "./np/aesc_rain_arcade.js",
+    "default_colors": {
+      "mainColor": "#5ED4D8",
+      "subColor": "#EBF7FF"
+    },
+    "duration_ms": 7400
+  },
+  {
+    "vfx_id": "aesc_summer_mirror",
+    "kind": "combat",
+    "module": "./np/aesc_summer_mirror.js",
+    "default_colors": {
+      "mainColor": "#3BC8E8",
+      "subColor": "#FFF2C6"
+    },
+    "duration_ms": 7800
+  },
+  {
+    "vfx_id": "morgan_mirror_crown",
+    "kind": "combat",
+    "module": "./np/morgan_mirror_crown.js",
+    "default_colors": {
+      "mainColor": "#14E8D4",
+      "subColor": "#C8FFF8"
+    },
+    "duration_ms": 8600
+  },
+  {
+    "vfx_id": "artoria_excalibur",
+    "kind": "combat",
+    "module": "./np/artoria_excalibur.js",
+    "default_colors": {
+      "mainColor": "#FFC845",
+      "subColor": "#FFF6CE"
+    },
+    "duration_ms": 7200
+  },
+  {
+    "vfx_id": "artoria_alter_morgan",
+    "kind": "combat",
+    "module": "./np/artoria_alter_morgan.js",
+    "default_colors": {
+      "mainColor": "#E01E4A",
+      "subColor": "#FF8DA8"
+    },
+    "duration_ms": 7400
   }
 ]

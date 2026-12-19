@@ -1,0 +1,164 @@
+"""
+Chaldea Engine · V0.1 极简态势区间交锋结算器（无数值泄露）
+仅实现用户拍板的 V0.1 普通模式：
+- 基于双方灵格 tier + 概念/地形/战术词条 + 轻度波动计算相对优势比 R
+- 接入令咒待命修正（boost / command / save）并参考从者 profile.json「对魔力」判定抵抗度
+- 若指令明显违背底线，微调 betrayal_risk
+- 剥离全部内部数值，仅返回定性态势区间 band 与签发 clash_id
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+from typing import Any
+
+from state_store import (
+    DEFAULT_SESSION_ID,
+    consume_command_seal_if_armed,
+    get_session_dir,
+    issue_clash,
+)
+
+# 8 阶灵格基础值（对齐 SPEC.md，仅供黑盒内部比值使用，绝不回传）
+TIER_BASE_POWER = {
+    0: 15.0, 1: 40.0, 2: 75.0, 3: 110.0, 4: 160.0,
+    5: 230.0, 6: 340.0, 7: 520.0, 8: 900.0,
+}
+
+# 常见概念/战术/地形修正上限（防止词条膨胀）
+TACTIC_MULT = {
+    "assault": 1.08,
+    "counter": 1.05,
+    "defend": 0.96,
+    "evade": 0.94,
+    "ambush": 1.15,
+    "np_release": 1.28,
+}
+
+MAGIC_RESIST_RANK_PENALTY = {
+    "EX": 0.25,
+    "A": 0.18,
+    "B": 0.12,
+    "C": 0.06,
+    "D": 0.02,
+    "E": 0.0,
+}
+
+
+def _load_session_profile(char_id: str, session_id: str = DEFAULT_SESSION_ID) -> dict[str, Any]:
+    path = get_session_dir(session_id) / "characters" / char_id / "profile.json"
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {}
+
+
+def _extract_magic_resist_rank(profile: dict[str, Any]) -> str | None:
+    cs = profile.get("class_skills") or {}
+    raw = str(cs.get("对魔力") or cs.get("magic_resistance") or "")
+    m = re.match(r"^\s*(EX|[A-E])", raw.upper())
+    return m.group(1) if m else None
+
+
+def _ratio_to_band(r: float) -> str:
+    if r > 2.00:
+        return "OVERWHELMING"
+    if r >= 1.46:
+        return "DOMINANCE"
+    if r >= 1.15:
+        return "ADVANTAGE"
+    if r >= 0.88:
+        return "PARITY"
+    if r >= 0.69:
+        return "DISADVANTAGE"
+    if r >= 0.50:
+        return "CRISIS"
+    return "CRUSHED"
+
+
+BAND_DESC = {
+    "OVERWHELMING": "攻方呈现压倒性灵格代差，守方正面硬接几乎难以维系。",
+    "DOMINANCE": "攻方明显压制战场节奏，守方若无底牌或撤离手段将遭重创。",
+    "ADVANTAGE": "攻方略占上风，迫使守方转入格挡或后撤周旋。",
+    "PARITY": "双方势均力敌，拉锯与破绽博弈决定这一拍的走向。",
+    "DISADVANTAGE": "攻方略处下风，强行逼近容易暴露破绽。",
+    "CRISIS": "攻方陷入明显危机，必须借地形脱身或动用底牌扭转。",
+    "CRUSHED": "攻方遭遇压倒性反制，正面交锋已彻底溃败。",
+}
+
+
+def resolve_clash(
+    state: dict[str, Any],
+    attacker: str,
+    defender: str,
+    concept_tags: list[str] | None = None,
+    terrain_tags: list[str] | None = None,
+    tactic: str = "assault",
+    violates_servant_code: bool = False,
+    rng: random.Random | None = None,
+) -> dict[str, Any]:
+    """
+    执行 V0.1 极简交锋裁决（纯定性态势区间输出，不泄露任何数值）。
+    """
+    sid = state.get("session_id") or DEFAULT_SESSION_ID
+    atk_prof = _load_session_profile(attacker, sid)
+    def_prof = _load_session_profile(defender, sid)
+
+    atk_tier = int(atk_prof.get("tier", 3))
+    def_tier = int(def_prof.get("tier", 3))
+    atk_power = TIER_BASE_POWER.get(atk_tier, 110.0)
+    def_power = TIER_BASE_POWER.get(def_tier, 110.0)
+
+    # 词条乘区（温和封顶 ±30%）
+    c_tags = concept_tags or []
+    t_tags = terrain_tags or []
+    tag_bonus = min(1.30, 1.0 + 0.08 * len(c_tags) + 0.04 * len(t_tags))
+    tac_mult = TACTIC_MULT.get(tactic, 1.0)
+
+    # 令咒待命原子扣减与抵抗度判定
+    seal_event = consume_command_seal_if_armed(state, defer_log=True)
+    seal_note = None
+    if seal_event is not None:
+        intent = seal_event.get("intent") or "boost"
+        mr_rank = _extract_magic_resist_rank(atk_prof)
+        mr_pen = MAGIC_RESIST_RANK_PENALTY.get(mr_rank, 0.0) if mr_rank else 0.0
+
+        if intent == "save":
+            seal_mult = 1.35 * (1.0 - mr_pen * 0.5)
+            seal_note = "令咒强行介入保命，以灼痛代价稳住关键退路。"
+        elif intent == "command":
+            seal_mult = 1.25 * (1.0 - mr_pen * 0.5)
+            seal_note = "绝对令咒下达，从者在压制与抗拒之间被迫执行指令。"
+        else:
+            seal_mult = 1.40 * (1.0 - mr_pen * 0.4)
+            seal_note = "令咒强行注入魔力爆发强化，短时间内拉高输出。"
+
+        if mr_rank in ("A", "EX"):
+            seal_note += "（目标具备高阶对魔力，命令生效前伴随短暂僵持。）"
+
+        # 违背从者底线时微调 betrayal_risk（内部数值，不回传）
+        if violates_servant_code:
+            bonds = state.setdefault("bonds", {}).setdefault(attacker, {})
+            bonds["betrayal_risk"] = min(100, int(bonds.get("betrayal_risk", 10)) + 15)
+            seal_note += "（此举触及从者底线，契约裂痕加深。）"
+    else:
+        seal_mult = 1.0
+
+    roller = rng or random
+    jitter = roller.uniform(0.92, 1.08)
+    ratio = (atk_power * tag_bonus * tac_mult * seal_mult * jitter) / max(1.0, def_power)
+    band = _ratio_to_band(ratio)
+
+    report = {
+        "attacker": attacker,
+        "defender": defender,
+        "tactic": tactic,
+        "band": band,
+        "summary": BAND_DESC[band],
+        "seal_used": seal_event is not None,
+        "seal_note": seal_note,
+        "death_verdict": False,  # V0.1 普通模式默认不自动判死，由后续 V0.2 补即死线
+    }
+    clash_id = issue_clash(report)
+    return {"clash_id": clash_id, "report": report}
