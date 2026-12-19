@@ -3,35 +3,70 @@
     "vfx_id": "beam",
     "kind": "combat",
     "module": "./templates/beam.js",
-    "default_colors": { "mainColor": "#28B8FF", "subColor": "#FFF3BA" },
+    "default_colors": {
+      "mainColor": "#28B8FF",
+      "subColor": "#FFF3BA"
+    },
     "duration_ms": 2800
   },
   {
     "vfx_id": "barrage",
     "kind": "combat",
     "module": "./templates/barrage.js",
-    "default_colors": { "mainColor": "#FF8A32", "subColor": "#FFE799" },
+    "default_colors": {
+      "mainColor": "#FF8A32",
+      "subColor": "#FFE799"
+    },
     "duration_ms": 2500
   },
   {
     "vfx_id": "domain",
     "kind": "combat",
     "module": "./templates/domain.js",
-    "default_colors": { "mainColor": "#9670FF", "subColor": "#94F6FF" },
+    "default_colors": {
+      "mainColor": "#9670FF",
+      "subColor": "#94F6FF"
+    },
     "duration_ms": 3000
   },
   {
     "vfx_id": "slash",
     "kind": "combat",
     "module": "./templates/slash.js",
-    "default_colors": { "mainColor": "#FF305D", "subColor": "#FFD1A3" },
+    "default_colors": {
+      "mainColor": "#FF305D",
+      "subColor": "#FFD1A3"
+    },
     "duration_ms": 1550
   },
   {
     "vfx_id": "buff",
     "kind": "support",
     "module": "./templates/buff.js",
-    "default_colors": { "mainColor": "#32E5B0", "subColor": "#FFE598" },
+    "default_colors": {
+      "mainColor": "#32E5B0",
+      "subColor": "#FFE598"
+    },
     "duration_ms": 2700
+  },
+  {
+    "vfx_id": "ishtar_venus",
+    "kind": "combat",
+    "module": "./np/ishtar_venus.js",
+    "default_colors": {
+      "mainColor": "#FFB53C",
+      "subColor": "#FFF0AC"
+    },
+    "duration_ms": 4400
+  },
+  {
+    "vfx_id": "tiamat_black_tide",
+    "kind": "combat",
+    "module": "./np/tiamat_black_tide.js",
+    "default_colors": {
+      "mainColor": "#AD78FA",
+      "subColor": "#FFABDF"
+    },
+    "duration_ms": 5200
   }
 ]

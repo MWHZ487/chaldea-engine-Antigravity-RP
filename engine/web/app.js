@@ -5,6 +5,7 @@
 
 import { createGenesisLoader } from "./vfx/genesis_loader.js";
 import { playCommandSealVfx, renderSealPicker } from "./vfx/command_seal.js";
+import { createAudioPlayer } from "./audio_player.js";
 
 const STORAGE_KEY = "chaldea_stage_prefs_v1";
 const BODY_PART_LABELS = {
@@ -18,6 +19,7 @@ const BODY_PART_LABELS = {
 };
 
 const GenesisLoader = createGenesisLoader();
+const AudioPlayer = createAudioPlayer();
 
 // 本地偏好设置
 const prefs = loadPrefs();
@@ -34,6 +36,8 @@ const stageState = {
   sealIntent: null,
   commandLog: [],
   bodyStatus: {},
+  cgArchive: [],
+  activeCgId: null,
   turns: []
 };
 
@@ -50,6 +54,7 @@ let toastTimer = null;
 
 // DOM 引用
 const bgImgEl = document.getElementById("stage-bg-image");
+const cgImgEl = document.getElementById("stage-cg-image");
 const portraitImgEl = document.getElementById("portrait-img");
 const novelEmptyEl = document.getElementById("novel-empty");
 const novelStreamEl = document.getElementById("novel-stream");
@@ -66,7 +71,21 @@ const statusMetaEl = document.getElementById("status-meta");
 const statusBodyListEl = document.getElementById("status-body-list");
 const statusCommandLogEl = document.getElementById("status-command-log");
 const statusCommandLogListEl = document.getElementById("status-command-log-list");
+const statusPaneBodyEl = document.getElementById("status-pane-body");
+const statusPaneArchiveEl = document.getElementById("status-pane-archive");
+const archiveCountBadgeEl = document.getElementById("archive-count-badge");
+const cgArchiveGridEl = document.getElementById("cg-archive-grid");
+const cgLightboxEl = document.getElementById("cg-lightbox");
+const cgLightboxImgEl = document.getElementById("cg-lightbox-img");
+const cgLightboxCaptionEl = document.getElementById("cg-lightbox-caption");
+const cgLightboxCloseBtn = document.getElementById("cg-lightbox-close");
 const sseStatusLabelEl = document.getElementById("sse-status-label");
+const audioStatusLabelEl = document.getElementById("audio-status-label");
+const bgmVolumeSlider = document.getElementById("bgm-volume-slider");
+const bgmVolValEl = document.getElementById("bgm-vol-val");
+const sfxVolumeSlider = document.getElementById("sfx-volume-slider");
+const sfxVolValEl = document.getElementById("sfx-vol-val");
+const audioMuteBtn = document.getElementById("audio-mute-btn");
 const interceptToastEl = document.getElementById("intercept-toast");
 
 let sealArmPending = false;
@@ -111,6 +130,97 @@ function setBackground(bgPath) {
   bgImgEl.classList.add("loaded");
 }
 
+function clearActiveCg() {
+  stageState.activeCgId = null;
+  if (cgImgEl) cgImgEl.classList.remove("loaded");
+  if (document.body.classList) document.body.classList.remove("has-active-cg");
+}
+
+function showStageCg(url, cgId) {
+  if (!cgImgEl || !url) return;
+  stageState.activeCgId = cgId || url;
+  cgImgEl.style.backgroundImage = `url("${url}")`;
+  cgImgEl.classList.add("loaded");
+  if (document.body.classList) document.body.classList.add("has-active-cg");
+}
+
+function archiveCgItem(item) {
+  if (!item || !item.cg_id) return;
+  const normalized = {
+    cg_id: item.cg_id,
+    turn_no: item.turn_no ?? null,
+    url: item.url || `/asset/cg/${item.cg_id}.png`,
+    title: item.title || item.cg_id,
+    characters: Array.isArray(item.characters) ? item.characters : []
+  };
+  const existingIdx = stageState.cgArchive.findIndex(x => x.cg_id === normalized.cg_id);
+  if (existingIdx >= 0) {
+    stageState.cgArchive[existingIdx] = normalized;
+  } else {
+    stageState.cgArchive.push(normalized);
+  }
+  renderCgArchive();
+}
+
+function handleCgReadyEvent(payload) {
+  if (!payload || !payload.cg_id) return;
+  const url = payload.url || `/asset/cg/${payload.cg_id}.png`;
+  archiveCgItem({ ...payload, url });
+
+  // 若仍停留在对应幕数（或未指定幕数），平滑淡入；已翻到后续幕数则静默归档不覆盖当前画面
+  const eventTurn = payload.turn_no != null ? Number(payload.turn_no) : null;
+  if (eventTurn === null || eventTurn === Number(stageState.turnNo)) {
+    showStageCg(url, payload.cg_id);
+  }
+}
+
+function openCgLightbox(item) {
+  if (!cgLightboxEl || !item) return;
+  cgLightboxImgEl.src = item.url;
+  cgLightboxImgEl.alt = item.title || item.cg_id;
+  const turnText = item.turn_no != null ? `第 ${item.turn_no} 幕 · ` : "";
+  cgLightboxCaptionEl.textContent = `${turnText}${item.title || item.cg_id}`;
+  cgLightboxEl.hidden = false;
+}
+
+function renderCgArchive() {
+  if (archiveCountBadgeEl) {
+    archiveCountBadgeEl.textContent = String(stageState.cgArchive.length);
+  }
+  if (!cgArchiveGridEl) return;
+  if (stageState.cgArchive.length === 0) {
+    cgArchiveGridEl.innerHTML = `<p class="muted-note">尚无已解锁的剧情 CG。</p>`;
+    return;
+  }
+  cgArchiveGridEl.innerHTML = "";
+  for (const item of stageState.cgArchive) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "cg-card";
+    card.addEventListener("click", () => openCgLightbox(item));
+
+    const img = document.createElement("img");
+    img.className = "cg-card-thumb";
+    img.src = item.url;
+    img.alt = item.title || item.cg_id;
+
+    const meta = document.createElement("div");
+    meta.className = "cg-card-meta";
+
+    const turnEl = document.createElement("div");
+    turnEl.className = "cg-card-turn";
+    turnEl.textContent = item.turn_no != null ? `ACT ${item.turn_no}` : "CG";
+
+    const titleEl = document.createElement("div");
+    titleEl.className = "cg-card-title";
+    titleEl.textContent = item.title || item.cg_id;
+
+    meta.append(turnEl, titleEl);
+    card.append(img, meta);
+    cgArchiveGridEl.appendChild(card);
+  }
+}
+
 function setPortrait(portrait) {
   if (!portrait || !portrait.entity) {
     portraitImgEl.classList.remove("visible");
@@ -130,6 +240,9 @@ function handleSceneEvent(payload) {
   if (!payload || !Array.isArray(payload.segments)) return;
 
   stageState.turns.push(payload);
+  if (payload.turn_no != null && Number(payload.turn_no) !== Number(stageState.turnNo)) {
+    clearActiveCg();
+  }
   if (payload.turn_no != null) stageState.turnNo = payload.turn_no;
   if (payload.location) stageState.location = payload.location;
   if (payload.time_slot) stageState.timeSlot = payload.time_slot;
@@ -449,6 +562,29 @@ function connectSSE() {
   es.addEventListener("state", e => applyStatePatch(parseEventData(e)));
   es.addEventListener("vfx", e => handleVfxEvent(parseEventData(e)));
   es.addEventListener("intercept", e => showInterceptToast(parseEventData(e)));
+  es.addEventListener("cg_ready", e => handleCgReadyEvent(parseEventData(e)));
+  es.addEventListener("audio", e => handleAudioEvent(parseEventData(e)));
+}
+
+function handleAudioEvent(payload) {
+  if (!payload || typeof payload !== "object") return;
+  if (payload.action === "crossfade_bgm") {
+    AudioPlayer.crossfadeBgm(payload);
+  } else if (payload.action === "play_sfx") {
+    AudioPlayer.playSfx(payload);
+  }
+}
+
+async function fetchCgArchive() {
+  try {
+    const res = await fetch("/asset/cg/index.json");
+    if (res.ok) {
+      const list = await res.json();
+      if (Array.isArray(list)) {
+        list.forEach(item => archiveCgItem(item));
+      }
+    }
+  } catch { /* ignore when offline */ }
 }
 
 async function fetchInitialState() {
@@ -563,20 +699,81 @@ renderSealPicker(document.getElementById("settings-seal-picker"), stageState.sea
   savePrefs();
 });
 
+// 状态终端 Tab 切换（体况 / ARCHIVE 图鉴）
+document.querySelectorAll("#status-tabs .seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll("#status-tabs .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    if (statusPaneBodyEl) statusPaneBodyEl.hidden = tab !== "body";
+    if (statusPaneArchiveEl) statusPaneArchiveEl.hidden = tab !== "archive";
+  });
+});
+
+if (cgLightboxCloseBtn) {
+  cgLightboxCloseBtn.addEventListener("click", () => { cgLightboxEl.hidden = true; });
+}
+if (cgLightboxEl) {
+  cgLightboxEl.addEventListener("click", e => {
+    if (e.target === cgLightboxEl) cgLightboxEl.hidden = true;
+  });
+}
+
+// 音频控制同步
+function syncAudioUi(state) {
+  if (bgmVolumeSlider) bgmVolumeSlider.value = String(Math.round(state.bgmVolume * 100));
+  if (bgmVolValEl) bgmVolValEl.textContent = String(Math.round(state.bgmVolume * 100));
+  if (sfxVolumeSlider) sfxVolumeSlider.value = String(Math.round(state.sfxVolume * 100));
+  if (sfxVolValEl) sfxVolValEl.textContent = String(Math.round(state.sfxVolume * 100));
+  if (audioMuteBtn) {
+    audioMuteBtn.classList.toggle("is-muted", state.muted);
+    audioMuteBtn.setAttribute("aria-pressed", String(state.muted));
+    audioMuteBtn.textContent = state.muted ? "已静音" : "静音";
+  }
+  if (audioStatusLabelEl) {
+    if (state.muted) audioStatusLabelEl.textContent = "已静音";
+    else if (!state.unlocked) audioStatusLabelEl.textContent = state.pendingBgmId ? "待点击续播" : "待点击解锁";
+    else audioStatusLabelEl.textContent = state.currentBgmId ? `播放中 (${state.currentBgmId})` : "已解锁";
+  }
+}
+
+AudioPlayer.subscribe(syncAudioUi);
+syncAudioUi(AudioPlayer.getState());
+
+if (bgmVolumeSlider) {
+  bgmVolumeSlider.addEventListener("input", () => {
+    AudioPlayer.setBgmVolume(Number(bgmVolumeSlider.value) / 100);
+  });
+}
+if (sfxVolumeSlider) {
+  sfxVolumeSlider.addEventListener("input", () => {
+    AudioPlayer.setSfxVolume(Number(sfxVolumeSlider.value) / 100);
+  });
+}
+if (audioMuteBtn) {
+  audioMuteBtn.addEventListener("click", () => {
+    AudioPlayer.setMuted(!AudioPlayer.getState().muted);
+  });
+}
+
 /* =====================================================================
    启动与控制台调试接口（后端未就绪时也可直接预览）
    ===================================================================== */
 applyMode(prefs.mode);
 renderHudAndStatus();
+renderCgArchive();
 fetchInitialState();
+fetchCgArchive();
 connectSSE();
 
 window.ChaldeaStage = {
   genesis: GenesisLoader,
+  audio: AudioPlayer,
   armSeal: (armed = true, intent = null) => setSealArmState(armed, intent),
   playSeal: (strokeIndex = 1, chant = "") =>
     playCommandSealVfx({ style: stageState.sealStyle, strokeIndex, chant }),
   pushScene: handleSceneEvent,
+  pushCgReady: handleCgReadyEvent,
+  pushAudio: handleAudioEvent,
   updateState: applyStatePatch,
   showIntercept: showInterceptToast
 };

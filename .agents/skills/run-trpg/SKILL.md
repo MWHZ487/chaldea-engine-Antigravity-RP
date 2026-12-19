@@ -31,7 +31,10 @@ description: Runs a Type-Moon (Fate/Tsukihime) TRPG narrative session as directo
    - 服务端返回 `clash_id` 与定性战报。**本轮所有 `clash_id` 都要带进 `commit_turn`**（按集合校验，不要求顺序）。
    - 日常、潜行、侦察不调用。
 5. **写正文**：按战报和状态切片，依第 3–5 节写本轮。
-6. **`commit_turn`**：把分段正文、场景提示与结构化事件一次提交。战斗受伤、魔力反噬或衣装破损时，按战报通过 `somatic_update` 提交 7 部位（`head / chest / left_arm / right_arm / legs / feet / attire`）的短语更新，每项不超过 25 字且严禁出现数值或百分比。字段定义以工具 schema 为准。
+6. **`commit_turn`**：把分段正文、场景提示与结构化事件一次提交。
+   - 战斗受伤、魔力反噬或衣装破损时，按战报通过 `somatic_update` 提交 7 部位（`head / chest / left_arm / right_arm / legs / feet / attire`）的短语更新，每项不超过 25 字且严禁出现数值或百分比。
+   - **音频打标**：`scene.tags[]` 必须严格取自 `asset/audio/audio_registry.json` 的 `tags_enum`，严禁编造或硬编码音频文件名；切歌与交叉淡入淡出由后端和前端自动处理。
+   - **关键名场面生图（可选 `cg_request`）**：**仅在**首次登场 / 宝具解放 / 令咒爆发 / 重大战损 / 重要剧情转折时附带 `cg_request`（日常赶路、闲聊、纯对话严禁触发）。只填 `cg_id`、`characters`、`location_id`、`time_slot`、`composition`、`mood`、`priority`，**不要手写冗长外貌或伤势词**（Python 会自动从 `profile.json` + `state.json.body_status` 拼装防穿帮提示词），也不要等待生图完成。字段定义以工具 schema 为准。
 7. **令咒行使与防呆规则**：
    - 令咒扣减主权完全归属 Python 后端，**AI 无权自行消耗或修改 `command_seals`**。
    - 仅当本轮上下文显示 `seal_armed === true` 且 `command_seals > 0` 时，本轮才按令咒生效结算：允许在 `commit_turn` 的 `events[]` 中挂 `vfx_cue`（`vfx_id: "command_seal"`）并附带可选的 `chant`（一句简短的燃系敕令台词；留空则仅播纯图案），并在正文中描写令咒灼痛、从者依对魔力产生的受压/抗拒以及最终执行。

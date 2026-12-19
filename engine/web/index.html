@@ -8,9 +8,10 @@
 </head>
 <body data-mode="novel">
 
-  <!-- 1. 背景空镜层 -->
+  <!-- 1. 背景空镜与实时 CG 层 -->
   <div id="stage-bg" class="stage-bg">
     <div id="stage-bg-image" class="stage-bg-image"></div>
+    <div id="stage-cg-image" class="stage-cg-image" aria-hidden="true"></div>
     <div class="stage-vignette"></div>
   </div>
 
@@ -233,22 +234,40 @@
     </div>
   </div>
 
-  <!-- 弹窗 1：状态与 7 部位体况（只读渲染） -->
+  <!-- 弹窗 1：状态终端与 ARCHIVE CG 图鉴（只读渲染） -->
   <div id="modal-status" class="modal-backdrop" hidden>
     <div class="modal-panel modal-wide">
       <div class="modal-head">
-        <h3>STATUS // 舞台状态终端</h3>
+        <h3>STATUS // 舞台状态与图鉴</h3>
         <button type="button" class="modal-close" data-close="modal-status">×</button>
       </div>
-      <div id="status-meta" class="status-meta"></div>
-      <div id="status-body-list" class="status-body-list">
-        <p class="muted-note">暂无角色体况数据。</p>
+      <div class="seg-group status-tabs" id="status-tabs">
+        <button type="button" class="seg-btn active" data-tab="body">体况与状态</button>
+        <button type="button" class="seg-btn" data-tab="archive">ARCHIVE 图鉴 <span id="archive-count-badge" class="hud-badge">0</span></button>
       </div>
-      <div id="status-command-log" class="status-command-log" hidden>
-        <div class="status-subhead">COMMAND LOG // 令咒行使记录</div>
-        <ul id="status-command-log-list" class="command-log-list"></ul>
+      <div id="status-pane-body">
+        <div id="status-meta" class="status-meta"></div>
+        <div id="status-body-list" class="status-body-list">
+          <p class="muted-note">暂无角色体况数据。</p>
+        </div>
+        <div id="status-command-log" class="status-command-log" hidden>
+          <div class="status-subhead">COMMAND LOG // 令咒行使记录</div>
+          <ul id="status-command-log-list" class="command-log-list"></ul>
+        </div>
+      </div>
+      <div id="status-pane-archive" hidden>
+        <div id="cg-archive-grid" class="cg-archive-grid">
+          <p class="muted-note">尚无已解锁的剧情 CG。</p>
+        </div>
       </div>
     </div>
+  </div>
+
+  <!-- CG 大图回看灯箱 -->
+  <div id="cg-lightbox" class="cg-lightbox" hidden>
+    <button type="button" id="cg-lightbox-close" class="cg-lightbox-close" aria-label="关闭大图">×</button>
+    <img id="cg-lightbox-img" class="cg-lightbox-img" alt="" />
+    <div id="cg-lightbox-caption" class="cg-lightbox-caption"></div>
   </div>
 
   <!-- 弹窗 3：阅读与舞台设置 -->
@@ -274,12 +293,25 @@
       </div>
 
       <div class="setting-row">
+        <div class="audio-head-row">
+          <label class="field-label" for="bgm-volume-slider">BGM 音量（<span id="bgm-vol-val">70</span>%）</label>
+          <button type="button" id="audio-mute-btn" class="btn-mini-mute" aria-pressed="false">静音</button>
+        </div>
+        <input id="bgm-volume-slider" type="range" min="0" max="100" step="5" value="70" />
+      </div>
+
+      <div class="setting-row">
+        <label class="field-label" for="sfx-volume-slider">SFX 音效音量（<span id="sfx-vol-val">85</span>%）</label>
+        <input id="sfx-volume-slider" type="range" min="0" max="100" step="5" value="85" />
+      </div>
+
+      <div class="setting-row">
         <label class="field-label">令咒款式（五选一）</label>
         <div class="seal-grid" id="settings-seal-picker"></div>
       </div>
 
       <div class="setting-row setting-conn">
-        <span class="muted-note">SSE 连接状态：<strong id="sse-status-label">连接中…</strong></span>
+        <span class="muted-note">SSE 连接状态：<strong id="sse-status-label">连接中…</strong> ｜ 音频：<strong id="audio-status-label">待点击解锁</strong></span>
       </div>
     </div>
   </div>
