@@ -1,0 +1,593 @@
+{
+  "scenario_id": "knk_mifune",
+  "status": "ready",
+  "activity_weights": {
+    "ryougi_shiki": 1.0,
+    "kokutou_mikiya": 1.0,
+    "aozaki_touko": 0.9,
+    "asagami_fujino": 0.7,
+    "araya_souren": 0.6,
+    "kokutou_azaka": 0.7,
+    "kirie_fujou": 0.5,
+    "shirazumi_lio": 0.6,
+    "kurogiri_satsuki": 0.5,
+    "enjou_tomoe": 0.5,
+    "kamekura_mitsuru": 0.5,
+    "seo_shizune": 0.4,
+    "akimi_daisuke": 0.6,
+    "mother_of_mifune": 0.4
+  },
+  "actor_anchors": {
+    "mother_of_mifune": {
+      "home_base": "mother_fortune_house",
+      "patrol_zone": [
+        "mother_fortune_house"
+      ],
+      "roam_mode": "bound"
+    },
+    "araya_souren": {
+      "home_base": "ogawa_apartment",
+      "patrol_zone": [
+        "ogawa_apartment",
+        "fujou_building",
+        "mifune_downtown"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kirie_fujou": {
+      "home_base": "mifune_hospital",
+      "patrol_zone": [
+        "mifune_hospital",
+        "fujou_building"
+      ],
+      "roam_mode": "tethered"
+    },
+    "seo_shizune": {
+      "home_base": "reien_academy",
+      "patrol_zone": [
+        "reien_academy",
+        "mifune_station",
+        "mifune_downtown"
+      ],
+      "roam_mode": "tethered"
+    },
+    "aozaki_touko": {
+      "home_base": "garan_no_dou",
+      "patrol_zone": [
+        "garan_no_dou",
+        "ogawa_apartment",
+        "mifune_downtown",
+        "mifune_hospital"
+      ],
+      "roam_mode": "tethered"
+    },
+    "enjou_tomoe": {
+      "home_base": "ogawa_apartment",
+      "patrol_zone": [
+        "ogawa_apartment",
+        "mifune_downtown",
+        "mifune_station"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kurogiri_satsuki": {
+      "home_base": "reien_academy",
+      "patrol_zone": [
+        "reien_academy",
+        "mifune_downtown"
+      ],
+      "roam_mode": "tethered"
+    },
+    "ryougi_shiki": {
+      "home_base": "ryougi_manor",
+      "patrol_zone": [
+        "ryougi_manor",
+        "mifune_bamboo_grove",
+        "garan_no_dou",
+        "mifune_downtown",
+        "mifune_bridge",
+        "kokutou_apartment"
+      ],
+      "roam_mode": "roamer"
+    },
+    "kokutou_mikiya": {
+      "home_base": "kokutou_apartment",
+      "patrol_zone": [
+        "kokutou_apartment",
+        "garan_no_dou",
+        "mifune_downtown",
+        "mifune_station",
+        "mifune_hospital"
+      ],
+      "roam_mode": "roamer"
+    },
+    "kokutou_azaka": {
+      "home_base": "reien_academy",
+      "patrol_zone": [
+        "reien_academy",
+        "kokutou_apartment",
+        "garan_no_dou",
+        "mifune_station"
+      ],
+      "roam_mode": "roamer"
+    },
+    "asagami_fujino": {
+      "home_base": "mifune_bridge",
+      "patrol_zone": [
+        "mifune_bridge",
+        "mifune_downtown",
+        "mifune_warehouse",
+        "reien_academy"
+      ],
+      "roam_mode": "roamer"
+    },
+    "shirazumi_lio": {
+      "home_base": "mifune_warehouse",
+      "patrol_zone": [
+        "mifune_warehouse",
+        "mifune_downtown",
+        "mifune_station"
+      ],
+      "roam_mode": "roamer"
+    },
+    "kamekura_mitsuru": {
+      "home_base": "mifune_downtown",
+      "patrol_zone": [
+        "mifune_downtown",
+        "mifune_station",
+        "mother_fortune_house"
+      ],
+      "roam_mode": "roamer"
+    },
+    "akimi_daisuke": {
+      "home_base": "mifune_downtown",
+      "patrol_zone": [
+        "mifune_downtown",
+        "mifune_station",
+        "mifune_hospital",
+        "mifune_warehouse"
+      ],
+      "roam_mode": "roamer"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_knk_murder_speculation_1",
+      "title": "杀人考察（前）·雨夜邂逅",
+      "brief": "1995年秋观布子爆发连续猎奇杀人案，高中生两仪式与黑桐干也在雨夜相遇并逐渐走近。",
+      "window": {
+        "day": 1,
+        "time_slot": "深夜"
+      },
+      "location_id": "mifune_downtown",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "ryougi_shiki",
+          "kokutou_mikiya"
+        ],
+        "optional": [
+          "shirazumi_lio"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 90,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "akimi_daisuke",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "雨夜暗巷里的旧案传闻",
+          "encounter_type": "scout_trace",
+          "surface_clue": "霓虹倒映在积水路面，巷口贴着警方悬赏目击者的告示",
+          "deep_clue": "雨水中似乎残留着久远血腥与压抑杀意的淡薄回响"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_hollow_shrine",
+      "title": "伽蓝之洞·两年苏醒",
+      "brief": "1998年6月，式从两年昏迷中醒来，织已消逝，直死之魔眼完整觉醒并与干也、橙子重逢。",
+      "window": {
+        "day": 2,
+        "time_slot": "午后"
+      },
+      "location_id": "mifune_hospital",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "ryougi_shiki",
+          "kokutou_mikiya",
+          "aozaki_touko"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 90,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "akimi_daisuke",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "午后病房的空荡病床",
+          "encounter_type": "scene_echo",
+          "surface_clue": "白色窗帘随风轻扬，床头留下缠绕绷带的静谧气息",
+          "deep_clue": "连接「空」与死亡概念的异质波动刚刚从病房苏醒"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_remaining_sense_of_pain",
+      "title": "痛觉残留·跨江断臂战",
+      "brief": "1998年7月，浅上藤乃觉醒扭曲魔眼残杀欺凌者，式在跨江大桥以断右臂为代价斩断其扭曲。",
+      "window": {
+        "day": 5,
+        "time_slot": "深夜"
+      },
+      "location_id": "mifune_bridge",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "ryougi_shiki",
+          "asagami_fujino"
+        ],
+        "optional": [
+          "kokutou_mikiya",
+          "aozaki_touko"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "aozaki_touko",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "跨江大桥上被拧断的钢架",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "巨大铁桥护栏呈现违背物理常识的螺旋扭曲",
+          "deep_clue": "扭曲之魔眼的残余压迫感与直死之线的斩痕交错"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_future_gospel",
+      "title": "未来福音·炸弹魔追踪",
+      "brief": "1998年8月初，拥有预测未来眼的炸弹魔瓶仓光溜在市区制造连环爆炸，式与濑尾静音卷入其中。",
+      "window": {
+        "day": 7,
+        "time_slot": "黄昏"
+      },
+      "location_id": "mifune_downtown",
+      "tendency": 0.84,
+      "participants": {
+        "required": [
+          "ryougi_shiki",
+          "kamekura_mitsuru"
+        ],
+        "optional": [
+          "seo_shizune",
+          "mother_of_mifune",
+          "kokutou_mikiya"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "seo_shizune",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "黄昏街角未引爆的定时雷管",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "垃圾桶旁遗留一只诡异停摆的廉价塑料钟表",
+          "deep_clue": "未来视干涉过的因果路径留下了一丝极微弱的偏折"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_overlooking_view",
+      "title": "俯瞰风景·巫条大厦跳楼事件",
+      "brief": "1998年8月，少女接连从巫条大厦无故坠亡，干也意识被困，式直闯楼顶终结巫条雾绘。",
+      "window": {
+        "day": 9,
+        "time_slot": "深夜"
+      },
+      "location_id": "fujou_building",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "ryougi_shiki",
+          "kirie_fujou"
+        ],
+        "optional": [
+          "kokutou_mikiya",
+          "aozaki_touko"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "aozaki_touko",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "冷雾弥漫的巫条大厦天台",
+          "encounter_type": "scene_echo",
+          "surface_clue": "大厦顶楼铁网被风吹得吱呀作响，楼下封锁带仍在",
+          "deep_clue": "二重存在的浮游残影与直死切口后的寂静并存"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_fortune_teller_clue",
+      "title": "占卜屋的未来碎片",
+      "brief": "调查陷入僵局之际，观布子之母在暗巷占卜屋留下看似荒诞却精准无比的命运预言。",
+      "window": {
+        "day": 10,
+        "time_slot": "黄昏"
+      },
+      "location_id": "mother_fortune_house",
+      "tendency": 0.78,
+      "participants": {
+        "required": [
+          "mother_of_mifune"
+        ],
+        "optional": [
+          "kokutou_mikiya",
+          "ryougi_shiki"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kokutou_mikiya",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "暗巷深处拉上帘幕的占卜屋",
+          "encounter_type": "scout_trace",
+          "surface_clue": "木桌边缘放着一张背面朝上的泛黄塔罗残牌",
+          "deep_clue": "牌面周围残留着微弱却笃定的因果观测波动"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_paradox_spiral_enjou",
+      "title": "矛盾螺旋·臙条巴的逃亡",
+      "brief": "1998年10月，少年臙条巴逃入两仪式公寓并坚称自己杀了全家，引出小川公寓异常结界。",
+      "window": {
+        "day": 12,
+        "time_slot": "深夜"
+      },
+      "location_id": "ogawa_apartment",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "enjou_tomoe",
+          "ryougi_shiki"
+        ],
+        "optional": [
+          "kokutou_mikiya"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kokutou_mikiya",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "螺旋状排布的小川公寓灯火",
+          "encounter_type": "scout_trace",
+          "surface_clue": "公寓走廊灯管反复闪烁，脚步声仿佛来自相反方向",
+          "deep_clue": "整栋建筑被人为构筑成封闭的死亡与再生循环结界"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_paradox_spiral_climax",
+      "title": "矛盾螺旋·荒耶与人偶复活",
+      "brief": "小川公寓内荒耶宗莲设伏击杀式与橙子，橙子借备用人偶复活，式以直死之魔眼斩断螺旋终结荒耶。",
+      "window": {
+        "day": 14,
+        "time_slot": "深夜"
+      },
+      "location_id": "ogawa_apartment",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "araya_souren",
+          "ryougi_shiki",
+          "aozaki_touko"
+        ],
+        "optional": [
+          "enjou_tomoe",
+          "kokutou_mikiya"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kokutou_mikiya",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "崩解塌陷的小川公寓结界",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "建筑中央大厅遍布碎石、木屑与散落的佛经残页",
+          "deep_clue": "起源「静止」的结界已被直死与现代人偶魔术彻底击穿"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_oblivion_recording",
+      "title": "忘却录音·礼园女学院异变",
+      "brief": "1998年12月，礼园女学院出现集体失忆与妖精传闻，黑桐鲜花与式联手揭破玄雾皋月阴谋。",
+      "window": {
+        "day": 16,
+        "time_slot": "深夜"
+      },
+      "location_id": "reien_academy",
+      "tendency": 0.86,
+      "participants": {
+        "required": [
+          "kokutou_azaka",
+          "kurogiri_satsuki",
+          "ryougi_shiki"
+        ],
+        "optional": [
+          "kokutou_mikiya",
+          "asagami_fujino"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "asagami_fujino",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "礼园女学院空荡的礼拜堂",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "宿舍走廊散落被撕碎的日记纸张与焦黑蜡油",
+          "deep_clue": "空气里残存着统一语言的暗示残响与发火魔术余温"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_murder_speculation_2",
+      "title": "杀人考察（后）·白纯里绪终局",
+      "brief": "1999年2月，白纯里绪觉醒「进食」起源再度行凶，式在雨夜废屋亲自斩断宿怨并迎向新生。",
+      "window": {
+        "day": 18,
+        "time_slot": "深夜"
+      },
+      "location_id": "ryougi_manor",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "ryougi_shiki",
+          "shirazumi_lio"
+        ],
+        "optional": [
+          "kokutou_mikiya",
+          "akimi_daisuke"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kokutou_mikiya",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "雨夜废屋门前的血痕与折刀",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "老旧竹林深处留有凌乱滑痕与冷雨冲刷后的腥味",
+          "deep_clue": "起源「进食」的狂暴冲动已被利刃干净利落地斩断"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_police_briefing",
+      "title": "秋巳大辅的夜间情报",
+      "brief": "刑警秋巳大辅私下向侄子黑桐干也透露连环命案的内部尸检线索与警方盲区。",
+      "window": {
+        "day": 6,
+        "time_slot": "午后"
+      },
+      "location_id": "garan_no_dou",
+      "tendency": 0.72,
+      "participants": {
+        "required": [
+          "akimi_daisuke",
+          "kokutou_mikiya"
+        ],
+        "optional": [
+          "aozaki_touko"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "aozaki_touko",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "伽蓝之洞桌上的牛皮纸档案袋",
+          "encounter_type": "scout_trace",
+          "surface_clue": "办公桌角压着一份未拆封的警方内部简报副本",
+          "deep_clue": "档案边缘被红笔圈出了几处看似巧合的死亡时间规律"
+        }
+      }
+    },
+    {
+      "id": "ev_knk_epilogue_calm",
+      "title": "雪夜归途·平静日常",
+      "brief": "所有起源棋局落幕后，式与干也并肩走过雪夜观布子街头，在「空」与「痛」中延续平凡人生。",
+      "window": {
+        "day": 20,
+        "time_slot": "清晨"
+      },
+      "location_id": "mifune_downtown",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "ryougi_shiki",
+          "kokutou_mikiya"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 85,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "aozaki_touko",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "晨雪覆盖的观布子人行道",
+          "encounter_type": "scene_echo",
+          "surface_clue": "积雪上延伸着两串并排前行的足迹，渐渐融入晨雾",
+          "deep_clue": "盘踞城市一整年的异样死气已尽数沉寂"
+        }
+      }
+    }
+  ]
+}

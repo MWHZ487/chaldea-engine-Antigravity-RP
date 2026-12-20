@@ -1,0 +1,87 @@
+{
+  "scenario_id": "fz_fuyuki",
+  "title": "第四次圣杯战争 · 冬木",
+  "subtitle": "Fate/Zero · 1994",
+  "timeline_year": 1994,
+  "branch": "fate",
+  "supports_servants": true,
+  "description": "1994年11月的冬木市，严格遵循六十年周期的第四次圣杯战争拉开帷幕，七组精锐魔术师与英灵展开冷酷的成年人死斗。",
+  "default_location": "fuyuki_warehouse",
+  "default_time": "深夜",
+  "bg_hint": "rainy 1990s Japanese harbor district with steel cranes, container stacks, and glowing sodium lamps",
+  "default_cast": {
+    "local_characters": [
+      "kiritsugu",
+      "irisviel",
+      "maiya",
+      "tokiomi",
+      "kirei_fz",
+      "risei",
+      "kayneth",
+      "sola_ui",
+      "waver",
+      "kariya",
+      "zouken_fz",
+      "aoi",
+      "ryuunosuke",
+      "illya_fz",
+      "rin_fz",
+      "sakura_fz"
+    ],
+    "servants": [
+      {
+        "slot": "saber",
+        "char_id": "artoria_pendragon",
+        "facet_id": "fsn_living_contract",
+        "master_id": "kiritsugu",
+        "source": "local"
+      },
+      {
+        "slot": "archer",
+        "char_id": "gilgamesh",
+        "facet_id": "extra_throne_king",
+        "master_id": "tokiomi",
+        "source": "local"
+      },
+      {
+        "slot": "lancer",
+        "char_id": "diarmuid_ua_duibhne",
+        "facet_id": "fz_knights_oath",
+        "master_id": "kayneth",
+        "source": "local"
+      },
+      {
+        "slot": "rider",
+        "char_id": "iskandar",
+        "facet_id": "fz_conqueror_king",
+        "master_id": "waver",
+        "source": "local"
+      },
+      {
+        "slot": "caster",
+        "char_id": "gilles_de_rais",
+        "facet_id": "fz_bluebeard_heretic",
+        "master_id": "ryuunosuke",
+        "source": "local"
+      },
+      {
+        "slot": "berserker",
+        "char_id": "lancelot",
+        "facet_id": "fz_artoria_obsessed_knight",
+        "master_id": "kariya",
+        "source": "local"
+      },
+      {
+        "slot": "assassin",
+        "char_id": "hassan_of_the_hundred_personas",
+        "facet_id": "fz_shadow_network",
+        "master_id": "kirei_fz",
+        "source": "local"
+      }
+    ]
+  },
+  "summon_policy": {
+    "allow_extra_classes_default": false,
+    "eastern_exclusion_note": "严格遵循冬木系统六十年正规周期，排除额外职阶与无特例的日本本土英灵。"
+  }
+}

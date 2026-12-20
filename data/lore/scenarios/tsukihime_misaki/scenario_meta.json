@@ -1,0 +1,47 @@
+{
+  "scenario_id": "tsukihime_misaki",
+  "title": "月姬（原版）· 三咲町",
+  "subtitle": "Tsukihime · 2000",
+  "timeline_year": 2000,
+  "branch": "tsukihime",
+  "supports_servants": false,
+  "description": "约2000年代初的三咲町，归家的远野志贵在玻璃之月下邂逅真祖公主爱尔奎特，表线围绕吸血鬼死战，里线揭开远野家血统黑暗。",
+  "default_location": "tohno_mansion",
+  "default_time": "深夜",
+  "bg_hint": "early 2000s quiet Japanese town at night under a pale full moon with a traditional mansion gate",
+  "default_cast": {
+    "local_characters": [
+      "tohno_shiki",
+      "arcueid",
+      "ciel",
+      "tohno_akiha",
+      "hisui",
+      "kohaku",
+      "tohno_shiki_roa",
+      "roa",
+      "nero_chaos",
+      "yumizuka_satsuki",
+      "inui_arihiko",
+      "aozaki_aoko_tsukihime"
+    ],
+    "servants": []
+  },
+  "summon_policy": {
+    "allow_extra_classes_default": false,
+    "enforce_eastern_exclusion": false,
+    "eastern_exclusion_note": "本世界无圣杯战争与从者召唤，战力核心为直死之魔眼、真祖空想具现化、死徒二十七祖原理血戒、埋葬机关圣器与退魔血统。"
+  },
+  "slot_rules": {
+    "all_slots_replaceable": true,
+    "allow_irregular_entry": true,
+    "route_groups": {
+      "tsukihime_route": [
+        "arcueid_route_active",
+        "ciel_route_active",
+        "akiha_route_active",
+        "hisui_route_active",
+        "kohaku_route_active"
+      ]
+    }
+  }
+}

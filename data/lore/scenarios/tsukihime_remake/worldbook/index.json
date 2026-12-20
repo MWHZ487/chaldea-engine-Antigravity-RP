@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "scope": "scenario:tsukihime_remake",
+  "status": "ready",
+  "entries": [
+    {"id": "tsukihime_r_opening", "title": "2014年总耶市开局与基调", "file": "tsukihime_r_opening.md", "visibility": "mage_common", "tags": ["opening", "tsukihime_r", "souya"], "must_read": true, "status": "ready"},
+    {"id": "souya_city_overview", "title": "总耶市分区与表侧地理", "file": "souya_city_overview.md", "visibility": "public", "tags": ["souya", "geography", "public"], "must_read": true, "status": "ready"},
+    {"id": "holy_grail_general", "title": "无圣杯战争世界线覆写", "file": "holy_grail_general.md", "visibility": "mage_common", "tags": ["no_grail", "override"], "must_read": false, "status": "ready"},
+    {"id": "dead_apostles", "title": "真祖、死徒与原理血戒覆写", "file": "dead_apostles.md", "visibility": "mage_common", "tags": ["dead_apostles", "idea_blood", "override"], "must_read": false, "status": "ready"},
+    {"id": "church_burial_agency_souya", "title": "圣堂教会·埋葬机关与总耶行动", "file": "church_burial_agency_souya.md", "visibility": "mage_common", "tags": ["church", "burial_agency", "ciel", "noel"], "must_read": false, "status": "ready"},
+    {"id": "mystic_eyes_remake", "title": "直死之魔眼与退魔冲动规则", "file": "mystic_eyes_remake.md", "visibility": "mage_common", "tags": ["mystic_eyes", "shiki", "rules"], "must_read": false, "status": "ready"},
+    {"id": "roa_and_france_incident", "title": "罗亚转生与法兰西事变真相", "file": "roa_and_france_incident.md", "visibility": "restricted", "tags": ["roa", "ciel", "noel", "restricted"], "must_read": false, "status": "ready"},
+    {"id": "arcueid_weapon_and_luminary", "title": "真祖兵器本质与光体化机制", "file": "arcueid_weapon_and_luminary.md", "visibility": "restricted", "tags": ["arcueid", "luminary", "restricted"], "must_read": false, "status": "ready"}
+  ]
+}

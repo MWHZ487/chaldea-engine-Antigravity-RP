@@ -3,46 +3,158 @@
   "scenarios": {
     "fsn_fuyuki": [
       {
-        "id": "emiya_residence",
-        "name": "卫宫宅",
-        "concealment": "medium",
-        "tags": ["residential", "japanese_house", "workshop"],
-        "visual_hint": "传统日式木构宅院、缘廊与庭院，幽暗灯笼与冷清走廊"
-      },
-      {
-        "id": "tohsaka_residence",
-        "name": "远坂宅",
-        "concealment": "high",
-        "tags": ["western_mansion", "workshop", "great_leyline"],
-        "visual_hint": "洋馆风格的古老魔术师宅邸，暗红地毯、摆钟与宝石工房"
+        "id": "shinto_central",
+        "name": "新都中心商业区",
+        "concealment": "low",
+        "tags": [
+          "urban",
+          "public",
+          "daytime"
+        ],
+        "visual_hint": "现代高楼大厦与霓虹街道，昼夜车流较多，适合表侧交汇"
       },
       {
         "id": "fuyuki_bridge",
         "name": "冬木大桥",
         "concealment": "low",
-        "tags": ["open_air", "bridge", "windy", "urban"],
-        "visual_hint": "横跨未远川的钢铁斜拉桥，夜雾弥漫、霓虹与冷蓝河水倒影"
+        "tags": [
+          "bridge",
+          "landmark",
+          "open_area"
+        ],
+        "visual_hint": "横跨未远川的巨大红色拱桥，夜风强劲，视野开阔无遮挡"
       },
       {
-        "id": "ryudou_temple",
-        "name": "柳洞寺",
+        "id": "fuyuki_warehouse",
+        "name": "新都港口仓库街",
         "concealment": "high",
-        "tags": ["mountain", "shrine", "great_leyline", "gate"],
-        "visual_hint": "圆藏山顶的古寺山门与长石阶，古柏参天、浓雾笼罩"
+        "tags": [
+          "industrial",
+          "warehouse",
+          "battlefield"
+        ],
+        "visual_hint": "集装箱与旧铁皮仓库林立的临海港区，深夜空旷昏暗"
+      },
+      {
+        "id": "kotomine_church",
+        "name": "冬木教会",
+        "concealment": "high",
+        "tags": [
+          "church",
+          "sanctuary",
+          "supervisor"
+        ],
+        "visual_hint": "建于新都郊外高地的西式石造教堂，庭院幽静，内设隐蔽地下室"
       },
       {
         "id": "shinto_park",
-        "name": "新都公园",
-        "concealment": "low",
-        "tags": ["open_air", "park", "urban"],
-        "visual_hint": "现代都市夜空下的林荫公园与广场，路灯苍白、空旷寂静"
+        "name": "新都中央公园",
+        "concealment": "medium",
+        "tags": [
+          "park",
+          "urban",
+          "battlefield"
+        ],
+        "visual_hint": "十年前火灾后新建的城市绿地与广场，路灯稀疏，夜间少人"
       },
       {
-        "id": "fuyuki_church",
-        "name": "冬木教会",
+        "id": "miyama_shopping",
+        "name": "深山町商店街",
+        "concealment": "low",
+        "tags": [
+          "urban",
+          "shopping",
+          "daily"
+        ],
+        "visual_hint": "烟火气浓厚的旧式步行街，两侧分布蔬果店与中餐馆"
+      },
+      {
+        "id": "homurahara_academy",
+        "name": "穗群原学园",
+        "concealment": "medium",
+        "tags": [
+          "school",
+          "daily",
+          "campus"
+        ],
+        "visual_hint": "教学楼与弓道场分立的普通高中，白昼喧闹，深夜寂静阴森"
+      },
+      {
+        "id": "emiya_residence",
+        "name": "卫宫邸",
         "concealment": "high",
-        "tags": ["church", "sanctuary", "neutral_zone"],
-        "visual_hint": "高处山坡的冷峻石砌礼拜堂，彩色玻璃、长椅与烛火微光"
+        "tags": [
+          "residence",
+          "workshop",
+          "bounded_field"
+        ],
+        "visual_hint": "深山町北侧的传统日式武家宅邸，附带木造道场与旧仓库"
+      },
+      {
+        "id": "tohsaka_residence",
+        "name": "远坂邸",
+        "concealment": "high",
+        "tags": [
+          "residence",
+          "workshop",
+          "leyline"
+        ],
+        "visual_hint": "深山町高坡上的红砖洋馆，尖顶庄严，地下藏有精密魔术工房"
+      },
+      {
+        "id": "matou_residence",
+        "name": "间桐邸",
+        "concealment": "high",
+        "tags": [
+          "residence",
+          "workshop",
+          "restricted_area"
+        ],
+        "visual_hint": "坡道尽头的阴沉西式石墙宅邸，终年冷寂，散发腐朽压抑感"
+      },
+      {
+        "id": "ryuudou_temple",
+        "name": "柳洞寺",
+        "concealment": "high",
+        "tags": [
+          "temple",
+          "leyline",
+          "stronghold"
+        ],
+        "visual_hint": "圆藏山山顶的宏伟木造古刹，长阶直通山门，灵气厚重森严"
+      },
+      {
+        "id": "mount_enzou_cavern",
+        "name": "圆藏山地下空洞",
+        "concealment": "high",
+        "tags": [
+          "cavern",
+          "leyline",
+          "grail_site"
+        ],
+        "visual_hint": "隐藏于柳洞寺地下的巨大钟乳石洞窟，中央悬浮仪式祭坛"
+      },
+      {
+        "id": "einzbern_forest",
+        "name": "爱因兹贝伦森林与城堡",
+        "concealment": "high",
+        "tags": [
+          "forest",
+          "castle",
+          "bounded_field"
+        ],
+        "visual_hint": "深山町以西一小时车程的密林，浓雾弥漫，深处矗立孤寂古堡"
+      },
+      {
+        "id": "mion_riverbank",
+        "name": "未远川河岸",
+        "concealment": "medium",
+        "tags": [
+          "river",
+          "open_area",
+          "battlefield"
+        ],
+        "visual_hint": "划分新旧城区的开阔混凝土河堤，水面映出对岸零星灯火"
       }
     ]
   }

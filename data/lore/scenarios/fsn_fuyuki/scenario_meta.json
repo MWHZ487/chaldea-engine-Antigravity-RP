@@ -1,0 +1,289 @@
+{
+  "scenario_id": "fsn_fuyuki",
+  "title": "第五次圣杯战争 · 冬木",
+  "subtitle": "Fate/stay night · 2004",
+  "timeline_year": 2004,
+  "branch": "fate",
+  "supports_servants": true,
+  "description": "2004年2月的冬木市，距上次灾难仅十年便提前迎来第五次圣杯战争，七组御主与从者在秘密夜战与校园日常间展开死斗。",
+  "default_location": "emiya_residence",
+  "default_time": "深夜",
+  "bg_hint": "nighttime coastal Japanese city with red arch bridge and traditional wooden mansion courtyard",
+  "default_cast": {
+    "local_characters": [
+      "shirou",
+      "rin",
+      "sakura",
+      "illya",
+      "shinji",
+      "kirei",
+      "kuzuki",
+      "zouken",
+      "bazett",
+      "taiga",
+      "issei",
+      "ayako"
+    ],
+    "servants": [
+      {
+        "slot": "saber",
+        "char_id": "artoria_pendragon",
+        "facet_id": "fsn_living_contract",
+        "master_id": "shirou",
+        "source": "local"
+      },
+      {
+        "slot": "archer",
+        "char_id": "emiya",
+        "facet_id": "fsn_cynical_guardian",
+        "master_id": "rin",
+        "source": "local"
+      },
+      {
+        "slot": "lancer",
+        "char_id": "cu_chulainn",
+        "facet_id": "fsn_chained_hound",
+        "master_id": "kirei",
+        "source": "local"
+      },
+      {
+        "slot": "rider",
+        "char_id": "medusa",
+        "facet_id": "fsn_sakura_protector",
+        "master_id": "sakura",
+        "source": "local"
+      },
+      {
+        "slot": "caster",
+        "char_id": "medea",
+        "facet_id": "fsn_betrayal_witch",
+        "master_id": "kuzuki",
+        "source": "local"
+      },
+      {
+        "slot": "assassin",
+        "char_id": "sasaki_kojirou",
+        "facet_id": "fsn_gatekeeper_wraith",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "assassin",
+        "char_id": "hassan_of_the_cursed_arm",
+        "facet_id": "hf_loyal_blade",
+        "master_id": "zouken",
+        "source": "local"
+      },
+      {
+        "slot": "berserker",
+        "char_id": "heracles",
+        "facet_id": "fsn_illya_guardian",
+        "master_id": "illya",
+        "source": "local"
+      },
+      {
+        "slot": "archer_extra",
+        "char_id": "gilgamesh",
+        "facet_id": "fsn_incarnated_tyrant",
+        "master_id": null,
+        "source": "local"
+      }
+    ]
+  },
+  "summon_policy": {
+    "mode": "relaxed",
+    "allow_extra_classes_default": false,
+    "enforce_eastern_exclusion": false,
+    "eastern_exclusion_note": "宽松模式：不对东方/日本英灵做随机池硬拦截，仅保留为冬木背景叙事参考。"
+  },
+  "slot_rules": {
+    "all_slots_replaceable": true,
+    "allow_irregular_entry": true,
+    "canon_prewar_order": [
+      {
+        "order": 0,
+        "slot": "archer_extra",
+        "char_id": "gilgamesh",
+        "timing": "十年前第四次战争受肉留存",
+        "replaceable": true
+      },
+      {
+        "order": 1,
+        "slot": "berserker",
+        "char_id": "heracles",
+        "timing": "开战前约两个月（原著最早正规召唤）",
+        "replaceable": true
+      },
+      {
+        "order": 2,
+        "slot": "caster",
+        "char_id": "medea",
+        "timing": "战前数日",
+        "replaceable": true
+      },
+      {
+        "order": 3,
+        "slot": "lancer",
+        "char_id": "cu_chulainn",
+        "timing": "战前数日（原御主巴泽特，后遭言峰夺取令咒）",
+        "replaceable": true
+      },
+      {
+        "order": 4,
+        "slot": "assassin",
+        "char_id": "sasaki_kojirou",
+        "timing": "战前数日（依附美狄亚占据柳洞寺后的违规召唤）",
+        "replaceable": true,
+        "depends_on": "medea"
+      },
+      {
+        "order": 5,
+        "slot": "rider",
+        "char_id": "medusa",
+        "timing": "战前不久（间桐樱召唤，伪臣之书交由慎二指挥）",
+        "replaceable": true
+      },
+      {
+        "order": 6,
+        "slot": "archer",
+        "char_id": "emiya",
+        "timing": "Day 1 凌晨（远坂凛无触媒相性召唤）",
+        "replaceable": true
+      },
+      {
+        "order": 7,
+        "slot": "saber",
+        "char_id": "artoria_pendragon",
+        "timing": "Day 1 深夜（卫宫士郎仓库紧急响应阿瓦隆召唤）",
+        "replaceable": true
+      }
+    ],
+    "route_groups": {
+      "fsn_route": [
+        "fate_route_active",
+        "ubw_route_active",
+        "hf_route_active"
+      ]
+    },
+    "initial_flag_rules": [
+      {
+        "if_alive": "medea",
+        "set_flags": [
+          "caster_at_ryuudou"
+        ]
+      },
+      {
+        "if_absent_all": [
+          "sasaki_kojirou",
+          "hassan_of_the_cursed_arm"
+        ],
+        "set_flags": [
+          "assassin_slot_open"
+        ]
+      }
+    ],
+    "replacement_cascades": {
+      "medea": {
+        "also_drop": [
+          "sasaki_kojirou"
+        ],
+        "demote_to_npc": [
+          "kuzuki"
+        ],
+        "set_flags": [
+          "medea_replaced",
+          "assassin_slot_open"
+        ],
+        "clear_flags": [
+          "caster_at_ryuudou"
+        ],
+        "divergence_delta": 18,
+        "summary": "原 Caster 美狄亚未现世：伪 Assassin 佐佐木小次郎取消违规召唤，葛木宗一郎维持普通教师日常，第七席 Assassin 合法空缺向暗处开放。"
+      },
+      "artoria_pendragon": {
+        "set_flags": [
+          "saber_replaced"
+        ],
+        "divergence_delta": 16,
+        "summary": "原 Saber 席位改写：卫宫邸阿瓦隆感应链发生偏转，原著剑阶主从因果重置。"
+      },
+      "emiya": {
+        "set_flags": [
+          "archer_replaced"
+        ],
+        "divergence_delta": 16,
+        "summary": "原 Archer 席位改写：远坂阵营不再绑定来自未来的守护者，UBW 身份冲突自然消解。"
+      },
+      "cu_chulainn": {
+        "set_flags": [
+          "lancer_replaced"
+        ],
+        "divergence_delta": 14,
+        "summary": "原 Lancer 席位改写：教会侧夜间高速侦察与巴泽特旧契约链随之重算。"
+      },
+      "medusa": {
+        "set_flags": [
+          "rider_replaced"
+        ],
+        "divergence_delta": 14,
+        "summary": "原 Rider 席位改写：间桐侧伪臣之书与学园鲜血神殿布置相应变动。"
+      },
+      "heracles": {
+        "set_flags": [
+          "berserker_replaced"
+        ],
+        "divergence_delta": 16,
+        "summary": "原 Berserker 席位改写：爱因兹贝伦阵营核心战力与古堡战略随之重算。"
+      },
+      "gilgamesh": {
+        "set_flags": [
+          "gilgamesh_absent"
+        ],
+        "divergence_delta": 18,
+        "summary": "受肉英雄王缺席本局：教会地下不再潜伏第八骑独立观察者。"
+      },
+      "shirou": {
+        "set_flags": [
+          "shirou_replaced"
+        ],
+        "divergence_delta": 20,
+        "summary": "卫宫士郎席位被顶替：原著三条路线主角锚点解除，全盘转入高自由度演化。"
+      },
+      "rin": {
+        "set_flags": [
+          "rin_replaced"
+        ],
+        "divergence_delta": 18,
+        "summary": "远坂凛席位被顶替：冬木地脉管理者与学园表侧规则说明人选重算。"
+      },
+      "sakura": {
+        "set_flags": [
+          "sakura_replaced"
+        ],
+        "divergence_delta": 20,
+        "summary": "间桐樱席位变动：间桐家伪圣杯容器与 HF 黑影诱因相应改写。"
+      },
+      "illya": {
+        "set_flags": [
+          "illya_replaced"
+        ],
+        "divergence_delta": 18,
+        "summary": "伊莉雅席位变动：爱因兹贝伦小圣杯容器与森林城堡阵营立场重算。"
+      },
+      "kirei": {
+        "set_flags": [
+          "kirei_replaced"
+        ],
+        "divergence_delta": 18,
+        "summary": "言峰绮礼席位变动：冬木教会监督役立场与幕后推手格局重塑。"
+      },
+      "zouken": {
+        "set_flags": [
+          "zouken_replaced"
+        ],
+        "divergence_delta": 18,
+        "summary": "间桐脏砚席位变动：间桐家暗处干预与真 Assassin 补唤链重算。"
+      }
+    }
+  }
+}

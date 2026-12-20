@@ -35,22 +35,95 @@ from state_store import (
 
 LORE_DIR = Path(DATA_DIR) / "lore"
 GLOBAL_CHARS_DIR = LORE_DIR / "characters"
+GLOBAL_WORLDBOOK_DIR = LORE_DIR / "worldbook"
 SCENARIOS_DIR = LORE_DIR / "scenarios"
 LOCATIONS_FILE = LORE_DIR / "locations.json"
 
+VISIBILITY_LEVELS = {"public": 0, "mage_common": 1, "restricted": 2}
+STANDARD_SEVEN_CLASSES = frozenset({
+    "saber", "archer", "lancer", "rider", "caster", "assassin", "berserker",
+})
 STAGE_HEADERS = ("阶段一", "阶段二", "阶段三", "阶段四", "阶段五")
 OVERRIDE_HEADER = "特殊覆写：高背叛风险"
 
 
+def _parse_location_items(raw: Any) -> dict[str, dict[str, Any]]:
+    items: list[Any] = []
+    if isinstance(raw, list):
+        items = raw
+    elif isinstance(raw, dict):
+        if isinstance(raw.get("locations"), list):
+            items = raw["locations"]
+        elif isinstance(raw.get("nodes"), list):
+            items = raw["nodes"]
+    out: dict[str, dict[str, Any]] = {}
+    for item in items:
+        if isinstance(item, dict) and item.get("id"):
+            out[str(item["id"])] = item
+    return out
+
+
 def load_locations(scenario_id: str | None = None) -> dict[str, dict[str, Any]]:
-    """读取地点注册表，返回 {location_id: info}。"""
-    if not LOCATIONS_FILE.is_file():
-        return {}
-    raw = json.loads(LOCATIONS_FILE.read_text(encoding="utf-8"))
-    scenarios = raw.get("scenarios", {})
-    sid = scenario_id or raw.get("default_scenario", "fsn_fuyuki")
-    items = scenarios.get(sid, [])
-    return {item["id"]: item for item in items}
+    """
+    读取地点注册表，返回 {location_id: info}。
+    优先级（世界观优先）：
+    1) data/lore/scenarios/{scenario_id}/locations_patch.json
+    2) data/lore/locations.json 中的 scenarios[scenario_id]
+    """
+    raw_global: dict[str, Any] = {}
+    if LOCATIONS_FILE.is_file():
+        try:
+            raw_global = json.loads(LOCATIONS_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            raw_global = {}
+
+    sid = str(scenario_id or raw_global.get("default_scenario") or "fsn_fuyuki").strip()
+
+    # 1. 优先加载剧本专属 locations_patch.json
+    patch_file = SCENARIOS_DIR / sid / "locations_patch.json"
+    if patch_file.is_file():
+        try:
+            parsed = _parse_location_items(json.loads(patch_file.read_text(encoding="utf-8")))
+            if parsed:
+                return parsed
+        except Exception:
+            pass
+
+    # 2. 兜底回退至全局 locations.json
+    scenarios = raw_global.get("scenarios", {})
+    items = scenarios.get(sid, []) if isinstance(scenarios, dict) else []
+    return _parse_location_items(items)
+
+
+def _merge_profile_override(prof: dict[str, Any], ov_patch: dict[str, Any]) -> dict[str, Any]:
+    """
+    将剧本 overrides/{char_id}.json 合并到角色 profile.json 副本中：
+    - 对 list 型 traits 执行保序去重并集追加，防止覆盖原角色核心特质（如 龙/神性/王/人型）；
+    - 若补丁显式提供 default_facets，同步调整 facets.*.default 标记；
+    - 其余字段浅合并覆盖。
+    """
+    merged = dict(prof)
+    for k, v in (ov_patch or {}).items():
+        if k == "traits" and isinstance(v, list) and isinstance(merged.get("traits"), list):
+            seen: set[str] = set()
+            combined: list[str] = []
+            for item in list(merged["traits"]) + list(v):
+                s = str(item or "").strip()
+                if s and s not in seen:
+                    seen.add(s)
+                    combined.append(s)
+            merged["traits"] = combined
+        else:
+            merged[k] = v
+
+    ov_df = (ov_patch or {}).get("default_facets")
+    if isinstance(ov_df, list) and ov_df and isinstance(merged.get("facets"), dict):
+        primary = str(ov_df[0]).strip()
+        if primary in merged["facets"]:
+            for fid, finfo in merged["facets"].items():
+                if isinstance(finfo, dict):
+                    finfo["default"] = (fid == primary)
+    return merged
 
 
 def _is_valid_char_dir(path: Path) -> bool:
@@ -87,16 +160,107 @@ def list_scenario_cast(scenario_id: str) -> list[str]:
     return sorted(p.name for p in sc_chars.iterdir() if _is_valid_char_dir(p))
 
 
+def resolve_worldline_facets(
+    prof: dict[str, Any],
+    scenario_id: str | None = None,
+    allow_fgo: bool | None = None,
+    strict_summon_pool: bool = False,
+) -> tuple[list[str], list[str]]:
+    """
+    根据世界线规则与 profile.json["facets"] 解析：
+    1. allowed_facets: 当前世界线允许现界的全部切面 ID（非 FGO 禁 fgo 切面；空 tags 禁入随机池）；
+    2. preferred_facets: 在各允许的卡池桶（history / fgo）内优先筛出 default=true 的默认切面集合
+       （用于剔除同池内 default=false 的御主绑定态/灾厄态，同时保留双池角色在 FGO 线中的 PHH+FGO 双候选，
+        以及双 default=true 角色的并列随机候选）。
+    """
+    use_fgo = bool(allow_fgo) if allow_fgo is not None else bool(
+        scenario_id and str(scenario_id).strip().lower().startswith("fgo")
+    )
+    pool_tags: tuple[str, ...] = ("history", "fgo") if use_fgo else ("history",)
+    extra_tags: set[str] = set()
+    if not strict_summon_pool:
+        extra_tags.update({"custom", "scenario"})
+        if scenario_id and str(scenario_id).strip():
+            extra_tags.add(f"scenario:{str(scenario_id).strip().lower()}")
+
+    allowed_set = set(pool_tags) | extra_tags
+    facets_dict = prof.get("facets") or {}
+    if not isinstance(facets_dict, dict) or not facets_dict:
+        return [], []
+
+    allowed_facets: list[str] = []
+    tags_by_fid: dict[str, set[str]] = {}
+    default_by_fid: dict[str, bool] = {}
+
+    for raw_fid, finfo in facets_dict.items():
+        if not isinstance(finfo, dict):
+            continue
+        fid = str(raw_fid)
+        ftags = {str(t).strip().lower() for t in (finfo.get("tags") or []) if str(t).strip()}
+        allow_any_scenario = (not strict_summon_pool) and (scenario_id is None) and any(
+            t.startswith("scenario:") for t in ftags
+        )
+        if (ftags & allowed_set) or allow_any_scenario:
+            allowed_facets.append(fid)
+            tags_by_fid[fid] = ftags
+            default_by_fid[fid] = bool(finfo.get("default", False))
+
+    if not allowed_facets:
+        return [], []
+
+    preferred_facets: list[str] = []
+    seen_pref: set[str] = set()
+
+    for btag in pool_tags:
+        bucket = [fid for fid in allowed_facets if btag in tags_by_fid[fid]]
+        if not bucket:
+            continue
+        bucket_defaults = [fid for fid in bucket if default_by_fid[fid]]
+        for fid in (bucket_defaults if bucket_defaults else bucket):
+            if fid not in seen_pref:
+                preferred_facets.append(fid)
+                seen_pref.add(fid)
+
+    if not strict_summon_pool:
+        extra_bucket = [
+            fid for fid in allowed_facets
+            if fid not in seen_pref and (
+                (tags_by_fid[fid] & extra_tags)
+                or any(t.startswith("scenario:") for t in tags_by_fid[fid])
+            )
+        ]
+        if extra_bucket:
+            extra_defaults = [fid for fid in extra_bucket if default_by_fid[fid]]
+            for fid in (extra_defaults if extra_defaults else extra_bucket):
+                if fid not in seen_pref:
+                    preferred_facets.append(fid)
+                    seen_pref.add(fid)
+
+    return allowed_facets, preferred_facets
+
+
 def list_summon_candidates(
     class_name: str | None = None,
     exclude_char_ids: set[str] | None = None,
     exclude_hero_roots: set[str] | None = None,
     require_ready: bool = False,
+    scenario_id: str | None = None,
+    allow_fgo: bool | None = None,
+    allow_extra_classes: bool = True,
 ) -> list[dict[str, Any]]:
-    """从全局 characters/ 筛选可用于常规召唤/顶替召唤的候补从者（过滤 summonable: false）。"""
+    """
+    从全局 characters/ 筛选可用于常规召唤/顶替召唤的候补从者：
+    - 过滤 summonable: false；
+    - 按侧面 TAG 与 default 过滤：非 FGO 世界观仅接受含 "history" 的侧面，FGO 世界观接受 "history" 或 "fgo"；
+      空 tags ([]) 不允许被随机召唤；同池内优先选用 default=true 切面（排除御主绑定/灾厄非默认切面）；
+    - 当合规默认候选侧面 >= 2 时标记 needs_facet_pick=True，交由 AI 通过 list_facets 拍板或等权随机。
+    """
     exclude_ids = exclude_char_ids or set()
     exclude_roots = exclude_hero_roots or set()
     target_cls = class_name.strip().lower() if class_name else None
+    use_fgo = bool(allow_fgo) if allow_fgo is not None else bool(
+        scenario_id and str(scenario_id).strip().lower().startswith("fgo")
+    )
     results: list[dict[str, Any]] = []
 
     if not GLOBAL_CHARS_DIR.is_dir():
@@ -113,8 +277,21 @@ def list_summon_candidates(
         if prof.get("hero_root") in exclude_roots:
             continue
         p_cls = str(prof.get("class_name") or "").strip().lower()
-        if target_cls and p_cls != target_cls:
+        if target_cls:
+            if p_cls != target_cls:
+                continue
+        elif not allow_extra_classes and p_cls not in STANDARD_SEVEN_CLASSES:
             continue
+
+        allowed_facets, matching_facets = resolve_worldline_facets(
+            prof,
+            scenario_id=scenario_id,
+            allow_fgo=use_fgo,
+            strict_summon_pool=True,
+        )
+        if not matching_facets:
+            continue
+
         results.append({
             "id": prof.get("id", p.name),
             "hero_root": prof.get("hero_root", p.name),
@@ -122,6 +299,10 @@ def list_summon_candidates(
             "class_name": prof.get("class_name"),
             "tier": prof.get("tier", 3),
             "status": prof.get("status", "ready"),
+            "matching_facets": matching_facets,
+            "allowed_facets": allowed_facets,
+            "auto_facet": matching_facets[0] if len(matching_facets) == 1 else None,
+            "needs_facet_pick": len(matching_facets) >= 2,
         })
     return results
 
@@ -131,20 +312,39 @@ def pick_random_replacement_servant(
     exclude_char_ids: set[str] | None = None,
     exclude_hero_roots: set[str] | None = None,
     rng: random.Random | None = None,
+    scenario_id: str | None = None,
+    allow_fgo: bool | None = None,
 ) -> dict[str, Any] | None:
-    """随机抽取一名可召唤且不撞灵基的顶替从者。"""
+    """随机抽取一名可召唤、侧面 TAG 合规且不撞灵基的顶替从者（并列默认切面自动等权随机）。"""
     candidates = list_summon_candidates(
         class_name=class_name,
         exclude_char_ids=exclude_char_ids,
         exclude_hero_roots=exclude_hero_roots,
+        scenario_id=scenario_id,
+        allow_fgo=allow_fgo,
     )
     if not candidates:
         return None
     picker = rng or random
-    return picker.choice(candidates)
+    chosen = dict(picker.choice(candidates))
+    chosen["selected_facet"] = chosen["auto_facet"] or picker.choice(chosen["matching_facets"])
+    return chosen
 
 
 # ==================== 局内独立档案物化（Session Materialization） ====================
+
+def load_scenario_meta(scenario_id: str | None) -> dict[str, Any]:
+    """读取剧本目录 data/lore/scenarios/{scenario_id}/scenario_meta.json（不存在时返回空字典）。"""
+    if not scenario_id:
+        return {}
+    mf = SCENARIOS_DIR / str(scenario_id).strip() / "scenario_meta.json"
+    if not mf.is_file():
+        return {}
+    try:
+        return json.loads(mf.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
 
 def materialize_session_cast(
     scenario_id: str,
@@ -158,12 +358,45 @@ def materialize_session_cast(
     """
     将本局实际出场的全部角色复制到 data/sessions/{session_id}/characters/：
     - replaced_slots: { "被顶替掉的原角色id": "新召唤顶替角色id" }
-      原角色会被直接移出本局档案，绝不拷入！
+      原角色会被直接移出本局档案，绝不拷入；
+    - 自动读取 scenario_meta.json 的 slot_rules.replacement_cascades，执行本世界优先的声明式连锁：
+      also_drop（连带退场，如美狄亚->小次郎）、demote_to_npc（降为表侧NPC，如葛木）、set_flags/clear_flags/divergence_delta；
     - 优先级：scenarios/{scenario_id}/characters/{cid} > characters/{cid}
     - 若存在 scenarios/{scenario_id}/overrides/{cid}.json，合并到局内副本 profile.json
     """
     replaced = replaced_slots or {}
     dropped_ids = set(replaced.keys())
+
+    # 本世界设定优先：解析 scenario_meta.json 声明的席位替换连锁规则
+    sc_meta = load_scenario_meta(scenario_id)
+    cascades_map = (sc_meta.get("slot_rules") or {}).get("replacement_cascades") or {}
+    demoted_npcs: set[str] = set()
+    cascade_set_flags: list[str] = []
+    cascade_clear_flags: list[str] = []
+    cascade_div_delta = 0
+    cascade_notes: list[str] = []
+    triggered_cascades: list[str] = []
+
+    for orig_cid in list(replaced.keys()):
+        rule = cascades_map.get(orig_cid)
+        if not isinstance(rule, dict):
+            continue
+        triggered_cascades.append(orig_cid)
+        for dep_cid in rule.get("also_drop") or []:
+            if dep_cid:
+                dropped_ids.add(str(dep_cid).strip())
+        for npc_cid in rule.get("demote_to_npc") or []:
+            if npc_cid:
+                demoted_npcs.add(str(npc_cid).strip())
+        for fl in rule.get("set_flags") or []:
+            if fl and fl not in cascade_set_flags:
+                cascade_set_flags.append(str(fl).strip())
+        for fl in rule.get("clear_flags") or []:
+            if fl and fl not in cascade_clear_flags:
+                cascade_clear_flags.append(str(fl).strip())
+        cascade_div_delta += int(rule.get("divergence_delta") or 0)
+        if rule.get("summary"):
+            cascade_notes.append(str(rule["summary"]))
 
     # 汇总本局最终名单（保持顺序去重）
     final_ids: list[str] = []
@@ -197,9 +430,12 @@ def materialize_session_cast(
 
     for cid in final_ids:
         is_summon_addition = cid in replaced.values() or (extra_summons and cid in extra_summons)
+        # 区分来源边界：
+        # - 新召唤/顶替召唤从者（is_summon_addition=True）严格从全局英灵座 characters/ 抽取，防止被本世界独占版遮蔽；
+        # - 原生世界阵容（is_summon_addition=False）优先从本世界 scenarios/<id>/characters/ 物化。
         resolved = resolve_char_source(
             cid,
-            scenario_id=scenario_id,
+            scenario_id=None if is_summon_addition else scenario_id,
             allow_global=is_fgo or bool(is_summon_addition) or allow_global_fallback,
         )
         if resolved is None:
@@ -222,27 +458,50 @@ def materialize_session_cast(
         dst_dir = session_chars_dir / cid
         shutil.copytree(src_dir, dst_dir, dirs_exist_ok=True)
 
-        # 应用剧本覆盖补丁到局内副本（绝不改动静态源文件）
+        # 应用剧本覆盖补丁到局内副本（绝不改动静态源文件；traits 采用并集追加）
         override_applied = False
+        override_default_facet = None
         ov_file = overrides_dir / f"{cid}.json"
         if ov_file.is_file():
             ov_patch = json.loads(ov_file.read_text(encoding="utf-8"))
-            prof.update(ov_patch)
+            prof = _merge_profile_override(prof, ov_patch)
             atomic_write_json(dst_dir / "profile.json", prof)
             override_applied = True
+            ov_df = ov_patch.get("default_facets")
+            if isinstance(ov_df, list) and ov_df:
+                override_default_facet = str(ov_df[0]).strip()
+
+        # 若触发席位顶替连锁降级（如美狄亚被顶替 -> 葛木维持表侧普通教师）
+        demoted = cid in demoted_npcs
+        if demoted:
+            prof["role"] = "npc"
+            prof["activity_weight"] = 0.0
+            prof["cascade_note"] = "原关联从者已在本局被顶替未现世，维持表侧非参战身份。"
+            atomic_write_json(dst_dir / "profile.json", prof)
 
         manifest_entries[cid] = {
             "source": source_tag,
             "class_name": cls,
             "hero_root": hroot,
             "override_applied": override_applied,
+            "override_default_facet": override_default_facet,
+            "demoted_to_npc": demoted,
         }
 
+    cascade_effects = {
+        "triggered_by": triggered_cascades,
+        "demoted_to_npc": sorted(demoted_npcs),
+        "set_flags": cascade_set_flags,
+        "clear_flags": cascade_clear_flags,
+        "divergence_delta": cascade_div_delta,
+        "notes": cascade_notes,
+    }
     manifest = {
         "session_id": session_id,
         "scenario_id": scenario_id,
         "dropped_originals": sorted(dropped_ids),
         "replaced_slots": replaced,
+        "cascade_effects": cascade_effects,
         "characters": manifest_entries,
         "errors": errors,
     }
@@ -268,21 +527,42 @@ def list_facets(
     scenario_id: str | None = None,
     session_id: str = DEFAULT_SESSION_ID,
     prefer_session: bool = True,
+    allow_fgo: bool | None = None,
+    include_non_default: bool = False,
+    global_only: bool = False,
 ) -> dict[str, Any]:
     """
-    扫描角色 facets/*.md：
-    - 单侧面自动直选（auto_selected=True）
-    - 多侧面仅返回 `## 人格底色与记忆范围` 前 2 行菜单
+    结合 profile.json["facets"] 世界线 TAG / default 与磁盘 facets/*.md 返回合规切面菜单：
+    - 自动剔除当前世界线禁止的切面（如非 FGO 世界线自动过滤 ["fgo"] 专属切面）；
+    - 防误选硬锁：默认 include_non_default=False，同池仅暴露 default=true 的常规切面，
+      杜绝 AI 在玩家只点名从者真名时误选 default=false 的特殊/绑定/灾厄态；
+      仅当显式传入 include_non_default=True 时才暴露其余非默认切面；
+    - 若最终暴露切面仅 1 个，自动直选（auto_selected=True）；
+    - 多侧面仅返回 `## 人格底色与记忆范围` 前 2 行菜单。
     """
-    session_chars_dir = get_session_dir(session_id) / "characters"
+    session_dir = get_session_dir(session_id)
+    session_chars_dir = session_dir / "characters"
+    eff_scenario = str(scenario_id).strip() if (scenario_id and str(scenario_id).strip()) else None
+    if eff_scenario is None and prefer_session:
+        mf_path = session_dir / "manifest.json"
+        if mf_path.is_file():
+            try:
+                mf_data = json.loads(mf_path.read_text(encoding="utf-8"))
+                eff_scenario = str(mf_data.get("scenario_id") or "").strip() or None
+            except Exception:
+                eff_scenario = None
+
     result: dict[str, Any] = {}
 
     for cid in char_ids:
         target_dir: Path | None = None
-        if prefer_session and _is_valid_char_dir(session_chars_dir / cid):
+        if global_only:
+            gl_dir = GLOBAL_CHARS_DIR / cid
+            target_dir = gl_dir if _is_valid_char_dir(gl_dir) else None
+        elif prefer_session and _is_valid_char_dir(session_chars_dir / cid):
             target_dir = session_chars_dir / cid
         else:
-            resolved = resolve_char_source(cid, scenario_id=scenario_id, allow_global=True)
+            resolved = resolve_char_source(cid, scenario_id=eff_scenario, allow_global=True)
             target_dir = resolved[0] if resolved else None
 
         if target_dir is None:
@@ -294,21 +574,66 @@ def list_facets(
         if not md_files:
             result[cid] = {"error": "NO_FACETS"}
             continue
+        disk_map = {f.stem: f for f in md_files}
 
-        if len(md_files) == 1:
-            fid = md_files[0].stem
+        prof: dict[str, Any] = {}
+        pf = target_dir / "profile.json"
+        if pf.is_file():
+            try:
+                prof = json.loads(pf.read_text(encoding="utf-8"))
+            except Exception:
+                prof = {}
+
+        allowed_fids, preferred_fids = resolve_worldline_facets(
+            prof,
+            scenario_id=eff_scenario,
+            allow_fgo=allow_fgo,
+            strict_summon_pool=False,
+        )
+        valid_fids = [fid for fid in allowed_fids if fid in disk_map]
+        pref_fids = [fid for fid in preferred_fids if fid in disk_map]
+
+        # 兜底：若显式点名入局的特殊角色（如 summonable=false 空 tags Boss/泳装）无世界线匹配 tag，回退到其定义的磁盘切面
+        if not valid_fids:
+            facets_cfg = prof.get("facets") if isinstance(prof.get("facets"), dict) else {}
+            valid_fids = [str(fid) for fid in facets_cfg.keys() if str(fid) in disk_map] or sorted(disk_map.keys())
+            pref_fids = [
+                fid for fid in valid_fids
+                if isinstance(facets_cfg.get(fid), dict) and bool(facets_cfg[fid].get("default", False))
+            ] or list(valid_fids)
+
+        # 硬锁：默认仅暴露 default=true 的常规切面（pref_fids），防止 AI 误选 default=false 特殊侧面
+        exposed_fids = valid_fids if include_non_default else (pref_fids if pref_fids else valid_fids)
+        hidden_non_default = [fid for fid in valid_fids if fid not in set(exposed_fids)]
+
+        pref_set = set(pref_fids)
+        options = [
+            {
+                "facet_id": fid,
+                "preview": _extract_facet_preview(disk_map[fid]),
+                "default": fid in pref_set,
+            }
+            for fid in exposed_fids
+        ]
+        default_facet_id = pref_fids[0] if len(pref_fids) == 1 else (exposed_fids[0] if len(exposed_fids) == 1 else None)
+
+        if len(exposed_fids) == 1:
+            only_fid = exposed_fids[0]
             result[cid] = {
                 "auto_selected": True,
-                "facet_id": fid,
-                "options": [{"facet_id": fid, "preview": _extract_facet_preview(md_files[0])}],
+                "facet_id": only_fid,
+                "default_facet_id": only_fid,
+                "default_facet_ids": pref_fids,
+                "hidden_non_default_facets": hidden_non_default,
+                "options": options,
             }
         else:
             result[cid] = {
                 "auto_selected": False,
-                "options": [
-                    {"facet_id": f.stem, "preview": _extract_facet_preview(f)}
-                    for f in md_files
-                ],
+                "default_facet_id": default_facet_id,
+                "default_facet_ids": pref_fids,
+                "hidden_non_default_facets": hidden_non_default,
+                "options": options,
             }
     return result
 
@@ -360,30 +685,70 @@ def _slice_facet_by_bond(text: str, bond_entry: dict[str, Any] | int | None) -> 
     return head + ("\n\n" + "\n\n".join(kept) if kept else "")
 
 
+def _load_session_dropped_ids(session_id: str) -> set[str]:
+    mf = get_session_dir(session_id) / "manifest.json"
+    if not mf.is_file():
+        return set()
+    try:
+        data = json.loads(mf.read_text(encoding="utf-8"))
+        return {str(x).strip() for x in (data.get("dropped_originals") or []) if str(x).strip()}
+    except Exception:
+        return set()
+
+
 def get_lore(
     char_id: str,
     state: dict[str, Any],
     session_id: str | None = None,
 ) -> dict[str, Any]:
     """
-    严格按 4 步优先级组装角色上下文（只读局内物化档案）：
-    1. state.json（最高优先级）
-    2. 局内激活的 facets/{facet}.md（按 bonds 切片）
-    3. 局内 lore.md
-    4. 局内 profile.json
+    严格按「三级读取优先级 + 四步内容组装」返回角色上下文：
+    三级读取优先级（统一规范）：
+      1. 当前档案（data/sessions/{session_id}/characters/{char_id}）
+      2. 当前世界观（data/lore/scenarios/{worldline}/characters/{char_id}）
+      3. 总世界观（data/lore/characters/{char_id}）
+    （若角色在当前局 manifest.json 中被明确顶替移出 dropped_originals，直接拦截不复活。）
+    四步内容组装：
+      1. state.json -> 2. 激活侧面（按 bonds 切片）-> 3. lore.md -> 4. profile.json
     """
     sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
-    char_dir = get_session_dir(sid) / "characters" / char_id
-    if not _is_valid_char_dir(char_dir):
-        return {"ok": False, "error": f"SESSION_CHAR_NOT_FOUND:{char_id}"}
+    scenario_id = str(state.get("worldline") or "").strip() or None
+
+    if char_id in _load_session_dropped_ids(sid):
+        return {"ok": False, "error": f"CHAR_DROPPED_IN_SESSION:{char_id}"}
+
+    char_dir: Path | None = None
+    resolved_from = ""
+    session_char_dir = get_session_dir(sid) / "characters" / char_id
+    if _is_valid_char_dir(session_char_dir):
+        char_dir = session_char_dir
+        resolved_from = "session"
+    else:
+        fallback = resolve_char_source(char_id, scenario_id=scenario_id, allow_global=True)
+        if fallback is not None:
+            char_dir, resolved_from = fallback
+
+    if char_dir is None:
+        return {"ok": False, "error": f"CHAR_NOT_FOUND:{char_id}"}
 
     prof = json.loads((char_dir / "profile.json").read_text(encoding="utf-8"))
+    if resolved_from != "session" and scenario_id:
+        ov_file = SCENARIOS_DIR / scenario_id / "overrides" / f"{char_id}.json"
+        if ov_file.is_file():
+            try:
+                prof = _merge_profile_override(prof, json.loads(ov_file.read_text(encoding="utf-8")))
+            except Exception:
+                pass
     lore_text = (char_dir / "lore.md").read_text(encoding="utf-8") if (char_dir / "lore.md").is_file() else ""
 
     active_facet = (state.get("active_facets") or {}).get(char_id)
     if not active_facet:
-        df = prof.get("default_facets") or []
-        active_facet = df[0] if df else None
+        _, pref_fids = resolve_worldline_facets(prof, scenario_id=scenario_id)
+        if pref_fids:
+            active_facet = pref_fids[0]
+        else:
+            df = prof.get("default_facets") or []
+            active_facet = df[0] if df else None
 
     bond_entry = (state.get("bonds") or {}).get(char_id)
     facet_slice = ""
@@ -400,6 +765,7 @@ def get_lore(
         "ok": True,
         "char_id": char_id,
         "session_id": sid,
+        "resolved_from": resolved_from,
         # 1. state.json（最高优先级）
         "state_facts": {
             "alive_status": alive_status,
@@ -414,3 +780,265 @@ def get_lore(
         # 4. 只读硬属性
         "profile": prof,
     }
+
+
+# ==================== 总世界书 + 分世界书物化与按需查询 ====================
+
+def _safe_rmtree(path: Path) -> None:
+    if not path.exists():
+        return
+    def _onexc(fn, p, _err):
+        os.chmod(p, stat.S_IWRITE | stat.S_IREAD)
+        fn(p)
+    shutil.rmtree(path, onexc=_onexc)
+
+
+def materialize_session_worldbook(
+    scenario_id: str,
+    session_id: str = DEFAULT_SESSION_ID,
+    reset_existing: bool = True,
+) -> dict[str, Any]:
+    """
+    将总世界书（data/lore/worldbook/）与分世界书（data/lore/scenarios/{scenario_id}/worldbook/）
+    按同 ID 分世界书覆写总世界书的规则合并拷入 data/sessions/{session_id}/worldbook/，
+    同时将 timeline_events.json 拷入局内目录（静态源文件绝不回写）。
+    """
+    session_dir = get_session_dir(session_id)
+    wb_dst = session_dir / "worldbook"
+    if reset_existing and wb_dst.exists():
+        _safe_rmtree(wb_dst)
+    wb_dst.mkdir(parents=True, exist_ok=True)
+
+    merged: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+
+    def _ingest_dir(src_dir: Path, source_tag: str) -> None:
+        idx_file = src_dir / "index.json"
+        if not idx_file.is_file():
+            return
+        raw = json.loads(idx_file.read_text(encoding="utf-8"))
+        for entry in raw.get("entries") or []:
+            eid = str(entry.get("id") or "").strip()
+            rel_file = str(entry.get("file") or "").strip()
+            if not eid or not rel_file:
+                continue
+            src_md = src_dir / rel_file
+            dst_name = f"{eid}.md"
+            if src_md.is_file():
+                shutil.copy2(src_md, wb_dst / dst_name)
+            if eid not in merged:
+                order.append(eid)
+            merged[eid] = {
+                "id": eid,
+                "title": entry.get("title") or eid,
+                "file": dst_name,
+                "visibility": entry.get("visibility") or "mage_common",
+                "tags": list(entry.get("tags") or []),
+                "must_read": bool(entry.get("must_read", False)),
+                "status": entry.get("status") or "ready",
+                "source": source_tag,
+            }
+
+    _ingest_dir(GLOBAL_WORLDBOOK_DIR, "global")
+    sc_wb_dir = SCENARIOS_DIR / scenario_id / "worldbook"
+    _ingest_dir(sc_wb_dir, f"scenario:{scenario_id}")
+
+    entries_list = [merged[eid] for eid in order]
+    index_out = {
+        "session_id": session_id,
+        "scenario_id": scenario_id,
+        "entries": entries_list,
+    }
+    atomic_write_json(wb_dst / "index.json", index_out)
+
+    # 拷贝时间轴事件表（含 activity_weights）至局内独立目录
+    tl_src = sc_wb_dir / "timeline_events.json"
+    tl_dst = session_dir / "timeline_events.json"
+    if tl_src.is_file():
+        shutil.copy2(tl_src, tl_dst)
+    else:
+        atomic_write_json(tl_dst, {
+            "scenario_id": scenario_id,
+            "status": "placeholder",
+            "activity_weights": {},
+            "events": [],
+        })
+
+    return {
+        "ok": True,
+        "session_id": session_id,
+        "scenario_id": scenario_id,
+        "entry_count": len(entries_list),
+        "must_read_ids": [e["id"] for e in entries_list if e.get("must_read")],
+        "overridden_ids": [e["id"] for e in entries_list if e.get("source") == f"scenario:{scenario_id}"],
+    }
+
+
+def _visibility_rank(level: str | None) -> int:
+    return VISIBILITY_LEVELS.get(str(level or "mage_common"), 1)
+
+
+def _resolve_worldbook_entries(
+    state: dict[str, Any],
+    session_id: str | None = None,
+) -> list[dict[str, Any]]:
+    """
+    严格按三级读取优先级合并世界书目录（同 ID 高优先覆写低优先）：
+      1. 当前档案（data/sessions/{session_id}/worldbook/）
+      2. 当前世界观（data/lore/scenarios/{worldline}/worldbook/）
+      3. 总世界观（data/lore/worldbook/）
+    """
+    sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    scenario_id = str(state.get("worldline") or "").strip() or None
+
+    layers: list[tuple[Path, str]] = [(GLOBAL_WORLDBOOK_DIR, "global")]
+    if scenario_id:
+        layers.append((SCENARIOS_DIR / scenario_id / "worldbook", f"scenario:{scenario_id}"))
+    layers.append((get_session_dir(sid) / "worldbook", "session"))
+
+    merged: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+
+    for src_dir, tier_tag in layers:
+        idx_file = src_dir / "index.json"
+        if not idx_file.is_file():
+            continue
+        try:
+            raw = json.loads(idx_file.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for entry in raw.get("entries") or []:
+            eid = str(entry.get("id") or "").strip()
+            rel_file = str(entry.get("file") or "").strip()
+            if not eid or not rel_file:
+                continue
+            if eid not in merged:
+                order.append(eid)
+            merged[eid] = {
+                "id": eid,
+                "title": entry.get("title") or eid,
+                "file": rel_file,
+                "visibility": entry.get("visibility") or "mage_common",
+                "tags": list(entry.get("tags") or []),
+                "must_read": bool(entry.get("must_read", False)),
+                "status": entry.get("status") or "ready",
+                "source": entry.get("source") or tier_tag,
+                "resolved_from": tier_tag,
+                "_md_path": src_dir / rel_file,
+            }
+
+    return [merged[eid] for eid in order]
+
+
+def list_world_lore(
+    state: dict[str, Any],
+    session_id: str | None = None,
+) -> dict[str, Any]:
+    """按「当前档案 > 当前世界观 > 总世界观」与当前情报权限返回可见词条的轻量目录（不返回正文）。"""
+    sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    max_rank = _visibility_rank(state.get("worldbook_visibility", "mage_common"))
+    visible = []
+    for e in _resolve_worldbook_entries(state, session_id=sid):
+        if _visibility_rank(e.get("visibility")) <= max_rank:
+            visible.append({
+                "id": e["id"],
+                "title": e["title"],
+                "tags": e["tags"],
+                "must_read": e["must_read"],
+                "visibility": e["visibility"],
+                "source": e["source"],
+                "resolved_from": e["resolved_from"],
+                "status": e["status"],
+            })
+    return {
+        "ok": True,
+        "session_id": sid,
+        "visibility": state.get("worldbook_visibility", "mage_common"),
+        "entries": visible,
+    }
+
+
+def get_world_lore(
+    topic_id: str,
+    state: dict[str, Any],
+    session_id: str | None = None,
+) -> dict[str, Any]:
+    """按「当前档案 > 当前世界观 > 总世界观」读取单条世界书；超出 worldbook_visibility 权限硬拒。"""
+    sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    entries = _resolve_worldbook_entries(state, session_id=sid)
+    if not entries:
+        return {"ok": False, "error": f"WORLDBOOK_NOT_INITIALIZED:{sid}"}
+
+    entry = next((e for e in entries if e["id"] == topic_id), None)
+    if entry is None:
+        return {"ok": False, "error": f"WORLDBOOK_TOPIC_NOT_FOUND:{topic_id}"}
+
+    max_rank = _visibility_rank(state.get("worldbook_visibility", "mage_common"))
+    if _visibility_rank(entry.get("visibility")) > max_rank:
+        return {
+            "ok": False,
+            "error": "WORLDBOOK_FOG_LOCKED",
+            "topic_id": topic_id,
+            "message": "该词条超出当前信息迷雾权限，严禁提前揭示。",
+        }
+
+    md_path: Path = entry["_md_path"]
+    content = md_path.read_text(encoding="utf-8") if md_path.is_file() else ""
+    return {
+        "ok": True,
+        "session_id": sid,
+        "topic_id": topic_id,
+        "title": entry["title"],
+        "source": entry["source"],
+        "resolved_from": entry["resolved_from"],
+        "visibility": entry["visibility"],
+        "status": entry["status"],
+        "tags": entry["tags"],
+        "content": content,
+    }
+
+
+def get_must_read_world_lore(
+    state: dict[str, Any],
+    session_id: str | None = None,
+) -> dict[str, Any]:
+    """
+    一次性返回当前权限内全部 must_read=True 的蓝灯公理正文 + 绿灯按需目录，
+    供开局与 resume_session 换窗第 1 拍静默注入（严格遵守三级优先级与信息迷雾）。
+    """
+    sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    max_rank = _visibility_rank(state.get("worldbook_visibility", "mage_common"))
+    must_read_items: list[dict[str, Any]] = []
+    optional_catalog: list[dict[str, Any]] = []
+
+    for e in _resolve_worldbook_entries(state, session_id=sid):
+        if _visibility_rank(e.get("visibility")) > max_rank:
+            continue
+        if e["must_read"]:
+            md_path: Path = e["_md_path"]
+            must_read_items.append({
+                "id": e["id"],
+                "title": e["title"],
+                "resolved_from": e["resolved_from"],
+                "content": md_path.read_text(encoding="utf-8") if md_path.is_file() else "",
+            })
+        else:
+            optional_catalog.append({
+                "id": e["id"],
+                "title": e["title"],
+                "tags": e["tags"],
+                "visibility": e["visibility"],
+            })
+
+    return {
+        "must_read": must_read_items,
+        "catalog": optional_catalog,
+    }
+
+
+def load_session_timeline(session_id: str = DEFAULT_SESSION_ID) -> dict[str, Any]:
+    """读取局内物化后的时间轴事件表与角色默认活动系数。"""
+    tl_file = get_session_dir(session_id) / "timeline_events.json"
+    if not tl_file.is_file():
+        return {"scenario_id": "", "activity_weights": {}, "events": []}
+    return json.loads(tl_file.read_text(encoding="utf-8"))

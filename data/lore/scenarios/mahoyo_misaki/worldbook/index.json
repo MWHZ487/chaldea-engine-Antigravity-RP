@@ -1,0 +1,99 @@
+{
+  "version": "1.0",
+  "scope": "scenario:mahoyo_misaki",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "mahoyo_opening_state",
+      "title": "1989年三咲町开局与基调",
+      "file": "mahoyo_opening_state.md",
+      "visibility": "mage_common",
+      "tags": [
+        "opening",
+        "mahoyo",
+        "misaki",
+        "1989"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "misaki_town_overview",
+      "title": "三咲町地理与洋馆传闻",
+      "file": "misaki_town_overview.md",
+      "visibility": "public",
+      "tags": [
+        "misaki",
+        "geography",
+        "public"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "无圣杯战争世界线覆写",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "no_grail",
+        "override"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "aozaki_succession_conflict",
+      "title": "苍崎家继承之争与歪芯灵脉",
+      "file": "aozaki_succession_conflict.md",
+      "visibility": "mage_common",
+      "tags": [
+        "aozaki",
+        "leyline",
+        "touko"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "kuonji_ploy_kickshaw",
+      "title": "久远寺家与十个童话",
+      "file": "kuonji_ploy_kickshaw.md",
+      "visibility": "mage_common",
+      "tags": [
+        "alice",
+        "ploy_kickshaw",
+        "familiars"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "five_magics",
+      "title": "第五魔法「魔法·青」覆写",
+      "file": "five_magics.md",
+      "visibility": "restricted",
+      "tags": [
+        "fifth_magic",
+        "aoko",
+        "override",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "soujuurou_and_beowulf_truth",
+      "title": "金狼贝奥武夫与草十郎秘密",
+      "file": "soujuurou_and_beowulf_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "beowulf",
+        "soujuurou",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready"
+    }
+  ]
+}

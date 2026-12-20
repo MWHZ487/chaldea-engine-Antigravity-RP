@@ -1,0 +1,140 @@
+{
+  "version": "1.0",
+  "scope": "scenario:fz_fuyuki",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "fz_opening_state",
+      "title": "第四次战争开局与基调",
+      "file": "fz_opening_state.md",
+      "visibility": "mage_common",
+      "tags": [
+        "opening",
+        "fz",
+        "fuyuki",
+        "1994"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "fuyuki_1994_overview",
+      "title": "1994年冬木表侧地理",
+      "file": "fuyuki_1994_overview.md",
+      "visibility": "public",
+      "tags": [
+        "fuyuki",
+        "1994",
+        "geography",
+        "public"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "四战正规周期与监督规则",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "holy_grail",
+        "fuyuki",
+        "override"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "summon_rules",
+      "title": "四战圣遗物召唤与限制",
+      "file": "summon_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "summon",
+        "relic",
+        "override"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "servant_combat_rules",
+      "title": "现代兵器与情报战判定",
+      "file": "servant_combat_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "combat",
+        "modern_weapons",
+        "override"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "fz_factions_and_church",
+      "title": "七阵营格局与教会暗盟",
+      "file": "fz_factions_and_church.md",
+      "visibility": "mage_common",
+      "tags": [
+        "factions",
+        "church",
+        "tokiomi",
+        "kirei"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "fz_caster_truce_bounty",
+      "title": "Caster暴行与全员停战悬赏",
+      "file": "fz_caster_truce_bounty.md",
+      "visibility": "mage_common",
+      "tags": [
+        "caster",
+        "bounty",
+        "secrecy"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "fz_origin_bullet_rule",
+      "title": "魔术礼装·起源弹机制",
+      "file": "fz_origin_bullet_rule.md",
+      "visibility": "mage_common",
+      "tags": [
+        "origin_bullet",
+        "kiritsugu",
+        "counter"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "fz_grail_mud_truth",
+      "title": "圣杯黑泥污染与大火结局",
+      "file": "fz_grail_mud_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "black_mud",
+        "angra_mainyu",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "fz_vessel_irisviel_truth",
+      "title": "小圣杯爱丽丝菲尔的宿命",
+      "file": "fz_vessel_irisviel_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "irisviel",
+        "lesser_grail",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready"
+    }
+  ]
+}

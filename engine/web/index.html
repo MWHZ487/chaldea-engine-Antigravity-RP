@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chaldea Engine · Stage</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=20261220j" />
 </head>
 <body data-mode="vn">
 
@@ -105,6 +105,53 @@
     <div id="vfx-layer"></div>
   </div>
 
+  <!-- 5.5 创世入口全屏层（Fate 召唤阵 / 魔术回路 / 难度三色立意卡 / 圣肖像开局 / 35mm 胶卷世界观） -->
+  <div id="genesis-entry-overlay" class="genesis-entry-overlay" data-difficulty="STANDARD" data-step="opening" hidden>
+    <div id="ge-world-backdrop" class="ge-world-backdrop" aria-hidden="true">
+      <div id="ge-photo-bg-prev" class="ge-photo-bg is-prev"></div>
+      <div id="ge-photo-bg" class="ge-photo-bg"></div>
+      <div class="ge-tint-veil"></div>
+      <div class="ge-circle-layer">
+        <img src="/asset/background/genesis/fate_summon_circle.jpg" alt="" />
+      </div>
+      <div class="ge-circuit-layer">
+        <img src="/asset/background/genesis/fate_magic_circuits.jpg" alt="" />
+      </div>
+      <div class="ge-mana-particles">
+        <span class="ge-mote m1"></span>
+        <span class="ge-mote m2"></span>
+        <span class="ge-mote m3"></span>
+        <span class="ge-mote m4"></span>
+        <span class="ge-mote m5"></span>
+        <span class="ge-mote m6"></span>
+        <span class="ge-mote m7"></span>
+        <span class="ge-mote m8"></span>
+        <span class="ge-mote m9"></span>
+        <span class="ge-mote m10"></span>
+      </div>
+    </div>
+
+    <header class="ge-topbar">
+      <div class="ge-topbar-left">
+        <button type="button" id="ge-back-btn" class="ge-nav-btn" hidden>← BACK</button>
+        <span id="ge-step-crumb" class="ge-step-crumb">I // DIFFICULTY</span>
+      </div>
+      <div class="ge-topbar-center" aria-hidden="true">
+        <span class="ge-top-rule"></span>
+        <span class="ge-top-diamond"></span>
+        <span class="ge-top-rule"></span>
+      </div>
+      <div class="ge-topbar-right">
+        <button type="button" id="ge-load-btn" class="ge-nav-btn">LOAD</button>
+        <button type="button" id="ge-resume-btn" class="ge-nav-btn ge-nav-accent" hidden>STAGE →</button>
+      </div>
+    </header>
+
+    <div id="ge-error-bar" class="ge-error-bar" role="alert" hidden></div>
+
+    <main id="ge-stage-body" class="ge-stage-body"></main>
+  </div>
+
   <!-- 6. 满月剑冢 · 创世初始化全屏读条层 -->
   <div id="genesis-overlay">
     <div class="genesis-texture-bg" id="genesis-texture-bg"></div>
@@ -198,6 +245,10 @@
         <span class="genesis-log-text" id="g-log">[SYSTEM] 等待后端初始化引擎响应...</span>
         <span class="genesis-pct" id="g-pct">0%</span>
       </div>
+      <div class="genesis-hud-actions" id="g-hud-actions" hidden>
+        <button type="button" id="g-retry-prompt-btn" class="genesis-hud-btn" hidden>重新发送开团指令</button>
+        <button type="button" id="g-skip-wait-btn" class="genesis-hud-btn is-ghost" hidden>先进入舞台</button>
+      </div>
     </div>
   </div>
 
@@ -209,6 +260,7 @@
       <button type="button" id="menu-btn-load" class="vn-menu-row">读档</button>
       <button type="button" id="menu-btn-config" class="vn-menu-row">环境设置</button>
       <button type="button" id="menu-btn-title" class="vn-menu-row">返回标题</button>
+      <button type="button" id="menu-btn-reset" class="vn-menu-row vn-menu-danger">重置初始</button>
       <div id="menu-feedback" class="menu-feedback" aria-live="polite"></div>
     </aside>
   </div>
@@ -401,10 +453,23 @@
           </div>
 
           <div id="collection-pane-chronicle" class="fate-pane" hidden>
-            <div class="fate-pane-title">SCENE</div>
-            <div class="empty-fate-card">
-              <p>尚无已结案的世界线记录。</p>
-              <p class="muted-note">V0.3 实装终局总结后，历代档案将收录于此，并可用于创世「继承档案」开局。</p>
+            <div class="fate-pane-title">SCENE · 历代结案档案</div>
+            <div id="legacy-archive-bar" class="legacy-archive-bar">
+              <div class="legacy-archive-form">
+                <input id="legacy-ending-title" class="field-input" type="text" maxlength="40" placeholder="终局标题（例：冬木终夜·余烬未熄）" />
+                <input id="legacy-fgo-tags" class="field-input" type="text" maxlength="80" placeholder="FGO 词条（逗号分隔，例：冬木幸存者, 圣杯解体者）" />
+              </div>
+              <textarea id="legacy-final-summary" class="field-input legacy-summary-input" rows="2" maxlength="400" placeholder="输入本局战役历史大总结，结案归档后将自动开启成为英灵的资格，可用于创世「继承档案」开局…"></textarea>
+              <div class="legacy-archive-actions">
+                <span id="legacy-archive-feedback" class="muted-note"></span>
+                <button type="button" id="legacy-archive-submit" class="btn-ghost">归档当前世界线</button>
+              </div>
+            </div>
+            <div id="legacy-archive-list" class="legacy-archive-list">
+              <div class="empty-fate-card">
+                <p>尚无已结案的世界线记录。</p>
+                <p class="muted-note">归档后的历代档案将收录于此，并可用于创世「继承档案」开局。</p>
+              </div>
             </div>
           </div>
         </section>
@@ -430,6 +495,10 @@
             <span class="fate-nav-en">ITEMS</span>
             <span class="fate-nav-zh">随身物品</span>
           </button>
+          <button type="button" class="fate-nav-item" data-pane="records">
+            <span class="fate-nav-en">RECORDS</span>
+            <span class="fate-nav-zh">誓约与纪要</span>
+          </button>
           <button type="button" class="fate-nav-item" data-pane="map">
             <span class="fate-nav-en">MAP</span>
             <span class="fate-nav-zh">局内地图</span>
@@ -454,6 +523,13 @@
             <div id="items-list" class="items-list">
               <p class="muted-note">当前尚未持有特殊道具、礼装或圣遗物。</p>
             </div>
+          </div>
+
+          <div id="personal-pane-records" class="fate-pane" hidden>
+            <div class="fate-pane-title">RECORDS</div>
+            <div id="records-covenants-box" class="records-section"></div>
+            <div id="records-arcs-box" class="records-section"></div>
+            <div id="records-recent-box" class="records-section"></div>
           </div>
 
           <div id="personal-pane-map" class="fate-pane" hidden>
@@ -503,13 +579,22 @@
     </div>
   </div>
 
-  <div id="modal-slots" class="modal-backdrop" hidden>
-    <div class="modal-panel">
+  <div id="modal-slots" class="modal-backdrop modal-slots-backdrop" hidden>
+    <div class="modal-panel modal-wide slots-modal-panel">
       <div class="modal-head">
-        <h3 id="slots-modal-title">存档</h3>
+        <div class="slots-head-left">
+          <h3 id="slots-modal-title">存档</h3>
+          <div class="slots-mode-tabs" id="slots-mode-tabs">
+            <button type="button" class="cfg-preset-btn" data-slots-mode="save">SAVE · 存档</button>
+            <button type="button" class="cfg-preset-btn" data-slots-mode="load">LOAD · 读档</button>
+          </div>
+        </div>
         <button type="button" class="modal-close" data-close="modal-slots">×</button>
       </div>
-      <p class="muted-note" style="margin-bottom: 16px;">注：仅保存与恢复前端阅读记录快照；局内真值仍由后端 <code>data/state.json</code> 管辖。</p>
+      <div id="slots-save-bar" class="slots-save-bar">
+        <input id="slots-label-input" class="field-input" type="text" maxlength="50" placeholder="自定义存档备注（留空自动生成：世界名 · 第X日 第Y幕）" />
+      </div>
+      <p id="slots-feedback" class="slots-feedback muted-note">完整保存与恢复后端状态真值、局内记忆库、暗箱世界与阅读记录。</p>
       <div id="slots-list" class="slots-list"></div>
     </div>
   </div>
@@ -521,6 +606,6 @@
     <div id="cg-lightbox-caption" class="cg-lightbox-caption"></div>
   </div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=20261220j"></script>
 </body>
 </html>

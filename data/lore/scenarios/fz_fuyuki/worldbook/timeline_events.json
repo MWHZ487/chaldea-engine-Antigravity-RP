@@ -1,0 +1,941 @@
+{
+  "scenario_id": "fz_fuyuki",
+  "status": "ready",
+  "activity_weights": {
+    "kiritsugu": 1.0,
+    "irisviel": 0.9,
+    "maiya": 0.8,
+    "tokiomi": 0.7,
+    "kirei_fz": 1.0,
+    "risei": 0.6,
+    "kayneth": 0.9,
+    "sola_ui": 0.6,
+    "waver": 1.0,
+    "kariya": 0.85,
+    "zouken_fz": 0.4,
+    "aoi": 0.3,
+    "ryuunosuke": 0.8,
+    "illya_fz": 0.2,
+    "rin_fz": 0.3,
+    "sakura_fz": 0.2,
+    "artoria_pendragon": 1.0,
+    "gilgamesh": 1.0,
+    "diarmuid_ua_duibhne": 1.0,
+    "iskandar": 1.1,
+    "gilles_de_rais": 0.9,
+    "lancelot": 0.9,
+    "hassan_of_the_hundred_personas": 0.8
+  },
+  "actor_anchors": {
+    "zouken_fz": {
+      "home_base": "matou_residence",
+      "patrol_zone": [
+        "matou_residence"
+      ],
+      "roam_mode": "bound"
+    },
+    "sakura_fz": {
+      "home_base": "matou_residence",
+      "patrol_zone": [
+        "matou_residence"
+      ],
+      "roam_mode": "bound"
+    },
+    "illya_fz": {
+      "home_base": "einzbern_forest",
+      "patrol_zone": [
+        "einzbern_forest"
+      ],
+      "roam_mode": "bound"
+    },
+    "aoi": {
+      "home_base": "tohsaka_residence",
+      "patrol_zone": [
+        "tohsaka_residence",
+        "miyama_shopping",
+        "shinto_park"
+      ],
+      "roam_mode": "tethered"
+    },
+    "rin_fz": {
+      "home_base": "tohsaka_residence",
+      "patrol_zone": [
+        "tohsaka_residence",
+        "miyama_shopping",
+        "shinto_central"
+      ],
+      "roam_mode": "tethered"
+    },
+    "tokiomi": {
+      "home_base": "tohsaka_residence",
+      "patrol_zone": [
+        "tohsaka_residence",
+        "kotomine_church",
+        "shinto_park"
+      ],
+      "roam_mode": "tethered"
+    },
+    "risei": {
+      "home_base": "kotomine_church",
+      "patrol_zone": [
+        "kotomine_church",
+        "tohsaka_residence"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kayneth": {
+      "home_base": "fuyuki_hyatt",
+      "patrol_zone": [
+        "fuyuki_hyatt",
+        "fuyuki_warehouse",
+        "einzbern_forest",
+        "shinto_central"
+      ],
+      "roam_mode": "tethered"
+    },
+    "sola_ui": {
+      "home_base": "fuyuki_hyatt",
+      "patrol_zone": [
+        "fuyuki_hyatt",
+        "fuyuki_warehouse",
+        "shinto_central"
+      ],
+      "roam_mode": "tethered"
+    },
+    "diarmuid_ua_duibhne": {
+      "home_base": "fuyuki_hyatt",
+      "patrol_zone": [
+        "fuyuki_hyatt",
+        "fuyuki_warehouse",
+        "seaside_park",
+        "einzbern_forest",
+        "mion_riverbank"
+      ],
+      "roam_mode": "roamer"
+    },
+    "kiritsugu": {
+      "home_base": "emiya_residence",
+      "patrol_zone": [
+        "emiya_residence",
+        "einzbern_forest",
+        "fuyuki_hyatt",
+        "fuyuki_warehouse",
+        "fuyuki_center_building"
+      ],
+      "roam_mode": "roamer"
+    },
+    "maiya": {
+      "home_base": "emiya_residence",
+      "patrol_zone": [
+        "emiya_residence",
+        "fuyuki_hyatt",
+        "fuyuki_warehouse",
+        "shinto_central",
+        "mion_riverbank"
+      ],
+      "roam_mode": "roamer"
+    },
+    "irisviel": {
+      "home_base": "einzbern_forest",
+      "patrol_zone": [
+        "einzbern_forest",
+        "emiya_residence",
+        "fuyuki_warehouse",
+        "mion_riverbank",
+        "shinto_park"
+      ],
+      "roam_mode": "roamer"
+    },
+    "artoria_pendragon": {
+      "home_base": "einzbern_forest",
+      "patrol_zone": [
+        "einzbern_forest",
+        "fuyuki_warehouse",
+        "mion_riverbank",
+        "fuyuki_bridge",
+        "shinto_park"
+      ],
+      "roam_mode": "roamer"
+    },
+    "kirei_fz": {
+      "home_base": "kotomine_church",
+      "patrol_zone": [
+        "kotomine_church",
+        "tohsaka_residence",
+        "einzbern_forest",
+        "shinto_park",
+        "fuyuki_warehouse"
+      ],
+      "roam_mode": "roamer"
+    },
+    "hassan_of_the_hundred_personas": {
+      "home_base": "kotomine_church",
+      "patrol_zone": [
+        "kotomine_church",
+        "tohsaka_residence",
+        "fuyuki_hyatt",
+        "fuyuki_warehouse",
+        "einzbern_forest"
+      ],
+      "roam_mode": "roamer"
+    },
+    "gilgamesh": {
+      "home_base": "tohsaka_residence",
+      "patrol_zone": [
+        "tohsaka_residence",
+        "kotomine_church",
+        "fuyuki_warehouse",
+        "fuyuki_bridge",
+        "shinto_central",
+        "shinto_park"
+      ],
+      "roam_mode": "roamer"
+    },
+    "waver": {
+      "home_base": "miyama_shopping",
+      "patrol_zone": [
+        "miyama_shopping",
+        "fuyuki_warehouse",
+        "mion_riverbank",
+        "fuyuki_bridge",
+        "shinto_central"
+      ],
+      "roam_mode": "roamer"
+    },
+    "iskandar": {
+      "home_base": "miyama_shopping",
+      "patrol_zone": [
+        "miyama_shopping",
+        "fuyuki_warehouse",
+        "mion_riverbank",
+        "fuyuki_bridge",
+        "einzbern_forest"
+      ],
+      "roam_mode": "roamer"
+    },
+    "kariya": {
+      "home_base": "matou_residence",
+      "patrol_zone": [
+        "matou_residence",
+        "fuyuki_warehouse",
+        "mion_riverbank",
+        "shinto_park",
+        "kotomine_church"
+      ],
+      "roam_mode": "roamer"
+    },
+    "lancelot": {
+      "home_base": "matou_residence",
+      "patrol_zone": [
+        "fuyuki_warehouse",
+        "mion_riverbank",
+        "fuyuki_bridge",
+        "shinto_park",
+        "seaside_park"
+      ],
+      "roam_mode": "roamer"
+    },
+    "ryuunosuke": {
+      "home_base": "mion_riverbank",
+      "patrol_zone": [
+        "mion_riverbank",
+        "fuyuki_warehouse",
+        "seaside_park",
+        "shinto_central",
+        "einzbern_forest"
+      ],
+      "roam_mode": "roamer"
+    },
+    "gilles_de_rais": {
+      "home_base": "mion_riverbank",
+      "patrol_zone": [
+        "mion_riverbank",
+        "fuyuki_warehouse",
+        "einzbern_forest",
+        "seaside_park"
+      ],
+      "roam_mode": "roamer"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_fz_port_first_battle",
+      "title": "初战·港口红黄双枪",
+      "brief": "冬木港区爆发 Saber 与 Lancer 的正面遭遇战，Rider 与 Berserker 相继现身震慑全场。",
+      "window": {
+        "day": 2,
+        "time_slot": "深夜"
+      },
+      "location_id": "fuyuki_warehouse",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "slot:saber",
+          "slot:lancer"
+        ],
+        "optional": [
+          "irisviel",
+          "kayneth",
+          "slot:rider",
+          "slot:berserker",
+          "slot:archer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 85,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:rider",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "冬木码头的集装箱斩痕",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "铁皮货柜凹陷扭曲，海风里混着机油与硝烟味",
+          "deep_clue": "泊位地面残存多股顶阶灵基正面交错后的余波"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_assassin_fake_death",
+      "title": "Assassin假死之局",
+      "brief": "Archer 在远坂邸故意击杀一名百貌哈桑分身，骗过全城以为第七席 Assassin 已率先退场。",
+      "window": {
+        "day": 3,
+        "time_slot": "深夜"
+      },
+      "location_id": "tohsaka_residence",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "slot:archer",
+          "slot:assassin"
+        ],
+        "optional": [
+          "tokiomi",
+          "kirei_fz",
+          "risei"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kirei_fz",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "远坂邸庭院的金色涟漪残迹",
+          "encounter_type": "scene_echo",
+          "surface_clue": "宅邸围墙毫无破损，唯有庭院草坪残留几枚焦黑孔洞",
+          "deep_clue": "疑似伪造退场的灵体碎裂痕迹，监控者暗中转移了视线"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_caster_atrocities",
+      "title": "Caster暴行与教会悬赏",
+      "brief": "连环儿童失踪震动冬木，监督者言峰璃正宣布临时停战，悬赏讨伐 Caster 阵营。",
+      "window": {
+        "day": 5,
+        "time_slot": "午后"
+      },
+      "location_id": "kotomine_church",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "risei"
+        ],
+        "optional": [
+          "slot:caster",
+          "ryuunosuke",
+          "tokiomi"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kirei_fz",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "冬木教堂门前的临时停战告示",
+          "encounter_type": "scout_trace",
+          "surface_clue": "午后礼拜堂冷清异常，电视新闻正播报连环失踪案",
+          "deep_clue": "教会祭坛上遗留着关于追加令咒悬赏的未封蜡函"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_hyatt_bombing",
+      "title": "肯尼斯冬木大酒店遇袭",
+      "brief": "卫宫切嗣以现代炸药直接爆破冬木大酒店楼层，摧毁肯尼斯苦心布设的魔术工房。",
+      "window": {
+        "day": 6,
+        "time_slot": "深夜"
+      },
+      "location_id": "fuyuki_hyatt",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "kiritsugu",
+          "kayneth"
+        ],
+        "optional": [
+          "maiya",
+          "sola_ui",
+          "slot:lancer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "maiya",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "冬木大酒店的坍塌警戒线",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "高层外墙焦黑坍塌，消防与警车彻夜封锁街区",
+          "deep_clue": "爆炸并非魔术冲突，却精准瘫痪了精密的月灵髓液工房"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_einzbern_skirmish",
+      "title": "爱因兹贝伦城堡混战",
+      "brief": "Caster 误认贞德强袭森林城堡，切嗣与肯尼斯在廊道正面交锋，起源弹废除肯尼斯魔术回路。",
+      "window": {
+        "day": 8,
+        "time_slot": "深夜"
+      },
+      "location_id": "einzbern_forest",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "kiritsugu",
+          "kayneth",
+          "slot:caster"
+        ],
+        "optional": [
+          "irisviel",
+          "maiya",
+          "slot:saber",
+          "slot:lancer",
+          "kirei_fz"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "irisviel",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "森林古堡廊道的弹孔与水银迹",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "石质长廊散落大量碎石、弹壳与干涸暗红斑痕",
+          "deep_clue": "空气中仍漂浮着令人脊背发凉的起源弹反噬残留"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_iskandar_vs_hassan",
+      "title": "王之军势覆灭百貌哈桑",
+      "brief": "伊斯坎达尔展开固有结界正面歼灭百貌哈桑全员，Assassin 阵营正式彻底退场。",
+      "window": {
+        "day": 9,
+        "time_slot": "深夜"
+      },
+      "location_id": "einzbern_forest",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "slot:rider",
+          "slot:assassin"
+        ],
+        "optional": [
+          "waver",
+          "kirei_fz",
+          "slot:saber",
+          "slot:archer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:archer",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "古堡林地中骤停的砂砾风声",
+          "encounter_type": "scene_echo",
+          "surface_clue": "潮湿森林草坪上凭空散落着几粒陌生的干燥荒漠沙尘",
+          "deep_clue": "大规模固有结界瞬息展开又收束，数道潜伏气息彻底消失"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_banquet_of_kings",
+      "title": "三王宴会·圣杯问答",
+      "brief": "Saber、Archer 与 Rider 在爱因兹贝伦庭院共饮，围绕「何为王者」与圣杯资格展开思想交锋。",
+      "window": {
+        "day": 10,
+        "time_slot": "黄昏"
+      },
+      "location_id": "einzbern_forest",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "slot:saber",
+          "slot:archer",
+          "slot:rider"
+        ],
+        "optional": [
+          "irisviel",
+          "waver"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "irisviel",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "古堡庭院里未饮尽的黄金酒樽",
+          "encounter_type": "scene_echo",
+          "surface_clue": "暮色石桌上留有倾倒的酒桶与残留醇香",
+          "deep_clue": "几股王者威压曾在此短暂停驻，并未拔剑相向"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_mion_river_monster",
+      "title": "未远川海魔讨伐战",
+      "brief": "Caster 于未远川召唤巨型海魔，自卫队 F-15 被 Berserker 夺取；Lancer 折枪助 Saber 释放圣剑灭魔。",
+      "window": {
+        "day": 12,
+        "time_slot": "深夜"
+      },
+      "location_id": "mion_riverbank",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "slot:caster",
+          "slot:saber"
+        ],
+        "optional": [
+          "slot:lancer",
+          "slot:rider",
+          "slot:archer",
+          "slot:berserker",
+          "ryuunosuke",
+          "kiritsugu"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:rider",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "未远川畔的焦臭水雾与强光残影",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "河水异常浑浊腥臭，两岸芦苇被炙热气浪整齐压倒",
+          "deep_clue": "对城宝具蒸发庞大魔力造物后的神圣余波仍未消散"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_risei_death_betrayal",
+      "title": "言峰璃正之死与师徒反目",
+      "brief": "璃正移交监督权与令咒后遭杀害，绮礼暗杀恩师远坂时臣并夺取 Archer 契约权。",
+      "window": {
+        "day": 13,
+        "time_slot": "深夜"
+      },
+      "location_id": "kotomine_church",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "kirei_fz",
+          "tokiomi"
+        ],
+        "optional": [
+          "risei",
+          "slot:archer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:archer",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "深夜教堂与远坂邸的死寂钟声",
+          "encounter_type": "scene_echo",
+          "surface_clue": "冬木教会侧门虚掩，石阶上滴落几星暗红血迹",
+          "deep_clue": "旧监督者与名门御主的魔力签名在同夜先后熄灭"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_lancer_demise",
+      "title": "Lancer的末路与自我强制证文",
+      "brief": "切嗣挟持索拉逼迫肯尼斯立下契约，令迪尔姆德自尽并随即清除肯尼斯与索拉。",
+      "window": {
+        "day": 14,
+        "time_slot": "深夜"
+      },
+      "location_id": "fuyuki_warehouse",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "kiritsugu",
+          "kayneth",
+          "slot:lancer"
+        ],
+        "optional": [
+          "sola_ui",
+          "slot:saber",
+          "maiya"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "maiya",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "废弃仓库外的折断红枪",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "冷清仓库地面留有狙击弹痕与零星血泊",
+          "deep_clue": "自我强制证文的约束力骤然崩解，双枪骑士的灵基彻底退场"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_bridge_rider_vs_archer",
+      "title": "冬木大桥·征服王终战",
+      "brief": "伊斯坎达尔载着韦伯于冬木大桥向吉尔伽美什发起最后的冲锋，在天地乖离开辟之星下壮烈落幕。",
+      "window": {
+        "day": 15,
+        "time_slot": "深夜"
+      },
+      "location_id": "fuyuki_bridge",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "slot:rider",
+          "slot:archer"
+        ],
+        "optional": [
+          "waver"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:saber",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "冬木大桥崩裂的沥青路面",
+          "encounter_type": "scene_echo",
+          "surface_clue": "红色大桥夜间紧急封桥，钢缆发出异常低沉的嗡鸣",
+          "deep_clue": "空间断层被乖离剑撕裂后的极高能余韵久久盘旋"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_saber_vs_berserker",
+      "title": "地下停车场宿命对决",
+      "brief": "Saber 与兰斯洛特在死战中揭开昔日圆桌旧怨，间桐雁夜魔力枯竭崩溃。",
+      "window": {
+        "day": 16,
+        "time_slot": "深夜"
+      },
+      "location_id": "shinto_central",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "slot:saber",
+          "slot:berserker"
+        ],
+        "optional": [
+          "kariya"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kariya",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "新都地下车库的碎柱与黑雾",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "多层停车场照明尽碎，承重柱布满重剑劈砍的沟壑",
+          "deep_clue": "狂化骑士黑雾散去后只留下一丝悲怆的誓言余响"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_final_kiritsugu_kirei",
+      "title": "终局决战·切嗣对绮礼",
+      "brief": "新都剧场内切嗣与绮礼以起源弹、固有时制御与黑键展开极速死斗，胜负决定圣杯归属。",
+      "window": {
+        "day": 17,
+        "time_slot": "深夜"
+      },
+      "location_id": "shinto_park",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "kiritsugu",
+          "kirei_fz"
+        ],
+        "optional": [
+          "irisviel"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:archer",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "新都剧场废墟的黑色泥浆前兆",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "市民会馆周边骤然停电，空气闷热得仿佛要燃烧",
+          "deep_clue": "固有时制御与八极拳高速交锋的痕迹通向剧场深处的小圣杯"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_grail_fire_aftermath",
+      "title": "黑泥降临与冬木大火",
+      "brief": "切嗣洞悉圣杯真相并令 Saber 斩碎大圣杯，黑泥倾泻燃毁城区，切嗣在焦土中救出幼年士郎。",
+      "window": {
+        "day": 18,
+        "time_slot": "清晨"
+      },
+      "location_id": "shinto_central",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "kiritsugu",
+          "slot:saber"
+        ],
+        "optional": [
+          "kirei_fz",
+          "slot:archer",
+          "waver"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kirei_fz",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "赤红天幕下的焦黑废墟",
+          "encounter_type": "scene_echo",
+          "surface_clue": "半座新都化作燃烧灰烬，救援鸣笛响彻整个冬木",
+          "deep_clue": "黑泥污染的大圣杯气息并未彻底消散，为十年后埋下伏笔"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_ryudou_recon",
+      "title": "圆藏山灵脉暗查",
+      "brief": "各方斥候在战争前中期探查圆藏山柳洞寺周边大圣杯灵脉走向与地下空洞。",
+      "window": {
+        "day": 4,
+        "time_slot": "黄昏"
+      },
+      "location_id": "ryuudou_temple",
+      "tendency": 0.7,
+      "participants": {
+        "required": [
+          "tokiomi"
+        ],
+        "optional": [
+          "slot:assassin",
+          "kiritsugu"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kirei_fz",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "暮色石阶上的微弱勘测符",
+          "encounter_type": "scout_trace",
+          "surface_clue": "圆藏山门安静如常，晚风吹动枯黄树叶",
+          "deep_clue": "山门石基隐约留有探测地下大空洞的宝石魔术残留"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_matou_manor_pact",
+      "title": "间桐邸虫藏秘约",
+      "brief": "间桐雁夜与脏砚在地下室达成以小樱为筹码的残酷交易，强行植入刻印虫准备参战。",
+      "window": {
+        "day": 1,
+        "time_slot": "深夜"
+      },
+      "location_id": "matou_residence",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "kariya",
+          "zouken_fz"
+        ],
+        "optional": [
+          "sakura_fz",
+          "slot:berserker"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "sakura_fz",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "间桐邸地下室的腐臭与低鸣",
+          "encounter_type": "scout_trace",
+          "surface_clue": "西式老宅终夜熄灯，窗缝间偶尔飘出令人不适的潮湿霉味",
+          "deep_clue": "地底隐约传来无数使魔虫群躁动的沙沙响声"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_emiya_safehouse_prep",
+      "title": "卫宫据点战术整备",
+      "brief": "切嗣与久宇舞弥在隐秘据点清点狙击枪械、炸药与起源弹，制定绕开正面对决的猎杀方案。",
+      "window": {
+        "day": 1,
+        "time_slot": "黄昏"
+      },
+      "location_id": "emiya_residence",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "kiritsugu",
+          "maiya"
+        ],
+        "optional": [
+          "irisviel"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "irisviel",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "空无一人的隐秘安全屋",
+          "encounter_type": "scout_trace",
+          "surface_clue": "木质地板残留擦拭枪油的淡味与散落的冬木地图",
+          "deep_clue": "地图上已用红笔圈出几座魔术师可能落脚的高层酒店"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_tohsaka_aoi_farewell",
+      "title": "远坂母女离别与避难",
+      "brief": "为免波及妻女，远坂时臣安排葵与幼年凛暂时避开交战中心，暗藏家传宝石魔术嘱托。",
+      "window": {
+        "day": 2,
+        "time_slot": "午后"
+      },
+      "location_id": "tohsaka_residence",
+      "tendency": 0.75,
+      "participants": {
+        "required": [
+          "tokiomi",
+          "aoi"
+        ],
+        "optional": [
+          "rin_fz"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "rin_fz",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "空旷客厅里的旧行李箱痕",
+          "encounter_type": "scene_echo",
+          "surface_clue": "远坂邸玄关整洁冷清，只留下一把备用的黑色雨伞",
+          "deep_clue": "主家已将非战斗眷属转移出战争核心区域"
+        }
+      }
+    }
+  ]
+}

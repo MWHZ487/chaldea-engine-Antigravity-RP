@@ -1,0 +1,15 @@
+[
+  {"id": "tohno_mansion_souya", "name": "远野邸（总耶市）", "concealment": "high", "tags": ["manor", "family", "starting"], "visual_hint": "grand modern-meets-classic Japanese estate above city lights"},
+  {"id": "souya_station", "name": "总耶市中心车站", "concealment": "low", "tags": ["urban", "station", "battlefield"], "visual_hint": "crowded glass-and-steel 2014 Japanese commuter station"},
+  {"id": "souya_shopping", "name": "总耶商店街", "concealment": "low", "tags": ["urban", "shopping", "daily"], "visual_hint": "bright 2014 urban arcade and dining street flanking Souya Station"},
+  {"id": "souya_high_school", "name": "志贵就读高中", "concealment": "low", "tags": ["school", "daily", "climax"], "visual_hint": "large modern Japanese high school campus beside city boulevard"},
+  {"id": "souya_hotel", "name": "爱尔奎特下榻酒店", "concealment": "medium", "tags": ["hotel", "battlefield", "urban"], "visual_hint": "sleek high-rise luxury hotel penthouse overlooking Souya skyline"},
+  {"id": "souya_park", "name": "总耶公园", "concealment": "medium", "tags": ["park", "night", "emotional"], "visual_hint": "modern urban park fountain framed by tall midnight trees"},
+  {"id": "souya_hospital", "name": "总耶综合医院", "concealment": "low", "tags": ["hospital", "urban", "medical"], "visual_hint": "sleek glass-walled metropolitan hospital lit by fluorescent halls at night"},
+  {"id": "souya_church", "name": "总耶教会", "concealment": "high", "tags": ["church", "sanctuary", "hidden"], "visual_hint": "discreet modern stone chapel serving as a Holy Church safehouse"},
+  {"id": "souya_north_alley", "name": "总耶北口暗巷", "concealment": "high", "tags": ["alley", "ambush", "vampire"], "visual_hint": "narrow neon-shadowed backstreets north of Souya Station tracks"},
+  {"id": "underground_mall", "name": "百货大楼地下巢穴", "concealment": "high", "tags": ["underground", "lair", "vampire"], "visual_hint": "abandoned subterranean shopping hall draped in eerie frost"},
+  {"id": "souya_sewer", "name": "学校下水道", "concealment": "high", "tags": ["sewer", "restricted", "roa"], "visual_hint": "echoing concrete storm drain stretching into total darkness"},
+  {"id": "ciel_apartment", "name": "希耶尔公寓", "concealment": "medium", "tags": ["apartment", "safehouse", "church"], "visual_hint": "neat minimalist apartment smelling faintly of spicy curry"},
+  {"id": "millennium_castle_r", "name": "千年城（世界内侧）", "concealment": "high", "tags": ["castle", "true_ancestor", "restricted"], "visual_hint": "monumental white castle floating inside a crystalline moonlit dream"}
+]

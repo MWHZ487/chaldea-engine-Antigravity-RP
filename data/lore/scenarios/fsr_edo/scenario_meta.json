@@ -1,0 +1,136 @@
+{
+  "scenario_id": "fsr_edo",
+  "title": "盈月之仪 · 江户",
+  "subtitle": "Fate/Samurai Remnant · 1651",
+  "timeline_year": 1651,
+  "branch": "fate",
+  "supports_servants": true,
+  "description": "庆安四年的江户，天下太平的表象下暗流涌动。七组主从、七骑无主从者与神秘裁定者围绕愿望机「盈月」展开死斗。",
+  "default_location": "asakusa",
+  "default_time": "深夜",
+  "bg_hint": "Edo period Japanese town at night under a waxing moon with paper lanterns and wooden rooftops",
+  "default_cast": {
+    "local_characters": [
+      "miyamoto_iori",
+      "zheng_chenggong",
+      "yui_shousetsu",
+      "takao_dayu",
+      "chiemon",
+      "tsuchimikado_yasuhiro",
+      "dorothea_coyett",
+      "ogasawara_kaya",
+      "benitama_book"
+    ],
+    "servants": [
+      {
+        "slot": "saber",
+        "char_id": "yamato_takeru",
+        "facet_id": "keian_ritual_saber",
+        "master_id": "miyamoto_iori",
+        "source": "local"
+      },
+      {
+        "slot": "archer",
+        "char_id": "zhou_yu",
+        "facet_id": null,
+        "master_id": "zheng_chenggong",
+        "source": "pending_local"
+      },
+      {
+        "slot": "lancer",
+        "char_id": "jeanne_darc",
+        "facet_id": null,
+        "master_id": "chiemon",
+        "source": "pending_local"
+      },
+      {
+        "slot": "rider",
+        "char_id": "ushi_gozen",
+        "facet_id": null,
+        "master_id": "yui_shousetsu",
+        "source": "pending_local"
+      },
+      {
+        "slot": "caster",
+        "char_id": "hieda_no_are",
+        "facet_id": null,
+        "master_id": "tsuchimikado_yasuhiro",
+        "source": "pending_local"
+      },
+      {
+        "slot": "assassin",
+        "char_id": "koga_saburo",
+        "facet_id": null,
+        "master_id": "dorothea_coyett",
+        "source": "pending_local"
+      },
+      {
+        "slot": "berserker",
+        "char_id": "miyamoto_musashi",
+        "facet_id": null,
+        "master_id": "takao_dayu",
+        "source": "pending_local"
+      },
+      {
+        "slot": "ruler",
+        "char_id": "gilgamesh",
+        "facet_id": null,
+        "master_id": null,
+        "source": "pending_local"
+      },
+      {
+        "slot": "rogue_saber",
+        "char_id": "kiso_yoshinaka",
+        "facet_id": null,
+        "master_id": null,
+        "source": "pending_local"
+      },
+      {
+        "slot": "rogue_archer",
+        "char_id": "arjuna",
+        "facet_id": "mahabharata_honored_archer",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "rogue_lancer",
+        "char_id": "cu_chulainn",
+        "facet_id": "ulster_hero_of_light",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "rogue_rider",
+        "char_id": "tamamo_aria",
+        "facet_id": "samurai_remnant_aria",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "rogue_caster",
+        "char_id": "circe",
+        "facet_id": "aeaea_witch",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "rogue_assassin",
+        "char_id": "li_shuwen",
+        "facet_id": "old_master_bajiquan",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "rogue_berserker",
+        "char_id": "samson",
+        "facet_id": null,
+        "master_id": null,
+        "source": "pending_local"
+      }
+    ]
+  },
+  "summon_policy": {
+    "allow_extra_classes_default": true,
+    "eastern_exclusion_note": "盈月之仪扎根庆安江户灵脉，日本本土及东亚英灵享有高度地域与知名度加成。"
+  }
+}

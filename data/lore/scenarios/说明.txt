@@ -1,0 +1,3 @@
+【分世界观剧本根目录（100% 自包含架构）】
+- 每个子文件夹代表一个独立世界观（如 fsn_fuyuki、fz_fuyuki、fsr_edo 等）。
+- 每个剧本内部包含：scenario_meta.json、characters/（本土御主/NPC 及本世界全部原生从者完整档案）、worldbook/（专属世界书与动态时间轴）。

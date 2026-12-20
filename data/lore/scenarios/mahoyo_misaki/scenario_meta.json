@@ -1,0 +1,34 @@
+{
+  "scenario_id": "mahoyo_misaki",
+  "title": "魔法使之夜 · 三咲町",
+  "subtitle": "Mahoutsukai no Yoru · 1989",
+  "timeline_year": 1989,
+  "branch": "other",
+  "supports_servants": false,
+  "description": "1989年秋的三咲町，坡道上的洋馆里住着两名前途各异的魔女，误入神秘世界的山村少年卷入了围绕歪芯灵脉与第五魔法的姐妹对决。",
+  "default_location": "kuonji_manor",
+  "default_time": "黄昏",
+  "bg_hint": "late 1980s Japanese hillside town at twilight leading up to a grand gothic western mansion",
+  "default_cast": {
+    "local_characters": [
+      "aozaki_aoko",
+      "kuonji_alice",
+      "shizuki_soujuurou",
+      "aozaki_touko_1989",
+      "lugh_beowulf",
+      "fumizuka_eiri",
+      "kumari_kojika",
+      "tsukiji_tobimaru",
+      "kinomi_housuke",
+      "suuse_yuika",
+      "suuse_ritsuka",
+      "aozaki_tsuna"
+    ],
+    "servants": []
+  },
+  "summon_policy": {
+    "allow_extra_classes_default": false,
+    "enforce_eastern_exclusion": false,
+    "eastern_exclusion_note": "本世界无圣杯战争与从者召唤，战力核心为现代魔术子弹、童话使魔「十个童话」、黄金狼人与第五魔法「魔法·青」。"
+  }
+}

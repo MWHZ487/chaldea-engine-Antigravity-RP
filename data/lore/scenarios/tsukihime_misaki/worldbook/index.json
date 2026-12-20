@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "scope": "scenario:tsukihime_misaki",
+  "status": "ready",
+  "entries": [
+    {"id": "tsukihime_opening_state", "title": "三咲町月夜开局与基调", "file": "tsukihime_opening_state.md", "visibility": "mage_common", "tags": ["opening", "tsukihime", "misaki"], "must_read": true, "status": "ready"},
+    {"id": "misaki_2000_overview", "title": "三咲町分区与表侧地理", "file": "misaki_2000_overview.md", "visibility": "public", "tags": ["misaki", "geography", "public"], "must_read": true, "status": "ready"},
+    {"id": "holy_grail_general", "title": "无圣杯战争世界线覆写", "file": "holy_grail_general.md", "visibility": "mage_common", "tags": ["no_grail", "override"], "must_read": false, "status": "ready"},
+    {"id": "dead_apostles", "title": "真祖、死徒与二十七祖覆写", "file": "dead_apostles.md", "visibility": "mage_common", "tags": ["dead_apostles", "true_ancestor", "override"], "must_read": false, "status": "ready"},
+    {"id": "mystic_eyes_tohno", "title": "直死之魔眼与魔眼杀规则", "file": "mystic_eyes_tohno.md", "visibility": "mage_common", "tags": ["mystic_eyes", "shiki", "rules"], "must_read": false, "status": "ready"},
+    {"id": "tohno_and_nanaya_blood", "title": "远野家反转冲动与七夜遗孤", "file": "tohno_and_nanaya_blood.md", "visibility": "restricted", "tags": ["tohno", "nanaya", "inversion", "restricted"], "must_read": false, "status": "ready"},
+    {"id": "roa_reincarnation_truth", "title": "罗亚无限转生与四季真相", "file": "roa_reincarnation_truth.md", "visibility": "restricted", "tags": ["roa", "shiki_tohno", "reincarnation", "restricted"], "must_read": false, "status": "ready"},
+    {"id": "kohaku_revenge_truth", "title": "双胞胎女佣与琥珀复仇黑幕", "file": "kohaku_revenge_truth.md", "visibility": "restricted", "tags": ["kohaku", "hisui", "far_side", "restricted"], "must_read": false, "status": "ready"}
+  ]
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "kuonji_manor",
+    "name": "久远寺邸（坡道上的洋馆）",
+    "concealment": "high",
+    "tags": ["manor", "workshop", "starting"],
+    "visual_hint": "gothic Victorian mansion perched atop misty forested hill"
+  },
+  {
+    "id": "misaki_high",
+    "name": "私立三咲高等学校",
+    "concealment": "low",
+    "tags": ["school", "daily", "public"],
+    "visual_hint": "bright 1980s Japanese high school campus on sunny slope"
+  },
+  {
+    "id": "goda_church",
+    "name": "合田教会",
+    "concealment": "medium",
+    "tags": ["church", "neutral", "intel"],
+    "visual_hint": "small wooden hilltop church framed by autumn trees"
+  },
+  {
+    "id": "misaki_general_hospital",
+    "name": "三咲综合医院",
+    "concealment": "low",
+    "tags": ["hospital", "urban", "medical"],
+    "visual_hint": "largest late-1980s general hospital standing right beside Goda Church"
+  },
+  {
+    "id": "misaki_leyline",
+    "name": "三咲歪芯灵脉地",
+    "concealment": "high",
+    "tags": ["leyline", "forest", "strategic"],
+    "visual_hint": "secluded autumn cedar clearing pulsing with faint blue mist"
+  },
+  {
+    "id": "misaki_amusement_park",
+    "name": "三咲旧游乐园",
+    "concealment": "high",
+    "tags": ["ruins", "battlefield", "climax"],
+    "visual_hint": "abandoned carnival park glowing under ominous night magic"
+  },
+  {
+    "id": "misaki_slope_street",
+    "name": "坂道商业街",
+    "concealment": "low",
+    "tags": ["urban", "commercial", "1989"],
+    "visual_hint": "bustling 1989 Japanese shopping slope glowing at sunset"
+  },
+  {
+    "id": "misaki_station",
+    "name": "三咲站前",
+    "concealment": "low",
+    "tags": ["urban", "station", "transit"],
+    "visual_hint": "retro 1989 Japanese commuter station plaza linking old and new town"
+  },
+  {
+    "id": "soujuurou_apartment",
+    "name": "静希草十郎公寓",
+    "concealment": "medium",
+    "tags": ["apartment", "residential", "daily"],
+    "visual_hint": "modest wooden walk-up apartment with simple tatami room and kerosene stove"
+  },
+  {
+    "id": "misaki_bridge",
+    "name": "三咲大桥",
+    "concealment": "low",
+    "tags": ["bridge", "landmark", "open_area"],
+    "visual_hint": "steel hillside bridge spanning the misty valley between town and manor"
+  },
+  {
+    "id": "misaki_cinema_alley",
+    "name": "三咲旧影院与后巷",
+    "concealment": "medium",
+    "tags": ["alley", "urban", "night"],
+    "visual_hint": "nostalgic Showa-era movie house and quiet brick back-alley at dusk"
+  }
+]

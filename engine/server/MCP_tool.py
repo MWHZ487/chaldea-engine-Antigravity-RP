@@ -1,10 +1,640 @@
 """
-Chaldea Engine · MCP 工具层占位文件（按用户要求留空，由用户自行编写）
+Chaldea Engine · 参考版 FastMCP 工具层（stdio）
 
-后续可在此文件使用 fastmcp 包装并暴露以下 5 个标准工具（底层逻辑已就绪）：
-1. list_facets(char_ids)            -> lore_loader.list_facets
-2. finalize_genesis(payload)        -> app.run_finalize_genesis / lore_loader.materialize_session_cast
-3. get_lore(char_id)                -> lore_loader.get_lore（严格只读局内物化档案）
-4. resolve_clash(...)               -> clash_engine.resolve_clash
-5. commit_turn(payload)             -> app.run_commit_turn（lint_engine + audio_selecor + cg_worker + SSE）
+设计原则：
+- 所有 SSE 广播队列、clash_id 账本与 _pending_seal_confirms 均驻留在 FastAPI 主服务进程内存中，
+  本模块仅作为薄转发层，通过 loopback HTTP 调用 http://127.0.0.1:8765（可通过 CHALDEA_ENGINE_URL 覆盖）。
+- 对外暴露 20 个职责单一的 MCP 工具（覆盖创世、世界书、暗箱、交锋、回合落账、令咒确认、记忆库、背景/地点索引）。
+- 运行方式：python engine/server/MCP_tool.py
 """
+
+from __future__ import annotations
+
+import atexit
+import os
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+import httpx
+from fastmcp import FastMCP
+from fastmcp.tools import ToolResult
+
+BASE_URL = os.environ.get("CHALDEA_ENGINE_URL", "http://127.0.0.1:8765").rstrip("/")
+DEFAULT_TIMEOUT = float(os.environ.get("CHALDEA_ENGINE_TIMEOUT", "30.0"))
+AUTO_START_ENABLED = os.environ.get("CHALDEA_AUTO_START_SERVER", "1").strip().lower() not in ("0", "false", "no")
+APP_SCRIPT_PATH = Path(__file__).resolve().parent / "app.py"
+ROOT_DIR = APP_SCRIPT_PATH.parent.parent.parent
+SERVER_LOG_PATH = ROOT_DIR / "data" / "saves" / "_stage_server.log"
+STAGE_APP_URI = "ui://chaldea/stage.html"
+STAGE_SHELL_PATH = Path(os.environ.get("CHALDEA_STAGE_SHELL_HTML") or (Path(__file__).resolve().parent / "stage_shell.html"))
+
+_server_lock = threading.Lock()
+_owned_server_proc: subprocess.Popen | None = None
+_owned_log_handle = None
+
+
+def _is_auto_start_target() -> bool:
+    if not AUTO_START_ENABLED or not APP_SCRIPT_PATH.is_file():
+        return False
+    parsed = urlparse(BASE_URL)
+    return parsed.hostname in ("127.0.0.1", "localhost", "::1") and (parsed.port in (None, 8765))
+
+
+def _ping_state(timeout: float = 0.6) -> bool:
+    try:
+        with httpx.Client(timeout=timeout) as client:
+            resp = client.get(f"{BASE_URL}/api/state")
+        return resp.status_code < 400
+    except Exception:
+        return False
+
+
+def _stop_owned_server() -> None:
+    global _owned_server_proc, _owned_log_handle
+    proc = _owned_server_proc
+    _owned_server_proc = None
+    if proc is not None and proc.poll() is None:
+        try:
+            proc.terminate()
+            proc.wait(timeout=3.0)
+        except Exception:
+            try:
+                proc.kill()
+            except Exception:
+                pass
+    if _owned_log_handle is not None:
+        try:
+            _owned_log_handle.close()
+        except Exception:
+            pass
+        _owned_log_handle = None
+
+
+atexit.register(_stop_owned_server)
+
+
+def _ensure_local_server(wait_seconds: float = 8.0) -> bool:
+    """
+    若本地舞台服务未启动，自动在后台无窗口拉起 engine/server/app.py（严禁污染 MCP stdout）。
+    若已有外部服务在运行，直接复用且退出时不接管/不终止它。
+    """
+    global _owned_server_proc, _owned_log_handle
+    if _ping_state(timeout=0.5):
+        return True
+    if not _is_auto_start_target():
+        return False
+
+    with _server_lock:
+        if _ping_state(timeout=0.5):
+            return True
+        if _owned_server_proc is None or _owned_server_proc.poll() is not None:
+            SERVER_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+            if _owned_log_handle is not None:
+                try:
+                    _owned_log_handle.close()
+                except Exception:
+                    pass
+            _owned_log_handle = open(SERVER_LOG_PATH, "a", encoding="utf-8")
+            creationflags = 0
+            if os.name == "nt":
+                creationflags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
+            _owned_server_proc = subprocess.Popen(
+                [sys.executable, str(APP_SCRIPT_PATH)],
+                cwd=str(ROOT_DIR),
+                stdin=subprocess.DEVNULL,
+                stdout=_owned_log_handle,
+                stderr=_owned_log_handle,
+                creationflags=creationflags,
+                close_fds=False,
+            )
+
+    deadline = time.monotonic() + max(1.0, wait_seconds)
+    while time.monotonic() < deadline:
+        if _ping_state(timeout=0.4):
+            return True
+        if _owned_server_proc is not None and _owned_server_proc.poll() is not None:
+            break
+        time.sleep(0.2)
+    return _ping_state(timeout=0.4)
+
+STAGE_APP_META: dict[str, Any] = {
+    "ui": {"resourceUri": STAGE_APP_URI},
+    "com.google.antigravity/ui": {
+        "entrypoints": [
+            {"type": "aux_pane", "title": "Chaldea Stage", "hideFloatingComposer": True},
+            {"type": "global", "title": "Chaldea Stage"},
+        ]
+    },
+}
+
+mcp = FastMCP("chaldea-engine")
+
+
+def _request(
+    method: str,
+    path: str,
+    json_body: dict[str, Any] | None = None,
+    params: dict[str, Any] | None = None,
+    timeout: float = DEFAULT_TIMEOUT,
+) -> dict[str, Any]:
+    url = f"{BASE_URL}{path}"
+    try:
+        try:
+            with httpx.Client(timeout=timeout) as client:
+                resp = client.request(method, url, json=json_body, params=params)
+        except httpx.ConnectError:
+            if _ensure_local_server():
+                with httpx.Client(timeout=timeout) as client:
+                    resp = client.request(method, url, json=json_body, params=params)
+            else:
+                raise
+    except httpx.ConnectError:
+        return {
+            "ok": False,
+            "error": "SERVER_UNREACHABLE",
+            "message": f"无法连接或自动启动本地舞台服务 {BASE_URL}，请查看日志 {SERVER_LOG_PATH}。",
+        }
+    except httpx.TimeoutException:
+        return {
+            "ok": False,
+            "error": "SERVER_TIMEOUT",
+            "message": f"请求本地舞台服务超时（>{timeout:.0f}s）：{path}",
+        }
+    except Exception as exc:
+        return {
+            "ok": False,
+            "error": "MCP_HTTP_ERROR",
+            "message": f"转发请求失败（{path}）：{exc}",
+        }
+
+    try:
+        data = resp.json()
+    except Exception:
+        data = {"raw": resp.text}
+
+    if resp.status_code >= 400:
+        if isinstance(data, dict) and data.get("ok") is False:
+            return data
+        detail = data.get("detail") if isinstance(data, dict) else str(data)
+        return {
+            "ok": False,
+            "error": f"HTTP_{resp.status_code}",
+            "message": str(detail),
+            "path": path,
+        }
+
+    if isinstance(data, dict):
+        return data
+    return {"ok": True, "data": data}
+
+
+def _drop_none(payload: dict[str, Any]) -> dict[str, Any]:
+    return {k: v for k, v in payload.items() if v is not None}
+
+
+def _probe_stage_health() -> dict[str, Any]:
+    url = f"{BASE_URL}/"
+    _ensure_local_server(wait_seconds=8.0)
+    try:
+        with httpx.Client(timeout=2.5) as client:
+            resp = client.get(f"{BASE_URL}/api/state")
+        if resp.status_code < 400:
+            data = resp.json() if resp.headers.get("content-type", "").startswith("application/json") else {}
+            return {
+                "online": True,
+                "stage_url": url,
+                "phase": data.get("phase", ""),
+                "worldline": data.get("worldline", ""),
+            }
+        return {
+            "online": False,
+            "stage_url": url,
+            "message": f"本地舞台服务响应异常（HTTP {resp.status_code}）。",
+        }
+    except Exception:
+        return {
+            "online": False,
+            "stage_url": url,
+            "message": f"无法连接或自动启动本地舞台服务 {BASE_URL}，请查看日志 {SERVER_LOG_PATH}。",
+        }
+
+
+# ==================== 0. Antigravity MCP App 舞台入口（左侧栏 + 右侧栏 + 菜单） ====================
+
+@mcp.resource(
+    STAGE_APP_URI,
+    name="Chaldea Stage",
+    mime_type="text/html;profile=mcp-app",
+    meta={
+        "ui": {
+            "prefersBorder": False,
+            "csp": {
+                "frameDomains": [BASE_URL],
+                "connectDomains": [BASE_URL],
+                "resourceDomains": [BASE_URL],
+            },
+        }
+    },
+)
+def stage_app_html() -> str:
+    """提供嵌入本地 Chaldea Stage 的单文件 MCP App 壳页（每次打开附加版本戳防旧缓存）。"""
+    if not STAGE_SHELL_PATH.is_file():
+        return (
+            "<!doctype html><html lang='zh-CN'><body style='background:#070d18;color:#e4eefb;"
+            "font-family:sans-serif;padding:24px'><h2>未找到 stage_shell.html</h2>"
+            f"<p>预期路径：{STAGE_SHELL_PATH}</p></body></html>"
+        )
+    html = STAGE_SHELL_PATH.read_text(encoding="utf-8")
+    stamp = int(time.time())
+    old_expr = 'let o=Ie.endsWith("/")?Ie:`${Ie}/`;'
+    new_expr = f'let o=(Ie.endsWith("/")?Ie:`${{Ie}}/`) + "?_v={stamp}";'
+    if old_expr in html:
+        html = html.replace(old_expr, new_expr, 1)
+    # 转发内嵌舞台的创世完成 / 读档事件到宿主对话（ui/message），并回传执行结果避免静默失败
+    bridge_anchor = 'await Ft.connect();'
+    bridge_js = (
+        'window.addEventListener("message",async ev=>{'
+        'if(ev.source!==za.contentWindow)return;'
+        'const d=ev.data;'
+        'if(!d||d.type!=="chaldea:auto_prompt"||typeof d.text!=="string"||!d.text.trim())return;'
+        'const caps=typeof Ft.getHostCapabilities==="function"?Ft.getHostCapabilities():null;'
+        'if(!caps||!caps.message){'
+        'ev.source.postMessage({type:"chaldea:auto_prompt_result",ok:false,reason:"no_conversation_surface",text:d.text},"*");'
+        'return;'
+        '}'
+        'try{'
+        'await Ft.sendMessage({role:"user",content:[{type:"text",text:d.text}]});'
+        'ev.source.postMessage({type:"chaldea:auto_prompt_result",ok:true,event:d.event},"*");'
+        '}catch(err){'
+        'ev.source.postMessage({type:"chaldea:auto_prompt_result",ok:false,reason:String(err&&err.message||err||"send_failed"),text:d.text},"*");'
+        '}'
+        '});await Ft.connect();'
+    )
+    if bridge_anchor in html:
+        html = html.replace(bridge_anchor, bridge_js, 1)
+    return html
+
+
+@mcp.tool(name="open_stage", title="Chaldea Stage", meta=STAGE_APP_META)
+def open_stage() -> ToolResult:
+    """打开 Chaldea Engine · Stage 可视化舞台（支持左侧栏全屏与右侧栏 + 菜单）。"""
+    health = _probe_stage_health()
+    summary = (
+        f"Chaldea Stage 已就绪：{health['stage_url']}"
+        if health["online"]
+        else health.get("message", "本地舞台服务未启动。")
+    )
+    return ToolResult(content=summary, structured_content=health)
+
+
+@mcp.tool(name="get_stage_health", meta={"ui": {"visibility": ["app"]}})
+def get_stage_health() -> ToolResult:
+    """仅限 MCP App 前端调用：探测本地舞台服务是否在线。"""
+    health = _probe_stage_health()
+    return ToolResult(
+        content="online" if health["online"] else "offline",
+        structured_content=health,
+    )
+
+
+# ==================== 1. 创世与召唤 ====================
+
+@mcp.tool()
+def list_facets(
+    char_ids: list[str],
+    session_id: str | None = None,
+    prefer_session: bool = True,
+    include_non_default: bool = False,
+) -> dict[str, Any]:
+    """查询指定角色的可用侧面菜单（单侧面自动直选，多侧面由导演拍板）。"""
+    return _request(
+        "POST",
+        "/api/mcp/list_facets",
+        _drop_none({
+            "char_ids": char_ids,
+            "session_id": session_id,
+            "prefer_session": prefer_session,
+            "include_non_default": include_non_default,
+        }),
+    )
+
+
+@mcp.tool()
+def roll_talents(
+    role: str = "master",
+    draft_id: str | None = None,
+    is_reroll: bool = False,
+    count: int | None = None,
+    pick_count: int | None = None,
+    seed: int | None = None,
+) -> dict[str, Any]:
+    """抽取初始天赋候选项：role=master 从 60 项规则书池 6 选 2；role=servant 从非 EX 技能池 0~3 项可选；每档案最多重抽 1 次。"""
+    return _request(
+        "POST",
+        "/api/mcp/roll_talents",
+        _drop_none({
+            "role": role,
+            "draft_id": draft_id,
+            "is_reroll": is_reroll,
+            "count": count,
+            "pick_count": pick_count,
+            "seed": seed,
+        }),
+    )
+
+
+@mcp.tool()
+def summon_servant(
+    scenario_id: str | None = None,
+    class_name: str | None = None,
+    catalyst: str = "",
+    catalyst_char_id: str | None = None,
+    master_alignment: str = "",
+    master_traits: list[str] | None = None,
+    exclude_char_ids: list[str] | None = None,
+    exclude_hero_roots: list[str] | None = None,
+    exclude_classes: list[str] | None = None,
+    allow_fgo: bool | None = None,
+    allow_extra_classes: bool = False,
+    allow_unsummonable: bool = False,
+    include_non_default: bool = False,
+    seed: int | None = None,
+) -> dict[str, Any]:
+    """执行三级漏斗随机/圣遗物召唤，严格过滤职阶、hero_root 撞车与非 FGO 侧面。"""
+    return _request(
+        "POST",
+        "/api/mcp/summon_servant",
+        _drop_none({
+            "scenario_id": scenario_id,
+            "class_name": class_name,
+            "catalyst": catalyst,
+            "catalyst_char_id": catalyst_char_id,
+            "master_alignment": master_alignment,
+            "master_traits": master_traits,
+            "exclude_char_ids": exclude_char_ids,
+            "exclude_hero_roots": exclude_hero_roots,
+            "exclude_classes": exclude_classes,
+            "allow_fgo": allow_fgo,
+            "allow_extra_classes": allow_extra_classes,
+            "allow_unsummonable": allow_unsummonable,
+            "include_non_default": include_non_default,
+            "seed": seed,
+        }),
+    )
+
+
+@mcp.tool()
+def finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
+    """创世锁单并物化本局独立档案（角色/世界书/时间轴/暗箱/记忆库），完成后 phase 转为 ACTIVE。"""
+    return _request("POST", "/api/mcp/finalize_genesis", payload, timeout=60.0)
+
+
+@mcp.tool()
+def archive_campaign(
+    final_summary: str,
+    fgo_tags: list[str] | None = None,
+    ending_title: str = "",
+    master_id: str | None = None,
+    master_name: str | None = None,
+    session_id: str | None = None,
+    extra_fgo_profile: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """战役结案归档：写入历代总结与跨局继承资格（御主时间线继承 / 死后英灵化）。"""
+    return _request(
+        "POST",
+        "/api/mcp/archive_campaign",
+        _drop_none({
+            "final_summary": final_summary,
+            "fgo_tags": fgo_tags,
+            "ending_title": ending_title,
+            "master_id": master_id,
+            "master_name": master_name,
+            "session_id": session_id,
+            "extra_fgo_profile": extra_fgo_profile,
+        }),
+    )
+
+
+# ==================== 2. 档案、世界书与场景索引（只读） ====================
+
+@mcp.tool()
+def get_lore(char_id: str, session_id: str | None = None) -> dict[str, Any]:
+    """读取局内物化角色档案（严格按 state -> 激活侧面羁绊切片 -> lore.md -> profile.json 组装）。"""
+    return _request("POST", "/api/mcp/get_lore", _drop_none({"char_id": char_id, "session_id": session_id}))
+
+
+@mcp.tool()
+def list_world_lore(session_id: str | None = None) -> dict[str, Any]:
+    """列出当前局可见的世界书词条目录（受 visibility 信息迷雾限制）。"""
+    return _request("POST", "/api/mcp/list_world_lore", _drop_none({"session_id": session_id}))
+
+
+@mcp.tool()
+def get_world_lore(topic_id: str, session_id: str | None = None) -> dict[str, Any]:
+    """按 topic_id 读取单条世界书正文（局内副本优先，严守信息迷雾锁）。"""
+    return _request("POST", "/api/mcp/get_world_lore", _drop_none({"topic_id": topic_id, "session_id": session_id}))
+
+
+@mcp.tool()
+def list_locations() -> dict[str, Any]:
+    """获取当前世界观的全部可用地点节点与当前坐标。"""
+    return _request("GET", "/api/locations")
+
+
+@mcp.tool()
+def list_backgrounds(location_id: str | None = None) -> dict[str, Any]:
+    """获取当前世界观的本地背景档案索引（可选按 location_id 过滤），用于精确填写 scene.bg_id。"""
+    return _request("GET", "/api/backgrounds", params=_drop_none({"location_id": location_id}))
+
+
+# ==================== 3. 暗箱推演与两层显影 ====================
+
+@mcp.tool()
+def get_scene_brief(session_id: str | None = None, max_surface_facts: int = 2) -> dict[str, Any]:
+    """获取当前回合极简简报（时钟、偏离档位、令咒待命态、Top 2 表层痕迹、待处理幕后工单与待演事件）。"""
+    return _request(
+        "POST",
+        "/api/mcp/get_scene_brief",
+        _drop_none({"session_id": session_id, "max_surface_facts": max_surface_facts}),
+    )
+
+
+@mcp.tool()
+def commit_shadow_act(payload: dict[str, Any]) -> dict[str, Any]:
+    """提交幕后角色的轻推演结果，落盘至 npc_chronicle/{char_id}.jsonl 并更新 world_shadow.json。"""
+    return _request("POST", "/api/mcp/commit_shadow_act", payload)
+
+
+@mcp.tool()
+def inspect_scene(
+    location_id: str | None = None,
+    target_id: str | None = None,
+    session_id: str | None = None,
+    max_deep_facts: int = 3,
+) -> dict[str, Any]:
+    """玩家主动勘查现场或魔术探查时调用：解锁当前地点/目标关联的 deep 深层线索。"""
+    return _request(
+        "POST",
+        "/api/mcp/inspect_scene",
+        _drop_none({
+            "location_id": location_id,
+            "target_id": target_id,
+            "session_id": session_id,
+            "max_deep_facts": max_deep_facts,
+        }),
+    )
+
+
+# ==================== 4. 交锋、回合落账、令咒与 CG ====================
+
+@mcp.tool()
+def resolve_clash(
+    attacker: str,
+    defender: str,
+    concept_tags: list[str] | None = None,
+    terrain_tags: list[str] | None = None,
+    tactic: str = "assault",
+    violates_servant_code: bool = False,
+) -> dict[str, Any]:
+    """结算实质交锋并签发 clash_id 与定性战报（真名解放请传 tactic='np_release' 以解锁专属宝具动画）。"""
+    return _request(
+        "POST",
+        "/api/mcp/resolve_clash",
+        _drop_none({
+            "attacker": attacker,
+            "defender": defender,
+            "concept_tags": concept_tags,
+            "terrain_tags": terrain_tags,
+            "tactic": tactic,
+            "violates_servant_code": violates_servant_code,
+        }),
+    )
+
+
+@mcp.tool()
+def commit_turn(payload: dict[str, Any]) -> dict[str, Any]:
+    """
+    提交本回合分段正文与状态变更（通过 lint_engine 校验后推送 SSE 舞台、音频与可选 CG）。
+
+    极简 scene 示例（time_slot 可省略，由 hour 0..23 自动推算；bg_id 可选，缺省按地点+时刻自动检索）：
+    {
+      "turn_kind": "scene",
+      "pov": "shirou",
+      "scene": {
+        "location_id": "fuyuki_bridge",
+        "day": 1,
+        "hour": 22,
+        "bg_id": "fuyuki_fuyuki_bridge_night",
+        "tags": ["深夜", "神秘"]
+      },
+      "segments": [{"type": "narration", "text": "..."}],
+      "events": [],
+      "clash_ids": [],
+      "summary": "三十字内回执摘要"
+    }
+    """
+    return _request("POST", "/api/mcp/commit_turn", payload, timeout=60.0)
+
+
+@mcp.tool()
+def request_seal_confirm(
+    reason: str = "",
+    intent: str | None = None,
+    timeout_s: float = 60.0,
+) -> dict[str, Any]:
+    """当玩家在对话中喊出令咒但未点亮前端开关时，阻塞弹出右栏确认卡等待玩家点击确认或取消。"""
+    return _request(
+        "POST",
+        "/api/mcp/request_seal_confirm",
+        _drop_none({"reason": reason, "intent": intent, "timeout_s": timeout_s}),
+        timeout=max(30.0, float(timeout_s) + 10.0),
+    )
+
+
+@mcp.tool()
+def publish_cg(
+    cg_id: str,
+    turn_no: int = 0,
+    title: str = "",
+    characters: list[str] | None = None,
+    source_path: str | None = None,
+    image_base64: str | None = None,
+) -> dict[str, Any]:
+    """外部宿主（如 Antigravity image-generator）生图完成后登记进 index.json 并向舞台推送 cg_ready。"""
+    return _request(
+        "POST",
+        "/api/mcp/publish_cg",
+        _drop_none({
+            "cg_id": cg_id,
+            "turn_no": turn_no,
+            "title": title,
+            "characters": characters,
+            "source_path": source_path,
+            "image_base64": image_base64,
+        }),
+        timeout=60.0,
+    )
+
+
+# ==================== 5. SQLite 记忆库与换窗复原 ====================
+
+@mcp.tool()
+def commit_memory_digest(payload: dict[str, Any]) -> dict[str, Any]:
+    """提交后台静默触发的 4 幕纪要补全或 15 条阶段大总结（物理永不删除旧行）。"""
+    return _request("POST", "/api/mcp/commit_memory_digest", payload)
+
+
+@mcp.tool()
+def recall_memory(
+    query: str = "",
+    code_index: str = "",
+    char_id: str = "",
+    location_id: str = "",
+    include_raw: bool = False,
+    top_k: int = 5,
+    session_id: str | None = None,
+) -> dict[str, Any]:
+    """按关键词（CJK BM25）、编号、人物或地点静默回溯已归档记忆与原文。"""
+    return _request(
+        "POST",
+        "/api/mcp/recall_memory",
+        _drop_none({
+            "query": query,
+            "code_index": code_index,
+            "char_id": char_id,
+            "location_id": location_id,
+            "include_raw": include_raw,
+            "top_k": top_k,
+            "session_id": session_id,
+        }),
+    )
+
+
+@mcp.tool()
+def resume_session(
+    recent_turns: int = 5,
+    session_id: str | None = None,
+    reset_rollover: bool = True,
+) -> dict[str, Any]:
+    """新对话续团或 /compact 截断后静默取回权威状态快照、大总结、迷雾档案与最近原文。"""
+    return _request(
+        "POST",
+        "/api/mcp/resume_session",
+        _drop_none({
+            "recent_turns": recent_turns,
+            "session_id": session_id,
+            "reset_rollover": reset_rollover,
+        }),
+    )
+
+
+if __name__ == "__main__":
+    # 插件启动时后台预热本地舞台服务，不阻塞 MCP stdio 握手
+    if _is_auto_start_target():
+        threading.Thread(target=_ensure_local_server, kwargs={"wait_seconds": 8.0}, daemon=True).start()
+    mcp.run(show_banner=False)

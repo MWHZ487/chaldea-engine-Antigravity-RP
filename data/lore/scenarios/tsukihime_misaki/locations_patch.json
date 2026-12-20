@@ -1,0 +1,14 @@
+[
+  {"id": "tohno_mansion", "name": "远野邸", "concealment": "high", "tags": ["manor", "family", "starting"], "visual_hint": "secluded early 2000s mansion blending western wing and Japanese garden"},
+  {"id": "arima_residence", "name": "有马邸（分家）", "concealment": "medium", "tags": ["residence", "family", "daily"], "visual_hint": "warm modest suburban Japanese house where Shiki spent eight years"},
+  {"id": "misaki_downtown", "name": "三咲町市区", "concealment": "low", "tags": ["urban", "night", "streets"], "visual_hint": "quiet early 2000s Japanese suburban street lit by pale streetlights"},
+  {"id": "misaki_station", "name": "三咲站前", "concealment": "low", "tags": ["urban", "station", "transit"], "visual_hint": "early 2000s commuter rail plaza connecting school, shops, and hills"},
+  {"id": "misaki_shopping", "name": "三咲町商店街", "concealment": "low", "tags": ["urban", "shopping", "daily"], "visual_hint": "small-town arcade street where students gather and work part-time"},
+  {"id": "misaki_high_school", "name": "志贵就读高中", "concealment": "low", "tags": ["school", "daily", "public"], "visual_hint": "ordinary Japanese high school campus with dusk classroom windows"},
+  {"id": "misaki_park", "name": "三咲公园", "concealment": "medium", "tags": ["park", "battlefield", "night"], "visual_hint": "empty urban park with concrete benches under crimson moonlight"},
+  {"id": "misaki_hospital", "name": "三咲综合医院", "concealment": "low", "tags": ["hospital", "urban", "medical"], "visual_hint": "quiet suburban hospital tied to Shiki's childhood accident"},
+  {"id": "arcueid_hotel", "name": "爱尔奎特下榻酒店", "concealment": "medium", "tags": ["hotel", "battlefield", "urban"], "visual_hint": "modern multi-story business hotel standing silent in midnight fog"},
+  {"id": "misaki_alley", "name": "三咲暗巷", "concealment": "high", "tags": ["alley", "ambush", "vampire"], "visual_hint": "narrow rain-slicked concrete alley between old apartment blocks"},
+  {"id": "school_back_alley", "name": "学园后门林道", "concealment": "high", "tags": ["forest", "ambush", "night"], "visual_hint": "shaded hillside path behind the school leading up toward Tohno Mansion"},
+  {"id": "millennium_castle", "name": "千年城（布伦史塔德）", "concealment": "high", "tags": ["castle", "true_ancestor", "restricted"], "visual_hint": "vast ghostly alabaster fortress resting beneath a silver moon"}
+]

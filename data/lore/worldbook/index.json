@@ -1,0 +1,260 @@
+{
+  "version": "1.0",
+  "scope": "global",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "world_base",
+      "title": "月世界基础设定",
+      "file": "world_base.md",
+      "visibility": "public",
+      "tags": [
+        "world",
+        "type-moon",
+        "branch"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "magic_system",
+      "title": "魔术、魔法与魔术回路",
+      "file": "magic_system.md",
+      "visibility": "mage_common",
+      "tags": [
+        "magic",
+        "circuit",
+        "crest"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "servant_system",
+      "title": "英灵座、从者与御主基础",
+      "file": "servant_system.md",
+      "visibility": "mage_common",
+      "tags": [
+        "servant",
+        "master",
+        "heroic_spirit"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "圣杯战争通用规则",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "holy_grail",
+        "war",
+        "ritual"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "command_seal",
+      "title": "令咒机制与限制",
+      "file": "command_seal.md",
+      "visibility": "mage_common",
+      "tags": [
+        "command_seal",
+        "master",
+        "contract"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "summon_rules",
+      "title": "从者召唤与职阶限制",
+      "file": "summon_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "summon",
+        "catalyst",
+        "class"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "servant_classes",
+      "title": "从者职阶定位（基础与额外）",
+      "file": "servant_classes.md",
+      "visibility": "mage_common",
+      "tags": [
+        "class",
+        "saber",
+        "extra_class"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "servant_params",
+      "title": "从者能力值与技能体系",
+      "file": "servant_params.md",
+      "visibility": "mage_common",
+      "tags": [
+        "stats",
+        "skill",
+        "class_skill"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "noble_phantasm",
+      "title": "宝具分类与真名解放",
+      "file": "noble_phantasm.md",
+      "visibility": "mage_common",
+      "tags": [
+        "noble_phantasm",
+        "weapon",
+        "concept"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "organizations",
+      "title": "表里侧主要组织",
+      "file": "organizations.md",
+      "visibility": "mage_common",
+      "tags": [
+        "organization",
+        "clock_tower",
+        "church"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "age_of_gods",
+      "title": "神代与现代（神秘衰退）",
+      "file": "age_of_gods.md",
+      "visibility": "mage_common",
+      "tags": [
+        "age_of_gods",
+        "mystery",
+        "modern"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "dead_apostles",
+      "title": "真祖、死徒与二十七祖",
+      "file": "dead_apostles.md",
+      "visibility": "mage_common",
+      "tags": [
+        "tsukihime",
+        "dead_apostle",
+        "true_ancestor"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "root_and_counter_force",
+      "title": "根源、抑制力与世界表里",
+      "file": "root_and_counter_force.md",
+      "visibility": "restricted",
+      "tags": [
+        "root",
+        "counter_force",
+        "reverse_side"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "five_magics",
+      "title": "五大魔法与特殊概念",
+      "file": "five_magics.md",
+      "visibility": "restricted",
+      "tags": [
+        "magic",
+        "origin",
+        "reality_marble"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "secrecy_and_coverup",
+      "title": "神秘隐匿与现代善后",
+      "file": "secrecy_and_coverup.md",
+      "visibility": "mage_common",
+      "tags": [
+        "secrecy",
+        "coverup",
+        "church",
+        "association"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "mana_and_territory",
+      "title": "大源小源、灵脉、工房与结界",
+      "file": "mana_and_territory.md",
+      "visibility": "mage_common",
+      "tags": [
+        "mana",
+        "od",
+        "leyline",
+        "workshop",
+        "bounded_field"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "servant_combat_rules",
+      "title": "从者实战物理法则",
+      "file": "servant_combat_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "combat",
+        "mystery",
+        "spiritual_core",
+        "mana_supply"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "contracts_and_geas",
+      "title": "契约流转与魔术约束",
+      "file": "contracts_and_geas.md",
+      "visibility": "mage_common",
+      "tags": [
+        "contract",
+        "geas",
+        "alliance",
+        "command_seal"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "worldline_and_pruning",
+      "title": "世界线收束、特异点与剪定事象",
+      "file": "worldline_and_pruning.md",
+      "visibility": "restricted",
+      "tags": [
+        "worldline",
+        "pruning",
+        "singularity",
+        "human_order"
+      ],
+      "must_read": false,
+      "status": "ready"
+    }
+  ]
+}

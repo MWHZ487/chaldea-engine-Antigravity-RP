@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "note": "宏观世界线先后顺序总表：仅记录大致时代与相对先后序号（order），供创世胶卷排序与御主继承档案的时间线单向校验使用。各世界线内部的精确月份、事件节点与世界线变动细节，一律由各自剧本目录下的 scenario_meta.json 与 worldbook/timeline_events.json 控制。",
+  "rules": {
+    "master_inherit_direction": "forward_only",
+    "master_inherit_description": "以御主身份继承结案档案时，仅可进入 order 严格大于已参与最新世界线且未重复通关的后续世界线；以英灵身份继承不受时间先后限制。",
+    "order_spacing_hint": "order 建议按 10 递增预留插槽（如 62 / 65），后续新增衍生或平行世界线时无需重排旧序号。"
+  },
+  "worldlines": [
+    {
+      "scenario_id": "fsr_edo",
+      "order": 10,
+      "approx_year": 1651,
+      "era_label": "17世纪中叶 · 庆安江户",
+      "branch": "fate"
+    },
+    {
+      "scenario_id": "mahoyo_misaki",
+      "order": 20,
+      "approx_year": 1989,
+      "era_label": "1980年代末 · 三咲町",
+      "branch": "mahoyo"
+    },
+    {
+      "scenario_id": "fz_fuyuki",
+      "order": 30,
+      "approx_year": 1994,
+      "era_label": "1990年代中 · 冬木四战",
+      "branch": "fate"
+    },
+    {
+      "scenario_id": "knk_mifune",
+      "order": 40,
+      "approx_year": 1998,
+      "era_label": "1990年代末 · 观布子市",
+      "branch": "knk"
+    },
+    {
+      "scenario_id": "tsukihime_misaki",
+      "order": 50,
+      "approx_year": 2000,
+      "era_label": "2000年前后 · 月姬原版",
+      "branch": "tsukihime"
+    },
+    {
+      "scenario_id": "fsn_fuyuki",
+      "order": 60,
+      "approx_year": 2004,
+      "era_label": "2000年代中 · 冬木五战",
+      "branch": "fate"
+    },
+    {
+      "scenario_id": "tsukihime_remake",
+      "order": 70,
+      "approx_year": 2014,
+      "era_label": "2010年代中 · 月姬 R",
+      "branch": "tsukihime"
+    },
+    {
+      "scenario_id": "fgo_chaldea",
+      "order": 80,
+      "approx_year": 2015,
+      "era_label": "2010年代中后 · 迦勒底",
+      "branch": "fgo"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "scenario_id": "tsukihime_remake",
+  "title": "月姬 R · 总耶市",
+  "subtitle": "Tsukihime Remake · 2014",
+  "timeline_year": 2014,
+  "branch": "tsukihime",
+  "supports_servants": false,
+  "description": "2014年的大都市总耶市，远野志贵归家之夜邂逅真祖公主爱尔奎特与埋葬机关代行者希耶尔，直面死徒第十九祖弗洛夫与宿敌罗亚。",
+  "default_location": "tohno_mansion_souya",
+  "default_time": "深夜",
+  "bg_hint": "modern 2014 Tokyo-inspired city at night glowing under a brilliant blue glass moon",
+  "default_cast": {
+    "local_characters": [
+      "tohno_shiki",
+      "arcueid",
+      "ciel",
+      "tohno_akiha",
+      "noel",
+      "tohno_shiki_roa",
+      "hisui",
+      "kohaku",
+      "yumizuka_satsuki",
+      "inui_arihiko",
+      "vlov_arkhangel",
+      "mario_gallo_bestino"
+    ],
+    "servants": []
+  },
+  "summon_policy": {
+    "allow_extra_classes_default": false,
+    "enforce_eastern_exclusion": false,
+    "eastern_exclusion_note": "本世界无圣杯战争与从者召唤，战力核心为直死之魔眼、真祖空想具现化与光体化、死徒二十七祖原理血戒及埋葬机关第七圣典。"
+  },
+  "slot_rules": {
+    "all_slots_replaceable": true,
+    "allow_irregular_entry": true,
+    "route_groups": {
+      "tsukihime_r_route": [
+        "moon_princess_route_active",
+        "midnight_rainbow_route_active"
+      ]
+    }
+  }
+}

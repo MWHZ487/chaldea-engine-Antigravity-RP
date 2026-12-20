@@ -1,0 +1,913 @@
+{
+  "scenario_id": "tsukihime_misaki",
+  "status": "ready",
+  "activity_weights": {
+    "tohno_shiki": 1.0,
+    "arcueid": 1.0,
+    "ciel": 0.9,
+    "tohno_akiha": 0.9,
+    "hisui": 0.8,
+    "kohaku": 0.8,
+    "tohno_shiki_roa": 0.6,
+    "roa": 0.5,
+    "nero_chaos": 0.7,
+    "yumizuka_satsuki": 0.5,
+    "inui_arihiko": 0.6,
+    "aozaki_aoko_tsukihime": 0.2
+  },
+  "actor_anchors": {
+    "aozaki_aoko_tsukihime": {
+      "home_base": "misaki_park",
+      "patrol_zone": [
+        "misaki_park",
+        "misaki_station"
+      ],
+      "roam_mode": "tethered"
+    },
+    "tohno_akiha": {
+      "home_base": "tohno_mansion",
+      "patrol_zone": [
+        "tohno_mansion",
+        "school_back_alley",
+        "misaki_downtown"
+      ],
+      "roam_mode": "tethered"
+    },
+    "hisui": {
+      "home_base": "tohno_mansion",
+      "patrol_zone": [
+        "tohno_mansion",
+        "misaki_shopping"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kohaku": {
+      "home_base": "tohno_mansion",
+      "patrol_zone": [
+        "tohno_mansion",
+        "misaki_shopping",
+        "misaki_hospital"
+      ],
+      "roam_mode": "tethered"
+    },
+    "roa": {
+      "home_base": "misaki_alley",
+      "patrol_zone": [
+        "misaki_alley",
+        "misaki_high_school",
+        "school_back_alley",
+        "tohno_mansion"
+      ],
+      "roam_mode": "tethered"
+    },
+    "yumizuka_satsuki": {
+      "home_base": "misaki_high_school",
+      "patrol_zone": [
+        "misaki_high_school",
+        "misaki_shopping",
+        "misaki_alley"
+      ],
+      "roam_mode": "tethered"
+    },
+    "tohno_shiki": {
+      "home_base": "tohno_mansion",
+      "patrol_zone": [
+        "tohno_mansion",
+        "misaki_high_school",
+        "misaki_downtown",
+        "misaki_park",
+        "misaki_station"
+      ],
+      "roam_mode": "roamer"
+    },
+    "arcueid": {
+      "home_base": "arcueid_hotel",
+      "patrol_zone": [
+        "arcueid_hotel",
+        "misaki_park",
+        "misaki_downtown",
+        "misaki_alley",
+        "millennium_castle"
+      ],
+      "roam_mode": "roamer"
+    },
+    "ciel": {
+      "home_base": "misaki_high_school",
+      "patrol_zone": [
+        "misaki_high_school",
+        "misaki_downtown",
+        "misaki_alley",
+        "misaki_park",
+        "school_back_alley"
+      ],
+      "roam_mode": "roamer"
+    },
+    "nero_chaos": {
+      "home_base": "arcueid_hotel",
+      "patrol_zone": [
+        "arcueid_hotel",
+        "misaki_park",
+        "misaki_alley",
+        "misaki_downtown"
+      ],
+      "roam_mode": "roamer"
+    },
+    "tohno_shiki_roa": {
+      "home_base": "misaki_alley",
+      "patrol_zone": [
+        "misaki_alley",
+        "school_back_alley",
+        "tohno_mansion",
+        "misaki_downtown"
+      ],
+      "roam_mode": "roamer"
+    },
+    "inui_arihiko": {
+      "home_base": "misaki_high_school",
+      "patrol_zone": [
+        "misaki_high_school",
+        "misaki_shopping",
+        "misaki_station",
+        "misaki_downtown"
+      ],
+      "roam_mode": "roamer"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_tm_day0_glass_moon",
+      "title": "玻璃之月·归家",
+      "brief": "远野志贵因父亲横久讣告被秋叶召回远野邸，街上开始流传吸血鬼杀人传闻。",
+      "window": {
+        "day": 0,
+        "time_slot": "黄昏"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_akiha"
+        ],
+        "optional": [
+          "hisui",
+          "kohaku"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "hisui",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "紧闭大门的远野宅邸",
+          "encounter_type": "scout_trace",
+          "surface_clue": "洋馆铁门紧锁，门柱旁灯火微弱，不见接风身影",
+          "deep_clue": "宅邸内隐约传出压抑的异能燥动与旧时代的血脉气息"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_day1_encounter_arc",
+      "title": "反转冲动·碎尸十七段",
+      "brief": "归家次日志贵在街头邂逅虚弱的爱尔奎特，受反转冲动支配尾随至酒店将其碎尸十七段。",
+      "window": {
+        "day": 1,
+        "time_slot": "午后"
+      },
+      "location_id": "arcueid_hotel",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "酒店走廊的异常空房",
+          "encounter_type": "scene_echo",
+          "surface_clue": "走廊保洁员声称顶楼套房门锁未动却无故停电",
+          "deep_clue": "空气中仍漂浮着尚未散去的真祖威压与极细微的死线裂痕"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_day2_resurrection_pact",
+      "title": "复生与契约",
+      "brief": "爱尔奎特以大半力量新造身体复生，逼迫志贵负起「杀死真祖的责任」并协助猎杀罗亚。",
+      "window": {
+        "day": 2,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_alley",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "暗巷中的死者残影",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "潮湿水泥墙面留下被猛烈撞击的龟裂与碎石",
+          "deep_clue": "地面残留非人爪痕与微量圣堂教会黑键擦过的火星"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_day3_nero",
+      "title": "黑之兽·尼禄来袭",
+      "brief": "死徒二十七祖第十位尼禄·卡奥斯抵达三咲町搜寻爱尔奎特，屠戮酒店与街市。",
+      "window": {
+        "day": 3,
+        "time_slot": "深夜"
+      },
+      "location_id": "arcueid_hotel",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "nero_chaos",
+          "arcueid"
+        ],
+        "optional": [
+          "tohno_shiki"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "被黑雾笼罩的商务酒店",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "酒店大堂骤然陷入死寂，监控画面全数雪花化",
+          "deep_clue": "数以百计的异形兽类魔力波动在封闭楼层内翻涌"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_day4_lair_duel",
+      "title": "兽王之巢的决战",
+      "brief": "公园决战中尼禄的暴行唤醒志贵七夜之血，志贵以直死之魔眼斩尽666条生命。",
+      "window": {
+        "day": 4,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_park",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid",
+          "nero_chaos"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "焦黑的公园草坪与兽爪痕",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "公园喷泉周边地砖大面积碎裂，散发刺鼻焦味与腥气",
+          "deep_clue": "残余的混沌兽息正被直死之线切口强行湮灭"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_day5_azure_trace",
+      "title": "苍色轨迹·吸血鬼知识",
+      "brief": "爱尔奎特向志贵讲解真祖与死徒规则，吐露曾被罗亚欺骗失控杀戮同族的往事。",
+      "window": {
+        "day": 5,
+        "time_slot": "午后"
+      },
+      "location_id": "misaki_downtown",
+      "tendency": 0.82,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "街头咖啡馆的空位",
+          "encounter_type": "scout_trace",
+          "surface_clue": "商业街咖啡店角落留有两杯已凉透的红茶",
+          "deep_clue": "桌面纸巾背面用指甲划出关于真祖与死徒等级的简记"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_day6_hunt",
+      "title": "直死之眼·夜间狩猎",
+      "brief": "两人夜间共同狩猎死者，爱尔奎特的吸血冲动逼近并开始刻意保持距离。",
+      "window": {
+        "day": 6,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_alley",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": [
+          "hisui"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "无声化灰的死者街巷",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "垃圾桶旁散落几枚碎裂衣物，却不见任何血迹",
+          "deep_clue": "深夜的暗巷仍残留低阶死者被净化的微弱余温"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_day9_crimson_moon",
+      "title": "朱之红月·补偿约会",
+      "brief": "爱尔奎特拉着志贵逛街约会，在朱之红月下初次吐露「想要活下去」的愿望。",
+      "window": {
+        "day": 9,
+        "time_slot": "黄昏"
+      },
+      "location_id": "misaki_downtown",
+      "tendency": 0.86,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": null,
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "暮色商业街的电影票根",
+          "encounter_type": "scene_echo",
+          "surface_clue": "影院门口长椅上遗落一张未检票的晚场电影票",
+          "deep_clue": "天空泛起异常绯红，行人不自觉加快了归家脚步"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_day10_park_vow",
+      "title": "朱之红月Ⅱ·公园誓言",
+      "brief": "黄昏公园里爱尔奎特坦白完成使命即会消亡，志贵承诺绝不让她消失。",
+      "window": {
+        "day": 10,
+        "time_slot": "黄昏"
+      },
+      "location_id": "misaki_park",
+      "tendency": 0.86,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": null,
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "红月笼罩的空荡公园",
+          "encounter_type": "scene_echo",
+          "surface_clue": "暮风吹过秋千，铁链发出轻缓而寂寞的摩擦声",
+          "deep_clue": "真祖的魔力气息在喷泉边缘短暂停留后骤然远去"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_day12_moon_world",
+      "title": "月世界·决战罗亚",
+      "brief": "四季（罗亚）与爱尔奎特爆发决战，志贵突破定身斩杀罗亚，爱尔奎特迎来终局分歧。",
+      "window": {
+        "day": 12,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_high_school",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid",
+          "tohno_shiki_roa",
+          "roa"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "校园走廊的崩坏与雷击焦痕",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "教学楼三层窗户悉数震碎，走廊墙面布满焦黑裂纹",
+          "deep_clue": "残存着雷霆魔术、空想具现化与直死切口交错的终局余波"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_ending",
+      "title": "爱尔奎特线结局·月姬/黎明之月",
+      "brief": "TE爱尔奎特返回千年城沉睡；GE某日清晨爱尔奎特再度于上学路上守候志贵。",
+      "window": {
+        "day": 13,
+        "time_slot": "清晨"
+      },
+      "location_id": "millennium_castle",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": null,
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "消散于晨光的白城幻影",
+          "encounter_type": "scene_echo",
+          "surface_clue": "清晨雾气里只剩清冷的街灯逐渐熄灭",
+          "deep_clue": "千年城的结界波动悄然沉入世界内侧"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_ciel_day3_refusal",
+      "title": "黑之兽·拒绝与希耶尔走近",
+      "brief": "志贵拒绝协助爱尔奎特，独自面对死徒威胁之际与温柔学姐希耶尔逐渐走近。",
+      "window": {
+        "day": 3,
+        "time_slot": "黄昏"
+      },
+      "location_id": "misaki_high_school",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel"
+        ],
+        "optional": [
+          "nero_chaos"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "inui_arihiko",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "茶道部空室的咖喱余香",
+          "encounter_type": "scout_trace",
+          "surface_clue": "黄昏的活动室门虚掩着，桌上留有未动过的红茶与笔记",
+          "deep_clue": "窗沿角落残留着用于警戒死徒接近的微弱圣痕"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_ciel_day5_residue",
+      "title": "朱色残渣·代行者揭面",
+      "brief": "希耶尔在袭击中展露黑键与洗礼咏唱，坦言自己隶属圣堂教会埋葬机关。",
+      "window": {
+        "day": 5,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_alley",
+      "tendency": 0.84,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel"
+        ],
+        "optional": [
+          "nero_chaos"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "arcueid",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "钉入砖墙的漆黑剑影",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "暗巷墙面整齐插着数道细长的金属穿孔痕迹",
+          "deep_clue": "空间中仍回荡着洗礼咏唱净化死者后的微弱圣光"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_ciel_day6_bow_of_sky",
+      "title": "空之弓·法兰西事变真相",
+      "brief": "希耶尔向志贵坦白数年前法兰西事变幸存及被罗亚附身获得不死之身的创伤。",
+      "window": {
+        "day": 6,
+        "time_slot": "黄昏"
+      },
+      "location_id": "misaki_park",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": null,
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "黄昏长椅上的旧十字挂坠",
+          "encounter_type": "scene_echo",
+          "surface_clue": "公园长椅边缘留下一点被捏皱的旧书页碎屑",
+          "deep_clue": "残留着令人窒息的忏悔气息与罗亚的微弱共鸣"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_ciel_day8_nero_kill",
+      "title": "尼禄之战·双人合力讨伐",
+      "brief": "希耶尔以圣器牵制兽王之巢，志贵以直死之魔眼斩尽666条生命彻底终结尼禄。",
+      "window": {
+        "day": 8,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_park",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel",
+          "nero_chaos"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "arcueid",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "崩解的黑色兽潮残痕",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "公园林地仿佛被重型炮火犁过，四周弥漫烟尘",
+          "deep_clue": "第七圣典的破坏力与死徒之祖溃散后的残渣混杂"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_ciel_day12_endless_stone",
+      "title": "无尽之石·白日碧玉/太阳",
+      "brief": "爱尔奎特暴走袭来，希耶尔持第七圣典迎战，最终导向爱尔奎特离开或三人共存结局。",
+      "window": {
+        "day": 12,
+        "time_slot": "清晨"
+      },
+      "location_id": "misaki_high_school",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "tohno_akiha",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "晨光下的白石裂痕",
+          "encounter_type": "scene_echo",
+          "surface_clue": "操场中央留下一道笔直而深邃的巨大裂沟",
+          "deep_clue": "圣堂教会概念武装与真祖全力冲突的余韵未散"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_akiha_day3_inversion",
+      "title": "反转冲动Ⅲ·远野之血骚动",
+      "brief": "里线中志贵未卷入真祖战，却察觉秋叶发色转红、身体恶化，远野邸气氛骤紧。",
+      "window": {
+        "day": 3,
+        "time_slot": "深夜"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_akiha"
+        ],
+        "optional": [
+          "hisui",
+          "kohaku"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kohaku",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "走廊骤降的诡异低温",
+          "encounter_type": "scout_trace",
+          "surface_clue": "二楼走廊木地板结出微霜，室内灯光异常暗淡",
+          "deep_clue": "秋叶强行压抑混血冲动后泄露出的热量掠夺波动"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_akiha_day10_tropic_night",
+      "title": "热带夜·红赤朱爆发",
+      "brief": "秋叶反转冲动全面失控化为红赤朱形态，志贵面临斩杀或拯救妹妹的残酷抉择。",
+      "window": {
+        "day": 10,
+        "time_slot": "深夜"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_akiha"
+        ],
+        "optional": [
+          "tohno_shiki_roa"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "hisui",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "灼烧庭院的绯红余烬",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "远野邸庭院花木一夜之间枯萎焦黑",
+          "deep_clue": "红赤朱掠夺生命之火的恐怖结界刚刚退散"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_akiha_ending",
+      "title": "秋叶线结局·温暖的午睡/远方的苇莺",
+      "brief": "TE志贵归还生命救回秋叶留下七夜小刀；NE志贵以自身鲜血陪伴反转的秋叶。",
+      "window": {
+        "day": 12,
+        "time_slot": "清晨"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_akiha"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kohaku",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "庭院石阶上的旧小刀",
+          "encounter_type": "scene_echo",
+          "surface_clue": "清晨阳光洒满寂静的起居室，茶盏尚有余温",
+          "deep_clue": "生命共融的链条已彻底断开或改写"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_hisui_day10_burn_body",
+      "title": "燃烧之躯·琥珀黑幕显形",
+      "brief": "琥珀以药物控制四季并假扮翡翠扰乱志贵，远野家的罪孽与复仇彻底爆发。",
+      "window": {
+        "day": 10,
+        "time_slot": "深夜"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "hisui",
+          "kohaku",
+          "tohno_shiki_roa"
+        ],
+        "optional": [
+          "tohno_akiha"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "tohno_akiha",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "打碎在走廊的药瓶碎片",
+          "encounter_type": "scout_trace",
+          "surface_clue": "二楼偏厅弥漫着苦涩药味，散落着折断的玻璃安瓿",
+          "deep_clue": "地下室封印锁链被人为破坏，潜伏着浓重的血腥与怨恨"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_kohaku_day9_origami",
+      "title": "折纸·日记真相与缎带",
+      "brief": "志贵读完远野槙久日记得知琥珀才是缎带主人，并在临别前将缎带归还打动琥珀。",
+      "window": {
+        "day": 9,
+        "time_slot": "黄昏"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.84,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "kohaku"
+        ],
+        "optional": [
+          "tohno_akiha"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "hisui",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "书房桌角褪色的红缎带",
+          "encounter_type": "scene_echo",
+          "surface_clue": "旧日记本被翻开留在昏黄台灯下，旁边折着一枚纸鹤",
+          "deep_clue": "八年前被掩埋的罪孽记录悄然浮出水面"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_kohaku_ending",
+      "title": "琥珀线结局·日向之梦",
+      "brief": "远野家恩怨落幕，琥珀离开本家赴分家获得自由，志贵前往探望并相约再见。",
+      "window": {
+        "day": 12,
+        "time_slot": "清晨"
+      },
+      "location_id": "misaki_downtown",
+      "tendency": 0.86,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "kohaku"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "hisui",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "向阳坡道上的空行李箱痕迹",
+          "encounter_type": "scene_echo",
+          "surface_clue": "三咲町车站口阳光明媚，只留下一盆刚修剪过的盆栽",
+          "deep_clue": "沉重宅邸的阴影终于散去，留下了重新开始的约定"
+        }
+      }
+    }
+  ]
+}

@@ -11,9 +11,12 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import io
 import json
 import logging
 import os
+import re
+import tempfile
 from pathlib import Path
 from typing import Any, Awaitable, Callable
 
@@ -28,6 +31,9 @@ logger = logging.getLogger("chaldea.cg_worker")
 
 CG_DIR = Path(ASSET_DIR) / "cg"
 CG_INDEX_FILE = CG_DIR / "index.json"
+_VALID_CG_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
+_ALLOWED_CG_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+_MAX_CG_BYTES = 25 * 1024 * 1024
 STYLE_ANCHOR = (
     "Type-Moon / Fate visual novel galgame event CG, cinematic dramatic lighting, "
     "rich painterly anime illustration, sharp focal composition, high detail. "
@@ -175,6 +181,143 @@ async def run_cg_job(
     except Exception as exc:
         logger.warning("[CGWorker] 生图失败（已静默兜底，不回滚回合）cg_id=%s err=%s", cg_id, exc)
         return None
+
+
+def sanitize_cg_id(raw_id: str) -> str:
+    cid = str(raw_id or "").strip()
+    if not _VALID_CG_ID_RE.match(cid):
+        raise ValueError(f"非法 cg_id（仅允许 1–80 位字母/数字/_/-）：{cid!r}")
+    return cid
+
+
+def has_server_cg_backend() -> bool:
+    return bool(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
+
+
+def resolve_cg_mode(
+    requested_mode: str | None = None,
+    has_custom_generator: bool = False,
+) -> str:
+    """
+    决定本轮生图走哪条链路（全宿主通用）：
+    - "server"：后端静默调 google.genai 或自定义 generator_fn（需 API Key）
+    - "external"：后端只返回 4 层防穿帮 prompt（cg_job），交由当前 LLM 宿主
+      （Antigravity Nano Banana / GPT Image / Qwen Image 等 Plan 额度工具）并发出图，
+      完成后再调 publish_cg_asset 落盘并广播 SSE cg_ready。
+    """
+    if has_custom_generator:
+        return "server"
+    env_mode = (os.getenv("CHALDEA_CG_MODE") or "auto").strip().lower()
+    req_mode = (requested_mode or "").strip().lower()
+    if req_mode in ("external", "server"):
+        return req_mode
+    if env_mode in ("external", "server"):
+        return env_mode
+    return "server" if has_server_cg_backend() else "external"
+
+
+def build_external_cg_job(
+    cg_request: dict[str, Any],
+    turn_no: int,
+    state: dict[str, Any],
+    locations: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    cg_id = sanitize_cg_id(cg_request.get("cg_id") or f"turn_{turn_no:03d}_cg")
+    return {
+        "mode": "external",
+        "cg_id": cg_id,
+        "turn_no": turn_no,
+        "title": cg_request.get("title") or cg_request.get("mood") or cg_id,
+        "characters": list(cg_request.get("characters") or []),
+        "aspect_ratio": str(cg_request.get("aspect_ratio") or "16:9"),
+        "target_path": f"asset/cg/{cg_id}.png",
+        "publish_endpoint": "/api/mcp/publish_cg",
+        "prompt": build_cg_prompt(cg_request, state, locations=locations),
+    }
+
+
+def _to_png_bytes(raw_bytes: bytes) -> bytes:
+    if raw_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        return raw_bytes
+    try:
+        from PIL import Image  # type: ignore
+        with Image.open(io.BytesIO(raw_bytes)) as im:
+            buf = io.BytesIO()
+            im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB").save(buf, format="PNG")
+            return buf.getvalue()
+    except Exception:
+        # 无 Pillow 或非图像校验场景保持原字节（调用方负责传合法图片）
+        return raw_bytes
+
+
+def _atomic_write_bytes(target: Path, data: bytes) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(dir=str(target.parent), prefix=f".{target.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.replace(tmp_name, target)
+    except Exception:
+        if os.path.exists(tmp_name):
+            os.remove(tmp_name)
+        raise
+
+
+async def publish_cg_asset(
+    cg_id: str,
+    turn_no: int = 0,
+    title: str = "",
+    characters: list[str] | None = None,
+    broadcast_fn: BroadcastFn | None = None,
+    source_path: str | None = None,
+    image_base64: str | None = None,
+) -> dict[str, Any]:
+    """
+    通用外部出图落盘与广播接口（适配 Antigravity / GPT / Qwen 等任意多模态宿主）。
+    支持三种交接方式（三选一）：
+    1. 传 source_path（宿主生图工具把图片保存到了本地临时/产物路径）
+    2. 传 image_base64（宿主生图工具直接返回 base64 或 data URI）
+    3. 两者皆空（宿主已直接写入 asset/cg/{cg_id}.png）
+    """
+    clean_id = sanitize_cg_id(cg_id)
+    out_path = CG_DIR / f"{clean_id}.png"
+
+    if source_path and image_base64:
+        raise ValueError("source_path 与 image_base64 只能传其中一个")
+
+    if image_base64:
+        b64 = image_base64.strip()
+        if "," in b64 and b64.lower().startswith("data:image/"):
+            b64 = b64.split(",", 1)[1]
+        raw = base64.b64decode(b64, validate=True)
+        if len(raw) > _MAX_CG_BYTES:
+            raise ValueError("CG 图片超过 25 MB 上限")
+        _atomic_write_bytes(out_path, _to_png_bytes(raw))
+    elif source_path:
+        src = Path(source_path)
+        if not src.is_file():
+            raise FileNotFoundError(f"source_path 不存在：{src}")
+        if src.suffix.lower() not in _ALLOWED_CG_EXTS:
+            raise ValueError(f"不支持的图片格式：{src.suffix}")
+        raw = src.read_bytes()
+        if len(raw) > _MAX_CG_BYTES:
+            raise ValueError("CG 图片超过 25 MB 上限")
+        _atomic_write_bytes(out_path, _to_png_bytes(raw))
+    else:
+        if not out_path.is_file():
+            raise FileNotFoundError(f"未传图片源，且目标文件尚不存在：asset/cg/{clean_id}.png")
+
+    entry = {
+        "cg_id": clean_id,
+        "turn_no": int(turn_no),
+        "title": title or clean_id,
+        "characters": list(characters or []),
+        "url": f"/asset/cg/{clean_id}.png",
+    }
+    append_cg_index(entry)
+    if broadcast_fn is not None:
+        await broadcast_fn("cg_ready", entry)
+    return {"ok": True, **entry}
 
 
 def enqueue_cg_task(

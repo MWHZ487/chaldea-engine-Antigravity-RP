@@ -1,0 +1,93 @@
+[
+  {
+    "id": "garan_no_dou",
+    "name": "伽蓝之堂",
+    "concealment": "medium",
+    "tags": ["workshop", "office", "starting"],
+    "visual_hint": "quiet unfinished concrete building housing a dollmaker office"
+  },
+  {
+    "id": "ryougi_manor",
+    "name": "两仪邸",
+    "concealment": "high",
+    "tags": ["manor", "demon_hunter", "traditional"],
+    "visual_hint": "secluded traditional Japanese estate behind bamboo woods"
+  },
+  {
+    "id": "mifune_bamboo_grove",
+    "name": "两仪家竹林",
+    "concealment": "high",
+    "tags": ["forest", "battlefield", "secluded"],
+    "visual_hint": "dense moonlit bamboo grove bordering the Ryougi estate in hushed wind"
+  },
+  {
+    "id": "ogawa_apartment",
+    "name": "小川公寓（螺旋公寓）",
+    "concealment": "high",
+    "tags": ["apartment", "bounded_field", "climax"],
+    "visual_hint": "oppressive ten-story concrete apartment shaped like a spiral"
+  },
+  {
+    "id": "fujou_building",
+    "name": "巫条大厦",
+    "concealment": "low",
+    "tags": ["building", "abandoned", "supernatural"],
+    "visual_hint": "abandoned modern high-rise shrouded in drifting night mist"
+  },
+  {
+    "id": "reien_academy",
+    "name": "礼园女学院",
+    "concealment": "medium",
+    "tags": ["school", "boarding", "mystery"],
+    "visual_hint": "gothic brick girls boarding school tucked on quiet hill"
+  },
+  {
+    "id": "mother_fortune_house",
+    "name": "观布子之母占卜屋",
+    "concealment": "medium",
+    "tags": ["alley", "divination", "intel"],
+    "visual_hint": "tiny dim alleyway fortune teller booth behind red curtains"
+  },
+  {
+    "id": "mifune_hospital",
+    "name": "观布子病院",
+    "concealment": "low",
+    "tags": ["hospital", "urban", "medical"],
+    "visual_hint": "clean sterile 1990s Japanese hospital corridor at night"
+  },
+  {
+    "id": "mifune_bridge",
+    "name": "跨江大桥",
+    "concealment": "low",
+    "tags": ["bridge", "battlefield", "open"],
+    "visual_hint": "massive steel suspension bridge over dark city river in rain"
+  },
+  {
+    "id": "mifune_downtown",
+    "name": "观布子繁华街",
+    "concealment": "low",
+    "tags": ["urban", "commercial", "night"],
+    "visual_hint": "rain-slicked 1990s Japanese city street glowing with neon signs"
+  },
+  {
+    "id": "mifune_station",
+    "name": "观布子车站前",
+    "concealment": "low",
+    "tags": ["urban", "station", "transit"],
+    "visual_hint": "concrete 1990s suburban rail station plaza under cold drizzle"
+  },
+  {
+    "id": "kokutou_apartment",
+    "name": "黑桐干也公寓",
+    "concealment": "medium",
+    "tags": ["apartment", "residential", "daily"],
+    "visual_hint": "small tidy Japanese apartment cluttered with books and warm tea mugs"
+  },
+  {
+    "id": "mifune_warehouse",
+    "name": "观布子临海旧仓库区",
+    "concealment": "high",
+    "tags": ["industrial", "warehouse", "ambush"],
+    "visual_hint": "empty shadowed cargo warehouses beside dark concrete docklands"
+  }
+]

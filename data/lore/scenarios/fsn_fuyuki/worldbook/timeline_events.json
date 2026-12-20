@@ -1,0 +1,2133 @@
+{
+  "scenario_id": "fsn_fuyuki",
+  "status": "ready",
+  "activity_weights": {
+    "shirou": 1.0,
+    "rin": 1.1,
+    "sakura": 0.2,
+    "shinji": 0.8,
+    "illya": 0.3,
+    "kirei": 0.4,
+    "kuzuki": 0.3,
+    "zouken": 0.0,
+    "bazett": 0.0,
+    "taiga": 0.6,
+    "issei": 0.5,
+    "ayako": 0.5,
+    "artoria_pendragon": 1.0,
+    "emiya": 1.1,
+    "cu_chulainn": 1.3,
+    "medusa": 0.9,
+    "medea": 0.3,
+    "sasaki_kojirou": 0.0,
+    "hassan_of_the_cursed_arm": 1.0,
+    "heracles": 0.4,
+    "gilgamesh": 1.2
+  },
+  "actor_anchors": {
+    "zouken": {
+      "home_base": "matou_residence",
+      "patrol_zone": [
+        "matou_residence"
+      ],
+      "roam_mode": "bound"
+    },
+    "sasaki_kojirou": {
+      "home_base": "ryuudou_temple",
+      "patrol_zone": [
+        "ryuudou_temple"
+      ],
+      "roam_mode": "bound"
+    },
+    "bazett": {
+      "home_base": "kotomine_church",
+      "patrol_zone": [
+        "kotomine_church"
+      ],
+      "roam_mode": "bound"
+    },
+    "sakura": {
+      "home_base": "matou_residence",
+      "patrol_zone": [
+        "matou_residence",
+        "emiya_residence",
+        "homurahara_academy",
+        "miyama_shopping"
+      ],
+      "roam_mode": "tethered"
+    },
+    "illya": {
+      "home_base": "einzbern_forest",
+      "patrol_zone": [
+        "einzbern_forest",
+        "shinto_park",
+        "miyama_shopping"
+      ],
+      "roam_mode": "tethered"
+    },
+    "heracles": {
+      "home_base": "einzbern_forest",
+      "patrol_zone": [
+        "einzbern_forest",
+        "shinto_park",
+        "fuyuki_bridge"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kirei": {
+      "home_base": "kotomine_church",
+      "patrol_zone": [
+        "kotomine_church",
+        "shinto_central",
+        "shinto_park"
+      ],
+      "roam_mode": "tethered"
+    },
+    "medea": {
+      "home_base": "ryuudou_temple",
+      "patrol_zone": [
+        "ryuudou_temple",
+        "mount_enzou_cavern",
+        "miyama_shopping",
+        "kotomine_church"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kuzuki": {
+      "home_base": "ryuudou_temple",
+      "patrol_zone": [
+        "ryuudou_temple",
+        "homurahara_academy",
+        "miyama_shopping"
+      ],
+      "roam_mode": "tethered"
+    },
+    "taiga": {
+      "home_base": "emiya_residence",
+      "patrol_zone": [
+        "emiya_residence",
+        "homurahara_academy",
+        "miyama_shopping"
+      ],
+      "roam_mode": "tethered"
+    },
+    "issei": {
+      "home_base": "ryuudou_temple",
+      "patrol_zone": [
+        "ryuudou_temple",
+        "homurahara_academy",
+        "miyama_shopping"
+      ],
+      "roam_mode": "tethered"
+    },
+    "ayako": {
+      "home_base": "homurahara_academy",
+      "patrol_zone": [
+        "homurahara_academy",
+        "miyama_shopping",
+        "shinto_central"
+      ],
+      "roam_mode": "tethered"
+    },
+    "shirou": {
+      "home_base": "emiya_residence",
+      "patrol_zone": [
+        "emiya_residence",
+        "homurahara_academy",
+        "miyama_shopping",
+        "shinto_central",
+        "fuyuki_bridge"
+      ],
+      "roam_mode": "roamer"
+    },
+    "artoria_pendragon": {
+      "home_base": "emiya_residence",
+      "patrol_zone": [
+        "emiya_residence",
+        "fuyuki_bridge",
+        "ryuudou_temple",
+        "shinto_park",
+        "mion_riverbank"
+      ],
+      "roam_mode": "roamer"
+    },
+    "rin": {
+      "home_base": "tohsaka_residence",
+      "patrol_zone": [
+        "tohsaka_residence",
+        "homurahara_academy",
+        "shinto_central",
+        "emiya_residence",
+        "fuyuki_bridge"
+      ],
+      "roam_mode": "roamer"
+    },
+    "emiya": {
+      "home_base": "tohsaka_residence",
+      "patrol_zone": [
+        "tohsaka_residence",
+        "fuyuki_center_building",
+        "fuyuki_bridge",
+        "ryuudou_temple",
+        "homurahara_academy"
+      ],
+      "roam_mode": "roamer"
+    },
+    "cu_chulainn": {
+      "home_base": "kotomine_church",
+      "patrol_zone": [
+        "fuyuki_bridge",
+        "fuyuki_warehouse",
+        "seaside_park",
+        "shinto_central",
+        "mion_riverbank",
+        "homurahara_academy"
+      ],
+      "roam_mode": "roamer"
+    },
+    "gilgamesh": {
+      "home_base": "kotomine_church",
+      "patrol_zone": [
+        "kotomine_church",
+        "shinto_central",
+        "fuyuki_center_building",
+        "shinto_park",
+        "einzbern_forest"
+      ],
+      "roam_mode": "roamer"
+    },
+    "shinji": {
+      "home_base": "matou_residence",
+      "patrol_zone": [
+        "matou_residence",
+        "homurahara_academy",
+        "shinto_central",
+        "miyama_shopping"
+      ],
+      "roam_mode": "roamer"
+    },
+    "medusa": {
+      "home_base": "matou_residence",
+      "patrol_zone": [
+        "homurahara_academy",
+        "fuyuki_center_building",
+        "shinto_central",
+        "mion_riverbank",
+        "matou_residence"
+      ],
+      "roam_mode": "roamer"
+    },
+    "hassan_of_the_cursed_arm": {
+      "home_base": "matou_residence",
+      "patrol_zone": [
+        "matou_residence",
+        "ryuudou_temple",
+        "shinto_park",
+        "mion_riverbank",
+        "fuyuki_warehouse"
+      ],
+      "roam_mode": "roamer"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_day1_dusk_rin_school_boundary",
+      "title": "放学后的学园异动巡查",
+      "brief": "远坂凛在穗群原学园放学后排查异样魔力，发现校舍暗处留有他人布下的低阶结界痕。",
+      "window": {
+        "day": 1,
+        "time_slot": "黄昏"
+      },
+      "location_id": "homurahara_academy",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "rin"
+        ],
+        "optional": [
+          "slot:archer",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:archer",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "空荡校舍的微弱结界痕",
+          "encounter_type": "scout_trace",
+          "surface_clue": "教学楼拐角灯管偶发闪烁，令人略感头晕",
+          "deep_clue": "墙体隐蔽处刻有尚未启动的汲取型术式阵纹"
+        }
+      }
+    },
+    {
+      "id": "ev_day1_night_school_duel",
+      "title": "学园操场遭遇战与灭口",
+      "brief": "深夜穗群原学园爆发枪兵与弓兵的侦察交锋，偶然目击的普通学生遭到枪兵高速追杀灭口。",
+      "window": {
+        "day": 1,
+        "time_slot": "深夜"
+      },
+      "location_id": "homurahara_academy",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "slot:lancer"
+        ],
+        "optional": [
+          "slot:archer",
+          "rin",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:rider",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "操场栏杆的异常切痕",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "深夜操场铁丝网与地面留有不明高速划痕",
+          "deep_clue": "现场残存两股高阶灵基短兵相接后的微量魔力"
+        }
+      }
+    },
+    {
+      "id": "ev_day1_late_warehouse_summon",
+      "title": "卫宫仓库紧急召唤",
+      "brief": "幸存目击者遭追击退入卫宫邸仓库，危急间激活旧召唤阵唤出近战剑士逼退追兵。",
+      "window": {
+        "day": 1,
+        "time_slot": "深夜"
+      },
+      "location_id": "emiya_residence",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "slot:saber",
+          "slot:lancer"
+        ],
+        "optional": [
+          "shirou",
+          "slot:archer",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:lancer",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "旧住宅区的灵脉闪爆",
+          "encounter_type": "scout_trace",
+          "surface_clue": "深山町北侧短暂断电并传出沉闷撞击声",
+          "deep_clue": "卫宫邸警报结界被强行突破，仓库内残余新现界魔力"
+        }
+      }
+    },
+    {
+      "id": "ev_day2_dawn_morning_aftermath",
+      "title": "黎明令咒确认与契约核对",
+      "brief": "新入局御主在清晨确认手背令咒与从者供魔状态，决定是否与邻近魔术师互通情报。",
+      "window": {
+        "day": 2,
+        "time_slot": "清晨"
+      },
+      "location_id": "emiya_residence",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "slot:saber"
+        ],
+        "optional": [
+          "shirou",
+          "taiga",
+          "sakura"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "shirou",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "老宅清晨的异常静谧",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "卫宫邸仓库门板临时用木板钉修，庭院少人",
+          "deep_clue": "屋内供魔通道极其脆弱，从者难以维持灵体化"
+        }
+      }
+    },
+    {
+      "id": "ev_day2_afternoon_academy_warning",
+      "title": "学园交涉与初次警告",
+      "brief": "凛于午后在学园内约见新参战御主，阐明隐匿铁律与危险局势并提出初步试探。",
+      "window": {
+        "day": 2,
+        "time_slot": "午后"
+      },
+      "location_id": "homurahara_academy",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "rin"
+        ],
+        "optional": [
+          "shirou",
+          "ayako",
+          "issei"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:archer",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "优等生的缺席与传闻",
+          "encounter_type": "coverup_incident",
+          "surface_clue": "校园内几名学生突然头晕请假，保健室临时客满",
+          "deep_clue": "走廊暗角残存刚被清理掉的探知用小型使魔痕迹"
+        }
+      }
+    },
+    {
+      "id": "ev_day2_night_church_rules",
+      "title": "冬木教会规则说明",
+      "brief": "参战御主前往郊外冬木教会，由监督者宣读圣杯战争规则、隐匿要求与中立庇护制度。",
+      "window": {
+        "day": 2,
+        "time_slot": "深夜"
+      },
+      "location_id": "kotomine_church",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "kirei"
+        ],
+        "optional": [
+          "rin",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 85,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kirei",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "闭门不纳的郊外礼拜堂",
+          "encounter_type": "coverup_incident",
+          "surface_clue": "冬木教会破例早早落锁，礼拜堂灯火熄灭",
+          "deep_clue": "门扉外层弥漫着极淡的抑制探测结界气息"
+        }
+      }
+    },
+    {
+      "id": "ev_day3_afternoon_school_encounter",
+      "title": "校舍骑兵试探袭击",
+      "brief": "白昼学园廊道遭遇骑兵从者偷袭，迫使参战者在表侧掩护下短暂交手逼退敌方。",
+      "window": {
+        "day": 3,
+        "time_slot": "午后"
+      },
+      "location_id": "homurahara_academy",
+      "tendency": 0.78,
+      "participants": {
+        "required": [
+          "slot:rider"
+        ],
+        "optional": [
+          "shinji",
+          "rin",
+          "shirou",
+          "slot:saber"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:rider",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "空教室的锁链刮痕",
+          "encounter_type": "scout_trace",
+          "surface_clue": "旧教学楼走廊窗框出现不明凹陷，无人目击过程",
+          "deep_clue": "窗沿残存细微金属锁链碎屑与迅捷魔力残影"
+        }
+      }
+    },
+    {
+      "id": "ev_day3_night_park_berserker",
+      "title": "教会归途的狂战士伏击",
+      "brief": "自教会返回途中遭遇爱因兹贝伦御主与狂战士拦截，以压倒性肉体耐久震慑在场各阵营。",
+      "window": {
+        "day": 3,
+        "time_slot": "深夜"
+      },
+      "location_id": "shinto_park",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "illya",
+          "slot:berserker"
+        ],
+        "optional": [
+          "slot:saber",
+          "slot:archer",
+          "shirou",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:berserker",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "中央公园巨力塌坑",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "公园石砖路夜半出现大面积不明塌陷，警方封锁现场",
+          "deep_clue": "断裂面源于非现代机械的超重钝器劈砸，伴随狂乱魔力"
+        }
+      }
+    },
+    {
+      "id": "ev_fate_day4_afternoon_archery_and_city",
+      "title": "断魔状态下的昼间巡查",
+      "brief": "剑士因无法灵体化而随同采购与勘察新都，双方初步确认供魔不足的实战局限。",
+      "window": {
+        "day": 4,
+        "time_slot": "午后"
+      },
+      "location_id": "miyama_shopping",
+      "tendency": 0.72,
+      "participants": {
+        "required": [
+          "slot:saber"
+        ],
+        "optional": [
+          "shirou",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "shirou",
+        "divergence_delta": 4,
+        "alt_variant": {
+          "title": "商店街的燃气警示告示",
+          "encounter_type": "coverup_incident",
+          "surface_clue": "商店街张贴夜间注意通风与燃气自检的新公告",
+          "deep_clue": "多名受波及市民呈现出非中毒的精气透支迹象"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day5_night_shinji_reveal",
+      "title": "学园暗角与慎二现形",
+      "brief": "夜探学园撞见间桐慎二得意忘形地指挥骑兵收集精气，骑兵御主阵营浮出水面。",
+      "window": {
+        "day": 5,
+        "time_slot": "深夜"
+      },
+      "location_id": "homurahara_academy",
+      "tendency": 0.78,
+      "participants": {
+        "required": [
+          "shinji",
+          "slot:rider"
+        ],
+        "optional": [
+          "shirou",
+          "slot:saber"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:rider",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "教学楼顶的不明人影",
+          "encounter_type": "scout_trace",
+          "surface_clue": "夜晚学园天台隐约有金属反光闪过随即消失",
+          "deep_clue": "楼顶水箱边残留汲取生命力的术式残片"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day6_night_ryuudou_probe",
+      "title": "柳洞寺山门与燕返初战",
+      "brief": "夜探圆藏山柳洞寺，剑士在山门前遭遇违规召唤的守门剑豪并初次领教绝技燕返。",
+      "window": {
+        "day": 6,
+        "time_slot": "深夜"
+      },
+      "location_id": "ryuudou_temple",
+      "tendency": 0.78,
+      "participants": {
+        "required": [
+          "slot:saber"
+        ],
+        "optional": [
+          "sasaki_kojirou",
+          "slot:caster",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "fate_route_active",
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:assassin",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "古刹石阶的整齐切痕",
+          "encounter_type": "scout_trace",
+          "surface_clue": "柳洞寺夜间提前关门，阶前落叶呈异常整齐切口",
+          "deep_clue": "山门灵脉流动明显受人为高阶术式截断或导流"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day7_afternoon_bloodfort_warning",
+      "title": "鲜血神殿前兆排查",
+      "brief": "学园接连出现学生晕厥，魔术师联手排查后发现整座校舍正被刻下溶解型吸收结界。",
+      "window": {
+        "day": 7,
+        "time_slot": "午后"
+      },
+      "location_id": "homurahara_academy",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "rin"
+        ],
+        "optional": [
+          "shirou",
+          "ayako",
+          "shinji"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "rin",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "校方临时消毒停课通知",
+          "encounter_type": "coverup_incident",
+          "surface_clue": "穗群原学园贴出设备检修通知，学生提前离校",
+          "deep_clue": "教学楼壁面暗红符文正缓慢积蓄启动阈值"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day8_night_bloodfort_rider",
+      "title": "学园鲜血神殿破除战",
+      "brief": "慎二强行发动学园溶解结界，剑士于屋顶正面迎击骑兵天马宝具并重创敌阵。",
+      "window": {
+        "day": 8,
+        "time_slot": "深夜"
+      },
+      "location_id": "homurahara_academy",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "slot:rider",
+          "slot:saber"
+        ],
+        "optional": [
+          "shinji",
+          "shirou",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:rider",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "夜空散去的血雾残光",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "学园玻璃窗大面积震碎，对外声称强风事故",
+          "deep_clue": "高空残留高阶对军宝具与圣剑光束对撞的魔力灰烬"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day9_night_caster_invasion",
+      "title": "魔术师阵营夜袭卫宫邸",
+      "brief": "神代魔术师夜袭卫宫邸，企图趁夜间防守薄弱之际以破戒短剑强夺剑士契约。",
+      "window": {
+        "day": 9,
+        "time_slot": "深夜"
+      },
+      "location_id": "emiya_residence",
+      "tendency": 0.78,
+      "participants": {
+        "required": [
+          "slot:caster"
+        ],
+        "optional": [
+          "slot:saber",
+          "shirou",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "fate_route_active",
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:caster",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "老宅外围警报结界触发",
+          "encounter_type": "scout_trace",
+          "surface_clue": "卫宫邸庭院深夜突然熄灯，外墙留有焦痕",
+          "deep_clue": "攻击术式源自极其古老的神代魔术体系"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day10_night_shinji_confrontation",
+      "title": "溃败慎二与间桐邸异样",
+      "brief": "失去从者掩护的慎二狼狈逃回间桐家，暴露宅邸地下暗藏的诡异虫魔术气息。",
+      "window": {
+        "day": 10,
+        "time_slot": "深夜"
+      },
+      "location_id": "matou_residence",
+      "tendency": 0.65,
+      "participants": {
+        "required": [
+          "shinji"
+        ],
+        "optional": [
+          "sakura",
+          "zouken",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "shinji",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "冷寂坡道尽头的异响",
+          "encounter_type": "scout_trace",
+          "surface_clue": "间桐宅邸久闭的铁门夜半匆忙关合",
+          "deep_clue": "宅邸地下室渗出极淡的寄生虫魔术腐朽味"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day11_night_einzbern_rescue",
+      "title": "爱因兹贝伦密林突围战",
+      "brief": "为拯救遭掳走的御主深入西方森林古堡，爆发与狂战士正面交锋的惨烈突围战。",
+      "window": {
+        "day": 11,
+        "time_slot": "深夜"
+      },
+      "location_id": "einzbern_forest",
+      "tendency": 0.82,
+      "participants": {
+        "required": [
+          "illya",
+          "slot:berserker"
+        ],
+        "optional": [
+          "slot:saber",
+          "slot:archer",
+          "shirou",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:berserker",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "密林外围结界撕裂",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "西侧山林夜半传出雷鸣般轰响与白光",
+          "deep_clue": "古堡周围大结界出现剧烈破口，有强力投影武器残骸"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day12_night_berserker_fall",
+      "title": "卫宫邸决战与十二试炼破除",
+      "brief": "狂战士夜袭卫宫邸，幸存阵营联合抵御并借助高阶宝具投影连续击破十二次复活。",
+      "window": {
+        "day": 12,
+        "time_slot": "深夜"
+      },
+      "location_id": "emiya_residence",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "slot:berserker",
+          "slot:saber"
+        ],
+        "optional": [
+          "illya",
+          "shirou",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:berserker",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "深山町北侧废墟般的庭院",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "老宅围墙与庭木大面积倒塌，似遭暴雨雷击",
+          "deep_clue": "地面积存极高密度的神代魔力消散灰烬"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day13_night_bridge_gilgamesh",
+      "title": "冬木大桥的黄金王拦截",
+      "brief": "独立受肉的黄金从者现身冬木大桥，以王之财宝碾压残余阵营并宣示对剑士的执念。",
+      "window": {
+        "day": 13,
+        "time_slot": "深夜"
+      },
+      "location_id": "fuyuki_bridge",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "gilgamesh"
+        ],
+        "optional": [
+          "slot:saber",
+          "shirou",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "gilgamesh",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "大桥桥面的金色焦痕",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "冬木大桥深夜交通短暂中断，桥面留有金属弹坑",
+          "deep_clue": "空间中残存着多点高阶宝具开启后的波纹余韵"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day14_night_church_truth",
+      "title": "教会真相与黑泥揭露",
+      "brief": "监督者于冬木教会揭示圣杯已被「此世全部之恶」污染的真相，并公开与黄金王的共犯立场。",
+      "window": {
+        "day": 14,
+        "time_slot": "深夜"
+      },
+      "location_id": "kotomine_church",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "kirei"
+        ],
+        "optional": [
+          "shirou",
+          "gilgamesh",
+          "slot:lancer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kirei",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "礼拜堂内的暗红残光",
+          "encounter_type": "scout_trace",
+          "surface_clue": "冬木教会深夜透出不详烛火，无人应门",
+          "deep_clue": "地下室方向传来沉重的咒术封印与黑泥阴冷气息"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_fate_day15_night_ryuudou_finale",
+      "title": "圆藏山终局对决与毁杯",
+      "brief": "大圣杯降临之际，剑士与阿瓦隆共鸣迎战黄金王并奉命摧毁被污染的圣杯外壳。",
+      "window": {
+        "day": 15,
+        "time_slot": "深夜"
+      },
+      "location_id": "mount_enzou_cavern",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "slot:saber",
+          "gilgamesh"
+        ],
+        "optional": [
+          "shirou",
+          "kirei",
+          "rin",
+          "illya"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 100,
+        "required_facts": [
+          "fate_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "gilgamesh",
+        "divergence_delta": 20,
+        "alt_variant": {
+          "title": "圆藏山夜空的旋涡异象",
+          "encounter_type": "scout_trace",
+          "surface_clue": "冬木市全域电力剧烈波动，乌云聚集在西山上方",
+          "deep_clue": "圆藏山地下大圣杯之孔正在强行扩张并渗出黑泥"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "fate_route_active"
+    },
+    {
+      "id": "ev_ubw_day4_afternoon_truce_alliance",
+      "title": "远坂邸临时同盟缔结",
+      "brief": "远坂凛与卫宫士郎正式结成临时同盟，约定先查明幕后掠夺魔力的阵营再决胜负。",
+      "window": {
+        "day": 4,
+        "time_slot": "午后"
+      },
+      "location_id": "tohsaka_residence",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "rin"
+        ],
+        "optional": [
+          "shirou",
+          "slot:archer",
+          "slot:saber"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "ubw_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:archer",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "洋馆客房的契约草稿",
+          "encounter_type": "scout_trace",
+          "surface_clue": "远坂宅邸白昼窗帘紧闭，似有重要访客",
+          "deep_clue": "馆内残余短期互不侵犯的誓约魔力印记"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day5_night_caster_ambush",
+      "title": "夜间巡查遭遇魔术师伏击",
+      "brief": "深山町夜间巡逻时遭遇神代魔术师远程术式袭扰，弓兵与剑士初步意识到对方棘手。",
+      "window": {
+        "day": 5,
+        "time_slot": "深夜"
+      },
+      "location_id": "miyama_shopping",
+      "tendency": 0.78,
+      "participants": {
+        "required": [
+          "slot:caster"
+        ],
+        "optional": [
+          "slot:archer",
+          "rin",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "ubw_route_active",
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:caster",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "街巷停电与魔术弹坑",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "老街路面夜半出现莫名烧灼凹痕，街灯熄灭",
+          "deep_clue": "空气中仍漂浮着高密度神代高速神言残响"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day6_night_ryuudou_archer_clash",
+      "title": "柳洞寺山门双重试探战",
+      "brief": "古刹夜战中剑士应对守门剑豪，弓兵则于高处与魔术师隔空交锋暗留后手。",
+      "window": {
+        "day": 6,
+        "time_slot": "深夜"
+      },
+      "location_id": "ryuudou_temple",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "slot:archer",
+          "slot:caster"
+        ],
+        "optional": [
+          "slot:saber",
+          "sasaki_kojirou",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "ubw_route_active",
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:assassin",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "山门阶前的剑痕与焦土",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "柳洞寺山门石灯笼出现细锐裂痕",
+          "deep_clue": "周边残留高阶魔力箭矢与阵地防卫结界对撞痕"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day7_afternoon_academy_kuzuki",
+      "title": "学园骑兵溃退与葛木异状",
+      "brief": "学园内鲜血神殿危机刚被制止，众人察觉潜伏的沉默教师葛木与魔术师阵营关系匪浅。",
+      "window": {
+        "day": 7,
+        "time_slot": "午后"
+      },
+      "location_id": "homurahara_academy",
+      "tendency": 0.78,
+      "participants": {
+        "required": [
+          "kuzuki"
+        ],
+        "optional": [
+          "shinji",
+          "slot:rider",
+          "rin",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "ubw_route_active",
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kuzuki",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "空无一人的教师办公室",
+          "encounter_type": "scout_trace",
+          "surface_clue": "世界史教师异常提前离校，校园气氛紧张",
+          "deep_clue": "走廊暗处留有刚刚瓦解的吸血结界纹路"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day8_night_kuzuki_ambush",
+      "title": "暗杀拳奇袭与剑士易主",
+      "brief": "获神代魔术强化的葛木以奇诡暗杀拳正面重创剑士，魔术师趁机夺走其契约控制权。",
+      "window": {
+        "day": 8,
+        "time_slot": "深夜"
+      },
+      "location_id": "ryuudou_temple",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "kuzuki",
+          "slot:caster"
+        ],
+        "optional": [
+          "slot:saber",
+          "shirou",
+          "rin",
+          "slot:archer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "ubw_route_active",
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:caster",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "寺前广场的强夺痕",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "圆藏山麓深夜传出短促而剧烈的爆鸣",
+          "deep_clue": "检测到破戒概念武装切断魔力契约的异常脉冲"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day9_night_church_betrayal",
+      "title": "教会对峙与弓兵倒戈",
+      "brief": "众人于冬木教会遭遇魔术师阵营，弓兵突然倒戈转向敌方并冷酷嘲讽以往理想。",
+      "window": {
+        "day": 9,
+        "time_slot": "深夜"
+      },
+      "location_id": "kotomine_church",
+      "tendency": 0.86,
+      "participants": {
+        "required": [
+          "slot:archer",
+          "slot:caster"
+        ],
+        "optional": [
+          "rin",
+          "shirou",
+          "slot:saber",
+          "kuzuki"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "ubw_route_active",
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:archer",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "礼拜堂长椅的斩裂痕",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "冬木教会大门紧锁，玻璃窗有局部碎裂",
+          "deep_clue": "堂内残存双刀近战与契约强行撕裂的余波"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day10_night_einzbern_parley",
+      "title": "古堡求盟与狂战士陨落",
+      "brief": "远坂与卫宫赶往爱因兹贝伦古堡试图结盟，却目击黄金从者闯入并强势击杀狂战士。",
+      "window": {
+        "day": 10,
+        "time_slot": "深夜"
+      },
+      "location_id": "einzbern_forest",
+      "tendency": 0.86,
+      "participants": {
+        "required": [
+          "gilgamesh",
+          "slot:berserker"
+        ],
+        "optional": [
+          "illya",
+          "rin",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": [
+          "ubw_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "gilgamesh",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "密林古堡的黄金余烬",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "西山密林深处夜空闪耀刺眼金光",
+          "deep_clue": "古堡大厅遭对神性锁链与无数原型宝具摧毁"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day11_dusk_caster_fall",
+      "title": "枪兵临时协力与教会清算",
+      "brief": "枪兵奉命暂时倒戈协助幸存御主，众人突袭教会礼拜堂并彻底击溃魔术师与葛木阵营。",
+      "window": {
+        "day": 11,
+        "time_slot": "黄昏"
+      },
+      "location_id": "kotomine_church",
+      "tendency": 0.82,
+      "participants": {
+        "required": [
+          "slot:caster",
+          "slot:lancer"
+        ],
+        "optional": [
+          "kuzuki",
+          "slot:archer",
+          "rin",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": [
+          "ubw_route_active",
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:lancer",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "教会外墙的魔术崩解痕",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "黄昏的教会周边飘散淡紫色雾气",
+          "deep_clue": "检测到高阶 Caster 灵基彻底溃散回归圣杯"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day12_night_rin_contract_shift",
+      "title": "契约重组与战前定计",
+      "brief": "远坂凛与剑士建立新契约弥补战力空缺，并共同筹划突入爱因兹贝伦古堡救人。",
+      "window": {
+        "day": 12,
+        "time_slot": "深夜"
+      },
+      "location_id": "tohsaka_residence",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "rin",
+          "slot:saber"
+        ],
+        "optional": [
+          "shirou",
+          "slot:lancer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": [
+          "ubw_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "rin",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "洋馆地下的高能魔力波动",
+          "encounter_type": "scout_trace",
+          "surface_clue": "深山町高坡洋馆夜间灯光异常明亮",
+          "deep_clue": "工房内部正在重新缔结从者契约并调配宝石"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day13_night_ubw_duel",
+      "title": "无限剑制对决与真相揭露",
+      "brief": "爱因兹贝伦城堡大厅展开固有结界正面冲突，弓兵的真实身份与未来宿命彻底曝光。",
+      "window": {
+        "day": 13,
+        "time_slot": "深夜"
+      },
+      "location_id": "einzbern_forest",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "slot:archer",
+          "shirou"
+        ],
+        "optional": [
+          "rin",
+          "slot:saber",
+          "slot:lancer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": [
+          "ubw_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:archer",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "古堡废墟的漫天剑影残响",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "西方山林上空骤然升起橘红色微光",
+          "deep_clue": "空间层残留极其罕见的固有结界展开与崩解迹象"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day14_night_ryuudou_gate_finale",
+      "title": "山门决斗与监督者落幕",
+      "brief": "剑士于山门与守门剑豪展开无退路死斗；教会与大圣杯外围亦迎来监督者阴谋终结。",
+      "window": {
+        "day": 14,
+        "time_slot": "深夜"
+      },
+      "location_id": "ryuudou_temple",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "slot:saber"
+        ],
+        "optional": [
+          "sasaki_kojirou",
+          "kirei",
+          "slot:lancer",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": [
+          "ubw_route_active",
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:saber",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "圆藏山麓的深夜剑鸣",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "柳洞寺山门石阶深夜传出清脆金属交击声",
+          "deep_clue": "山门处地缚系从者灵基耗尽即将彻底消散"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day15_night_gilgamesh_ubw",
+      "title": "固有结界迎战黄金王",
+      "brief": "大圣杯降临之际，投影固有结界正面迎击王之财宝，于傲慢失神的一瞬终结黄金从者。",
+      "window": {
+        "day": 15,
+        "time_slot": "深夜"
+      },
+      "location_id": "mount_enzou_cavern",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "gilgamesh",
+          "shirou"
+        ],
+        "optional": [
+          "rin",
+          "slot:saber",
+          "slot:archer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 100,
+        "required_facts": [
+          "ubw_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "gilgamesh",
+        "divergence_delta": 20,
+        "alt_variant": {
+          "title": "圆藏山巅的暴走魔力柱",
+          "encounter_type": "scout_trace",
+          "surface_clue": "整座冬木市夜空被赤红与金光短暂照亮",
+          "deep_clue": "大圣杯地下核心遭到高阶概念光束彻底击穿"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_ubw_day16_dawn_epilogue_choice",
+      "title": "战后晨光与新途启程",
+      "brief": "圣杯战争落幕后的清晨，冬木恢复表侧平静，幸存御主筹划前往时钟塔进修的后日谈。",
+      "window": {
+        "day": 16,
+        "time_slot": "清晨"
+      },
+      "location_id": "shinto_central",
+      "tendency": 0.7,
+      "participants": {
+        "required": [
+          "rin"
+        ],
+        "optional": [
+          "shirou",
+          "slot:saber"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 100,
+        "required_facts": [
+          "ubw_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "rin",
+        "divergence_delta": 0,
+        "alt_variant": {
+          "title": "回归平静的冬木清晨",
+          "encounter_type": "coverup_incident",
+          "surface_clue": "新都街道早高峰恢复如常，昨晚异象似成旧梦",
+          "deep_clue": "城市灵脉逐渐归于沉寂，不再聚拢战争魔力"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "ubw_route_active"
+    },
+    {
+      "id": "ev_hf_day4_dusk_sakura_home",
+      "title": "护送间桐樱与宅邸压抑",
+      "brief": "察觉间桐樱手上淤青后亲自送她回家，初次接触深居简出的间桐老当主脏砚。",
+      "window": {
+        "day": 4,
+        "time_slot": "黄昏"
+      },
+      "location_id": "matou_residence",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "sakura"
+        ],
+        "optional": [
+          "shirou",
+          "zouken",
+          "shinji"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "sakura",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "坡道尽头的阴沉老宅",
+          "encounter_type": "scout_trace",
+          "surface_clue": "间桐宅邸黄昏时分毫无灯火，门前冷清压抑",
+          "deep_clue": "院墙附近可隐约感知微弱的寄生翅虫魔力"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day4_night_ryuudou_slaughter",
+      "title": "柳洞寺破体与真暗杀者现界",
+      "brief": "黑影突袭柳洞寺，伪装暗杀者遭破体献祭，真暗杀者「咒腕哈桑」破壳现界。",
+      "window": {
+        "day": 4,
+        "time_slot": "深夜"
+      },
+      "location_id": "ryuudou_temple",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "hassan_of_the_cursed_arm",
+          "zouken"
+        ],
+        "optional": [
+          "sasaki_kojirou",
+          "slot:caster",
+          "kuzuki"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:assassin",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "山门阶梯的无主长刀残影",
+          "encounter_type": "scout_trace",
+          "surface_clue": "柳洞寺石阶夜半一片死寂，沾有少量暗色痕迹",
+          "deep_clue": "残存极阴冷的诅咒与异物破体残留魔力"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day5_night_lancer_fall",
+      "title": "枪兵侦察遇伏与黑影吞噬",
+      "brief": "枪兵奉命于河岸追击真暗杀者，遭诅咒宝具与突然涌出的漆黑阴影联手吞噬退场。",
+      "window": {
+        "day": 5,
+        "time_slot": "深夜"
+      },
+      "location_id": "mion_riverbank",
+      "tendency": 0.82,
+      "participants": {
+        "required": [
+          "slot:lancer",
+          "hassan_of_the_cursed_arm"
+        ],
+        "optional": [
+          "kirei"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:assassin",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "未远川水面的阴冷涟漪",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "河堤边路灯接连熄灭，岸边出现不明拖曳痕",
+          "deep_clue": "检测到高阶枪兵灵基瞬间熄灭并被未知黑泥裹挟"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day6_night_park_shadow_first",
+      "title": "暗夜黑影首次噬人异变",
+      "brief": "新都公园与暗巷出现吞噬活人与魔力的漆黑阴影，常规从者亦无法轻易正面抗衡。",
+      "window": {
+        "day": 6,
+        "time_slot": "深夜"
+      },
+      "location_id": "shinto_park",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "hassan_of_the_cursed_arm"
+        ],
+        "optional": [
+          "rin",
+          "shirou",
+          "slot:archer"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:assassin",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "公园失踪案与无声寒气",
+          "encounter_type": "coverup_incident",
+          "surface_clue": "警方连夜张贴寻人启事，公园夜晚少有人敢行",
+          "deep_clue": "地面留有轻微的空间扭曲与大圣杯黑泥恶臭"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day7_night_ryuudou_saber_fall",
+      "title": "柳洞寺设伏与剑士遭吞",
+      "brief": "柳洞寺激战中剑士遭真暗杀者与脏砚设计牵制，最终被黑影吞噬并堕入污染黑化。",
+      "window": {
+        "day": 7,
+        "time_slot": "深夜"
+      },
+      "location_id": "ryuudou_temple",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "slot:saber",
+          "hassan_of_the_cursed_arm"
+        ],
+        "optional": [
+          "zouken",
+          "shirou",
+          "slot:rider"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:assassin",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "古刹夜幕下的漆黑狂潮",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "圆藏山顶突然涌出异常浓雾，掩盖所有灯火",
+          "deep_clue": "剑士灵基信号骤变，沾染极深的大圣杯黑泥污染"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day8_afternoon_school_rider_battle",
+      "title": "学园对峙与伪臣之书焚毁",
+      "brief": "慎二挟持樱逼迫卫宫士郎在学园交战；危机中樱烧毁咒书并爆发痛苦的失控异象。",
+      "window": {
+        "day": 8,
+        "time_slot": "午后"
+      },
+      "location_id": "homurahara_academy",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "sakura",
+          "shinji",
+          "slot:rider"
+        ],
+        "optional": [
+          "shirou",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:rider",
+        "divergence_delta": 14,
+        "alt_variant": {
+          "title": "校园突发疏散与石化异迹",
+          "encounter_type": "coverup_incident",
+          "surface_clue": "校舍下午突然响起火警疏散广播，学生惊慌离校",
+          "deep_clue": "教学楼内残存石化魔眼威压与失控的虚数魔力痕"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day9_night_forest_tragedy",
+      "title": "密林惨剧与断臂遗志",
+      "brief": "西方森林遭遇黑化剑士与黑影合围，狂战士重创陨落，弓兵舍命断后并留下左臂。",
+      "window": {
+        "day": 9,
+        "time_slot": "深夜"
+      },
+      "location_id": "einzbern_forest",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "illya",
+          "slot:berserker",
+          "slot:archer"
+        ],
+        "optional": [
+          "shirou",
+          "rin",
+          "zouken"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "hassan_of_the_cursed_arm",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "西山密林的焦土与断刃",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "森林边缘树木大面积折断，似遭暗黑爆风席卷",
+          "deep_clue": "现场同时残存十二试炼溃散痕与黑化圣剑高能余波"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day10_night_arm_transplant",
+      "title": "圣骸布封印与左臂移植",
+      "brief": "于卫宫邸与教会协同下完成弓兵左臂移植与圣骸布封印，埋下极高自毁反噬风险。",
+      "window": {
+        "day": 10,
+        "time_slot": "深夜"
+      },
+      "location_id": "emiya_residence",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "shirou",
+          "kirei"
+        ],
+        "optional": [
+          "rin",
+          "sakura",
+          "illya"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 85,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "shirou",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "老宅内压抑的封印祈祷",
+          "encounter_type": "scout_trace",
+          "surface_clue": "卫宫邸窗扉紧闭，偶有压抑痛呼隐约传出",
+          "deep_clue": "屋内正以高阶教会圣骸布强行隔离异质英灵回路"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day11_night_gilgamesh_devoured",
+      "title": "暗坡黄金王被黑影吞噬",
+      "brief": "黄金从者试图就地处决失控的伪小圣杯宿主，反被无意识暴走的黑影彻底吞噬消失。",
+      "window": {
+        "day": 11,
+        "time_slot": "深夜"
+      },
+      "location_id": "miyama_shopping",
+      "tendency": 0.84,
+      "participants": {
+        "required": [
+          "gilgamesh",
+          "sakura"
+        ],
+        "optional": [
+          "zouken"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 85,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "gilgamesh",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "坡道暗巷的金色碎片",
+          "encounter_type": "skirmish_withdraw",
+          "surface_clue": "深山町坡道夜半无端陷落一小片沥青",
+          "deep_clue": "受肉从者庞大灵基信号戛然而止，遭漆黑泥潮淹没"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day13_night_sakura_abduction",
+      "title": "间桐宅邸摊牌与小圣杯被夺",
+      "brief": "间桐脏砚彻底撕破伪装，强行掳走失控宿主前往圆藏山地下空洞催熟大圣杯降临。",
+      "window": {
+        "day": 13,
+        "time_slot": "深夜"
+      },
+      "location_id": "matou_residence",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "zouken",
+          "sakura"
+        ],
+        "optional": [
+          "illya",
+          "rin",
+          "shirou",
+          "slot:rider"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 90,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "zouken",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "虫窟洞开的空寂洋馆",
+          "encounter_type": "scout_trace",
+          "surface_clue": "间桐宅邸大门敞开，院内毫无生气",
+          "deep_clue": "地下虫窟残存大规模魔力转移痕，方向直指圆藏山"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day15_night_cavern_climax",
+      "title": "圆藏山空洞终极决战",
+      "brief": "地下空洞爆发宝石剑迎击黑影、骑兵与投影圣剑对抗黑化剑士、以及最终摧毁大圣杯的死斗。",
+      "window": {
+        "day": 15,
+        "time_slot": "深夜"
+      },
+      "location_id": "mount_enzou_cavern",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "sakura",
+          "rin",
+          "shirou"
+        ],
+        "optional": [
+          "slot:rider",
+          "slot:saber",
+          "kirei",
+          "zouken",
+          "illya",
+          "hassan_of_the_cursed_arm"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 100,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "sakura",
+        "divergence_delta": 20,
+        "alt_variant": {
+          "title": "地下空洞的坍塌震动",
+          "encounter_type": "scout_trace",
+          "surface_clue": "冬木全城感受到轻微地震，西山上空泛起不详暗红",
+          "deep_clue": "大圣杯与伪小圣杯连接彻底中断，核心正在崩解"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_hf_day16_dawn_spring_aftermath",
+      "title": "天之衣落幕与春日余音",
+      "brief": "污染圣杯终告摧毁后的清晨，幸存者面对牺牲与救赎的代价，迎来短暂而沉重的黎明。",
+      "window": {
+        "day": 16,
+        "time_slot": "清晨"
+      },
+      "location_id": "shinto_park",
+      "tendency": 0.72,
+      "participants": {
+        "required": [
+          "sakura"
+        ],
+        "optional": [
+          "shirou",
+          "rin",
+          "slot:rider",
+          "illya"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 100,
+        "required_facts": [
+          "hf_route_active"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "sakura",
+        "divergence_delta": 0,
+        "alt_variant": {
+          "title": "冬木公园的安静晨光",
+          "encounter_type": "coverup_incident",
+          "surface_clue": "新都公园迎来寒冷而晴朗的清晨，樱花尚未绽放",
+          "deep_clue": "纠缠冬木两百年的地脉仪式彻底归于沉寂"
+        }
+      },
+      "route_group": "fsn_route",
+      "route_id": "hf_route_active"
+    },
+    {
+      "id": "ev_sandbox_day4_night_open_assassin_slot",
+      "title": "第七席合法空缺与暗处补唤",
+      "brief": "因柳洞寺未出现违规伪从者占坑，暗处势力得以借合法第七席空缺补唤真 Assassin，圆藏山亦成为无主大灵脉。",
+      "window": {
+        "day": 4,
+        "time_slot": "深夜"
+      },
+      "location_id": "matou_residence",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "zouken"
+        ],
+        "optional": [
+          "sakura",
+          "hassan_of_the_cursed_arm"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 85,
+        "required_facts": [],
+        "required_flags": [
+          "assassin_slot_open"
+        ],
+        "forbidden_flags": [
+          "caster_at_ryuudou"
+        ]
+      },
+      "on_trigger": {
+        "set_flags": [
+          "true_assassin_legitimate_slot"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "slot:assassin",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "深山坡道的阴冷魔力脉动",
+          "encounter_type": "scout_trace",
+          "surface_clue": "间桐邸周边夜间虫鸣骤停，路灯接连闪烁",
+          "deep_clue": "老旧宅邸地下隐约传来召唤仪式完成的低沉回响"
+        }
+      }
+    }
+  ]
+}

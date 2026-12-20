@@ -1,0 +1,468 @@
+{
+  "scenario_id": "mahoyo_misaki",
+  "status": "ready",
+  "activity_weights": {
+    "aozaki_aoko": 1.0,
+    "kuonji_alice": 1.0,
+    "shizuki_soujuurou": 1.0,
+    "aozaki_touko_1989": 0.85,
+    "lugh_beowulf": 0.8,
+    "fumizuka_eiri": 0.5,
+    "kumari_kojika": 0.6,
+    "tsukiji_tobimaru": 0.6,
+    "kinomi_housuke": 0.6,
+    "suuse_yuika": 0.4,
+    "suuse_ritsuka": 0.4,
+    "aozaki_tsuna": 0.2
+  },
+  "actor_anchors": {
+    "aozaki_tsuna": {
+      "home_base": "misaki_leyline",
+      "patrol_zone": [
+        "misaki_leyline"
+      ],
+      "roam_mode": "bound"
+    },
+    "suuse_yuika": {
+      "home_base": "goda_church",
+      "patrol_zone": [
+        "goda_church",
+        "misaki_general_hospital",
+        "misaki_slope_street"
+      ],
+      "roam_mode": "tethered"
+    },
+    "suuse_ritsuka": {
+      "home_base": "goda_church",
+      "patrol_zone": [
+        "goda_church",
+        "misaki_general_hospital",
+        "misaki_station"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kuonji_alice": {
+      "home_base": "kuonji_manor",
+      "patrol_zone": [
+        "kuonji_manor",
+        "misaki_slope_street",
+        "misaki_leyline",
+        "misaki_amusement_park"
+      ],
+      "roam_mode": "tethered"
+    },
+    "fumizuka_eiri": {
+      "home_base": "goda_church",
+      "patrol_zone": [
+        "goda_church",
+        "misaki_slope_street",
+        "misaki_station"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kumari_kojika": {
+      "home_base": "misaki_high",
+      "patrol_zone": [
+        "misaki_high",
+        "misaki_slope_street",
+        "misaki_station"
+      ],
+      "roam_mode": "tethered"
+    },
+    "aozaki_aoko": {
+      "home_base": "kuonji_manor",
+      "patrol_zone": [
+        "kuonji_manor",
+        "misaki_high",
+        "misaki_slope_street",
+        "misaki_amusement_park",
+        "misaki_leyline"
+      ],
+      "roam_mode": "roamer"
+    },
+    "shizuki_soujuurou": {
+      "home_base": "soujuurou_apartment",
+      "patrol_zone": [
+        "soujuurou_apartment",
+        "kuonji_manor",
+        "misaki_high",
+        "misaki_slope_street",
+        "misaki_station"
+      ],
+      "roam_mode": "roamer"
+    },
+    "aozaki_touko_1989": {
+      "home_base": "misaki_cinema_alley",
+      "patrol_zone": [
+        "misaki_cinema_alley",
+        "misaki_amusement_park",
+        "misaki_leyline",
+        "misaki_bridge",
+        "kuonji_manor"
+      ],
+      "roam_mode": "roamer"
+    },
+    "lugh_beowulf": {
+      "home_base": "misaki_cinema_alley",
+      "patrol_zone": [
+        "misaki_cinema_alley",
+        "misaki_amusement_park",
+        "misaki_leyline",
+        "misaki_bridge"
+      ],
+      "roam_mode": "roamer"
+    },
+    "tsukiji_tobimaru": {
+      "home_base": "misaki_high",
+      "patrol_zone": [
+        "misaki_high",
+        "misaki_slope_street",
+        "misaki_cinema_alley"
+      ],
+      "roam_mode": "roamer"
+    },
+    "kinomi_housuke": {
+      "home_base": "misaki_high",
+      "patrol_zone": [
+        "misaki_high",
+        "misaki_slope_street",
+        "misaki_station",
+        "soujuurou_apartment"
+      ],
+      "roam_mode": "roamer"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_mahoyo_night_encounter",
+      "title": "相遇之夜·误入洋馆",
+      "brief": "1989年秋夜，转学生静希草十郎误闯久远寺邸目睹魔术战斗，以协力脱困活命并被以「监视」之名留宿。",
+      "window": {
+        "day": 1,
+        "time_slot": "深夜"
+      },
+      "location_id": "kuonji_manor",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "aozaki_aoko",
+          "kuonji_alice",
+          "shizuki_soujuurou"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 90,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "aozaki_tsuna",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "坡道洋馆外的异常魔力闪光",
+          "encounter_type": "scene_echo",
+          "surface_clue": "洋馆铁门紧闭，夜风中夹杂着草木被瞬间冻结又焦灼的气味",
+          "deep_clue": "童话使魔与高速魔弹交锋后的结界褶皱尚未平复"
+        }
+      }
+    },
+    {
+      "id": "ev_mahoyo_school_daily",
+      "title": "三咲高中与魔女日常",
+      "brief": "青子与草十郎在私立三咲高中适应奇妙同居生活，学生会好友金鹿与鸢丸察觉些许端倪。",
+      "window": {
+        "day": 3,
+        "time_slot": "午后"
+      },
+      "location_id": "misaki_high",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "aozaki_aoko",
+          "shizuki_soujuurou"
+        ],
+        "optional": [
+          "kumari_kojika",
+          "tsukiji_tobimaru",
+          "kinomi_housuke"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kumari_kojika",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "学生会室里的未批文件",
+          "encounter_type": "scout_trace",
+          "surface_clue": "午后的教学楼走廊喧闹依旧，草十郎的座位却空无一人",
+          "deep_clue": "黑板角落留着青子匆匆写下的放学汇合暗号"
+        }
+      }
+    },
+    {
+      "id": "ev_mahoyo_goda_church_visit",
+      "title": "合田教会的茶会与警兆",
+      "brief": "文柄咏梨神父与周濑双胞胎在合田教会接待青子与有珠，隐晦提示镇上涌入危险外敌。",
+      "window": {
+        "day": 5,
+        "time_slot": "黄昏"
+      },
+      "location_id": "goda_church",
+      "tendency": 0.78,
+      "participants": {
+        "required": [
+          "fumizuka_eiri"
+        ],
+        "optional": [
+          "aozaki_aoko",
+          "kuonji_alice",
+          "suuse_yuika",
+          "suuse_ritsuka"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "suuse_yuika",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "黄昏合田教会的静谧茶杯",
+          "encounter_type": "scout_trace",
+          "surface_clue": "长桌摆着微凉的红茶与折好的教堂简讯",
+          "deep_clue": "教堂彩绘玻璃旁隐约残留着圣堂教会观察三咲灵脉的印记"
+        }
+      }
+    },
+    {
+      "id": "ev_mahoyo_beowulf_ambush",
+      "title": "外敌使魔·金狼初袭",
+      "brief": "黄金之狼鲁格·贝奥武夫突袭洋馆与灵脉外围，青子与有珠联手仍难以突破其神秘抗性。",
+      "window": {
+        "day": 7,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_leyline",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "lugh_beowulf",
+          "aozaki_aoko",
+          "kuonji_alice"
+        ],
+        "optional": [
+          "shizuki_soujuurou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "aozaki_touko_1989",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "歪芯灵脉林地的金色兽毛",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "林间地面被巨力犁出深沟，散落着泛着金光的粗糙兽毛",
+          "deep_clue": "高密度神秘压制了现代魔弹，留下堪称灾厄的幻想种威压"
+        }
+      }
+    },
+    {
+      "id": "ev_mahoyo_touko_return",
+      "title": "苍崎橙子的归来",
+      "brief": "外敌真身揭晓——前继承人苍崎橙子正式重返三咲町，宣战争夺歪芯灵脉与第五魔法。",
+      "window": {
+        "day": 9,
+        "time_slot": "黄昏"
+      },
+      "location_id": "misaki_slope_street",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "aozaki_touko_1989",
+          "aozaki_aoko"
+        ],
+        "optional": [
+          "kuonji_alice",
+          "lugh_beowulf"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "lugh_beowulf",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "坡道暮色中的卢恩残印",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "路边行道树旁掉落一枚沾着烟灰的打火机与旧照片残角",
+          "deep_clue": "原初卢恩与苍崎家旧继承人的魔力波动正悄然锁死山道"
+        }
+      }
+    },
+    {
+      "id": "ev_mahoyo_amusement_defeat",
+      "title": "旧游乐园决战·绝境与舍身",
+      "brief": "三咲旧游乐园大决战全面失利，草十郎舍身正面击倒金狼贝奥武夫，随后却惨遭苍崎橙子杀害。",
+      "window": {
+        "day": 12,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_amusement_park",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "aozaki_aoko",
+          "kuonji_alice",
+          "shizuki_soujuurou",
+          "aozaki_touko_1989",
+          "lugh_beowulf"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 70,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "fumizuka_eiri",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "荒废旋转木马下的血色冰痕",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "锈蚀的游乐设施崩裂倒塌，碎玻璃覆盖整片空地",
+          "deep_clue": "童话结界「桥之巨人」碎裂，黄金狼王的咆哮骤然沉寂"
+        }
+      }
+    },
+    {
+      "id": "ev_mahoyo_night_of_witches",
+      "title": "魔法使之夜·青色降临",
+      "brief": "绝望之中青子发动第五魔法「魔法·青」，将草十郎死去的五分钟移除使其复活，以十年后的力量击溃橙子。",
+      "window": {
+        "day": 13,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_amusement_park",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "aozaki_aoko",
+          "aozaki_touko_1989",
+          "shizuki_soujuurou"
+        ],
+        "optional": [
+          "kuonji_alice"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kuonji_alice",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "夜空下残存的青色星屑",
+          "encounter_type": "scene_echo",
+          "surface_clue": "旧游乐园时钟指针诡异地倒跳数格，空气寂静无声",
+          "deep_clue": "超越魔术范畴的第五魔法「时间置换」余韵仍在夜空中回荡"
+        }
+      }
+    },
+    {
+      "id": "ev_mahoyo_epilogue_curse",
+      "title": "尾声·不可归返的诅咒",
+      "brief": "青子对橙子施下「解开前不得返回三咲」的诅咒，事件落幕，洋馆的三人继续过着不可思议的日常。",
+      "window": {
+        "day": 15,
+        "time_slot": "清晨"
+      },
+      "location_id": "kuonji_manor",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "aozaki_aoko",
+          "kuonji_alice",
+          "shizuki_soujuurou"
+        ],
+        "optional": [
+          "aozaki_touko_1989"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 85,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "aozaki_touko_1989",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "晨光里归于平静的久远寺邸",
+          "encounter_type": "scene_echo",
+          "surface_clue": "庭院花木修剪如初，洋馆烟囱升起淡淡炊烟",
+          "deep_clue": "针对旧继承人的驱逐诅咒已悄然生效，三咲重归日常"
+        }
+      }
+    },
+    {
+      "id": "ev_mahoyo_grandfather_shadow",
+      "title": "歪芯灵脉的祖父遗影",
+      "brief": "探查三咲灵脉核心时浮现苍崎纲昔日改立继承人的旧事与隐秘警告。",
+      "window": {
+        "day": 6,
+        "time_slot": "午后"
+      },
+      "location_id": "misaki_leyline",
+      "tendency": 0.65,
+      "participants": {
+        "required": [
+          "aozaki_aoko"
+        ],
+        "optional": [
+          "aozaki_tsuna"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 65,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "aozaki_tsuna",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "灵脉石室里的陈旧刻痕",
+          "encounter_type": "scout_trace",
+          "surface_clue": "山林深处石碑爬满青苔，风声在树洞间低吟",
+          "deep_clue": "地脉核心残存着前代苍崎当主留下的古老警戒术式"
+        }
+      }
+    }
+  ]
+}
