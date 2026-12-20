@@ -67,6 +67,48 @@ def resolve_available_vfx(attacker: str, defender: str, tactic: str = "assault")
         "generic_support": gen_support,
     }
 
+VFX_REGISTRY_PATH = Path(ASSET_DIR) / "vfx" / "registry.json"
+
+
+def resolve_available_vfx(attacker: str, defender: str, tactic: str = "assault") -> dict[str, list[str]]:
+    """
+    按 asset/vfx/registry.json 为攻守双方匹配可用特效：
+    - 仅当 tactic == "np_release"（真名解放/大招回合）时开放专属宝具 ID；
+    - 普通交锋仅返回通用战斗/辅助模板，防止专属大招被当平砍滥用。
+    """
+    is_np = str(tactic or "").strip().lower() == "np_release"
+    atk_ex: list[str] = []
+    def_ex: list[str] = []
+    gen_combat: list[str] = []
+    gen_support: list[str] = []
+    if VFX_REGISTRY_PATH.is_file():
+        try:
+            items = json.loads(VFX_REGISTRY_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            items = []
+        for item in items:
+            if not isinstance(item, dict) or not item.get("vfx_id"):
+                continue
+            vid = str(item["vfx_id"])
+            owners = {str(o).strip() for o in (item.get("owners") or []) if str(o).strip()}
+            if owners:
+                if is_np:
+                    if attacker in owners:
+                        atk_ex.append(vid)
+                    if defender in owners:
+                        def_ex.append(vid)
+            elif item.get("generic") or not owners:
+                if item.get("kind") == "support":
+                    gen_support.append(vid)
+                else:
+                    gen_combat.append(vid)
+    return {
+        "attacker_exclusive": atk_ex,
+        "defender_exclusive": def_ex,
+        "generic_combat": gen_combat,
+        "generic_support": gen_support,
+    }
+
 # 8 阶灵格基础值（对齐 SPEC.md，仅供黑盒内部比值使用，绝不回传）
 TIER_BASE_POWER = {
     0: 15.0, 1: 40.0, 2: 75.0, 3: 110.0, 4: 160.0,
