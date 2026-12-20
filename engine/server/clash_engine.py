@@ -12,14 +12,60 @@ from __future__ import annotations
 import json
 import random
 import re
+from pathlib import Path
 from typing import Any
 
 from state_store import (
+    ASSET_DIR,
     DEFAULT_SESSION_ID,
     consume_command_seal_if_armed,
     get_session_dir,
     issue_clash,
+    save_state,
 )
+from plot_anchor import is_lethal_verdict, try_survival_intervention
+
+VFX_REGISTRY_PATH = Path(ASSET_DIR) / "vfx" / "registry.json"
+
+
+def resolve_available_vfx(attacker: str, defender: str, tactic: str = "assault") -> dict[str, list[str]]:
+    """
+    按 asset/vfx/registry.json 为攻守双方匹配可用特效：
+    - 仅当 tactic == "np_release"（真名解放/大招回合）时开放专属宝具 ID；
+    - 普通交锋仅返回通用战斗/辅助模板，防止专属大招被当平砍滥用。
+    """
+    is_np = str(tactic or "").strip().lower() == "np_release"
+    atk_ex: list[str] = []
+    def_ex: list[str] = []
+    gen_combat: list[str] = []
+    gen_support: list[str] = []
+    if VFX_REGISTRY_PATH.is_file():
+        try:
+            items = json.loads(VFX_REGISTRY_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            items = []
+        for item in items:
+            if not isinstance(item, dict) or not item.get("vfx_id"):
+                continue
+            vid = str(item["vfx_id"])
+            owners = {str(o).strip() for o in (item.get("owners") or []) if str(o).strip()}
+            if owners:
+                if is_np:
+                    if attacker in owners:
+                        atk_ex.append(vid)
+                    if defender in owners:
+                        def_ex.append(vid)
+            elif item.get("generic") or not owners:
+                if item.get("kind") == "support":
+                    gen_support.append(vid)
+                else:
+                    gen_combat.append(vid)
+    return {
+        "attacker_exclusive": atk_ex,
+        "defender_exclusive": def_ex,
+        "generic_combat": gen_combat,
+        "generic_support": gen_support,
+    }
 
 # 8 阶灵格基础值（对齐 SPEC.md，仅供黑盒内部比值使用，绝不回传）
 TIER_BASE_POWER = {
@@ -158,7 +204,111 @@ def resolve_clash(
         "summary": BAND_DESC[band],
         "seal_used": seal_event is not None,
         "seal_note": seal_note,
-        "death_verdict": False,  # V0.1 普通模式默认不自动判死，由后续 V0.2 补即死线
+        "death_verdict": False,
     }
+    # 主角光环（方案 A）：致命区间先过因果庇护，庇护耗尽后压倒性致命交锋才真正判死
+    intervention = try_survival_intervention(state, defender, band, tactic, rng=roller)
+    if intervention:
+        report["survival_intervention"] = intervention
+        report["summary"] += "（目标被险象环生的变数救下，必须按 survival_intervention 写成重伤脱险，不得写死。）"
+        save_state(state)
+    elif is_lethal_verdict(state, defender, band, tactic):
+        report["death_verdict"] = True
+        report["killed_entity"] = defender
+        report["summary"] += "（致命一击命中，目标当场死亡，不可逆转。）"
     clash_id = issue_clash(report)
-    return {"clash_id": clash_id, "report": report}
+    return {
+        "clash_id": clash_id,
+        "report": report,
+        "available_vfx": resolve_available_vfx(attacker, defender, tactic=tactic),
+    }
+
+
+_OFFSCREEN_WOUND_PARTS = ("left_arm", "right_arm", "chest", "legs", "attire")
+
+
+def simulate_offscreen_clash(
+    attacker: str,
+    defender: str,
+    session_id: str = DEFAULT_SESSION_ID,
+    terrain_tags: list[str] | None = None,
+    concealment: str = "medium",
+    rng: random.Random | None = None,
+) -> dict[str, Any]:
+    """
+    纯 Python 幕后精简灵格碰撞裁决（供 world_sim 暗箱推演使用）：
+    - 严禁调用 issue_clash()、严禁消耗玩家令咒、严禁输出数值或固定中文修辞句。
+    - 仅输出客观结构化物理要素原子，交给 AI 推演角色行为与后果时作为硬约束。
+    """
+    atk_prof = _load_session_profile(attacker, session_id)
+    def_prof = _load_session_profile(defender, session_id)
+
+    atk_tier = int(atk_prof.get("tier", 3))
+    def_tier = int(def_prof.get("tier", 3))
+    atk_power = TIER_BASE_POWER.get(atk_tier, 110.0)
+    def_power = TIER_BASE_POWER.get(def_tier, 110.0)
+
+    t_tags = terrain_tags or []
+    roller = rng or random
+    jitter = roller.uniform(0.88, 1.12)
+    ratio = (atk_power * (1.0 + 0.03 * len(t_tags)) * jitter) / max(1.0, def_power)
+    band = _ratio_to_band(ratio)
+
+    if band in ("OVERWHELMING", "DOMINANCE", "ADVANTAGE"):
+        winner, loser = attacker, defender
+    elif band in ("DISADVANTAGE", "CRISIS", "CRUSHED"):
+        winner, loser = defender, attacker
+    else:
+        winner, loser = (attacker, defender) if roller.random() < 0.5 else (defender, attacker)
+
+    # 4 类非对称碰撞形态（避免所有后台遭遇千篇一律硬砍）
+    roll_kind = roller.random()
+    if band in ("OVERWHELMING", "CRUSHED"):
+        np_released = roll_kind < 0.45
+        encounter_type = "coverup_incident" if (np_released and concealment == "low") else "fierce_clash"
+        severity = "severe"
+        loser_wound_part = roller.choice(_OFFSCREEN_WOUND_PARTS[:4])
+    elif band in ("DOMINANCE", "CRISIS"):
+        np_released = roll_kind < 0.25
+        encounter_type = "coverup_incident" if (np_released and concealment == "low") else "fierce_clash"
+        severity = "moderate"
+        loser_wound_part = roller.choice(_OFFSCREEN_WOUND_PARTS)
+    elif band == "PARITY" and roll_kind < 0.30:
+        np_released = False
+        encounter_type = "truce_parley"
+        severity = "none"
+        loser_wound_part = None
+    else:
+        np_released = False
+        encounter_type = "skirmish_withdraw"
+        severity = "light" if roll_kind < 0.65 else "none"
+        loser_wound_part = roller.choice(_OFFSCREEN_WOUND_PARTS) if severity != "none" else None
+
+    major_upset = (
+        (winner == attacker and atk_tier + 1 < def_tier)
+        or (winner == defender and def_tier + 1 < atk_tier)
+        or np_released
+    )
+
+    signatures = []
+    for prof in (atk_prof, def_prof):
+        cls = prof.get("class_name")
+        if cls:
+            signatures.append(f"class:{str(cls).lower()}")
+        else:
+            signatures.append("magecraft")
+
+    return {
+        "attacker": attacker,
+        "defender": defender,
+        "band": band,
+        "winner": winner,
+        "loser": loser,
+        "encounter_type": encounter_type,
+        "loser_wound_part": loser_wound_part,
+        "severity": severity,
+        "np_released": np_released,
+        "major_upset": major_upset,
+        "trait_signatures": sorted(set(signatures)),
+        "terrain_tags": list(t_tags),
+    }

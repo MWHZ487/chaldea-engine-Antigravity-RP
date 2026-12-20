@@ -1,0 +1,36 @@
+{
+  "scenario_id": "knk_mifune",
+  "title": "空之境界 · 观布子市",
+  "subtitle": "Kara no Kyoukai · 1998",
+  "timeline_year": 1998,
+  "branch": "other",
+  "supports_servants": false,
+  "description": "1998年的观布子市，没有圣杯战争，只有退魔家族遗脉、起源觉醒者、封印指定逃亡者与映照万物之死的魔眼在深夜暗流中交汇。",
+  "default_location": "garan_no_dou",
+  "default_time": "黄昏",
+  "bg_hint": "late 1990s Japanese metropolis alley at dusk leading to a quiet western-style detective workshop",
+  "default_cast": {
+    "local_characters": [
+      "ryougi_shiki",
+      "kokutou_mikiya",
+      "aozaki_touko",
+      "asagami_fujino",
+      "araya_souren",
+      "kokutou_azaka",
+      "kirie_fujou",
+      "shirazumi_lio",
+      "kurogiri_satsuki",
+      "enjou_tomoe",
+      "kamekura_mitsuru",
+      "seo_shizune",
+      "akimi_daisuke",
+      "mother_of_mifune"
+    ],
+    "servants": []
+  },
+  "summon_policy": {
+    "allow_extra_classes_default": false,
+    "enforce_eastern_exclusion": false,
+    "eastern_exclusion_note": "本世界无圣杯战争系统，不支持常规从者召唤；核心战力体系为直死之魔眼、退魔武技、起源觉醒与现代魔道工房。"
+  }
+}

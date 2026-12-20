@@ -1,0 +1,135 @@
+[
+  {
+    "id": "shinto_central",
+    "name": "新都中心商业区",
+    "concealment": "low",
+    "tags": ["urban", "public", "commercial", "nightlife"],
+    "visual_hint": "1990年代霓虹闪烁的新都繁华街与维尔德百货（Verde）周边，细雨中车流不息"
+  },
+  {
+    "id": "shinto_station",
+    "name": "新都车站前",
+    "concealment": "low",
+    "tags": ["urban", "station", "public", "transit"],
+    "visual_hint": "冬木市对外交通枢纽与站前广场，连接新都办公区与沿岸主干道"
+  },
+  {
+    "id": "fuyuki_center_building",
+    "name": "冬木中心大厦",
+    "concealment": "medium",
+    "tags": ["highrise", "urban", "landmark"],
+    "visual_hint": "新都开发区的最高办公大楼，夜色下可俯瞰整个未远川与冬木港区"
+  },
+  {
+    "id": "fuyuki_hyatt",
+    "name": "冬木大酒店",
+    "concealment": "medium",
+    "tags": ["urban", "hotel", "highrise", "workshop"],
+    "visual_hint": "俯瞰海湾灯火的1990年代高级高层酒店，适合外来魔术师布设临时工房"
+  },
+  {
+    "id": "fuyuki_bridge",
+    "name": "冬木大桥",
+    "concealment": "low",
+    "tags": ["bridge", "landmark", "open_area"],
+    "visual_hint": "横跨未远川与海湾的巨大红色拱桥，双层结构，薄雾中钢缆高耸"
+  },
+  {
+    "id": "seaside_park",
+    "name": "冬木海滨公园",
+    "concealment": "medium",
+    "tags": ["park", "coastal", "open_area", "battlefield"],
+    "visual_hint": "冬木大桥桥袂处的临海绿地公园，夜风强劲，视野直通港口仓库"
+  },
+  {
+    "id": "fuyuki_warehouse",
+    "name": "冬木港区·仓库街",
+    "concealment": "high",
+    "tags": ["industrial", "port", "warehouse", "battlefield"],
+    "visual_hint": "集装箱与大型起重机林立的混凝土码头，钠灯昏黄，深夜极度空旷"
+  },
+  {
+    "id": "kotomine_church",
+    "name": "冬木教会",
+    "concealment": "high",
+    "tags": ["church", "sanctuary", "supervisor", "leyline"],
+    "visual_hint": "建于新都郊外高地的西式石造教堂，松林环绕，担任战争监督中立区"
+  },
+  {
+    "id": "shinto_park",
+    "name": "新都中央公园（市民会馆遗址）",
+    "concealment": "low",
+    "tags": ["park", "urban", "battlefield", "leyline"],
+    "visual_hint": "新都中心广场与建设中的冬木市民会馆，被加工为第四次圣杯战争降临点"
+  },
+  {
+    "id": "edelfelt_mansion",
+    "name": "幽灵洋馆（艾德费尔特双子馆）",
+    "concealment": "high",
+    "tags": ["manor", "workshop", "ruins", "hidden"],
+    "visual_hint": "教会更远处的无人西洋公馆，传闻为艾德费尔特家在第三次圣杯战争留下的据点"
+  },
+  {
+    "id": "miyama_shopping",
+    "name": "深山町商店街",
+    "concealment": "low",
+    "tags": ["urban", "shopping", "daily"],
+    "visual_hint": "保留旧式风貌的深山町步行街，食肆与杂货店林立，远离魔术师交火线"
+  },
+  {
+    "id": "homurahara_academy",
+    "name": "穗群原学园",
+    "concealment": "medium",
+    "tags": ["school", "daily", "campus"],
+    "visual_hint": "坐落在深山町小山丘顶的私立高中，夜间空寂无人"
+  },
+  {
+    "id": "emiya_residence",
+    "name": "卫宫邸（切嗣据点宅）",
+    "concealment": "high",
+    "tags": ["residence", "safehouse", "workshop"],
+    "visual_hint": "卫宫切嗣确保的深山町传统日式武家宅邸，附带高墙庭院与隐蔽安全屋"
+  },
+  {
+    "id": "tohsaka_residence",
+    "name": "远坂邸",
+    "concealment": "high",
+    "tags": ["residence", "workshop", "leyline"],
+    "visual_hint": "雾气笼罩的深山町高坡红砖洋馆，远坂家世代镇守的第二灵地与工房"
+  },
+  {
+    "id": "matou_residence",
+    "name": "间桐邸",
+    "concealment": "high",
+    "tags": ["residence", "workshop", "restricted_area"],
+    "visual_hint": "隐藏在阴翳树林中的古老西式宅邸，地下深处潜藏间桐家的虫藏与祭坛"
+  },
+  {
+    "id": "ryuudou_temple",
+    "name": "圆藏山·柳洞寺",
+    "concealment": "high",
+    "tags": ["temple", "leyline", "stronghold"],
+    "visual_hint": "沿陡峭石阶而上的圆藏山古刹，冬木市灵气最盛的龙脉要石所在"
+  },
+  {
+    "id": "mount_enzou_cavern",
+    "name": "圆藏山地下空洞",
+    "concealment": "high",
+    "tags": ["cavern", "leyline", "grail_site"],
+    "visual_hint": "隐藏于柳洞寺地下的巨大钟乳石洞窟，安放着大圣杯核心装置"
+  },
+  {
+    "id": "einzbern_forest",
+    "name": "爱因兹贝伦森林与城堡",
+    "concealment": "high",
+    "tags": ["forest", "castle", "bounded_field"],
+    "visual_hint": "冬木市西侧30公里密林深处的欧式石造古堡，四周布满警戒结界"
+  },
+  {
+    "id": "mion_riverbank",
+    "name": "未远川河岸",
+    "concealment": "medium",
+    "tags": ["river", "open_area", "battlefield"],
+    "visual_hint": "分隔深山町与新都的宽阔黑暗河流，两岸草堤绵延"
+  }
+]

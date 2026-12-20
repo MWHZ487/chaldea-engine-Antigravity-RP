@@ -6,7 +6,7 @@
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-export function createGenesisLoader() {
+export function createGenesisLoader({ onSkip, onRetry } = {}) {
   const overlay = document.getElementById("genesis-overlay");
   const flashEl = document.getElementById("genesis-flash");
   const texBg = document.getElementById("genesis-texture-bg");
@@ -15,6 +15,9 @@ export function createGenesisLoader() {
   const logEl = document.getElementById("g-log");
   const pctEl = document.getElementById("g-pct");
   const barFill = document.getElementById("g-bar-fill");
+  const actionsEl = document.getElementById("g-hud-actions");
+  const skipBtn = document.getElementById("g-skip-wait-btn");
+  const retryBtn = document.getElementById("g-retry-prompt-btn");
   const pillar = document.getElementById("completion-pillar");
   const swords = Array.from(document.querySelectorAll(".sword-unit"));
   const embersLayer = document.getElementById("embers-layer");
@@ -26,6 +29,23 @@ export function createGenesisLoader() {
   let emberTimer = null;
   let isDespair = false;
   let isRunning = false;
+
+  if (skipBtn) {
+    skipBtn.addEventListener("click", () => {
+      if (typeof onSkip === "function") onSkip();
+    });
+  }
+  if (retryBtn) {
+    retryBtn.addEventListener("click", () => {
+      if (typeof onRetry === "function") onRetry();
+    });
+  }
+
+  function setActionsVisibility({ showSkip = false, showRetry = false } = {}) {
+    if (skipBtn) skipBtn.hidden = !showSkip;
+    if (retryBtn) retryBtn.hidden = !showRetry;
+    if (actionsEl) actionsEl.hidden = !(showSkip || showRetry);
+  }
 
   // 初始化背景微星（只生成一次）
   if (starLayer && starLayer.childElementCount === 0) {
@@ -87,11 +107,12 @@ export function createGenesisLoader() {
 
   return {
     /** 1. 启动读条（对应 SSE: genesis_start） */
-    start({ mode = "summon", worldline = "A.D.2004 // FUYUKI 5TH HGW", bgTextureUrl = "" } = {}) {
+    start({ mode = "summon", difficulty = "STANDARD", worldline = "A.D.2004 // FUYUKI 5TH HGW", bgTextureUrl = "" } = {}) {
       clearInterval(creepTimer);
       clearInterval(emberTimer);
 
-      applyTheme(mode === "despair");
+      const diffUpper = String(difficulty || "").toUpperCase();
+      applyTheme(mode === "despair" || diffUpper === "DESPAIR" || diffUpper === "HARDCORE");
       worldlineEl.textContent = worldline;
       phaseEl.textContent = "正在校准世界线坐标与灵脉拓扑……";
       logEl.textContent = "[PYTHON] 启动初始化流程，锁定 commit_turn 写入门禁";
@@ -99,6 +120,7 @@ export function createGenesisLoader() {
 
       pillar.setAttribute("opacity", "0");
       swords.forEach(s => s.classList.remove("ignited"));
+      setActionsVisibility({ showSkip: false, showRetry: false });
       currentPct = 0;
       targetPct = 8;
       renderProgress(3);
@@ -133,12 +155,36 @@ export function createGenesisLoader() {
       texBg.style.backgroundImage = url ? `url("${url}")` : "none";
     },
 
-    /** 4. 仅在后台初始化完毕落盘后调用（对应 SSE: genesis_complete） */
-    finish({ title = "世界线构建完毕 · 契约成立", log = "[ENGINE] state.json 已锁单，正在切入第 1 幕舞台..." } = {}) {
+    /** 3.5 更新等待 AI 提示文案与底部逃生按钮 */
+    setWaitingHint({ phase, log, showSkip = false, showRetry = false } = {}) {
       if (!isRunning) return;
+      if (phase) phaseEl.textContent = phase;
+      if (log) logEl.textContent = log;
+      setActionsVisibility({ showSkip, showRetry });
+    },
+
+    /** 3.8 静默中断/跳过读条（重置或玩家手动先入舞台） */
+    abort() {
       isRunning = false;
       clearInterval(creepTimer);
       clearInterval(emberTimer);
+      setActionsVisibility({ showSkip: false, showRetry: false });
+      overlay.style.opacity = "0";
+      setTimeout(() => {
+        if (!isRunning) overlay.classList.remove("active");
+      }, 320);
+    },
+
+    /** 4. 仅在后台初始化及第 1 幕落盘完毕后调用（对应 SSE: genesis_complete） */
+    finish({ title = "世界线构建完毕 · 契约成立", log = "[ENGINE] state.json 已锁单，正在切入第 1 幕舞台...", onRevealed = null } = {}) {
+      if (!isRunning) {
+        if (typeof onRevealed === "function") onRevealed();
+        return;
+      }
+      isRunning = false;
+      clearInterval(creepTimer);
+      clearInterval(emberTimer);
+      setActionsVisibility({ showSkip: false, showRetry: false });
 
       renderProgress(100);
       phaseEl.textContent = title;
@@ -161,10 +207,11 @@ export function createGenesisLoader() {
           duration: 750, easing: "ease-out"
         });
         overlay.style.opacity = "0";
+        if (typeof onRevealed === "function") onRevealed();
       }, 550);
 
       setTimeout(() => {
-        overlay.classList.remove("active");
+        if (!isRunning) overlay.classList.remove("active");
       }, 1200);
     },
 

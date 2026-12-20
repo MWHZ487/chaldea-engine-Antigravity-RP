@@ -19,4 +19,9 @@ description: chaldea-engine 工作区入口。只含模式开关与开发会话�
 - Agent 的草稿、调研、临时脚本统一放在 `AGENT WORK/`。
 - **隐私**：不把用户的个人信息、本机绝对路径、账号、令牌写进会被 git 跟踪的文件。官方素材（立绘、BGM、剧本原文、游戏语音文本）只放在本地被 ignore 的位置，不提交。
 - **型月设定**：不自行编写或「修正」设定内容，设定由用户直接指导。发现可疑之处只标注，交给用户裁决。
+- **Schema 先行（数据契约同步）**：改动以下目录任何 JSON 字段结构前，必须先同步更新对应标准 Schema 文件，禁止只改代码或只改单个数据文件不改 Schema：
+  - 角色 `profile.json` → `data/lore/characters/_schema.json`
+  - 剧本 `scenario_meta.json` → `data/lore/scenarios/_schema.json`
+  - 世界书 `index.json` → `data/lore/worldbook/_schema.json`
+  - 运行态 `state.json` → `data/_state_schema.json`
 - 修改 SPEC.md、AGENTS.md 前先征得用户同意。

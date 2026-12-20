@@ -1,0 +1,139 @@
+{
+  "version": "1.0",
+  "scope": "scenario:fsr_edo",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "fsr_opening_state",
+      "title": "庆安四年盈月开局与基调",
+      "file": "fsr_opening_state.md",
+      "visibility": "mage_common",
+      "tags": [
+        "opening",
+        "fsr",
+        "edo",
+        "fog_of_war"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "edo_city_overview",
+      "title": "江户诸町与表侧地理",
+      "file": "edo_city_overview.md",
+      "visibility": "public",
+      "tags": [
+        "edo",
+        "geography",
+        "public"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "盈月之仪规则覆写",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "waxing_moon",
+        "ritual",
+        "override"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "summon_rules",
+      "title": "盈月召唤与无主从者规则",
+      "file": "summon_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "summon",
+        "rogue_servant",
+        "override"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "servant_combat_rules",
+      "title": "江户灵地战与怪异判定",
+      "file": "servant_combat_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "combat",
+        "leyline",
+        "spirit_vein",
+        "override"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "edo_factions_and_masters",
+      "title": "江户七阵营与幕府暗流",
+      "file": "edo_factions_and_masters.md",
+      "visibility": "mage_common",
+      "tags": [
+        "factions",
+        "masters",
+        "tsuchimikado"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "rogue_servants_rule",
+      "title": "七骑无主从者行动法则",
+      "file": "rogue_servants_rule.md",
+      "visibility": "mage_common",
+      "tags": [
+        "rogue_servant",
+        "alliance",
+        "edo"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "babyloniya_ruler_rule",
+      "title": "巴比伦贰屋与裁定者中立",
+      "file": "babyloniya_ruler_rule.md",
+      "visibility": "mage_common",
+      "tags": [
+        "ruler",
+        "gilgamesh",
+        "neutral"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "waxing_moon_truth",
+      "title": "盈月之器污染与幕后真意",
+      "file": "waxing_moon_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "truth",
+        "pseudo_grail",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "kaya_fifteenth_servant",
+      "title": "第十五骑与香耶的秘密",
+      "file": "kaya_fifteenth_servant.md",
+      "visibility": "restricted",
+      "tags": [
+        "kaya",
+        "fifteenth",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready"
+    }
+  ]
+}

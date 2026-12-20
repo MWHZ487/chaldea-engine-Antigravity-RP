@@ -1,0 +1,149 @@
+[
+  {
+    "id": "asakusa",
+    "name": "浅草长屋街",
+    "concealment": "low",
+    "tags": ["urban", "residential", "starting"],
+    "visual_hint": "busy Edo street with wooden tenements and temple gate"
+  },
+  {
+    "id": "asakusa_temple",
+    "name": "浅草寺",
+    "concealment": "medium",
+    "tags": ["temple", "landmark", "spiritual"],
+    "visual_hint": "iconic red-gated Edo Buddhist temple crowded with pilgrims and lantern stalls"
+  },
+  {
+    "id": "yoshiwara_miuraya",
+    "name": "吉原·三浦屋",
+    "concealment": "medium",
+    "tags": ["urban", "brothel", "stronghold"],
+    "visual_hint": "lantern-lit Edo pleasure quarter wooden pavilion"
+  },
+  {
+    "id": "shinagawa_port",
+    "name": "品川港",
+    "concealment": "low",
+    "tags": ["coastal", "port", "foreign"],
+    "visual_hint": "Edo bay harbor with merchant junks and piers"
+  },
+  {
+    "id": "takanawa",
+    "name": "高轮海道",
+    "concealment": "low",
+    "tags": ["coastal", "road", "transit"],
+    "visual_hint": "southern Edo coastal post road linking Shinagawa bay with central town gates"
+  },
+  {
+    "id": "yokosuka",
+    "name": "横须贺据点",
+    "concealment": "high",
+    "tags": ["coastal", "workshop", "battlefield"],
+    "visual_hint": "fortified rocky bay with western-style magecraft camp"
+  },
+  {
+    "id": "kanei_ji",
+    "name": "上野宽永寺",
+    "concealment": "medium",
+    "tags": ["temple", "leyline", "stronghold"],
+    "visual_hint": "grand Edo Buddhist temple compound amid dark cedars"
+  },
+  {
+    "id": "okachimachi",
+    "name": "御徒町",
+    "concealment": "low",
+    "tags": ["urban", "residential", "samurai"],
+    "visual_hint": "lively Edo lower-samurai and merchant quarter between Asakusa and Ueno"
+  },
+  {
+    "id": "akasaka",
+    "name": "赤坂战场",
+    "concealment": "low",
+    "tags": ["urban", "battlefield", "ruins"],
+    "visual_hint": "burning Edo hillside district under night sky"
+  },
+  {
+    "id": "edo_castle",
+    "name": "江户城",
+    "concealment": "high",
+    "tags": ["castle", "leyline", "climax"],
+    "visual_hint": "towering Japanese castle keep engulfed in crimson haze"
+  },
+  {
+    "id": "babyloniya",
+    "name": "巴比伦贰屋",
+    "concealment": "medium",
+    "tags": ["shop", "neutral", "ruler"],
+    "visual_hint": "opulent Edo crepe silk shop stacked with fine fabrics"
+  },
+  {
+    "id": "nihonbashi",
+    "name": "日本桥",
+    "concealment": "low",
+    "tags": ["urban", "bridge", "trade"],
+    "visual_hint": "crowded arched wooden bridge over Edo canal"
+  },
+  {
+    "id": "kyobashi",
+    "name": "京桥",
+    "concealment": "low",
+    "tags": ["urban", "bridge", "commercial"],
+    "visual_hint": "bustling canal-side merchant district south of Nihonbashi with timber warehouses"
+  },
+  {
+    "id": "kanda",
+    "name": "神田町",
+    "concealment": "low",
+    "tags": ["urban", "dojo", "residential"],
+    "visual_hint": "Edo samurai-artisan quarter with quiet dojo courtyard"
+  },
+  {
+    "id": "suidobashi",
+    "name": "水道桥",
+    "concealment": "medium",
+    "tags": ["bridge", "border", "outskirts"],
+    "visual_hint": "wooden aqueduct bridge overlooking the Kanda River north of Edo Castle"
+  },
+  {
+    "id": "ueno_park",
+    "name": "上野台地",
+    "concealment": "medium",
+    "tags": ["park", "leyline", "outskirts"],
+    "visual_hint": "elevated wooded Edo hillside overlooking temple roofs"
+  },
+  {
+    "id": "torigoe_shrine",
+    "name": "鸟越神社",
+    "concealment": "medium",
+    "tags": ["shrine", "spiritual", "neutral"],
+    "visual_hint": "weathered Shinto shrine framed by mossy stone lanterns"
+  },
+  {
+    "id": "zojo_ji",
+    "name": "增上寺",
+    "concealment": "medium",
+    "tags": ["temple", "spiritual", "south"],
+    "visual_hint": "imposing red-gated Edo temple beside grave markers"
+  },
+  {
+    "id": "kawasaki_daishi",
+    "name": "川崎大师",
+    "concealment": "high",
+    "tags": ["temple", "outskirts", "ritual"],
+    "visual_hint": "secluded Edo pilgrimage temple along misty road"
+  },
+  {
+    "id": "rokugo_bridge",
+    "name": "六乡大桥",
+    "concealment": "low",
+    "tags": ["bridge", "border", "combat"],
+    "visual_hint": "long timber bridge spanning wide moonlit river"
+  },
+  {
+    "id": "kanagawa_port",
+    "name": "神奈川港",
+    "concealment": "medium",
+    "tags": ["port", "coastal", "transit"],
+    "visual_hint": "coastal post-town dockyard lined with dark warehouses"
+  }
+]

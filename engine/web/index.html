@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chaldea Engine · Stage</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=20261220v5" />
 </head>
 <body data-mode="vn">
 
@@ -23,10 +23,17 @@
       <img id="portrait-img" class="portrait-img" alt="" />
     </div>
 
-    <!-- 3. 居中阅读层（纯《魔夜》全屏透明 VN / 纯净零演出小说） -->
+    <!-- 3. 居中阅读层（Galgame VN / 《魔法使之夜》全屏分页电子小说） -->
     <main id="reader-layer" class="reader-layer">
-      <section id="novel-container" class="novel-container" aria-label="纯净小说阅读器">
-        <div id="novel-stream" class="novel-stream"></div>
+      <section id="novel-container" class="novel-container" aria-label="魔夜全屏分页小说阅读器" tabindex="0">
+        <div class="novel-curtain" aria-hidden="true"></div>
+        <div class="novel-page-frame">
+          <div id="novel-stream" class="novel-stream"></div>
+          <div class="novel-page-footer">
+            <span id="novel-page-meta" class="novel-page-meta"></span>
+            <span id="novel-cue" class="novel-cue" aria-hidden="true">◆</span>
+          </div>
+        </div>
       </section>
 
       <section id="vn-overlay" class="vn-overlay" aria-label="视觉小说阅读舞台" tabindex="0">
@@ -38,6 +45,24 @@
         </div>
       </section>
     </main>
+
+    <!-- 3.5 舞台内直接行动选项层（VN 模式=Galgame 居中选项 / 小说模式=月姬R 极简冷白细框；固定 3 推荐 + 第 4 自由输入） -->
+    <section id="stage-choice-overlay" class="stage-choice-overlay" aria-label="行动抉择" hidden>
+      <div class="stage-choice-panel">
+        <div class="stage-choice-kicker">DECISION // 抉择</div>
+        <div id="stage-choice-list" class="stage-choice-list"></div>
+        <form id="stage-choice-custom-form" class="stage-choice-custom" autocomplete="off">
+          <span class="stage-choice-glyph" aria-hidden="true">◇</span>
+          <input id="stage-choice-input" class="stage-choice-input" type="text" maxlength="160" placeholder="自行决定行动或台词（回车发送）……" />
+          <button type="submit" id="stage-choice-send" class="stage-choice-send">决定</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="stage-pending-pill" class="stage-pending-pill" aria-live="polite" hidden>
+      <span class="stage-pending-diamond" aria-hidden="true">◆</span>
+      <span id="stage-pending-text">已传达行动 · 等待导演编织下一幕……</span>
+    </div>
 
     <!-- 4. 统一极简 3 角标（无圆形边框、无背景底盘、无数字） -->
     <nav class="hud-top-left" aria-label="系统与档案菜单">
@@ -103,6 +128,37 @@
 
     <!-- 5. 动态 VFX 透明特效层（仅 VN 模式播放） -->
     <div id="vfx-layer"></div>
+  </div>
+
+  <!-- 5.5 创世入口全屏层（V0.2 型月冷夜极简风：月相折扇 -> 标题四键 -> 纵深穿界 -> 塔罗碎裂 -> 三折页仪式建档） -->
+  <div id="genesis-entry-overlay" class="genesis-entry-overlay" data-difficulty="STANDARD" data-step="boot" hidden>
+    <div id="ge-world-backdrop" class="ge-world-backdrop" aria-hidden="true">
+      <div id="ge-photo-bg-prev" class="ge-photo-bg is-prev"></div>
+      <div id="ge-photo-bg" class="ge-photo-bg"></div>
+      <div class="ge-tint-veil"></div>
+      <div class="ge-astro-grid"></div>
+    </div>
+
+    <header id="ge-topbar" class="ge-topbar">
+      <div class="ge-topbar-left">
+        <button type="button" id="ge-back-btn" class="ge-nav-btn" hidden>← 返回</button>
+        <span id="ge-step-crumb" class="ge-step-crumb">CHALDEA // SYSTEM</span>
+      </div>
+      <div class="ge-topbar-center" aria-hidden="true">
+        <span class="ge-top-rule"></span>
+        <span class="ge-top-diamond"></span>
+        <span class="ge-top-rule"></span>
+      </div>
+      <div class="ge-topbar-right">
+        <button type="button" id="ge-load-btn" class="ge-nav-btn">载入</button>
+        <button type="button" id="ge-resume-btn" class="ge-nav-btn ge-nav-accent" hidden>回到舞台 →</button>
+      </div>
+    </header>
+
+    <div id="ge-error-bar" class="ge-error-bar" role="alert" hidden></div>
+
+    <main id="ge-stage-body" class="ge-stage-body"></main>
+    <div id="ge-fx-overlay" class="ge-fx-overlay" aria-hidden="true"></div>
   </div>
 
   <!-- 6. 满月剑冢 · 创世初始化全屏读条层 -->
@@ -177,17 +233,55 @@
         </g>
       </g>
       <polygon id="completion-pillar" points="800,0 845,760 755,760" fill="#ffffff" opacity="0" filter="url(#magic-glow)" />
+      <!-- 5. 远景荒原山丘与远处剑林剪影（还原自 initial_anime.html 原版） -->
       <g id="far-hill-layer" opacity="0.72">
         <path d="M 0,680 Q 260,615 540,645 T 1080,635 T 1600,670 L 1600,900 L 0,900 Z" fill="#080c16" />
+        <g stroke="#1b263b" stroke-width="2.5" stroke-linecap="round">
+          <line x1="120" y1="540" x2="132" y2="665" /><line x1="108" y1="564" x2="136" y2="561" />
+          <line x1="285" y1="530" x2="274" y2="650" /><line x1="270" y1="556" x2="296" y2="559" />
+          <line x1="465" y1="555" x2="472" y2="655" /><line x1="455" y1="575" x2="479" y2="573" />
+          <line x1="1125" y1="545" x2="1116" y2="650" /><line x1="1110" y1="568" x2="1136" y2="571" />
+          <line x1="1310" y1="528" x2="1322" y2="658" /><line x1="1298" y1="553" x2="1326" y2="550" />
+          <line x1="1475" y1="548" x2="1464" y2="670" /><line x1="1461" y1="572" x2="1487" y2="575" />
+        </g>
       </g>
       <rect id="horizon-mist" class="mist-layer" x="-40" y="470" width="1680" height="430" fill="url(#horizon-mist-summon)" />
+      <!-- 7. 近景主角级 7 把「英灵剑冢」武器群（完整护手与左右对称排布还原） -->
       <g id="weapons-layer">
-        <g class="sword-unit" data-threshold="15" transform="translate(210, 695) rotate(-14)"><path d="M -12,-220 L 0,-255 L 12,-220 L 16,-40 L 32,-26 L 14,-14 L 8,16 L -8,16 L -14,-14 L -32,-26 L -16,-40 Z" fill="#0b101d" stroke="#475569" stroke-width="1.5" /><path class="blade-core" d="M 0,-238 L 0,-35" fill="none" stroke="#f59e0b" stroke-width="2.4" /></g>
-        <g class="sword-unit" data-threshold="48" transform="translate(585, 725) rotate(-7)"><path d="M -5,-270 Q 10,-150 4,15 L -6,15 Q 0,-150 -12,-265 Z" fill="#0b101d" stroke="#475569" stroke-width="1.4" /><path class="blade-core" d="M -3,-258 Q 6,-155 1,-62" fill="none" stroke="#7dd3fc" stroke-width="2" /></g>
-        <g class="sword-unit" id="hero-excalibur" data-threshold="65" transform="translate(800, 745)"><polygon points="0,-378 11,-362 7,-348 7,-288 -7,-288 -7,-348 -11,-362" fill="#0c1222" stroke="#94a3b8" stroke-width="1.6" /><polygon points="-17,-264 17,-264 14,35 -14,35" fill="#0b1120" stroke="#94a3b8" stroke-width="1.6" /><path class="blade-core" d="M 0,-252 L 0,20" fill="none" stroke="#fef08a" stroke-width="3" /></g>
-        <g class="sword-unit" data-threshold="90" transform="translate(1205, 712) rotate(-12)"><polygon points="0,-290 13,-250 11,-42 36,-42 36,-32 10,-32 8,16 -8,16 -10,-32 -36,-32 -36,-42 -11,-42 -13,-250" fill="#0b101d" stroke="#475569" stroke-width="1.5" /><path class="blade-core" d="M 0,-275 L 0,-44" fill="none" stroke="#e2d1a0" stroke-width="2.4" /></g>
+        <g class="sword-unit" data-threshold="15" transform="translate(210, 695) rotate(-14)">
+          <path d="M -12,-220 L 0,-255 L 12,-220 L 16,-40 L 32,-26 L 14,-14 L 8,16 L -8,16 L -14,-14 L -32,-26 L -16,-40 Z" fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M -8,-185 L 8,-175 M -10,-135 L 10,-125 M -12,-85 L 12,-75 M 0,-238 L 0,-35" fill="none" stroke="#f59e0b" stroke-width="2.4" />
+        </g>
+        <g class="sword-unit" data-threshold="32" transform="translate(415, 710) rotate(11)">
+          <path d="M 0,-325 L 14,-255 L 6,-242 L 15,-222 L 5,-210 L 5,20 L -5,20 L -5,-210 L -15,-222 L -6,-242 L -14,-255 Z" fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 0,-312 L 0,-185" fill="none" stroke="#fb7185" stroke-width="2.6" />
+        </g>
+        <g class="sword-unit" data-threshold="48" transform="translate(585, 725) rotate(-7)">
+          <path d="M -5,-270 Q 10,-150 4,15 L -6,15 Q 0,-150 -12,-265 Z" fill="#0b101d" stroke="#475569" stroke-width="1.4" />
+          <rect x="-15" y="-58" width="28" height="6" rx="2" fill="#0f172a" stroke="#64748b" stroke-width="1.2" />
+          <path class="blade-core" d="M -3,-258 Q 6,-155 1,-62" fill="none" stroke="#7dd3fc" stroke-width="2" />
+        </g>
+        <g class="sword-unit" id="hero-excalibur" data-threshold="65" transform="translate(800, 745)">
+          <polygon points="0,-378 11,-362 7,-348 7,-288 -7,-288 -7,-348 -11,-362" fill="#0c1222" stroke="#94a3b8" stroke-width="1.6" />
+          <path d="M -62,-282 L -20,-294 L 0,-282 L 20,-294 L 62,-282 L 42,-264 L 18,-270 L 0,-254 L -18,-270 L -42,-264 Z" fill="#0f172a" stroke="#e2d1a0" stroke-width="1.8" />
+          <polygon points="-17,-264 17,-264 14,35 -14,35" fill="#0b1120" stroke="#94a3b8" stroke-width="1.6" />
+          <path class="blade-core" d="M 0,-252 L 0,20 M -44,-276 L 0,-266 L 44,-276" fill="none" stroke="#fef08a" stroke-width="3" />
+        </g>
+        <g class="sword-unit" data-threshold="78" transform="translate(1025, 725) rotate(13)">
+          <path d="M 0,-230 C 18,-170 20,-105 8,-45 L 18,-38 L 6,-26 L 6,15 L -6,15 L -6,-35 C -14,-105 -12,-170 0,-230 Z" fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 2,-212 C 10,-160 10,-105 2,-48" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+        </g>
+        <g class="sword-unit" data-threshold="90" transform="translate(1205, 712) rotate(-12)">
+          <polygon points="0,-290 13,-250 11,-42 36,-42 36,-32 10,-32 8,16 -8,16 -10,-32 -36,-32 -36,-42 -11,-42 -13,-250" fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 0,-275 L 0,-44" fill="none" stroke="#e2d1a0" stroke-width="2.4" />
+        </g>
+        <g class="sword-unit" data-threshold="98" transform="translate(1390, 700) rotate(9)">
+          <path d="M 0,-315 L 12,-245 L 34,-215 L 10,-195 L 6,18 L -6,18 L -6,-205 L -24,-222 L -10,-245 Z" fill="#0b101d" stroke="#475569" stroke-width="1.5" />
+          <path class="blade-core" d="M 0,-300 L 0,-185 M 8,-228 L 26,-215" fill="none" stroke="#93c5fd" stroke-width="2.2" />
+        </g>
       </g>
       <path d="M 0,720 Q 340,670 800,695 T 1600,725 L 1600,900 L 0,900 Z" fill="#05070d" />
+      <path d="M 0,770 Q 450,735 840,765 T 1600,760 L 1600,900 L 0,900 Z" fill="#030408" />
       <g id="embers-layer"></g>
     </svg>
     <div class="genesis-hud-bottom">
@@ -197,6 +291,10 @@
       <div class="genesis-log-row">
         <span class="genesis-log-text" id="g-log">[SYSTEM] 等待后端初始化引擎响应...</span>
         <span class="genesis-pct" id="g-pct">0%</span>
+      </div>
+      <div class="genesis-hud-actions" id="g-hud-actions" hidden>
+        <button type="button" id="g-retry-prompt-btn" class="genesis-hud-btn" hidden>重新发送开团指令</button>
+        <button type="button" id="g-skip-wait-btn" class="genesis-hud-btn is-ghost" hidden>先进入舞台</button>
       </div>
     </div>
   </div>
@@ -209,6 +307,7 @@
       <button type="button" id="menu-btn-load" class="vn-menu-row">读档</button>
       <button type="button" id="menu-btn-config" class="vn-menu-row">环境设置</button>
       <button type="button" id="menu-btn-title" class="vn-menu-row">返回标题</button>
+      <button type="button" id="menu-btn-reset" class="vn-menu-row vn-menu-danger">重置初始</button>
       <div id="menu-feedback" class="menu-feedback" aria-live="polite"></div>
     </aside>
   </div>
@@ -331,7 +430,7 @@
           <span class="cfg-footer-label">阅读形式</span>
           <div id="mode-switch" class="cfg-inline-group">
             <button type="button" class="cfg-preset-btn" data-mode="vn">视觉小说</button>
-            <button type="button" class="cfg-preset-btn" data-mode="novel">纯净小说</button>
+            <button type="button" class="cfg-preset-btn" data-mode="novel">魔夜小说</button>
           </div>
         </div>
         <div class="cfg-footer-group">
@@ -401,10 +500,23 @@
           </div>
 
           <div id="collection-pane-chronicle" class="fate-pane" hidden>
-            <div class="fate-pane-title">SCENE</div>
-            <div class="empty-fate-card">
-              <p>尚无已结案的世界线记录。</p>
-              <p class="muted-note">V0.3 实装终局总结后，历代档案将收录于此，并可用于创世「继承档案」开局。</p>
+            <div class="fate-pane-title">SCENE · 历代结案档案</div>
+            <div id="legacy-archive-bar" class="legacy-archive-bar">
+              <div class="legacy-archive-form">
+                <input id="legacy-ending-title" class="field-input" type="text" maxlength="40" placeholder="终局标题（例：冬木终夜·余烬未熄）" />
+                <input id="legacy-fgo-tags" class="field-input" type="text" maxlength="80" placeholder="FGO 词条（逗号分隔，例：冬木幸存者, 圣杯解体者）" />
+              </div>
+              <textarea id="legacy-final-summary" class="field-input legacy-summary-input" rows="2" maxlength="400" placeholder="输入本局战役历史大总结，结案归档后将自动开启成为英灵的资格，可用于创世「继承档案」开局…"></textarea>
+              <div class="legacy-archive-actions">
+                <span id="legacy-archive-feedback" class="muted-note"></span>
+                <button type="button" id="legacy-archive-submit" class="btn-ghost">归档当前世界线</button>
+              </div>
+            </div>
+            <div id="legacy-archive-list" class="legacy-archive-list">
+              <div class="empty-fate-card">
+                <p>尚无已结案的世界线记录。</p>
+                <p class="muted-note">归档后的历代档案将收录于此，并可用于创世「继承档案」开局。</p>
+              </div>
             </div>
           </div>
         </section>
@@ -430,6 +542,10 @@
             <span class="fate-nav-en">ITEMS</span>
             <span class="fate-nav-zh">随身物品</span>
           </button>
+          <button type="button" class="fate-nav-item" data-pane="records">
+            <span class="fate-nav-en">RECORDS</span>
+            <span class="fate-nav-zh">誓约与纪要</span>
+          </button>
           <button type="button" class="fate-nav-item" data-pane="map">
             <span class="fate-nav-en">MAP</span>
             <span class="fate-nav-zh">局内地图</span>
@@ -454,6 +570,13 @@
             <div id="items-list" class="items-list">
               <p class="muted-note">当前尚未持有特殊道具、礼装或圣遗物。</p>
             </div>
+          </div>
+
+          <div id="personal-pane-records" class="fate-pane" hidden>
+            <div class="fate-pane-title">RECORDS</div>
+            <div id="records-covenants-box" class="records-section"></div>
+            <div id="records-arcs-box" class="records-section"></div>
+            <div id="records-recent-box" class="records-section"></div>
           </div>
 
           <div id="personal-pane-map" class="fate-pane" hidden>
@@ -503,13 +626,22 @@
     </div>
   </div>
 
-  <div id="modal-slots" class="modal-backdrop" hidden>
-    <div class="modal-panel">
+  <div id="modal-slots" class="modal-backdrop modal-slots-backdrop" hidden>
+    <div class="modal-panel modal-wide slots-modal-panel">
       <div class="modal-head">
-        <h3 id="slots-modal-title">存档</h3>
+        <div class="slots-head-left">
+          <h3 id="slots-modal-title">存档</h3>
+          <div class="slots-mode-tabs" id="slots-mode-tabs">
+            <button type="button" class="cfg-preset-btn" data-slots-mode="save">SAVE · 存档</button>
+            <button type="button" class="cfg-preset-btn" data-slots-mode="load">LOAD · 读档</button>
+          </div>
+        </div>
         <button type="button" class="modal-close" data-close="modal-slots">×</button>
       </div>
-      <p class="muted-note" style="margin-bottom: 16px;">注：仅保存与恢复前端阅读记录快照；局内真值仍由后端 <code>data/state.json</code> 管辖。</p>
+      <div id="slots-save-bar" class="slots-save-bar">
+        <input id="slots-label-input" class="field-input" type="text" maxlength="50" placeholder="自定义存档备注（留空自动生成：世界名 · 第X日 第Y幕）" />
+      </div>
+      <p id="slots-feedback" class="slots-feedback muted-note">完整保存与恢复后端状态真值、局内记忆库、暗箱世界与阅读记录。</p>
       <div id="slots-list" class="slots-list"></div>
     </div>
   </div>
@@ -521,6 +653,6 @@
     <div id="cg-lightbox-caption" class="cg-lightbox-caption"></div>
   </div>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=20261220v6"></script>
 </body>
 </html>

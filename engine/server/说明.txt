@@ -1,0 +1,8 @@
+【后端服务与核心规则引擎】
+- app.py：FastAPI + SSE 本地舞台服务与 REST/MCP 编排入口。
+- lore_loader.py：剧本自包含物化、侧面过滤与 get_lore 组装。
+- summon_engine.py：创世天赋抽签、从者配点校验、三级漏斗召唤与继承档案。
+- world_sim.py：暗箱推演、动态时间轴与世界偏离度管理。
+- memory_db.py：局内 SQLite 记忆压缩、BM25 检索与防剧透档案。
+- save_store.py / state_store.py / clash_engine.py / lint_engine.py：存取档、真值状态、态势裁决与迷雾校验。
+- MCP_tool.py：MCP 工具接线占位文件。

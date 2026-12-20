@@ -2,6 +2,7 @@
   {
     "vfx_id": "beam",
     "kind": "combat",
+    "generic": true,
     "module": "./templates/beam.js",
     "default_colors": {
       "mainColor": "#28B8FF",
@@ -12,6 +13,7 @@
   {
     "vfx_id": "barrage",
     "kind": "combat",
+    "generic": true,
     "module": "./templates/barrage.js",
     "default_colors": {
       "mainColor": "#FF8A32",
@@ -22,6 +24,7 @@
   {
     "vfx_id": "domain",
     "kind": "combat",
+    "generic": true,
     "module": "./templates/domain.js",
     "default_colors": {
       "mainColor": "#9670FF",
@@ -32,6 +35,7 @@
   {
     "vfx_id": "slash",
     "kind": "combat",
+    "generic": true,
     "module": "./templates/slash.js",
     "default_colors": {
       "mainColor": "#FF305D",
@@ -42,6 +46,7 @@
   {
     "vfx_id": "buff",
     "kind": "support",
+    "generic": true,
     "module": "./templates/buff.js",
     "default_colors": {
       "mainColor": "#32E5B0",
@@ -52,6 +57,7 @@
   {
     "vfx_id": "ishtar_venus",
     "kind": "combat",
+    "owners": ["ishtar"],
     "module": "./np/ishtar_venus.js",
     "default_colors": {
       "mainColor": "#FFB53C",
@@ -62,6 +68,7 @@
   {
     "vfx_id": "tiamat_black_tide",
     "kind": "combat",
+    "owners": ["tiamat", "tiamat_larva"],
     "module": "./np/tiamat_black_tide.js",
     "default_colors": {
       "mainColor": "#AD78FA",
@@ -72,6 +79,7 @@
   {
     "vfx_id": "aesc_rain_arcade",
     "kind": "combat",
+    "owners": ["aesc_the_savior"],
     "module": "./np/aesc_rain_arcade.js",
     "default_colors": {
       "mainColor": "#5ED4D8",
@@ -82,6 +90,7 @@
   {
     "vfx_id": "aesc_summer_mirror",
     "kind": "combat",
+    "owners": ["aesc_the_savior"],
     "module": "./np/aesc_summer_mirror.js",
     "default_colors": {
       "mainColor": "#3BC8E8",
@@ -92,6 +101,7 @@
   {
     "vfx_id": "morgan_mirror_crown",
     "kind": "combat",
+    "owners": ["morgan"],
     "module": "./np/morgan_mirror_crown.js",
     "default_colors": {
       "mainColor": "#14E8D4",
@@ -102,6 +112,7 @@
   {
     "vfx_id": "artoria_excalibur",
     "kind": "combat",
+    "owners": ["artoria_pendragon"],
     "module": "./np/artoria_excalibur.js",
     "default_colors": {
       "mainColor": "#FFC845",
@@ -112,6 +123,7 @@
   {
     "vfx_id": "artoria_alter_morgan",
     "kind": "combat",
+    "owners": ["artoria_pendragon_alter"],
     "module": "./np/artoria_alter_morgan.js",
     "default_colors": {
       "mainColor": "#E01E4A",

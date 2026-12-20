@@ -15,7 +15,24 @@ import re
 from pathlib import Path
 from typing import Any
 
-from state_store import BODY_PARTS, DATA_DIR, TIME_SLOTS, advance_time_slot
+from memory_db import (
+    VALID_ASSET_STATUSES,
+    VALID_ASSET_TYPES,
+    VALID_INTEL_LEVELS,
+    VALID_PLOT_CATEGORIES,
+    VALID_PLOT_STATUSES,
+    VALID_ROLE_TYPES,
+)
+from bg_selector import get_bg_by_id
+from state_store import (
+    BODY_PARTS,
+    DATA_DIR,
+    SLOT_DEFAULT_HOUR,
+    TIME_SLOTS,
+    advance_day_and_hour,
+    advance_time_slot,
+    hour_to_time_slot,
+)
 
 RULES_FILE = Path(DATA_DIR) / "lint" / "rules_v01.json"
 
@@ -25,6 +42,7 @@ ALLOWED_EVENT_TYPES = frozenset({
 })
 ALLOWED_SEG_TYPES = frozenset({"narration", "dialogue", "thought"})
 ALLOWED_TURN_KINDS = frozenset({"scene", "intercept"})
+ALLOWED_ACTION_TYPES = frozenset({"activity", "combat", "dialogue"})
 
 MARKUP_TAG_RE = re.compile(r"</?[A-Za-z][A-Za-z0-9_-]*(?:\s[^<>]*)?/?>")
 MODULE_HEADER_RE = re.compile(r"(?:^|\n)M0[0-9](?![A-Za-z0-9])|[【\[\(（]M0[0-9][】\]\)）]")
@@ -145,7 +163,7 @@ def validate_commit_turn(
             errors.append(_err("INTERCEPT_AFTER_CLASH", "turn_kind", "本回合已结算交锋，禁止改走 intercept", "请按正常 scene 回合提交"))
         if payload.get("clash_ids"):
             errors.append(_err("CLASH_FORBIDDEN", "clash_ids", "intercept 回合不得携带 clash_ids", "移除 clash_ids"))
-        for forbidden in ("scene", "segments", "events", "summary", "cg_request"):
+        for forbidden in ("scene", "segments", "events", "summary", "cg_request", "memory_patch", "choices"):
             if forbidden in payload and payload[forbidden] is not None:
                 errors.append(_err("INTERCEPT_HAS_PAYLOAD", forbidden, f"intercept 回合不得包含 {forbidden}", f"移除 {forbidden}"))
         ic = payload.get("intercept")
@@ -182,16 +200,41 @@ def validate_commit_turn(
     # scene 字段校验
     scene = payload.get("scene") if isinstance(payload.get("scene"), dict) else {}
     loc_id = scene.get("location_id")
+    scene_hour = scene.get("hour")
     time_slot = scene.get("time_slot")
+    if (time_slot is None or time_slot == "") and isinstance(scene_hour, int) and not isinstance(scene_hour, bool) and 0 <= scene_hour <= 23:
+        time_slot = hour_to_time_slot(scene_hour)
     if time_slot not in TIME_SLOTS:
-        errors.append(_err("ENUM_INVALID", "scene.time_slot", f"非法时段: {time_slot}", f"取自 {list(TIME_SLOTS)}"))
+        errors.append(_err("ENUM_INVALID", "scene.time_slot", f"非法时段: {time_slot}", f"传入 scene.hour（0..23，自动推算）或取自 {list(TIME_SLOTS)}"))
     if locations and loc_id not in locations:
-        errors.append(_err("ENUM_INVALID", "scene.location_id", f"未知地点: {loc_id}", "取自 data/lore/locations.json"))
+        errors.append(_err("ENUM_INVALID", "scene.location_id", f"未知地点: {loc_id}", "取自当前剧本 locations_patch.json"))
     tags = scene.get("tags") or []
     if audio_tags_enum and isinstance(tags, list):
         bad_tags = [t for t in tags if t not in audio_tags_enum]
         if bad_tags:
             errors.append(_err("ENUM_INVALID", "scene.tags", f"非法音频标签: {bad_tags}", "取自 audio_registry.json 的 tags_enum"))
+
+    # 背景差分独立通道（与音频 tags_enum 彻底解耦）
+    bg_tags = scene.get("bg_tags")
+    if bg_tags is not None:
+        if not isinstance(bg_tags, list) or len(bg_tags) > 12 or any(not isinstance(t, str) or not t.strip() for t in bg_tags):
+            errors.append(_err("SCHEMA_INVALID", "scene.bg_tags", "bg_tags 必须是不超过 12 项的非空字符串数组", "例如 [\"室内\", \"结界\"]"))
+    bg_id = scene.get("bg_id")
+    if bg_id is not None and str(bg_id).strip():
+        if get_bg_by_id(str(bg_id).strip()) is None:
+            errors.append(_err("ENUM_INVALID", "scene.bg_id", f"未知背景档案 ID: {bg_id}", "取自 asset/background/bg_registry.json"))
+    scene_day = scene.get("day")
+    if scene_day is not None and (isinstance(scene_day, bool) or not isinstance(scene_day, int) or not (-30 <= scene_day <= 999)):
+        errors.append(_err("SCHEMA_INVALID", "scene.day", f"非法天数: {scene_day}", "取 -30..999 整数（0 表示序幕前夜，负数表示战前天数）"))
+    if scene_hour is not None:
+        if isinstance(scene_hour, bool) or not isinstance(scene_hour, int) or not (0 <= scene_hour <= 23):
+            errors.append(_err("ENUM_INVALID", "scene.hour", f"非法小时值: {scene_hour}", "取 0..23 整数"))
+    action_type = scene.get("action_type")
+    if action_type is not None and str(action_type).strip() not in ALLOWED_ACTION_TYPES:
+        errors.append(_err("ENUM_INVALID", "scene.action_type", f"非法 action_type: {action_type}", f"取自 {sorted(ALLOWED_ACTION_TYPES)}"))
+    weather = scene.get("weather")
+    if weather is not None and (not isinstance(weather, str) or len(weather) > 24):
+        errors.append(_err("SCHEMA_INVALID", "scene.weather", "scene.weather 必须是 ≤24 字的字符串", "如 \"snow\" / \"rain\" / \"clear\""))
 
     # summary 校验
     summary = str(payload.get("summary") or "")
@@ -201,9 +244,17 @@ def validate_commit_turn(
     _check_h3_numeric(summary, "summary", cfg, errors)
     _check_h4_markup(summary, "summary", cfg, errors)
 
-    # 在场存活名单
+    # 在场存活名单（present_set 保留回合前状态供 entity_enter/exit 校验；
+    # speaking_present_set 并入本回合通过 events[].entity_enter 新登场的存活角色，允许其同回合发言）
     alive_set = set(state.get("alive_servants", [])) | set(state.get("alive_masters", []))
-    present_set = set(state.get("present_entities", [])) or alive_set
+    present_set = set(state.get("present_entities", [])) or set(alive_set)
+    speaking_present_set = set(present_set)
+    raw_events_for_present = payload.get("events") if isinstance(payload.get("events"), list) else []
+    for ev in raw_events_for_present:
+        if isinstance(ev, dict) and ev.get("type") == "entity_enter":
+            ent_id = str(ev.get("entity_id") or "").strip()
+            if ent_id and ent_id in alive_set:
+                speaking_present_set.add(ent_id)
     all_known = known_entities if known_entities is not None else (alive_set | set(state.get("dead_servants", [])) | set(state.get("dead_masters", [])))
 
     # segments[] 校验 + 软警告收集
@@ -238,7 +289,7 @@ def validate_commit_turn(
                 if all_known and speaker not in all_known and speaker != "master":
                     errors.append(_err("SPEAKER_NOT_PRESENT", f"{p}.speaker", f"回忆角色不存在: {speaker}", "确认角色 ID"))
             else:
-                if speaker != "master" and (speaker not in alive_set or speaker not in present_set):
+                if speaker != "master" and (speaker not in alive_set or speaker not in speaking_present_set):
                     errors.append(_err("SPEAKER_NOT_PRESENT", f"{p}.speaker", f"发言者不在场或已死亡: {speaker}", "若是回忆请设 is_flashback=true"))
 
         portrait = seg.get("portrait")
@@ -273,8 +324,8 @@ def validate_commit_turn(
 
         if stype == "thought":
             sents = [s for s in re.split(r"[。！？!?]+", text) if s.strip()]
-            if len(sents) > int(limits.get("thought_max_sentences", 3)):
-                raw_warnings.append({"code": "W_THOUGHT_LONG", "segment_index": i, "excerpt": text[:16], "hint": "单个心理段建议不超过三句"})
+            if len(sents) > int(limits.get("thought_max_sentences", 6)):
+                raw_warnings.append({"code": "W_THOUGHT_LONG", "segment_index": i, "excerpt": text[:16], "hint": "单个心理段略长，可适当拆分换气"})
 
         for bw in cfg.get("banned_words", []):
             if bw in text:
@@ -313,16 +364,16 @@ def validate_commit_turn(
                 raw_warnings.append({"code": "W_PUNCT_NOISE", "segment_index": i, "excerpt": meme, "hint": "避免网络梗"})
 
     # 全回合级软警告
-    if ellipsis_total > int(limits.get("ellipsis_max", 2)):
-        raw_warnings.append({"code": "W_ELLIPSIS", "segment_index": -1, "excerpt": f"共 {ellipsis_total} 处", "hint": "每轮省略号不超过两次"})
-    if simile_total > int(limits.get("simile_max", 3)):
-        raw_warnings.append({"code": "W_SIMILE_COUNT", "segment_index": -1, "excerpt": f"共 {simile_total} 处", "hint": "明喻每幕至多两三处"})
-    if total_chars < int(limits.get("scene_min_length", 700)):
-        raw_warnings.append({"code": "W_LENGTH_LOW", "segment_index": -1, "excerpt": f"{total_chars} 字", "hint": "常规回合建议 700 字起"})
+    if ellipsis_total > int(limits.get("ellipsis_max", 8)):
+        raw_warnings.append({"code": "W_ELLIPSIS", "segment_index": -1, "excerpt": f"共 {ellipsis_total} 处", "hint": "省略号略多，适当换用停顿或动作"})
+    if simile_total > int(limits.get("simile_max", 8)):
+        raw_warnings.append({"code": "W_SIMILE_COUNT", "segment_index": -1, "excerpt": f"共 {simile_total} 处", "hint": "明喻略密，可更多直写物理感官"})
+    if total_chars < int(limits.get("scene_min_length", 1100)):
+        raw_warnings.append({"code": "W_LENGTH_LOW", "segment_index": -1, "excerpt": f"{total_chars} 字", "hint": "常规回合建议展开至 1200 字以上，给对白与细节留足空间"})
     if total_chars > 0:
         ratio = dialogue_chars / total_chars
-        if ratio < float(limits.get("dialogue_ratio_min", 0.1)) or ratio > float(limits.get("dialogue_ratio_max", 0.4)):
-            raw_warnings.append({"code": "W_DIALOGUE_RATIO", "segment_index": -1, "excerpt": f"{ratio:.0%}", "hint": "对白占比建议保持在两到三成"})
+        if ratio < float(limits.get("dialogue_ratio_min", 0.18)) or ratio > float(limits.get("dialogue_ratio_max", 0.65)):
+            raw_warnings.append({"code": "W_DIALOGUE_RATIO", "segment_index": -1, "excerpt": f"{ratio:.0%}", "hint": "对白占比建议保持在 20%–65% 之间"})
     if segments:
         last = segments[-1]
         last_txt = str(last.get("text") or "")
@@ -353,6 +404,9 @@ def validate_commit_turn(
 
     last_loc_ev = None
     total_adv = 0
+    total_adv_hours = 0
+    used_hours_adv = False
+    used_slots_adv = False
     somatic_max = int(limits.get("somatic_max_length", 25))
     for i, ev in enumerate(events):
         p = f"events[{i}]"
@@ -370,11 +424,24 @@ def validate_commit_turn(
                 errors.append(_err("EVENT_REJECTED", p, f"未知目标地点: {target_loc}", "取自 locations.json"))
             last_loc_ev = target_loc
         elif etype == "time_advance":
-            slots = ev.get("advance_slots")
-            if not isinstance(slots, int) or slots <= 0:
-                errors.append(_err("EVENT_REJECTED", p, "advance_slots 必须是正整数", "时间只能向前推进"))
+            has_hours = "advance_hours" in ev and ev.get("advance_hours") is not None
+            has_slots = "advance_slots" in ev and ev.get("advance_slots") is not None
+            if has_hours:
+                hrs = ev.get("advance_hours")
+                if isinstance(hrs, bool) or not isinstance(hrs, int) or hrs < 0:
+                    errors.append(_err("EVENT_REJECTED", p, "advance_hours 必须是非负整数", "时间只能向前推进（上限不限）"))
+                else:
+                    used_hours_adv = True
+                    total_adv_hours += hrs
+            elif has_slots:
+                slots = ev.get("advance_slots")
+                if isinstance(slots, bool) or not isinstance(slots, int) or slots <= 0:
+                    errors.append(_err("EVENT_REJECTED", p, "advance_slots 必须是正整数", "时间只能向前推进"))
+                else:
+                    used_slots_adv = True
+                    total_adv += slots
             else:
-                total_adv += slots
+                errors.append(_err("EVENT_REJECTED", p, "time_advance 必须提供 advance_hours 或 advance_slots", "推荐使用 advance_hours（整点小时）"))
         elif etype == "entity_enter":
             eid = ev.get("entity_id")
             if eid not in alive_set:
@@ -400,6 +467,34 @@ def validate_commit_turn(
                 cid = ev.get("clash_id")
                 if not cid or cid not in submitted_set:
                     errors.append(_err("CLASH_REQUIRED", p, f"战斗类特效 {vid} 必须挂载有效 clash_id", "填入本回合 clash_id"))
+                else:
+                    vfx_meta = vfx_registry[vid]
+                    owners = {str(o).strip() for o in (vfx_meta.get("owners") or []) if str(o).strip()}
+                    is_exclusive_np = bool(owners) and not bool(vfx_meta.get("generic"))
+                    if is_exclusive_np and cid in issued:
+                        rep = (issued[cid] or {}).get("report") or {}
+                        if str(rep.get("tactic") or "").strip().lower() != "np_release":
+                            errors.append(_err(
+                                "NP_RELEASE_REQUIRED",
+                                p,
+                                f"专属宝具 {vid} 仅允许在真名解放（tactic='np_release'）交锋中触发",
+                                "普通交锋请改用 slash/beam/barrage/domain 通用模板，真名解放请先调用 resolve_clash(tactic='np_release')",
+                            ))
+                        elif rep.get("attacker") not in owners and rep.get("defender") not in owners:
+                            errors.append(_err(
+                                "NP_OWNER_MISMATCH",
+                                p,
+                                f"专属宝具 {vid} 不属于本场交锋双方（{rep.get('attacker')} / {rep.get('defender')}）",
+                                "仅可触发当前交锋角色的专属宝具或通用模板",
+                            ))
+            if "segment_index" in ev and ev["segment_index"] is not None:
+                si = ev["segment_index"]
+                if isinstance(si, bool) or not isinstance(si, int) or si < 0 or (segments and si >= len(segments)):
+                    errors.append(_err("EVENT_REJECTED", f"{p}.segment_index", f"非法 segment_index: {si}", f"需为 0..{max(0, len(segments) - 1)} 整数或省略"))
+            if "timing" in ev and ev["timing"] is not None:
+                tm = str(ev["timing"]).strip().lower()
+                if tm not in ("after", "before"):
+                    errors.append(_err("ENUM_INVALID", f"{p}.timing", f"非法 timing: {ev['timing']}", "仅允许 'after'（默认，读完该句点击触发）或 'before'"))
         elif etype == "somatic_update":
             eid = ev.get("entity_id")
             updates = ev.get("updates")
@@ -417,10 +512,86 @@ def validate_commit_turn(
 
     if last_loc_ev is not None and last_loc_ev != loc_id:
         errors.append(_err("EVENT_REJECTED", "events", "最后一个 location_change 必须等于 scene.location_id", "对齐地点字段"))
-    if total_adv > 0:
+    # 已取消 4 小时硬性下限与严格时点算术拦截：时间由 AI 在每轮 scene 中自由输出；
+    # 若显式使用旧版 advance_slots，仍保留基本对齐校验以兼容既有测试。
+    if total_adv > 0 and not used_hours_adv and scene_hour is None:
         expected_slot = advance_time_slot(str(state.get("glo_time", "深夜")), total_adv)
         if expected_slot != time_slot:
             errors.append(_err("EVENT_REJECTED", "events", f"time_advance 后应为 {expected_slot}，与 scene.time_slot={time_slot} 不符", "对齐时段字段"))
+
+    # 可选 memory_patch 轻量结构与枚举校验
+    mem_patch = payload.get("memory_patch")
+    if mem_patch is not None:
+        if not isinstance(mem_patch, dict):
+            errors.append(_err("SCHEMA_INVALID", "memory_patch", "memory_patch 必须是 JSON 对象", "传入字典或省略该字段"))
+        else:
+            d_updates = mem_patch.get("dossier_updates")
+            if d_updates is not None:
+                if not isinstance(d_updates, list):
+                    errors.append(_err("SCHEMA_INVALID", "memory_patch.dossier_updates", "dossier_updates 必须是数组", "传入 list[dict]"))
+                else:
+                    for idx, item in enumerate(d_updates):
+                        dp = f"memory_patch.dossier_updates[{idx}]"
+                        if not isinstance(item, dict) or not str(item.get("char_id") or "").strip():
+                            errors.append(_err("SCHEMA_INVALID", dp, "每项 dossier_update 必须包含非空 char_id", "补齐 char_id"))
+                            continue
+                        ilv = item.get("intel_level")
+                        if ilv is not None and str(ilv).upper() not in VALID_INTEL_LEVELS:
+                            errors.append(_err("ENUM_INVALID", f"{dp}.intel_level", f"非法情报等级: {ilv}", f"仅允许 {sorted(VALID_INTEL_LEVELS)}"))
+                        rt = item.get("role_type")
+                        if rt is not None and str(rt).lower() not in VALID_ROLE_TYPES:
+                            errors.append(_err("ENUM_INVALID", f"{dp}.role_type", f"非法角色类别: {rt}", f"仅允许 {sorted(VALID_ROLE_TYPES)}"))
+
+            p_updates = mem_patch.get("plot_updates")
+            if p_updates is not None:
+                if not isinstance(p_updates, list):
+                    errors.append(_err("SCHEMA_INVALID", "memory_patch.plot_updates", "plot_updates 必须是数组", "传入 list[dict]"))
+                else:
+                    for idx, item in enumerate(p_updates):
+                        pp = f"memory_patch.plot_updates[{idx}]"
+                        if not isinstance(item, dict):
+                            errors.append(_err("SCHEMA_INVALID", pp, "plot_update 必须是对象", "传入字典"))
+                            continue
+                        cat = item.get("category")
+                        if cat is not None and str(cat).lower() not in VALID_PLOT_CATEGORIES:
+                            errors.append(_err("ENUM_INVALID", f"{pp}.category", f"非法誓约/伏笔类别: {cat}", f"仅允许 {sorted(VALID_PLOT_CATEGORIES)}"))
+                        st = item.get("status")
+                        if st is not None and str(st).lower() not in VALID_PLOT_STATUSES:
+                            errors.append(_err("ENUM_INVALID", f"{pp}.status", f"非法誓约/伏笔状态: {st}", f"仅允许 {sorted(VALID_PLOT_STATUSES)}"))
+
+            a_updates = mem_patch.get("asset_updates")
+            if a_updates is not None:
+                if not isinstance(a_updates, list):
+                    errors.append(_err("SCHEMA_INVALID", "memory_patch.asset_updates", "asset_updates 必须是数组", "传入 list[dict]"))
+                else:
+                    for idx, item in enumerate(a_updates):
+                        ap = f"memory_patch.asset_updates[{idx}]"
+                        if not isinstance(item, dict):
+                            errors.append(_err("SCHEMA_INVALID", ap, "asset_update 必须是对象", "传入字典"))
+                            continue
+                        at = item.get("asset_type")
+                        if at is not None and str(at).lower() not in VALID_ASSET_TYPES:
+                            errors.append(_err("ENUM_INVALID", f"{ap}.asset_type", f"非法礼装/据点类别: {at}", f"仅允许 {sorted(VALID_ASSET_TYPES)}"))
+                        st = item.get("status")
+                        if st is not None and str(st).lower() not in VALID_ASSET_STATUSES:
+                            errors.append(_err("ENUM_INVALID", f"{ap}.status", f"非法礼装/据点状态: {st}", f"仅允许 {sorted(VALID_ASSET_STATUSES)}"))
+
+    # 可选 choices[] 校验（舞台内 3 项推荐行动 + 前端固定第 4 项自由输入）
+    raw_choices = payload.get("choices")
+    if raw_choices is not None:
+        if not isinstance(raw_choices, list) or len(raw_choices) > 4:
+            errors.append(_err("SCHEMA_INVALID", "choices", "choices 必须是不超过 4 项的数组（推荐 3 项）", "传入 3 项 {id, text, tone?} 对象"))
+        else:
+            for idx, ch in enumerate(raw_choices):
+                cp = f"choices[{idx}]"
+                ctext = ch.strip() if isinstance(ch, str) else (str(ch.get("text") or "").strip() if isinstance(ch, dict) else "")
+                if not ctext:
+                    errors.append(_err("SCHEMA_INVALID", cp, "选项必须包含非空 text", "传入 {id: 'c1', text: '...'}"))
+                    continue
+                if len(ctext) > 48:
+                    errors.append(_err("SCHEMA_INVALID", f"{cp}.text", "单条选项文本不得超过 48 字", "精简为 10~28 字行动短语"))
+                _check_h3_numeric(ctext, f"{cp}.text", cfg, errors)
+                _check_h4_markup(ctext, f"{cp}.text", cfg, errors)
 
     # 合并同类软警告，最多保留 max_warnings 条
     merged: dict[str, dict[str, Any]] = {}

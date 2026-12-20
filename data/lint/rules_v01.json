@@ -9,28 +9,23 @@
     "特殊行动", "星记忆回廊", "好感度", "系统提示", "摘要", "吐槽"
   ],
   "banned_words": [
-    "共犯", "共谋", "极其", "近乎", "茧", "一丝",
-    "四肢百骸", "生理性", "手指泛白", "并不存在的", "不容"
+    "共犯", "共谋", "四肢百骸", "生理性", "手指泛白", "并不存在的"
   ],
   "contrast_patterns": [
-    "不是[^。！？\\n]{1,18}而是",
-    "没有[^。！？\\n]{1,18}而是",
-    "并非[^。！？\\n]{1,18}而是",
-    "不是[^。！？，,\\n]{1,12}[，,]\\s*是"
+    "不是[^。！？\\n]{1,18}而是"
   ],
   "simile_markers": [
-    "如同", "仿佛", "宛如", "好像", "犹如"
+    "如同", "仿佛", "宛如", "犹如"
   ],
   "simile_banned_domains": [
-    "机器", "机械", "代码", "程序", "电脑", "齿轮", "算法", "手术刀", "解剖",
-    "小动物", "小狗", "小猫", "兔子", "幼兽"
+    "机器", "机械", "代码", "程序", "电脑", "算法"
   ],
-  "tone_pattern": "(?:低沉|轻声|冷冷|淡淡|沙哑|柔声|怒吼)地?(?:说|道|问|答|喊)|(?:语气|声音变得)",
+  "tone_pattern": "",
   "meta_phrases": [
-    "请做出你的选择", "意识到了", "感觉到了命运", "在原著中", "作为 AI"
+    "请做出你的选择", "感觉到了命运", "在原著中", "作为 AI"
   ],
   "ending_summary_words": [
-    "终究", "这一夜", "或许这就是", "命运的齿轮"
+    "这一夜", "或许这就是", "命运的齿轮"
   ],
   "rank_context_words": [
     "级", "等级", "评价", "宝具", "魔力", "耐久", "筋力", "敏捷", "幸运"
@@ -43,18 +38,18 @@
     "DEAD": ["还有一口气", "奇迹", "复活", "其实没死"]
   },
   "limits": {
-    "dialogue_hard_max": 300,
-    "narration_hard_max": 600,
-    "dialogue_soft_max": 120,
-    "narration_soft_max": 200,
-    "thought_max_sentences": 3,
-    "scene_min_length": 700,
-    "summary_max_length": 30,
+    "dialogue_hard_max": 450,
+    "narration_hard_max": 800,
+    "dialogue_soft_max": 260,
+    "narration_soft_max": 360,
+    "thought_max_sentences": 6,
+    "scene_min_length": 1100,
+    "summary_max_length": 36,
     "somatic_max_length": 25,
-    "ellipsis_max": 2,
-    "simile_max": 3,
-    "dialogue_ratio_min": 0.1,
-    "dialogue_ratio_max": 0.4,
-    "max_warnings": 5
+    "ellipsis_max": 8,
+    "simile_max": 8,
+    "dialogue_ratio_min": 0.18,
+    "dialogue_ratio_max": 0.65,
+    "max_warnings": 3
   }
 }

@@ -1,0 +1,7 @@
+【引擎静态设定与运行态数据根目录】
+- lore/：静态设定库（总世界书、全局英灵座、各分世界观剧本、地点表 locations.json 与宏观世界线先后总表 worldlines_timeline.json）。
+- sessions/：单局运行态隔离物化包。
+- saves/：多槽位存档快照（本地保留，不提交 git）。
+- legacy_archives/：跨局结案归档与继承档案。
+- lint/：校验与词表配置。
+- state.json / run_log.jsonl：当前活跃局真值与事件日志。

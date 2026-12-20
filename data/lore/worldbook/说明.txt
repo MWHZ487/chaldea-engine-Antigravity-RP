@@ -1,0 +1,3 @@
+【总世界观 / 型月通用规则书】
+- index.json：词条索引与可见度（public / mage_common / restricted）配置。
+- *.md：所有剧本共享的型月基础设定；若当前剧本存在同 ID 词条则优先使用剧本版。

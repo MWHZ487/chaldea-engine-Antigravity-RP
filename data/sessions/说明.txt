@@ -1,0 +1,3 @@
+【单局运行态隔离物化包根目录】
+- 每次创世启动后，将本局实际出场的角色档案与世界书复制到 sessions/<session_id>/，连同 memory.db、world_shadow.json、npc_chronicle/ 独立运行。
+- 局内 get_lore 只读此处副本，绝不回写 data/lore/ 静态源文件。

@@ -1,0 +1,856 @@
+{
+  "scenario_id": "tsukihime_remake",
+  "status": "ready",
+  "activity_weights": {
+    "tohno_shiki": 1.0,
+    "arcueid": 1.0,
+    "ciel": 1.0,
+    "tohno_akiha": 0.7,
+    "noel": 0.9,
+    "tohno_shiki_roa": 0.7,
+    "hisui": 0.5,
+    "kohaku": 0.5,
+    "yumizuka_satsuki": 0.4,
+    "inui_arihiko": 0.6,
+    "vlov_arkhangel": 0.85,
+    "mario_gallo_bestino": 0.7
+  },
+  "actor_anchors": {
+    "tohno_akiha": {
+      "home_base": "tohno_mansion_souya",
+      "patrol_zone": [
+        "tohno_mansion_souya",
+        "souya_shopping",
+        "souya_park"
+      ],
+      "roam_mode": "tethered"
+    },
+    "hisui": {
+      "home_base": "tohno_mansion_souya",
+      "patrol_zone": [
+        "tohno_mansion_souya",
+        "souya_shopping"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kohaku": {
+      "home_base": "tohno_mansion_souya",
+      "patrol_zone": [
+        "tohno_mansion_souya",
+        "souya_shopping",
+        "souya_hospital"
+      ],
+      "roam_mode": "tethered"
+    },
+    "mario_gallo_bestino": {
+      "home_base": "souya_church",
+      "patrol_zone": [
+        "souya_church",
+        "souya_station",
+        "souya_hospital",
+        "souya_hotel"
+      ],
+      "roam_mode": "tethered"
+    },
+    "vlov_arkhangel": {
+      "home_base": "underground_mall",
+      "patrol_zone": [
+        "underground_mall",
+        "souya_north_alley",
+        "souya_station",
+        "souya_hotel",
+        "souya_park"
+      ],
+      "roam_mode": "tethered"
+    },
+    "tohno_shiki_roa": {
+      "home_base": "souya_sewer",
+      "patrol_zone": [
+        "souya_sewer",
+        "souya_high_school",
+        "souya_north_alley",
+        "tohno_mansion_souya"
+      ],
+      "roam_mode": "tethered"
+    },
+    "yumizuka_satsuki": {
+      "home_base": "souya_high_school",
+      "patrol_zone": [
+        "souya_high_school",
+        "souya_shopping",
+        "souya_station"
+      ],
+      "roam_mode": "tethered"
+    },
+    "tohno_shiki": {
+      "home_base": "tohno_mansion_souya",
+      "patrol_zone": [
+        "tohno_mansion_souya",
+        "souya_high_school",
+        "souya_station",
+        "souya_park",
+        "souya_shopping"
+      ],
+      "roam_mode": "roamer"
+    },
+    "arcueid": {
+      "home_base": "souya_hotel",
+      "patrol_zone": [
+        "souya_hotel",
+        "souya_park",
+        "souya_station",
+        "souya_north_alley",
+        "millennium_castle_r"
+      ],
+      "roam_mode": "roamer"
+    },
+    "ciel": {
+      "home_base": "ciel_apartment",
+      "patrol_zone": [
+        "ciel_apartment",
+        "souya_high_school",
+        "souya_church",
+        "souya_north_alley",
+        "souya_station"
+      ],
+      "roam_mode": "roamer"
+    },
+    "noel": {
+      "home_base": "souya_church",
+      "patrol_zone": [
+        "souya_church",
+        "souya_high_school",
+        "souya_north_alley",
+        "souya_station",
+        "souya_park"
+      ],
+      "roam_mode": "roamer"
+    },
+    "inui_arihiko": {
+      "home_base": "souya_high_school",
+      "patrol_zone": [
+        "souya_high_school",
+        "souya_shopping",
+        "souya_station"
+      ],
+      "roam_mode": "roamer"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_tmr_day1_return",
+      "title": "归家之朝Ⅰ",
+      "brief": "2014年远野志贵因父亲槙久讣告被召回总耶市远野邸，街上流传连环吸血鬼杀人传闻。",
+      "window": {
+        "day": 1,
+        "time_slot": "黄昏"
+      },
+      "location_id": "tohno_mansion_souya",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_akiha"
+        ],
+        "optional": [
+          "hisui",
+          "kohaku"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "hisui",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "黄昏静谧的总耶远野邸",
+          "encounter_type": "scout_trace",
+          "surface_clue": "气派的洋馆正门紧闭，庭院内只闻远方都市车流声",
+          "deep_clue": "宅邸结界微弱震动，主家的混血威压悄然收束"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_day2_ordinary",
+      "title": "非是之日·总耶校园日常",
+      "brief": "志贵转入总耶高中重新适应大都市日常，结识茶道部学姐希耶尔与英语老师诺艾尔，夜晚街头气氛暗涌。",
+      "window": {
+        "day": 2,
+        "time_slot": "午后"
+      },
+      "location_id": "souya_high_school",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "inui_arihiko"
+        ],
+        "optional": [
+          "ciel",
+          "noel",
+          "yumizuka_satsuki"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "放学后的早归布告栏",
+          "encounter_type": "scout_trace",
+          "surface_clue": "校门布告栏贴有针对近期连环命案的夜间早归提醒",
+          "deep_clue": "教学楼阴影里隐约残留微弱的圣堂教会警戒符痕"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day3_cut17",
+      "title": "反转冲动·十七分割",
+      "brief": "志贵因贫血早归，在人流中邂逅虚弱的爱尔奎特，受退魔冲动支配尾随至酒店将其碎尸十七段。",
+      "window": {
+        "day": 3,
+        "time_slot": "午后"
+      },
+      "location_id": "souya_hotel",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "高级酒店顶层的异常封锁",
+          "encounter_type": "scene_echo",
+          "surface_clue": "酒店走廊临时拉起维护警示带，住客被匆忙疏散",
+          "deep_clue": "空气中仍漂浮着真祖强行再生时的纯粹星光余波"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_ciel_day3_guilt",
+      "title": "反转冲动·直视罪孽",
+      "brief": "夜之虹线分歧：志贵十七分割爱尔奎特后自暴自弃，希耶尔在雨中拉住他并带回公寓留宿。",
+      "window": {
+        "day": 3,
+        "time_slot": "深夜"
+      },
+      "location_id": "ciel_apartment",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel"
+        ],
+        "optional": [
+          "arcueid"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "noel",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "雨夜公寓外遗落的雨伞",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "湿滑台阶旁留有急促的鞋印与滴落的雨水",
+          "deep_clue": "公寓门廊结界刚刚被圣堂代行者匆忙开启过"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day4_revive",
+      "title": "火焰血河Ⅰ·复生与契约",
+      "brief": "爱尔奎特新造身体复生，击退死徒眷属后迫使志贵缔结共同猎杀罗亚的契约。",
+      "window": {
+        "day": 4,
+        "time_slot": "清晨"
+      },
+      "location_id": "souya_park",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "公园小巷中的非人爪痕",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "灌木丛旁混凝土墙面被撕裂出深邃抓痕",
+          "deep_clue": "残留的空想具现化气压异常与灰化的死徒眷属"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day4_vlov_raid",
+      "title": "火焰血河Ⅰ·弗洛夫夜袭酒店",
+      "brief": "死徒第十九祖弗洛夫突袭酒店企图夺取爱尔奎特心脏，直至日出才被迫撤退。",
+      "window": {
+        "day": 4,
+        "time_slot": "深夜"
+      },
+      "location_id": "souya_hotel",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid",
+          "vlov_arkhangel"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "结出厚霜的酒店大堂",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "恒温大堂玻璃一夜间凝结出诡异的白霜与冰裂",
+          "deep_clue": "混杂腐朽与极寒的二十七祖血雾尚未完全散尽"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day5_station_massacre",
+      "title": "火焰血河Ⅱ·车站无差别袭击",
+      "brief": "暴走的弗洛夫在总耶市中心车站放出食尸鬼与生骸无差别袭击市民。",
+      "window": {
+        "day": 5,
+        "time_slot": "午后"
+      },
+      "location_id": "souya_station",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "vlov_arkhangel",
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "mario_gallo_bestino",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "紧急停运的总耶市中心车站",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "广播循环播报设备故障停运，警车与黑衣人封锁出口",
+          "deep_clue": "地下通道内残留大量死骸被教会紧急清剿的痕迹"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day5_vlov_battle",
+      "title": "火焰血河Ⅱ·弗洛夫决战",
+      "brief": "弗洛夫释放原理血戒「极寒」，月姬线志贵借爱尔奎特岩盘与希耶尔支援将其斩杀。",
+      "window": {
+        "day": 5,
+        "time_slot": "黄昏"
+      },
+      "location_id": "souya_station",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid",
+          "vlov_arkhangel"
+        ],
+        "optional": [
+          "ciel"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "冰火交错的车站广场废墟",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "广场地面残留大片融冰与深不见底的焦黑裂纹",
+          "deep_clue": "原理血戒「极寒与狱炎」崩解后的双重波动久久未散"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_ciel_day5_underground",
+      "title": "绝海冻土·百货地下讨伐弗洛夫",
+      "brief": "夜之虹线：三人潜入百货大楼地下巢穴，希耶尔布大圣堂结界迎战弗洛夫，终在志贵与爱尔奎特协助下以第七圣典击杀。",
+      "window": {
+        "day": 5,
+        "time_slot": "深夜"
+      },
+      "location_id": "underground_mall",
+      "tendency": 0.94,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel",
+          "noel",
+          "vlov_arkhangel"
+        ],
+        "optional": [
+          "arcueid"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "arcueid",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "冻结的百货地下商业街",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "地下出入口被拉上施工围挡，冷气从缝隙中不断渗出",
+          "deep_clue": "大圣堂结界残骸与第七圣典轰击原理血戒的焦痕清晰可见"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_day6_aftermath",
+      "title": "蓝色咎痕／朱色残渣Ⅰ",
+      "brief": "大战次日，志贵在远野邸阿良句博士处诊察（月姬线）或前往希耶尔公寓听取教会初衷（夜之虹线）。",
+      "window": {
+        "day": 6,
+        "time_slot": "午后"
+      },
+      "location_id": "tohno_mansion_souya",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "tohno_shiki"
+        ],
+        "optional": [
+          "ciel",
+          "arcueid",
+          "kohaku"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "kohaku",
+        "divergence_delta": 5,
+        "alt_variant": {
+          "title": "安静无人的客房与药茶",
+          "encounter_type": "scout_trace",
+          "surface_clue": "床头放着尚未喝完的温热草药与折叠整齐的绷带",
+          "deep_clue": "淡淡的药剂气息混杂着魔眼过载后的微弱残痕"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day8_shiki_roa",
+      "title": "直死之眼Ⅱ·四季初战",
+      "brief": "志贵归途与废弃医院附近遭容貌相似的远野四季（罗亚）袭击，诺艾尔出手将其击退。",
+      "window": {
+        "day": 8,
+        "time_slot": "黄昏"
+      },
+      "location_id": "souya_park",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_shiki_roa",
+          "noel"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "公园与废院边缘的打斗痕",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "行道树干留下利器削断的切口与散落的金属碎屑",
+          "deep_clue": "空气中残存着微弱的雷霆魔术与教会圣枪斧的魔力"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_ciel_day9_bow_of_sky",
+      "title": "空之弓Ⅰ·教会真相揭露",
+      "brief": "夜之虹线：希耶尔坦白2001年法兰西事变、第十五代罗亚与埋葬机关秘辛，诺艾尔的嫉妒心进一步激化。",
+      "window": {
+        "day": 9,
+        "time_slot": "黄昏"
+      },
+      "location_id": "ciel_apartment",
+      "tendency": 0.86,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel"
+        ],
+        "optional": [
+          "noel"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "mario_gallo_bestino",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "散落黑键与档案的寂静公寓",
+          "encounter_type": "scene_echo",
+          "surface_clue": "餐桌上压着几份标记了法兰西旧址的绝密文件",
+          "deep_clue": "屋里残留着沉重的赎罪祈祷与不死诅咒波动"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day10_date",
+      "title": "眩病月·朱之红月Ⅰ",
+      "brief": "月姬线：爱尔奎特拉着志贵进行电影院与街区补偿约会，首次吐露关于罗亚的往事与留恋。",
+      "window": {
+        "day": 10,
+        "time_slot": "黄昏"
+      },
+      "location_id": "souya_high_school",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": null,
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "黄昏教室外的两张电影票根",
+          "encounter_type": "scene_echo",
+          "surface_clue": "窗台边缘安静躺着两张被折好却没来得及使用的票根",
+          "deep_clue": "夕阳染红的教学楼走廊仍留有柔和而哀伤的真祖气息"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_ciel_day10_sewer",
+      "title": "空之弓Ⅱ·学校下水道真相",
+      "brief": "夜之虹线：志贵与希耶尔在总耶市下水道发现心脏被掏空的四季，确认罗亚的最终宿体危机。",
+      "window": {
+        "day": 10,
+        "time_slot": "深夜"
+      },
+      "location_id": "souya_sewer",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel",
+          "tohno_shiki_roa"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "mario_gallo_bestino",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "松动井盖下的暗红血迹",
+          "encounter_type": "scout_trace",
+          "surface_clue": "学校后巷的排水井盖微微偏位，飘出刺鼻铁锈味",
+          "deep_clue": "黑暗通道深处仍回响着强烈的生命共融与罗亚残渣反应"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day11_impulse",
+      "title": "朱之红月Ⅱ·吸血冲动失控",
+      "brief": "月姬线：爱尔奎特几近吸食志贵鲜血，遭马里奥与诺艾尔逼走，志贵陷入痛楚与分离。",
+      "window": {
+        "day": 11,
+        "time_slot": "深夜"
+      },
+      "location_id": "souya_park",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid",
+          "mario_gallo_bestino",
+          "noel"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "长椅旁的傀儡丝线断口",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "石质长椅被无形力道劈开，散落着几乎看不见的银丝",
+          "deep_clue": "失控真祖释放的压迫感与教会指挥官的退场痕迹并存"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day13_full_moon",
+      "title": "月世界·满月血战终结四季",
+      "brief": "月姬线：满月之下志贵与爱尔奎特联手贯穿罗亚（四季之身），终结总耶市的连环异变。",
+      "window": {
+        "day": 13,
+        "time_slot": "深夜"
+      },
+      "location_id": "souya_high_school",
+      "tendency": 0.94,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid",
+          "tohno_shiki_roa"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "ciel",
+        "divergence_delta": 18,
+        "alt_variant": {
+          "title": "月光下崩坏的操场与校舍",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "教学楼走廊与操场出现大面积龟裂，满地碎玻璃反光",
+          "deep_clue": "蓝白直死之线与千年真祖之力交锋的终局余温尚未冷却"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_ciel_day13_mirage",
+      "title": "蜃气楼·诺艾尔异变与追击",
+      "brief": "夜之虹线：教会高层介入并试图回收罗亚，志贵与希耶尔被迫在总耶夜色中突围逃亡。",
+      "window": {
+        "day": 13,
+        "time_slot": "深夜"
+      },
+      "location_id": "souya_station",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel",
+          "noel",
+          "mario_gallo_bestino"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "arcueid",
+        "divergence_delta": 12,
+        "alt_variant": {
+          "title": "监控断线的深夜车站外围",
+          "encounter_type": "patrol_trace",
+          "surface_clue": "街角多处监控探头同时黑屏，残留匆忙封锁的痕迹",
+          "deep_clue": "诺艾尔情绪失控与拟似原理血戒激活前的危险征兆"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_arc_day14_ending",
+      "title": "月姬·白姬的告别",
+      "brief": "月姬线终局：爱尔奎特面对沉睡宿命返回千年城，月光下与志贵留下铭刻记忆的告别。",
+      "window": {
+        "day": 14,
+        "time_slot": "清晨"
+      },
+      "location_id": "millennium_castle_r",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": null,
+        "divergence_delta": 10,
+        "alt_variant": {
+          "title": "隐入晨雾的千年白城",
+          "encounter_type": "scene_echo",
+          "surface_clue": "破晓天际泛白，总耶市渐渐恢复往日车水马龙",
+          "deep_clue": "纯白的梦境结界悄然合拢，只留下一丝约定的余波"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_ciel_day14_noel_executors",
+      "title": "无尽之石·诺艾尔死徒化与代行者全灭",
+      "brief": "夜之虹线终战前奏：诺艾尔注射拟似原理血戒死徒化后被希耶尔含泪消灭；马里奥率五十名代行者讨伐爱尔奎特全灭。",
+      "window": {
+        "day": 14,
+        "time_slot": "深夜"
+      },
+      "location_id": "souya_park",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "noel",
+          "ciel",
+          "mario_gallo_bestino",
+          "arcueid"
+        ],
+        "optional": [
+          "tohno_shiki"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "tohno_shiki",
+        "divergence_delta": 16,
+        "alt_variant": {
+          "title": "被白光夷平的公园林地",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "大片树木折断化为焦炭，满地散落断裂的黑键残片",
+          "deep_clue": "拟似原理血戒碎裂后的哀鸣与光体化余威交织"
+        }
+      }
+    },
+    {
+      "id": "ev_tmr_ciel_day14_ending",
+      "title": "无尽之石·夜之虹／白日之碧",
+      "brief": "夜之虹线终局：NE希耶尔献出第十五代罗亚洗礼牺牲救志贵；TE志贵以自身决断消除罗亚并被七夜代死，与希耶尔迎向明天。",
+      "window": {
+        "day": 14,
+        "time_slot": "清晨"
+      },
+      "location_id": "souya_high_school",
+      "tendency": 0.94,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel",
+          "arcueid"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "required_facts": []
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "fallback_slot": "mario_gallo_bestino",
+        "divergence_delta": 15,
+        "alt_variant": {
+          "title": "雨霁破晓的总耶高中天台",
+          "encounter_type": "scene_echo",
+          "surface_clue": "黎明雨后的天空泛起微光，校园安静如新生",
+          "deep_clue": "残留的圣堂祈祷、空想具现化与消除罗亚后的清澄气息"
+        }
+      }
+    }
+  ]
+}

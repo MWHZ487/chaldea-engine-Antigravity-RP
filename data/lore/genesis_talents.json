@@ -1,0 +1,1176 @@
+{
+  "version": "1.3",
+  "source": "型月规则书.json (entries[19]) + 型月世界观扩展 + 地域民俗背景扩展",
+  "draw_rule": "开局创世时随机展示 6 个词条（A-F），由玩家选择其中 2 个。",
+  "mystic_eye_ranks": [
+    "虹级",
+    "宝石级",
+    "黄金级",
+    "Noble Color",
+    "普通魔眼"
+  ],
+  "count": 140,
+  "talents": [
+    {
+      "id": "talent_01",
+      "name": "秘仪裁示局",
+      "category": "background",
+      "rank": "B",
+      "desc": "你是魔术协会·时钟塔下属\"秘仪裁示局\"的成员，负责鉴定圣遗物、裁定\"奇迹\"与研究神代遗物，拥有丰富的宗教、神秘学与魔术考古知识。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_02",
+      "name": "礼装·人偶义肢",
+      "category": "mystic_code",
+      "rank": "B",
+      "desc": "你的部分身体被替换为苍崎橙子制作的高性能人偶义肢，拥有远超常人的力量和精密性，并内置了简单的魔术机构。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_03",
+      "name": "水银之血",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "你的血液被特殊的炼金术改造，如同水银般沉重且具有剧毒。你能自由操纵自己的血液进行攻防，但寿命大幅缩短。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_04",
+      "name": "无貌之王",
+      "category": "combat",
+      "rank": "A",
+      "desc": "你拥有能够自由改变自己外貌和声音的技能，甚至能模仿他人的魔力波动。是顶级的伪装能力。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_05",
+      "name": "礼装·痛觉屏蔽",
+      "category": "mystic_code",
+      "rank": "C",
+      "desc": "一件能暂时屏蔽身体痛觉的礼装，让你在重伤时也能保持战斗力。但过度使用会导致身体因不知损伤而崩溃。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_06",
+      "name": "魔眼·解析",
+      "category": "mystic_eye",
+      "rank": "B",
+      "desc": "黄金级的魔眼，能够快速解析魔术术式的构成和魔力流动。是学者和技师梦寐以求的能力。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_07",
+      "name": "魔眼·破幻",
+      "category": "mystic_eye",
+      "rank": "A",
+      "desc": "宝石级。能够看穿一切幻术、伪装和低级别的空间扭曲。在你眼前，大部分隐秘魔术都无所遁形。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_08",
+      "name": "魔力防御",
+      "category": "combat",
+      "rank": "B",
+      "desc": "被动将魔力覆盖全身，能够减免大量物理和魔术伤害，等同于随时穿着一件无形的铠甲。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_09",
+      "name": "强化魔术的极致",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "你对\"强化\"这一基础魔术的理解登峰造极，能够强化物体的本质，使其发挥出远超常理的性能。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_10",
+      "name": "未来观测",
+      "category": "mystic_eye",
+      "rank": "EX",
+      "desc": "你有极高精度的未来视，能看到确定的\"未来结果\"。这让你能规避死亡，但也让你的人生失去了所有惊喜和未知。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_11",
+      "name": "音乐魔术",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "你擅长通过演奏乐器来施展魔术，能够通过旋律对人的精神进行干涉，或引发小规模的物理现象。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_12",
+      "name": "圣杯的残渣",
+      "category": "bloodline",
+      "rank": "A",
+      "desc": "你曾沐浴在圣杯泄露的魔力中，身体被其改造。你的魔力总量大幅增加，但身体也留下了无法治愈的\"孔\"。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_13",
+      "name": "礼装·概念武装{断裂}",
+      "category": "mystic_code",
+      "rank": "B",
+      "desc": "极度锋利的短刀，并非斩断物理，而是斩断\"魔力连接\"。是专门用来破坏结界和解除使魔契约的武装。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_14",
+      "name": "元素亲和·火",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "你与\"火\"元素有极高的亲和力，这让你在使用攻击性魔术时威力倍增，但也让你的性格急躁易怒。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_15",
+      "name": "魔眼·重压",
+      "category": "mystic_eye",
+      "rank": "B",
+      "desc": "黄金级。对视线内的目标施加概念上的\"重力\"。能让敏捷的敌人变得迟缓，甚至将脆弱者压趴在地。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_16",
+      "name": "魔眼·燃烧",
+      "category": "mystic_eye",
+      "rank": "A",
+      "desc": "宝石级的魔眼，能将视线汇聚之处的魔力点燃，引发小规模的火焰或爆炸。对魔术结界有特效。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_17",
+      "name": "圣言法术",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "不属于魔术，而是借由祈祷降下的\"秘迹\"。擅长治愈绝症、驱散诅咒，是教会高级神职人员的象征。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_18",
+      "name": "礼装·龙牙兵之种",
+      "category": "mystic_code",
+      "rank": "C",
+      "desc": "随身携带的十几颗龙牙。播撒在地上并注入魔力后，能召唤出不知疲倦的骷髅兵为你作战。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_19",
+      "name": "礼装·Azoth剑",
+      "category": "mystic_code",
+      "rank": "D",
+      "desc": "魔术师之间传承的仪式用短剑，本身威力不大，但储存有一定魔力，是施展魔术的优秀辅助礼装。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_20",
+      "name": "骑乘",
+      "category": "combat",
+      "rank": "A",
+      "desc": "除了幻兽和神兽等级，几乎所有现存的兽类或现代交通工具都能以极高的技巧驾驭。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_21",
+      "name": "概念束缚",
+      "category": "combat",
+      "rank": "B",
+      "desc": "使用附有\"束缚\"概念的武器(如锁链)，一旦命中，不仅是束缚敌人的肉体，更是束缚其\"行动\"的概念，使其难以挣脱。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_22",
+      "name": "骨骼再编",
+      "category": "bloodline",
+      "rank": "C",
+      "desc": "通过魔术改造，可以自由地让自己的骨骼伸长、变形或增殖，从而在近战中发动出人意料的攻击，例如从手臂中弹出骨刃，或让脊椎化为骨鞭。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_23",
+      "name": "魔眼·复写",
+      "category": "mystic_eye",
+      "rank": "A",
+      "desc": "宝石级。能够将看过的魔术术式瞬间复制到自己的脑海中。但如果魔力属性不符，依然无法使用。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_24",
+      "name": "妖精眼",
+      "category": "mystic_eye",
+      "rank": "B",
+      "desc": "能看穿谎言，并将无法用数值表示的抽象概念(如\"运气\"、\"好感度\")视觉化的眼睛。但无法看穿发自真心的欺骗。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_25",
+      "name": "魔术抗性",
+      "category": "combat",
+      "rank": "D",
+      "desc": "对魔术有一定程度的抵抗力。能够将D级以下的魔术直接无效化。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_26",
+      "name": "鲜血魔术",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "以大量鲜血为代价的禁忌术式。能将血液化为沸腾的酸液、坚固的结晶盾牌或爆炸物。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_27",
+      "name": "考古科魔术",
+      "category": "background",
+      "rank": "C",
+      "desc": "你属于时钟塔的梅亚斯提亚(Meluastea)科。不问俗世，沉迷于发掘古老魔术基盘和神代遗迹，掌握许多失传的古代魔术知识。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_28",
+      "name": "鬼之混血",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "你拥有东洋\"鬼\"的稀薄血脉。天生拥有骇人的怪力与强韧的肉体，但情绪容易失控，被激发血性时会无视痛觉。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_29",
+      "name": "血之伯爵",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "你的家族传承了弗拉德三世的穿刺之术，能从身体中伸出无数的桩子进行攻击和防御。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_30",
+      "name": "礼装·月灵髓液",
+      "category": "mystic_code",
+      "rank": "A",
+      "desc": "由时钟塔矿石科君士卑尔梅罗开发的自律防御礼装，形态为水银。能根据主人意志变形为盾牌或武器，但有侵蚀使用者心智的风险。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_31",
+      "name": "二十七祖的因子",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "你体内混有死徒二十七祖中某一位的微弱因子，拥有其权能的劣化版(如不死性、高速思考等)，但也会被其本性(如吸血鬼冲动、残虐性)所影响。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_32",
+      "name": "精神入侵者",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "你擅长潜入他人的精神世界，读取记忆、植入暗示或破坏其心智。是无声的刺客，但也极易在精神世界中迷失。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_33",
+      "name": "代行者的训练",
+      "category": "background",
+      "rank": "C",
+      "desc": "你接受过圣堂教会代行者的基础训练，精通黑键投掷和洗礼咏唱。这让你在面对非人存在时更具优势，但让你被魔术协会所警惕。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_34",
+      "name": "投影装填",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "投影魔术的亚种，将投影出的武器作为一次性的\"弹药\"发射出去，威力等同于C级宝具，俗称\"幻想崩坏\"。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_35",
+      "name": "礼装·宝石剑泽尔里奇(设计图)",
+      "category": "mystic_code",
+      "rank": "C",
+      "desc": "你拥有第二魔法使的杰作——宝石剑的设计图。虽然以你的能力无法再现，但研究它能让你对\"多元宇宙\"有更深的理解。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_36",
+      "name": "一击决胜",
+      "category": "combat",
+      "rank": "B",
+      "desc": "将自己所有的魔力、体力、甚至生命力都灌注于一次攻击中，以求必杀的舍身之技。使用后，无论成功与否，使用者都会陷入极度的虚弱状态。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_37",
+      "name": "极意·缩地",
+      "category": "combat",
+      "rank": "F",
+      "desc": "缩地的极致。一步踏出，视觉上如同瞬间移动，能瞬间跨越几十米的距离突入敌人怀中。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_38",
+      "name": "记忆录音",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "你能够\"收集\"他人的记忆，并将其储存在特定物品中。你也能将这些记忆\"播放\"给别人看。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_39",
+      "name": "礼装·第五架空要素",
+      "category": "mystic_code",
+      "rank": "A",
+      "desc": "以\"以太\"为基础，模拟出不存在的\"第五架空元素\"的礼装。可以用来发动一些违反常规属性的奇迹，但消耗巨大。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_40",
+      "name": "巴格斯特祝福",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "你曾被妖精\"黑犬\"所祝福，拥有了部分它的权能。你的耐力和追踪能力得到提升，但会周期性地陷入无法抑制的饥饿感。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_41",
+      "name": "魔眼·静谧",
+      "category": "mystic_eye",
+      "rank": "A",
+      "desc": "宝石级的魔眼，你的视线能平息他人的负面情绪，如愤怒、恐惧，对精神干涉类魔术有防御效果。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_42",
+      "name": "剑术",
+      "category": "combat",
+      "rank": "F",
+      "desc": "已经达到了现代剑客的巅峰。即使不使用魔力，仅凭剑技也能与下级使魔或劣化的死徒周旋。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_43",
+      "name": "龙之因子",
+      "category": "bloodline",
+      "rank": "A+",
+      "desc": "你体内沉睡着幻想种顶点的\"龙\"之因子。魔力生成量如同炉心般庞大，但容易受到\"对龙\"属性武器的致命克制。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_44",
+      "name": "起源觉醒·{虚无}",
+      "category": "magecraft",
+      "rank": "A",
+      "desc": "你的本质是\"无\"。你擅长消去、分解、归零类的魔术，甚至能让自身存在感变得晦涩。但你几乎无法使用任何创造或构筑系魔术，且难以在他人心中留下深刻印象。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_45",
+      "name": "呼吸法",
+      "category": "combat",
+      "rank": "B",
+      "desc": "古武术或剑客的特殊呼吸节奏。能在战斗中快速恢复体力，并在瞬间爆发出超越肉体极限的筋力。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_46",
+      "name": "魔力放出",
+      "category": "combat",
+      "rank": "A",
+      "desc": "将庞大的魔力直接用于强化身体能力的技术。无论是攻击、防御还是移动，都能获得爆发性的提升。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_47",
+      "name": "心眼(伪)",
+      "category": "combat",
+      "rank": "A",
+      "desc": "在修行和锻炼的尽头，达成的洞察力。即使在绝境中也能保持冷静，并以\"第六感\"找出活路。是真正的天启。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_48",
+      "name": "神域剑术·终之太刀",
+      "category": "combat",
+      "rank": "EX",
+      "desc": "已踏入神域的剑之绝技。此斩击并非为了\"切断\"肉体，而是为了斩断目标的\"存在概念\"。被此剑断中，伤口不会流血，而是存在本身会从世界的记录中被抹消，是抵达\"空\"之境界的一剑。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_49",
+      "name": "重斧碎甲",
+      "category": "combat",
+      "rank": "C",
+      "desc": "专为破坏而生的斧术。舍弃了所有技巧，将全部力量和魔力集中于一点，每一次挥击都以粉碎敌人的铠甲、盾牌、结界为唯一目的。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_50",
+      "name": "礼装·恶魔契约书",
+      "category": "mystic_code",
+      "rank": "B",
+      "desc": "只要对方在上面签字或按下血手印，违背契约者将受到灵魂被撕裂的诅咒，连令咒也难以完全抵消。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_51",
+      "name": "魔眼·预知梦",
+      "category": "mystic_eye",
+      "rank": "D",
+      "desc": "无法主动控制。在睡眠时偶尔会看到与自己相关的未来片段，醒来后记忆会变得模糊。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_52",
+      "name": "礼装·时钟塔正装",
+      "category": "mystic_code",
+      "rank": "B",
+      "desc": "代表高级魔术师身份的礼服。材质能大幅提升魔术抗性，并在协会内部获得极高的社交特权。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_53",
+      "name": "卡巴拉",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "你学习的是源于犹太秘术的魔术体系，通过\"生命之树\"图谱来解析世界、创造魔像(Golem)或设置天使级结界。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_54",
+      "name": "影之国血统",
+      "category": "bloodline",
+      "rank": "A",
+      "desc": "你拥有影之国女王的血统，天生就精通枪术和卢恩魔术，并对死亡有特殊感知。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_55",
+      "name": "直系弟子(魔女)",
+      "category": "background",
+      "rank": "A",
+      "desc": "你是某位活在现代的\"魔女\"(如苍崎青子或有珠)的记名弟子。虽然没学全，但你的战斗风格异常狂放且破坏力惊人。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_56",
+      "name": "魔眼·强制",
+      "category": "mystic_eye",
+      "rank": "F",
+      "desc": "宝石级。以言灵结合魔眼，强制命令对方执行你的语言。意志力低于一定程度的敌人无法反抗。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_57",
+      "name": "气息遮蔽",
+      "category": "combat",
+      "rank": "D",
+      "desc": "能够遮蔽自身气息，让敌人难以察觉。虽然不适合潜入，但在战斗中突然消失或偷袭时非常有效。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_58",
+      "name": "咒腕",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "你的手臂被寄宿了恶魔的咒腕。它能伸长并扭曲，发动必中的咒杀攻击，但使用时会侵蚀你的生命。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_59",
+      "name": "人体改造(Caster式)",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "你对用魔术改造人体有一定心得，能够为自己或他人进行小幅度的能力强化改造。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_60",
+      "name": "枪术",
+      "category": "combat",
+      "rank": "A",
+      "desc": "精通长柄武器的战斗技巧。擅长控制距离，能以精准的刺击贯穿魔力防盾的薄弱点。",
+      "origin": "original"
+    },
+    {
+      "id": "talent_61",
+      "name": "阿特拉斯院炼金术师",
+      "category": "background",
+      "rank": "B",
+      "desc": "出身于埃及三大魔术协会之一的阿特拉斯院，专精兵器炼金与高速思考。能以精密的理性推演战斗走向，但常被外界视为情感淡漠的偏执狂。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_62",
+      "name": "彷徨海的漂泊者",
+      "category": "background",
+      "rank": "B",
+      "desc": "与注重当代发展的时钟塔不同，你归属于拒绝现代化的彷徨海。擅长接近神代规格的肉体与古老秘仪改造，但几乎不谙现代社会常识与电子设备。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_63",
+      "name": "时钟塔·天体科门生",
+      "category": "background",
+      "rank": "C",
+      "desc": "师从时钟塔天体科（阿尼姆斯菲亚分脉），掌握以星辰运转模拟魔术基盘的占星与气象干涉术。对大规模环境变化极度敏感，却在狭小封闭空间中难以施展。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_64",
+      "name": "时钟塔·法政科调查员",
+      "category": "background",
+      "rank": "C",
+      "desc": "隶属负责魔术界律法与善后的法政科，精通隐匿现场、消除目击者记忆与协会内部斡旋。虽正面火力平庸，但在情报与合规追责上拥有天然话语权。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_65",
+      "name": "圣堂教会·圣骸布守卫",
+      "category": "background",
+      "rank": "D",
+      "desc": "自幼在教会基层修道院接受训练，擅长辨识异端气息、维护圣遗物与应对低级恶灵。对魔术协会抱有天然戒心，行事风格严格遵循教会戒律。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_66",
+      "name": "退魔一族的末裔",
+      "category": "background",
+      "rank": "C",
+      "desc": "出身于日本没落的古老退魔世家，继承了专为猎杀混血、妖鬼与怪异而打磨的秘传技艺。对非人存在感知敏锐，但体内的非人血脉也随时可能反噬。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_67",
+      "name": "礼装·概念圣骸布",
+      "category": "mystic_code",
+      "rank": "B",
+      "desc": "教会流出的残缺圣骸布，可披挂于身或缠绕武器。能显著削弱针对肉体的诅咒与死徒系侵蚀，但对纯粹物理冲击防护有限。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_68",
+      "name": "礼装·魔术礼装{起源弹}",
+      "category": "mystic_code",
+      "rank": "A",
+      "desc": "封存了炼制者部分骨髓与\"切断并结合\"概念的特制弹药。命中魔术师正在运转的魔术回路时可引发严重反噬与崩坏，但数量极其稀少且不可轻易补充。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_69",
+      "name": "礼装·蓄魔宝石袋",
+      "category": "mystic_code",
+      "rank": "C",
+      "desc": "装满预先灌注魔力之矿石的小型革囊，可在战时瞬间释放储存的魔力以节省咏唱时间。每次动用后都需重新花费财力与时间填充。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_70",
+      "name": "礼装·黑键(特化型)",
+      "category": "mystic_code",
+      "rank": "C",
+      "desc": "以纯魔力构筑刀身的代行者投掷武装，针对灵体与死徒具备\"固定存在\"的封印效果。携行轻便且可高速连投，但近战格挡耐久性较差。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_71",
+      "name": "礼装·自律人偶(原型)",
+      "category": "mystic_code",
+      "rank": "C",
+      "desc": "由旧式魔术师打造的微型自律使魔人偶，可承担警戒、传信、侦察与简易诱饵任务。结构精密难以修复，一旦核心魔术刻印受损便彻底报废。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_72",
+      "name": "礼装·灵子演算器(简装)",
+      "category": "mystic_code",
+      "rank": "B",
+      "desc": "模仿未来观测装置原理制作的便携式运算礼装，可大幅提升复杂魔术阵的解析与构筑速度。长时间同步使用会引发剧烈头痛与精神过载。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_73",
+      "name": "礼装·封印绷带",
+      "category": "mystic_code",
+      "rank": "D",
+      "desc": "印有抑制术式的特殊亚麻布，缠绕在受伤或暴走部位可暂时压制诅咒、毒性与异常魔力泄漏。一旦解除，积攒的反噬会成倍爆发。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_74",
+      "name": "礼装·假想空间罗盘",
+      "category": "mystic_code",
+      "rank": "C",
+      "desc": "能感应周围灵脉流向、异常结界与空间扭曲的小型银质罗盘。在陌生都市追踪魔术师工房或特异点裂隙时尤为可靠。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_75",
+      "name": "魔眼·扭曲",
+      "category": "mystic_eye",
+      "rank": "A+",
+      "desc": "宝石级。只要纳入视野并锁定支点，便能强行扭曲目标所在空间的物理结构，撕裂钢骨或人体。施术时消耗极高，且易引起周围世界线与抑制力注意。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_76",
+      "name": "魔眼·魅惑",
+      "category": "mystic_eye",
+      "rank": "B",
+      "desc": "黄金级。以视线扰乱目标情绪与判断，使其对施术者产生短暂的服从或松懈。对具备高魔术抗性或坚定意志者效果骤减。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_77",
+      "name": "魔眼·透视",
+      "category": "mystic_eye",
+      "rank": "C",
+      "desc": "普通魔眼上位。可穿透遮蔽物看清物体内部结构、机关陷阱与魔术回路走向，极适合侦查与弱点狙击。无法看穿高神秘度结界。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_78",
+      "name": "魔眼·石化",
+      "category": "mystic_eye",
+      "rank": "A",
+      "desc": "宝石级。视线可令低魔力抗性目标的肢体逐渐僵硬石质化。完整发动需要极高精神集中，连续使用会让双目灼痛流血。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_79",
+      "name": "魔眼·预测视",
+      "category": "mystic_eye",
+      "rank": "B",
+      "desc": "与既定\"未来结果\"的测定不同，你能高速演算并看到几秒后最可能发生的动作轨迹。近战闪避极强，但无法应对毫无先兆的绝对突袭。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_80",
+      "name": "魔眼·裂痕(劣化直死)",
+      "category": "mystic_eye",
+      "rank": "B",
+      "desc": "极度罕见且不稳定的畸变魔眼，偶尔能瞥见死物与弱小存在上的\"崩坏之线\"。日常必须依赖特制眼镜封印，一旦强行直视高阶神秘会导致大脑严重烧毁。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_81",
+      "name": "人造人(霍姆克鲁斯)",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "作为魔力炉心或研究工具被制造出来的生命体，天生拥有远超常人的魔力亲和与耐受性。但身体成长与寿命极不稳定，常伴随先天性机能缺陷。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_82",
+      "name": "半妖精体质",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "血脉中混有微薄的星之精灵或妖精因子，能自然感知周围的真以太流动并听见自然的低语。代价是对现代工业废气与铁器抱有生理性排斥。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_83",
+      "name": "反转冲动",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "潜藏在退魔混血者体内的非人本能。情绪剧烈波动或濒临绝境时，身体能力会暴涨至非人领域，但理智与自我认知会被暴力与破坏欲迅速吞噬。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_84",
+      "name": "神代回归体质",
+      "category": "bloodline",
+      "rank": "A",
+      "desc": "你的肉体与魔术回路意外残留了接近神代人类的高密度特征，对真以太环境的适应力远超现代魔术师。但在神秘稀薄的现代都市容易出现呼吸与魔力循环障碍。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_85",
+      "name": "分割思考",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "大脑经受过极端的炼金或魔术改造，可在意识中并行运行多条独立的思考线程。非常适合同时维持结界、解析术式与指挥使魔，但极易导致人格裂痕。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_86",
+      "name": "双重起源(矛盾)",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "体内同时并存着相互冲突的两种起源倾向，使你能涉足常人难以兼顾的复合术式领域。然而两种本质持续互相磨损，施展极限魔术时反噬风险极高。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_87",
+      "name": "幻想种混血(狮鹫)",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "远古血统中留有幻想种的余韵，拥有惊人的动态视力、爆发力与高空平衡感。情绪激昂时会显露出微弱的非人特征，需时刻注意隐匿。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_88",
+      "name": "卢恩魔术",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "继承自北欧体系的古老符文魔术，通过刻画特定文字直接触发火焰、防护、治愈或高速思考等效果。起效迅捷且泛用性强，但现代正统的传承早已残缺。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_89",
+      "name": "宝石魔术",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "将多年积累的魔力缓慢封入矿石与宝石中，战时碎裂宝石即可释放远超瞬时输出极限的魔术。威力惊人，但对财力与资源消耗堪称无底洞。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_90",
+      "name": "虚数魔术",
+      "category": "magecraft",
+      "rank": "A",
+      "desc": "极为罕见的架空要素适性，擅长操纵\"不存在却可能存在\"的虚数空间，可用于潜行、收纳物品或偏转攻击。因违背常识，对精神稳定度要求极高。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_91",
+      "name": "置换魔术",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "魔术师的实用基础技艺之一，能将两个具有相似属性的事物在瞬间互换状态、位置或性质。正面杀伤力有限，但在陷阱与战术牵制上变化无穷。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_92",
+      "name": "降灵术",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "借助仪式与媒介暂时唤来灵体、自然灵或亡者碎片进行沟通与情报打探。对侦查与神秘学调查极有帮助，但若契约有漏极易引发恶灵凭依。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_93",
+      "name": "结界魔术(构筑)",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "擅长在短时间内布设驱人、警报、隔音或吸收魔力的多层结界。在拥有准备时间的主场作战中近乎无懈可击，遭遇突袭时则相对被动。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_94",
+      "name": "思想魔术(符箓)",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "流传于东方的古老体系，借由与大地历史及\"思想盘\"共鸣，以纸符、阵旗与印诀借用现象之力。无需繁杂的西方魔术基盘，却受地理与文化环境影响较大。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_95",
+      "name": "八极拳(无二打)",
+      "category": "combat",
+      "rank": "B",
+      "desc": "将古传刚猛拳法锤炼至\"无需第二击\"的境界，擅长瞬间贴身并以寸劲瓦解敌人防御。在近身缠斗中极具杀伤力，但对中远距离牵制手段缺乏应对。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_96",
+      "name": "近代兵器精通",
+      "category": "combat",
+      "rank": "C",
+      "desc": "熟练掌握枪械、爆破物、陷阱与战术掩体运用，懂得如何用现代火力逼迫傲慢的魔术师露出破绽。虽无法伤害高神秘度灵体，但对人类御主威胁极大。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_97",
+      "name": "暗杀古流",
+      "category": "combat",
+      "rank": "C",
+      "desc": "传承自古老暗杀教团或东洋忍术的隐蔽杀法，精于利用视线死角、毒物与地形在敌人察觉前解决目标。正面堂堂正正的对决并非其所长。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_98",
+      "name": "灵脉同调",
+      "category": "combat",
+      "rank": "C",
+      "desc": "对土地下的魔力流向有着本能般的直觉，只要身处灵脉附近便能快速恢复体力并微幅增强魔术输出。一旦离开灵脉或置身灵脉枯竭地带，优势即刻消失。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_99",
+      "name": "魔力感知·极限",
+      "category": "combat",
+      "rank": "B",
+      "desc": "哪怕在漆黑无光的夜晚或嘈杂都市中，也能精准捕捉到极微弱的魔力波动、使魔视线与杀意方向。极难被偷袭，但也容易被过载的魔力爆发干扰五感。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_100",
+      "name": "净眼与呼吸",
+      "category": "combat",
+      "rank": "C",
+      "desc": "经过严苛退魔修行练就的身心统合之术，能在面对怨灵、恐惧诅咒与精神污染时保持心如止水，并借特殊呼吸稳定内伤。",
+      "origin": "expanded"
+    },
+    {
+      "id": "talent_101",
+      "name": "式神使役",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "传承自平安京系谱的古老阴阳术，能以纸人、草木或影翳唤出式神代为侦查、传信与布阵。依赖严密的方位与时辰推算，若遭强行破阵则反噬施术者自身。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_102",
+      "name": "山伏修行",
+      "category": "combat",
+      "rank": "C",
+      "desc": "曾于深山灵峰苦修的验者，掌握以法螺、锡杖与九字护身法稳固心神、强行穿透山林瘴气与低阶结界的能力。习惯野外苦行，却在都市密闭环境中难以借力。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_103",
+      "name": "祝词与祓除",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "侍奉地方古社的神职者或巫女血脉，能借祝词、大麻与净盐短暂净化土地上的\"秽\"与怨灵残渣。面对纯粹的西方魔术体系时，净化效果会因神秘基盘差异而减弱。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_104",
+      "name": "不动明王印",
+      "category": "combat",
+      "rank": "C",
+      "desc": "承袭高野山系密教苦行，以手印与真言将自身短暂化为不动的锚点，硬扛诅咒、精神冲击与重击。结印期间移动能力大幅受限。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_105",
+      "name": "居合拔刀",
+      "category": "combat",
+      "rank": "B",
+      "desc": "追求\"一拔即分生死\"的古流剑术，将全部精力与魔力蓄于鞘中，出鞘瞬间爆发远超常态的速度。若首击落空或被迫进入缠斗，破绽便会急剧放大。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_106",
+      "name": "礼装·退魔勾玉",
+      "category": "mystic_code",
+      "rank": "D",
+      "desc": "流传自古坟时代的曲玉礼装，佩戴时能对东洋系怪异、生灵与狐狸精怪的幻术产生微弱警示与偏转。对西方死徒与教会秘迹无显著感应。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_107",
+      "name": "妖狐混血(白面余裔)",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "血脉中潜藏着微薄的稻荷或野狐怪异因子，天生擅长幻术伪装、声音模仿与气味追踪。情绪失控或魔力枯竭时会不由自主地露出狐耳或尾影。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_108",
+      "name": "神凭体质",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "极易成为土地神、自然灵或亡者思念的\"依代\"。在仪式中能瞬间获得远超自身的直觉与预兆，但日常若不佩戴封印饰品，极易被周围怪异缠身。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_109",
+      "name": "星象占卜",
+      "category": "background",
+      "rank": "C",
+      "desc": "出身于日本没落的古老星历家族，习惯以干支、宿曜与天文异象推演吉凶与大势走向。对\"天时\"的把握极准，却不擅长正面搏杀。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_110",
+      "name": "礼装·铭刀(妖刀坯)",
+      "category": "mystic_code",
+      "rank": "B",
+      "desc": "一把尚未彻底完成却已浸染怨念的古刀，对灵体与诅咒构造体具有异常锋锐的斩切力。持刀越久，越容易被刀身残存的杀意诱导。",
+      "origin": "regional",
+      "region": "japan"
+    },
+    {
+      "id": "talent_111",
+      "name": "吐纳炼气",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "循着古老道门科仪打熬体内\"精气神\"，虽不追求西方魔术那般华丽的外部现象，却能将生命力与魔力高度凝练、延缓衰老并稳固五脏。见效缓慢且极忌中途走火入魔。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_112",
+      "name": "堪舆寻龙",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "精通山川走势与\"龙脉\"兴衰的古老方术，能精准定位灵脉节点、死地与凶宅，并借摆件或开挖小幅改易一地运势。需要充足时间勘察地形，无法在瞬息战斗中施展。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_113",
+      "name": "阵图",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "以九宫、八卦与干支为基盘的奇术体系，擅长借门户、家具与石子在室内布下令人迷失方向与错乱五感的简易迷阵。一旦阵眼被强行破坏，阵法便即刻溃散。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_114",
+      "name": "赶尸与控僵",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "流传于偏远山野的古老秘术，以朱砂符箓与铜铃驱使经过特殊防腐处理的尸骸搬运重物、挡箭或充当苦力。受阳光与雷法克制，且在现代社会极易暴露神秘。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_115",
+      "name": "蛊毒术",
+      "category": "bloodline",
+      "rank": "B",
+      "desc": "世代与虫豸、瘴疠为伴的秘传技艺，擅长在体内或器皿中饲养具备追踪、麻痹或侵蚀魔力回路效果的微型蛊虫。施术者自身也必须承受蛊毒长期共生带来的虚弱与反噬。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_116",
+      "name": "形意与桩功",
+      "category": "combat",
+      "rank": "C",
+      "desc": "经年累月站桩磨炼出的浑厚内家拳架，重心沉稳如山，能以极短距离的崩拳与寸劲震伤内脏。动作古朴无华，却极度克制轻浮敏捷的突进型对手。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_117",
+      "name": "礼装·桃木剑(雷击枣木)",
+      "category": "mystic_code",
+      "rank": "D",
+      "desc": "取自被雷电劈开的老枣木削制而成的法器，刻有简化的镇煞符文，对游魂、厉鬼与阴邪诅咒具备天然震慑力。面对纯粹物理重甲则几乎无损。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_118",
+      "name": "礼装·青铜罗盘",
+      "category": "mystic_code",
+      "rank": "D",
+      "desc": "历代风水师相传的沉重铜盘，指针不仅指向南北，还会随着附近灵脉震荡、怨气聚集或异常结界而疯狂颤动。受强磁场干扰时需耗费魔力重新校定。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_119",
+      "name": "外丹炼药",
+      "category": "background",
+      "rank": "C",
+      "desc": "承袭先秦以来追寻长生与奇药的方士一脉，精通草木、矿物与毒性配伍，能调制止血、提神、解毒或短暂激发潜力的秘药。材料稀有昂贵，且药效往往伴随激烈副作用。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_120",
+      "name": "雷法(残卷)",
+      "category": "magecraft",
+      "rank": "C",
+      "desc": "从散佚古籍中拼凑出的引雷科仪，借呼气、踏罡与符箓在雷雨或高静电环境下引动一瞬电弧击退邪祟。若无自然天象配合，强行催动会大幅透支施术者心脉。",
+      "origin": "regional",
+      "region": "china"
+    },
+    {
+      "id": "talent_121",
+      "name": "德鲁伊誓约",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "承袭不列颠群岛与高卢古贤的口传秘术，通过自我施加奇特的行为禁忌（Geas）换取远超寻常的直觉、自然亲和或肉体韧性。一旦违背誓约，便会立刻遭受剧烈反噬。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_122",
+      "name": "赛德尔(Seidr)编织",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "与正统卢恩符文并行的古老北境秘术，擅长以歌谣、纺线与冥想干涉\"命运丝线\"，窥见灾厄征兆或令敌人陷入恍惚。在传统观念中往往伴随极高的社会与精神代价。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_123",
+      "name": "异端审问官后裔",
+      "category": "background",
+      "rank": "C",
+      "desc": "家族曾在历史上以严酷手段清剿异端与魔女，继承了对黑魔术气息、邪恶契约书与隐藏祭坛的惊人嗅觉。行事冷酷多疑，极难获得现代魔术师的信任。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_124",
+      "name": "巴尔干民间咒医",
+      "category": "magecraft",
+      "rank": "D",
+      "desc": "出身东欧偏远山村的传统\"智者\"或巫医，擅长用蜡烛、红线、草药与古老祈祷拔除噩梦、病痛与村落诅咒。虽在时钟塔眼中毫无学术价值，却在乡野邪异面前格外管用。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_125",
+      "name": "猎魔人血统",
+      "category": "combat",
+      "rank": "C",
+      "desc": "世代盘踞在死徒与荒野狼人出没地带的古老猎人家族，熟悉夜间伏击、银制兵器、大蒜/圣水诱饵与追踪野兽足迹。对正统魔术结界与精密礼装缺乏了解。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_126",
+      "name": "秘仪教团遗脉",
+      "category": "background",
+      "rank": "C",
+      "desc": "与厄琉西斯或俄耳甫斯等古希腊神秘教团一脉相承，熟悉通过酒宴、音乐、面具与模拟死亡的仪式短暂接触冥府或灵魂境界。日常状态下极易陷入恍惚与宿命感。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_127",
+      "name": "礼装·维京乌鸦罗盘(太阳石)",
+      "category": "mystic_code",
+      "rank": "D",
+      "desc": "古代北方航海者使用的透光冰洲石礼装，哪怕在浓雾、暴雪或幻术制造的假天象下，也能隐约辨认出真正的光源与出口方向。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_128",
+      "name": "礼装·威尼斯炼金面具",
+      "category": "mystic_code",
+      "rank": "C",
+      "desc": "文艺复兴时期流传下来的华丽陶瓷面具，佩戴后能扭曲他人的记忆焦点，让人事后难以准确回忆起你的五官与声音。摘下面具后效果即刻消散。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_129",
+      "name": "高地第二视觉",
+      "category": "mystic_eye",
+      "rank": "D",
+      "desc": "源自凯尔特高地的古老预感体质，并非主动催动的魔眼，而是在大雾或黄昏时分不由自主地看见即将死去之人的模糊幻影。无法改变所见，只会徒增沉重压抑。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_130",
+      "name": "石像鬼契约者",
+      "category": "mystic_code",
+      "rank": "C",
+      "desc": "随身携带一小块来自中世纪大教堂屋檐的残破石雕，注入魔力后可将其短暂唤醒为笨重却极度耐打的石质守卫。移动迟缓，且每次受损都需要极长时间修补。",
+      "origin": "regional",
+      "region": "europe"
+    },
+    {
+      "id": "talent_131",
+      "name": "洛阿(Loa)凭依",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "承袭西非传统与加勒比海融合的古老灵媒仪式，通过鼓点、粉绘符阵与献祭暂时邀请名为\"洛阿\"的灵体降临己身，借用其力量、威严或医术。仪式结束后往往伴随着严重的疲惫与记忆断层。",
+      "origin": "regional",
+      "region": "africa"
+    },
+    {
+      "id": "talent_132",
+      "name": "伊法(Ifa)占卜",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "源自西非约鲁巴古文明的精密神谕体系，以棕榈果或占卜链推演万事万象的因果分支，极擅长在混乱局势中指出\"最不坏的一条生路\"。无法凭空赋予力量，全靠解读与抉择。",
+      "origin": "regional",
+      "region": "africa"
+    },
+    {
+      "id": "talent_133",
+      "name": "所罗门印钥",
+      "category": "background",
+      "rank": "C",
+      "desc": "传承自东非古老基督教传统与神秘手抄本的守卫者，熟悉用古老吉兹语祈祷词、护符卷轴与星辰封印来驱逐恶灵与束缚野兽。与罗马圣堂教会体系格格不入。",
+      "origin": "regional",
+      "region": "africa"
+    },
+    {
+      "id": "talent_134",
+      "name": "卡诺匹斯秘仪",
+      "category": "magecraft",
+      "rank": "B",
+      "desc": "与阿特拉斯院平行的古老尼罗河葬仪残响，擅长防腐、保存微弱灵魂碎片以及通过\"名字\"与\"影\"施加古老诅咒。对新生或无名之物的干涉力较弱。",
+      "origin": "regional",
+      "region": "africa"
+    },
+    {
+      "id": "talent_135",
+      "name": "星辰口传",
+      "category": "background",
+      "rank": "C",
+      "desc": "来自西非悬崖部落的奇异星象传承，在缺乏望远镜与现代仪器的前提下，却保留着对双星运转与宇宙周期的惊人直觉。与时钟塔天体科交流时常令对方大感震惊。",
+      "origin": "regional",
+      "region": "africa"
+    },
+    {
+      "id": "talent_136",
+      "name": "桑人追踪直觉",
+      "category": "combat",
+      "rank": "C",
+      "desc": "承袭古老荒野狩猎者的极端耐力与观察力，仅凭一根折枝、半枚脚印或空气中微弱的气味变化，便能判断目标的体型、伤势与行进速度。在光滑整洁的现代室内环境优势大减。",
+      "origin": "regional",
+      "region": "africa"
+    },
+    {
+      "id": "talent_137",
+      "name": "恩基西(Nkisi)钉像",
+      "category": "mystic_code",
+      "rank": "B",
+      "desc": "一尊镶满铁钉、碎镜与草药包的沉重木偶礼装，每一根钉子都代表着一次尚未兑现的诅咒或誓约。只要取得目标的贴身物便可强行绑定，但一旦木偶反被夺走，诅咒便会原路奉还。",
+      "origin": "regional",
+      "region": "africa"
+    },
+    {
+      "id": "talent_138",
+      "name": "草原灵视(萨满)",
+      "category": "mystic_eye",
+      "rank": "D",
+      "desc": "自幼在旷野中学会与土地、风与兽群呼吸同频的敏锐视野，能隐约看见动物与人类周身散发出的情绪色调与病气。在钢筋水泥林立的大都市中反而极易头晕目眩。",
+      "origin": "regional",
+      "region": "africa"
+    },
+    {
+      "id": "talent_139",
+      "name": "图阿雷格沙海匿行",
+      "category": "combat",
+      "rank": "C",
+      "desc": "来自撒哈拉游牧贵族的荒漠生存与隐匿技艺，擅长用蓝布裹面、借助温差与阴影掩盖体温与魔力泄漏。哪怕置身酷暑或严寒，都能维持令人惊异的体能节奏。",
+      "origin": "regional",
+      "region": "africa"
+    },
+    {
+      "id": "talent_140",
+      "name": "阿散蒂金权护符",
+      "category": "mystic_code",
+      "rank": "D",
+      "desc": "铸造有古老几何纹样的微型黄金坠饰，象征着部族长老与祖先的见证。佩戴时能小幅增强使用者在谈判、威慑与指挥仆从时的存在感与心理压迫力。",
+      "origin": "regional",
+      "region": "africa"
+    }
+  ],
+  "rank_scale": "参考 Fate/FGO 从者技能与魔眼位阶平移定级：EX（规格外/触及根源或概念顶点）> A+/A（宝石级魔眼/高阶礼装/顶级血统）> B（黄金级魔眼/精英传承/实用概念武装）> C（普通上位/C级宝具等效/实用技艺）> D（基础辅助/地方民俗工具）> E/F（极基础或残缺）"
+}

@@ -1,0 +1,6 @@
+【宝具与动态特效资产目录】
+- core/：1280x720 播放内核与光效工具。
+- templates/：通用特效模版（beam / slash / barrage / domain / buff）。
+- np/：从者专属宝具动画脚本。
+- media/：黑底或透明贴图素材。
+- previews/：离线预览页；registry.json：特效注册表。

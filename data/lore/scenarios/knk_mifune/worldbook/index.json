@@ -1,0 +1,113 @@
+{
+  "version": "1.0",
+  "scope": "scenario:knk_mifune",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "knk_opening_state",
+      "title": "1998年观布子开局与基调",
+      "file": "knk_opening_state.md",
+      "visibility": "mage_common",
+      "tags": [
+        "opening",
+        "knk",
+        "mifune",
+        "1998"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "mifune_city_overview",
+      "title": "观布子市分区与表侧地理",
+      "file": "mifune_city_overview.md",
+      "visibility": "public",
+      "tags": [
+        "mifune",
+        "geography",
+        "public"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "无圣杯战争世界线覆写",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "no_grail",
+        "override"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "mystic_eyes_death_perception",
+      "title": "直死之魔眼与使用代价",
+      "file": "mystic_eyes_death_perception.md",
+      "visibility": "mage_common",
+      "tags": [
+        "mystic_eyes",
+        "shiki",
+        "rules"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "origin_awakening_rule",
+      "title": "起源与起源觉醒者法则",
+      "file": "origin_awakening_rule.md",
+      "visibility": "mage_common",
+      "tags": [
+        "origin",
+        "araya",
+        "rules"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "demon_hunter_families",
+      "title": "退魔家族与协会封印指定",
+      "file": "demon_hunter_families.md",
+      "visibility": "mage_common",
+      "tags": [
+        "demon_hunter",
+        "sealing_designation",
+        "touko"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "root_and_counter_force",
+      "title": "根源之涡与观布子异变",
+      "file": "root_and_counter_force.md",
+      "visibility": "restricted",
+      "tags": [
+        "root",
+        "shiki",
+        "araya",
+        "override",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "touko_puppet_revival_truth",
+      "title": "苍崎橙子人偶复活机制",
+      "file": "touko_puppet_revival_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "touko",
+        "puppet",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready"
+    }
+  ]
+}
