@@ -33,6 +33,7 @@ from typing import Any
 
 from clash_engine import simulate_offscreen_clash
 from plot_anchor import apply_death
+from scenario_sdk import normalize_worldline_mode
 from lore_loader import load_scenario_meta, load_session_timeline
 from state_store import (
     DEFAULT_SESSION_ID,
@@ -320,7 +321,8 @@ def init_world_shadow(
     slot_rules = sc_meta.get("slot_rules") or {}
     route_groups = dict(slot_rules.get("route_groups") or {})
 
-    loc_ids = list(locations.keys()) or ["fuyuki_bridge"]
+    default_loc_fallback = str(sc_meta.get("default_location") or "").strip() or "custom_origin"
+    loc_ids = list(locations.keys()) or [default_loc_fallback]
     public_locs = [l for l in loc_ids if not _is_restricted_location(l, locations)] or loc_ids
     raw_start_loc = str(state.get("glo_location") or "").strip()
     start_loc = raw_start_loc if raw_start_loc else ""
@@ -379,7 +381,7 @@ def init_world_shadow(
     start_day = int(state["glo_day"]) if state.get("glo_day") is not None else 1
     start_hour = int(state["glo_hour"]) if state.get("glo_hour") is not None else SLOT_DEFAULT_HOUR.get(str(state.get("glo_time") or "深夜"), 22)
     start_abs_hour = hour_to_absolute_index(start_day, start_hour)
-    worldline_mode = str(state.get("worldline_mode") or "LOOSE").upper()
+    worldline_mode = normalize_worldline_mode(state.get("worldline_mode"))
 
     events_state: dict[str, str] = {}
     elapsed_flags_add: list[str] = []
@@ -692,7 +694,7 @@ def _evaluate_timeline_window(
     - 若提供 abs_hour_range=(start_exclusive, end_inclusive)，则只要事件绝对小时落在该区间内即触发（长活动/跨夜绝不漏检）；
     - 否则按旧 (cur_day, cur_slot) 精确匹配。
     """
-    mode = str(state.get("worldline_mode") or "LOOSE").upper()
+    mode = normalize_worldline_mode(state.get("worldline_mode"))
     if mode == "SANDBOX":
         return []
 

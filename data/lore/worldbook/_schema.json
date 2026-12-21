@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chaldea-engine/worldbook-index.schema.json",
+  "title": "Chaldea Engine 世界书目录标准结构（index.json）",
+  "description": "适用于 data/lore/worldbook/index.json 与 data/lore/scenarios/<scenario_id>/worldbook/index.json。任何字段增删改必须先同步更新本文件。",
+  "type": "object",
+  "required": ["version", "scope", "status", "entries"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "世界书结构版本号（当前固定 '1.0'）。"
+    },
+    "scope": {
+      "type": "string",
+      "description": "作用域：总世界书填 'global'，分世界书填对应 scenario_id。"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ready", "placeholder"],
+      "description": "目录整体审定状态。"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "file", "visibility", "tags", "must_read", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "全小写英文+下划线唯一 ID；分世界书与总世界书同 ID 时创世整篇覆写。"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "简洁中文标题，供 AI 目录检索判断。"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+\\.md$",
+            "description": "同目录下的纯净 Markdown 文件名（建议固定 <id>.md）。"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": ["public", "mage_common", "restricted"],
+            "description": "严格三选一权限锁：public（表侧常识）/ mage_common（魔术师常识）/ restricted（里侧机密）。"
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "检索短标签数组。"
+          },
+          "must_read": {
+            "type": "boolean",
+            "description": "true 为开局必读极短公理（总计建议 <=3 条、单条 <=300 字）；false 为按需拉取。"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ready", "placeholder"],
+            "description": "词条审定状态。"
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chaldea Engine · Stage</title>
-  <link rel="stylesheet" href="./style.css?v=20261220v5" />
+  <link rel="stylesheet" href="./style.css?v=20261221v7" />
 </head>
 <body data-mode="vn">
 
@@ -447,75 +447,134 @@
   <div id="modal-book" class="modal-backdrop" hidden>
     <div class="fate-shell">
       <header class="fate-topbar">
-        <div class="fate-topbar-title">EXTRA<span>图书馆与收藏</span></div>
+        <div class="fate-topbar-title">EXTRA</div>
+        <div id="collection-topbar-meta" class="fate-topbar-meta" aria-live="polite"></div>
         <button type="button" class="modal-close" data-close="modal-book" aria-label="关闭">×</button>
       </header>
 
       <div class="fate-body">
         <aside class="fate-sidebar" id="collection-nav">
           <button type="button" class="fate-nav-item active" data-pane="gallery">
-            <span class="fate-nav-en">GALLERY</span>
-            <span class="fate-nav-zh">CG 回想 <em id="archive-count-badge" class="inline-count">0</em></span>
+            <span class="fate-nav-en">GALLERY <em id="archive-count-badge" class="inline-count">0</em></span>
+          </button>
+          <button type="button" class="fate-nav-item" data-pane="characters">
+            <span class="fate-nav-en">CHARACTERS</span>
+          </button>
+          <button type="button" class="fate-nav-item" data-pane="locations">
+            <span class="fate-nav-en">LOCATIONS</span>
+          </button>
+          <button type="button" class="fate-nav-item" data-pane="glossary">
+            <span class="fate-nav-en">GLOSSARY</span>
           </button>
           <button type="button" class="fate-nav-item" data-pane="music">
             <span class="fate-nav-en">SOUND</span>
-            <span class="fate-nav-zh">音乐室</span>
-          </button>
-          <button type="button" class="fate-nav-item" data-pane="lore">
-            <span class="fate-nav-en">GLOSSARY</span>
-            <span class="fate-nav-zh">用语辞典</span>
           </button>
           <button type="button" class="fate-nav-item" data-pane="chronicle">
             <span class="fate-nav-en">SCENE</span>
-            <span class="fate-nav-zh">历代记录</span>
           </button>
         </aside>
 
         <section class="fate-detail">
           <div id="collection-pane-gallery" class="fate-pane">
-            <div class="fate-pane-title">GALLERY</div>
+            <div class="codex-masthead">
+              <div class="fate-pane-title">GALLERY</div>
+              <div id="gallery-filter-bar" class="gallery-filter-bar" role="tablist" aria-label="画廊筛选">
+                <button type="button" class="gallery-filter-btn active" data-gallery-filter="all">全部</button>
+                <button type="button" class="gallery-filter-btn" data-gallery-filter="cg">CG</button>
+                <button type="button" class="gallery-filter-btn" data-gallery-filter="bg">BG</button>
+              </div>
+            </div>
             <div id="cg-archive-grid" class="cg-archive-grid">
-              <p class="muted-note">尚无已收录的剧情 CG。</p>
+              <div class="collection-empty">
+                <span class="collection-empty-mark" aria-hidden="true">◇</span>
+                <strong>暂无收录</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="collection-pane-characters" class="fate-pane" hidden>
+            <div class="codex-masthead">
+              <div class="fate-pane-title">CHARACTERS</div>
+              <div class="codex-masthead-meta">
+                <span class="codex-meta-label">DISCOVERED</span>
+                <span id="lore-entity-count" class="codex-visibility-badge">0</span>
+              </div>
+            </div>
+            <div id="codex-char-layout" class="codex-split-layout">
+              <nav id="lore-revealed-list" class="codex-index-list" aria-label="人物目录"></nav>
+              <div id="codex-char-detail" class="codex-detail-card">
+                <div class="collection-empty">
+                  <span class="collection-empty-mark" aria-hidden="true">◇</span>
+                  <strong>暂无收录</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="collection-pane-locations" class="fate-pane" hidden>
+            <div class="codex-masthead">
+              <div class="fate-pane-title">LOCATIONS</div>
+              <div class="codex-masthead-meta">
+                <span class="codex-meta-label">VISITED</span>
+                <span id="codex-loc-count" class="codex-visibility-badge">0</span>
+              </div>
+            </div>
+            <div id="codex-loc-grid" class="codex-loc-grid">
+              <div class="collection-empty">
+                <span class="collection-empty-mark" aria-hidden="true">◇</span>
+                <strong>暂无收录</strong>
+              </div>
+            </div>
+          </div>
+
+          <div id="collection-pane-glossary" class="fate-pane" hidden>
+            <div class="codex-masthead">
+              <div class="fate-pane-title">GLOSSARY</div>
+              <div class="codex-masthead-meta">
+                <span class="codex-meta-label">CLEARANCE</span>
+                <span id="worldbook-visibility-badge" class="codex-visibility-badge">PUBLIC</span>
+              </div>
+            </div>
+            <div class="music-toolbar glossary-toolbar">
+              <input id="worldbook-search" class="field-input music-search" type="search" placeholder="检索…" />
+              <span id="worldbook-count" class="codex-block-count">0</span>
+              <button type="button" id="worldbook-toggle-all" class="codex-link-btn" hidden>全部展开</button>
+            </div>
+            <div id="worldbook-list" class="worldbook-list">
+              <p class="muted-note">读取中…</p>
             </div>
           </div>
 
           <div id="collection-pane-music" class="fate-pane" hidden>
             <div class="fate-pane-title">SOUND</div>
             <div class="music-toolbar">
-              <input id="music-search" class="field-input music-search" type="search" placeholder="检索曲名或标签…" />
+              <input id="music-search" class="field-input music-search" type="search" placeholder="检索…" />
               <button type="button" id="music-toggle-btn" class="btn-ghost">暂停 / 续播</button>
-              <button type="button" id="music-import-btn" class="btn-ghost" disabled title="规划于 V0.4：支持导入本地 .mp3/.ogg 并自动打标">＋ 添加音乐（V0.4）</button>
+              <button type="button" id="music-import-btn" class="btn-ghost" disabled>＋ 添加音乐</button>
             </div>
-            <div id="music-now-playing" class="music-now-playing">当前未播放曲目</div>
+            <div id="music-now-playing" class="music-now-playing">未播放</div>
             <div id="music-tag-bar" class="music-tag-bar"></div>
             <div id="music-track-list" class="music-track-list">
-              <p class="muted-note">正在读取本地音乐库…</p>
+              <p class="muted-note">读取中…</p>
             </div>
-          </div>
-
-          <div id="collection-pane-lore" class="fate-pane" hidden>
-            <div class="fate-pane-title">GLOSSARY</div>
-            <p class="muted-note lore-fog-note">仅收录本局已揭示之公开资料，隐藏参数与未解锁记忆受信息迷雾锁控。</p>
-            <div id="lore-revealed-list" class="lore-revealed-list"></div>
           </div>
 
           <div id="collection-pane-chronicle" class="fate-pane" hidden>
-            <div class="fate-pane-title">SCENE · 历代结案档案</div>
+            <div class="fate-pane-title">SCENE</div>
             <div id="legacy-archive-bar" class="legacy-archive-bar">
               <div class="legacy-archive-form">
-                <input id="legacy-ending-title" class="field-input" type="text" maxlength="40" placeholder="终局标题（例：冬木终夜·余烬未熄）" />
-                <input id="legacy-fgo-tags" class="field-input" type="text" maxlength="80" placeholder="FGO 词条（逗号分隔，例：冬木幸存者, 圣杯解体者）" />
+                <input id="legacy-ending-title" class="field-input" type="text" maxlength="40" placeholder="终局标题" />
+                <input id="legacy-fgo-tags" class="field-input" type="text" maxlength="80" placeholder="词条（逗号分隔）" />
               </div>
-              <textarea id="legacy-final-summary" class="field-input legacy-summary-input" rows="2" maxlength="400" placeholder="输入本局战役历史大总结，结案归档后将自动开启成为英灵的资格，可用于创世「继承档案」开局…"></textarea>
+              <textarea id="legacy-final-summary" class="field-input legacy-summary-input" rows="2" maxlength="400" placeholder="战役总结"></textarea>
               <div class="legacy-archive-actions">
                 <span id="legacy-archive-feedback" class="muted-note"></span>
-                <button type="button" id="legacy-archive-submit" class="btn-ghost">归档当前世界线</button>
+                <button type="button" id="legacy-archive-submit" class="btn-ghost">归档</button>
               </div>
             </div>
             <div id="legacy-archive-list" class="legacy-archive-list">
               <div class="empty-fate-card">
-                <p>尚无已结案的世界线记录。</p>
-                <p class="muted-note">归档后的历代档案将收录于此，并可用于创世「继承档案」开局。</p>
+                <p>暂无记录</p>
               </div>
             </div>
           </div>
@@ -528,7 +587,7 @@
   <div id="modal-personal" class="modal-backdrop" hidden>
     <div class="fate-shell">
       <header class="fate-topbar">
-        <div class="fate-topbar-title">STATUS<span>个人状态与物品</span></div>
+        <div class="fate-topbar-title">STATUS</div>
         <button type="button" class="modal-close" data-close="modal-personal" aria-label="关闭">×</button>
       </header>
 
@@ -536,28 +595,26 @@
         <aside class="fate-sidebar" id="personal-nav">
           <button type="button" class="fate-nav-item active" data-pane="status">
             <span class="fate-nav-en">MASTER / SERVANT</span>
-            <span class="fate-nav-zh">体况与状态</span>
           </button>
           <button type="button" class="fate-nav-item" data-pane="items">
             <span class="fate-nav-en">ITEMS</span>
-            <span class="fate-nav-zh">随身物品</span>
           </button>
           <button type="button" class="fate-nav-item" data-pane="records">
             <span class="fate-nav-en">RECORDS</span>
-            <span class="fate-nav-zh">誓约与纪要</span>
           </button>
           <button type="button" class="fate-nav-item" data-pane="map">
             <span class="fate-nav-en">MAP</span>
-            <span class="fate-nav-zh">局内地图</span>
           </button>
         </aside>
 
         <section class="fate-detail">
           <div id="personal-pane-status" class="fate-pane">
-            <div class="fate-pane-title">STATUS</div>
-            <div id="status-meta" class="status-meta"></div>
-            <div id="status-body-list" class="status-body-list">
-              <p class="muted-note">暂无角色体况数据。</p>
+            <div id="status-meta" class="status-ribbon"></div>
+            <div id="status-entity-tabs" class="status-entity-tabs" role="tablist" aria-label="角色档案选择"></div>
+            <div id="status-sheet" class="status-sheet">
+              <div class="status-empty">
+                <p>暂无档案</p>
+              </div>
             </div>
             <div id="status-command-log" class="status-command-log" hidden>
               <div class="status-subhead">COMMAND SEAL</div>
@@ -568,7 +625,7 @@
           <div id="personal-pane-items" class="fate-pane" hidden>
             <div class="fate-pane-title">ITEMS</div>
             <div id="items-list" class="items-list">
-              <p class="muted-note">当前尚未持有特殊道具、礼装或圣遗物。</p>
+              <p class="muted-note">暂无道具</p>
             </div>
           </div>
 
@@ -653,6 +710,6 @@
     <div id="cg-lightbox-caption" class="cg-lightbox-caption"></div>
   </div>
 
-  <script type="module" src="./app.js?v=20261220v6"></script>
+  <script type="module" src="./app.js?v=20261221v8"></script>
 </body>
 </html>

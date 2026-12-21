@@ -1,0 +1,27 @@
+{
+  "scenario_id": "custom_sandbox",
+  "title": "自创沙盒世界（占位）",
+  "subtitle": "Custom Sandbox · TBD",
+  "timeline_year": 2026,
+  "branch": "mixed",
+  "supports_servants": true,
+  "description": "占位剧本：待后续补充自定义世界观、地点表、召唤规则与事件流。",
+  "default_location": "shinto_central",
+  "default_time": "深夜",
+  "bg_hint": "quiet modern city skyline under clear starry night sky, ambient blue twilight, clean architectural silhouette",
+  "default_cast": {
+    "local_characters": [],
+    "servants": []
+  },
+  "summon_policy": {
+    "mode": "sandbox_default",
+    "allow_extra_classes_default": true,
+    "enforce_eastern_exclusion": false,
+    "eastern_exclusion_note": "占位：默认不设额外职阶与地域限制，待后续细化规则。"
+  },
+  "plot_anchors": {},
+  "slot_rules": {
+    "all_slots_replaceable": true,
+    "allow_irregular_entry": true
+  }
+}

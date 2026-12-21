@@ -16,7 +16,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -40,6 +40,7 @@ from lore_loader import (
     list_facets,
     list_world_lore,
     load_locations,
+    load_scenario_meta,
     materialize_session_cast,
     materialize_session_worldbook,
 )
@@ -109,6 +110,7 @@ from scenario_sdk import (
     invoke_get_summon_rules,
     invoke_on_turn_event,
     invoke_settle_genesis_roster,
+    normalize_worldline_mode,
 )
 from world_sim import (
     _bump_divergence,
@@ -418,9 +420,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
     difficulty = str(payload.get("difficulty") or "STANDARD").upper()
     if difficulty not in ("STANDARD", "HARDCORE", "DESPAIR"):
         difficulty = "STANDARD"
-    worldline_mode = str(payload.get("worldline_mode") or "LOOSE").upper()
-    if worldline_mode not in ("STRICT", "LOOSE", "SANDBOX"):
-        worldline_mode = "LOOSE"
+    worldline_mode = normalize_worldline_mode(payload.get("worldline_mode"))
     wb_vis = str(payload.get("worldbook_visibility") or ("public" if difficulty == "DESPAIR" else "mage_common"))
     init_seals = int(payload["command_seals"]) if payload.get("command_seals") is not None else 3
     init_seals = max(0, min(3, init_seals))
@@ -944,6 +944,23 @@ async def run_commit_turn(
             weather=str(state.get("weather") or "") or None,
         )
         scene_bg = bg_hit["url"] if bg_hit else None
+
+    if scene_bg:
+        try:
+            shadow_bg = load_world_shadow(sid)
+            if shadow_bg is not None:
+                _record_visited_bg(
+                    shadow_bg,
+                    url=str(scene_bg),
+                    location_id=str(state.get("glo_location") or ""),
+                    location_name=str(loc_name or ""),
+                    time_slot=str(state.get("glo_time") or ""),
+                    day=int(state.get("glo_day", 1)),
+                    bg_id=str(scene.get("bg_id") or "") or None,
+                )
+                save_world_shadow(shadow_bg, sid)
+        except Exception:
+            pass
 
     # 5. 推送 scene / state / vfx / audio（正文先行；带 segment_index 的特效随 scene 下发，由 VN 翻到对应句时卡点触发）
     segment_vfx_cues = [
@@ -1592,22 +1609,25 @@ async def get_genesis_summon_rules_api(
     time_anchor_id: str = "",
     glo_day: int = 1,
     glo_hour: int = 22,
-    allow_extra_classes: bool = False,
-    allow_fgo_pool: bool = False,
-    allow_duplicate_class: bool = False,
+    allow_extra_classes: bool | None = None,
+    allow_fgo_pool: bool | None = None,
+    allow_duplicate_class: bool | None = None,
 ):
     state = load_state()
+    sandbox_switches: dict[str, bool] = {}
+    if allow_extra_classes is not None:
+        sandbox_switches["allow_extra_classes"] = allow_extra_classes
+    if allow_fgo_pool is not None:
+        sandbox_switches["allow_fgo_pool"] = allow_fgo_pool
+    if allow_duplicate_class is not None:
+        sandbox_switches["allow_duplicate_class"] = allow_duplicate_class
     rules = invoke_get_summon_rules(
         scenario_id,
         worldline_mode=worldline_mode,
         time_anchor_id=time_anchor_id,
         glo_day=glo_day,
         glo_hour=glo_hour,
-        sandbox_switches={
-            "allow_extra_classes": allow_extra_classes,
-            "allow_fgo_pool": allow_fgo_pool,
-            "allow_duplicate_class": allow_duplicate_class,
-        },
+        sandbox_switches=sandbox_switches or None,
         state=state,
     )
     return {"ok": True, **rules}
@@ -1931,6 +1951,44 @@ async def get_backgrounds_api(location_id: str | None = None):
     }
 
 
+def _record_visited_bg(
+    shadow: dict[str, Any],
+    *,
+    url: str,
+    location_id: str = "",
+    location_name: str = "",
+    time_slot: str = "",
+    day: int = 1,
+    bg_id: str | None = None,
+) -> None:
+    """在 world_shadow.json 中按 URL 去重记录本局实际触发过的场景空镜与已到访地点（不污染 state.json）。"""
+    clean_url = str(url or "").strip()
+    clean_loc = str(location_id or "").strip()
+    if clean_loc:
+        v_locs = shadow.setdefault("visited_locations", [])
+        if isinstance(v_locs, list) and clean_loc not in v_locs:
+            v_locs.append(clean_loc)
+    if not clean_url:
+        return
+    v_bgs = shadow.setdefault("visited_bgs", [])
+    if not isinstance(v_bgs, list):
+        v_bgs = []
+        shadow["visited_bgs"] = v_bgs
+    for item in v_bgs:
+        if isinstance(item, dict) and item.get("url") == clean_url:
+            if location_name and not item.get("location_name"):
+                item["location_name"] = location_name
+            return
+    v_bgs.append({
+        "url": clean_url,
+        "bg_id": bg_id or Path(clean_url).stem,
+        "location_id": clean_loc,
+        "location_name": location_name or clean_loc,
+        "time_slot": time_slot,
+        "day": int(day),
+    })
+
+
 @app.get("/api/locations")
 async def get_locations_api():
     state = load_state()
@@ -1948,13 +2006,33 @@ async def get_locations_api():
         world_flags=list(shadow_now.get("world_flags") or []),
         weather=str(state.get("weather") or "") or None,
     )
+    cur_bg_url = bg_hit["url"] if bg_hit else None
+    if cur_bg_url or cur_loc:
+        try:
+            shadow_mut = load_world_shadow(sid)
+            if shadow_mut is not None:
+                before_cnt = len(shadow_mut.get("visited_bgs") or [])
+                before_loc_cnt = len(shadow_mut.get("visited_locations") or [])
+                _record_visited_bg(
+                    shadow_mut,
+                    url=str(cur_bg_url or ""),
+                    location_id=cur_loc,
+                    location_name=str((loc_map.get(cur_loc) or {}).get("name") or cur_loc),
+                    time_slot=str(state.get("glo_time") or ""),
+                    day=int(state.get("glo_day", 1)),
+                    bg_id=str(bg_hit.get("id") or "") if isinstance(bg_hit, dict) else None,
+                )
+                if len(shadow_mut.get("visited_bgs") or []) != before_cnt or len(shadow_mut.get("visited_locations") or []) != before_loc_cnt:
+                    save_world_shadow(shadow_mut, sid)
+        except Exception:
+            pass
     return {
         "worldline": scenario_id,
         "current_location": cur_loc,
         "current_time": str(state.get("glo_time") or ""),
         "current_hour": int(state.get("glo_hour", 22)),
         "clock_label": format_hour(int(state.get("glo_hour", 22))),
-        "current_bg": bg_hit["url"] if bg_hit else None,
+        "current_bg": cur_bg_url,
         "nodes": nodes,
     }
 
@@ -1982,6 +2060,63 @@ async def get_audio_library_api():
     }
 
 
+_SHEET_STAT_KEYS = ("STR", "END", "AGI", "MANA", "LCK", "NP")
+
+
+def _sheet_text_map(raw: Any) -> dict[str, str]:
+    """把 {名称: 描述} 技能表规整成纯文本字典，供前端状态面板直接展开。"""
+    if not isinstance(raw, dict):
+        return {}
+    out: dict[str, str] = {}
+    for k, v in raw.items():
+        key = str(k or "").strip()
+        if key:
+            out[key] = str(v or "").strip()
+    return out
+
+
+def _build_character_sheet(prof: dict[str, Any]) -> dict[str, Any]:
+    """从角色 profile.json 取只读灵基档案；刻意不带羁绊数值/内部标识。"""
+    stats_raw = prof.get("stats") if isinstance(prof.get("stats"), dict) else {}
+    stats = {k: str(stats_raw.get(k) or "—") for k in _SHEET_STAT_KEYS}
+    nps: list[dict[str, str]] = []
+    for np in prof.get("noble_phantasms") or []:
+        if not isinstance(np, dict):
+            continue
+        nps.append({
+            "name": str(np.get("name") or ""),
+            "ruby": str(np.get("ruby") or ""),
+            "rank": str(np.get("rank") or ""),
+            "kind": str(np.get("kind") or ""),
+            "concept": str(np.get("concept") or ""),
+        })
+    base_body = prof.get("base_body") if isinstance(prof.get("base_body"), dict) else {}
+    bg_detail = prof.get("custom_background_detail") if isinstance(prof.get("custom_background_detail"), dict) else {}
+    return {
+        "role": "servant" if prof.get("class_name") else "master",
+        "gender": str(prof.get("gender") or ""),
+        "alignment": str(prof.get("alignment") or ""),
+        "attribute": str(prof.get("attribute") or ""),
+        "tier": prof.get("tier"),
+        "stats": stats,
+        "traits": [str(t).strip() for t in (prof.get("traits") or []) if str(t).strip()],
+        "class_skills": _sheet_text_map(prof.get("class_skills")),
+        "personal_skills": _sheet_text_map(prof.get("personal_skills")),
+        "noble_phantasms": nps,
+        "base_body": {
+            "physique": str(base_body.get("physique") or ""),
+            "default_attire": str(base_body.get("default_attire") or ""),
+            "body_features": [str(x).strip() for x in (base_body.get("body_features") or []) if str(x).strip()],
+        },
+        "background": {
+            "appearance": str(bg_detail.get("appearance") or ""),
+            "personality": str(bg_detail.get("personality") or ""),
+            "opening_hook": str(bg_detail.get("opening_hook") or ""),
+        },
+        "scenario_note": str(prof.get("scenario_note") or ""),
+    }
+
+
 @app.get("/api/archive/session")
 async def get_session_archive_api():
     """
@@ -2004,6 +2139,7 @@ async def get_session_archive_api():
     enforce_dossier_fog = bool(diegetic is not None and dossiers_by_id)
 
     entities: list[dict[str, Any]] = []
+    profile_by_cid: dict[str, dict[str, Any]] = {}
     seen_cids: set[str] = set()
     if chars_dir.is_dir():
         for d in sorted(chars_dir.iterdir()):
@@ -2017,6 +2153,7 @@ async def get_session_archive_api():
             cid = d.name
             if enforce_dossier_fog and cid not in dossiers_by_id:
                 continue
+            profile_by_cid[cid] = prof
             seen_cids.add(cid)
             is_servant = bool(prof.get("class_name"))
             if cid in dead_servants or cid in dead_masters:
@@ -2089,6 +2226,69 @@ async def get_session_archive_api():
             "body_status": body_status.get(cid) or default_body_status(),
         })
 
+    # ---- 灵基档案展开层（status / glossary 共用）----
+    # 真名迷雾只认 dossier 的 true_name_known：哪怕是自己的从者，未看破也不得提前揭示真名/阵营/属性。
+    # 玩家主控角色（自建 / player_servant / player_master / master_id）依然下发灵基参数、技能与宝具面板，
+    # 但身份字段按 dossier 脱敏；其他角色必须已看破真名才下发完整 profile 卡，否则 sheet=null（前端迷雾态）。
+    player_master_id = str(state.get("master_id") or "").strip()
+    player_owned_ids = {player_master_id, "player_master", "player_servant"}
+    player_owned_ids.discard("")
+    war_roster = state.get("war_roster") or {}
+    slot_bindings = state.get("slot_bindings") or {}
+    player_servant_ids: set[str] = {"player_servant"}
+    if slot_bindings.get("player_servant"):
+        player_servant_ids.add(str(slot_bindings["player_servant"]).strip())
+    if state.get("player_servant"):
+        player_servant_ids.add(str(state["player_servant"]).strip())
+    if player_master_id and isinstance(war_roster, dict):
+        m_entry = war_roster.get(player_master_id) or {}
+        if isinstance(m_entry, dict):
+            if m_entry.get("servant_id"):
+                player_servant_ids.add(str(m_entry["servant_id"]).strip())
+            for sid_item in (m_entry.get("servant_ids") or m_entry.get("servants") or []):
+                if sid_item:
+                    player_servant_ids.add(str(sid_item).strip())
+        # 同时反查 war_roster 中任意 master_id 指向玩家的条目
+        for _k, _v in war_roster.items():
+            if isinstance(_v, dict) and str(_v.get("master_id") or "").strip() == player_master_id:
+                if _v.get("servant_id"):
+                    player_servant_ids.add(str(_v["servant_id"]).strip())
+
+    for ent in entities:
+        cid = str(ent.get("char_id") or "")
+        prof = profile_by_cid.get(cid)
+        is_sv = bool(ent.get("is_servant"))
+        known_contract = str(ent.get("known_contract") or "")
+        is_self = bool(prof is not None and (prof.get("is_custom") or cid in player_owned_ids))
+        is_player_master = bool(
+            (cid == player_master_id and bool(player_master_id))
+            or (cid == "player_master")
+            or (not is_sv and is_self and state.get("start_mode") != "servant")
+        )
+        is_player_servant = bool(
+            is_sv and (
+                cid in player_servant_ids
+                or (prof is not None and prof.get("is_custom"))
+                or (prof is not None and player_master_id and str(prof.get("master_id") or "").strip() == player_master_id)
+                or (player_master_id and player_master_id in known_contract)
+            )
+        )
+        name_known = bool(ent.get("true_name_known"))
+        ent["is_self"] = is_self
+        ent["is_player_master"] = is_player_master
+        ent["is_player_servant"] = is_player_servant
+        if not name_known:
+            ent["alignment"] = None
+            ent["attribute"] = None
+        can_reveal = bool(prof is not None and (name_known or is_self or is_player_servant))
+        sheet = _build_character_sheet(prof) if can_reveal else None
+        if sheet is not None and not name_known:
+            # 灵基面板可给玩家自己的从者看，但真名未看破时阵营 / 属性保持迷雾。
+            sheet["alignment"] = ""
+            sheet["attribute"] = ""
+        ent["sheet"] = sheet
+        ent["role"] = "servant" if is_sv else "master"
+
     # 合并局内礼装/圣遗物/工房据点与旧 items 字段
     merged_items: list[Any] = []
     seen_item_names: set[str] = set()
@@ -2103,9 +2303,39 @@ async def get_session_archive_api():
             seen_item_names.add(iname)
             merged_items.append(raw_item)
 
+    scenario_id = str(state.get("worldline") or "fsn_fuyuki")
+    scenario_meta = load_scenario_meta(scenario_id) or {}
+    shadow_arc = load_world_shadow(session_id) or {}
+    visited_bgs = [x for x in (shadow_arc.get("visited_bgs") or []) if isinstance(x, dict) and x.get("url")]
+    visited_loc_ids = [str(x) for x in (shadow_arc.get("visited_locations") or []) if x]
+    cur_loc_now = str(state.get("glo_location") or "").strip()
+    if cur_loc_now and cur_loc_now not in visited_loc_ids:
+        visited_loc_ids.append(cur_loc_now)
+    loc_map_arc = load_locations(scenario_id)
+    bg_by_loc: dict[str, str] = {}
+    for _b in visited_bgs:
+        _lid = str(_b.get("location_id") or "").strip()
+        if _lid and _lid not in bg_by_loc:
+            bg_by_loc[_lid] = str(_b.get("url") or "")
+    visited_locations: list[dict[str, Any]] = []
+    for _lid in visited_loc_ids:
+        _meta = loc_map_arc.get(_lid) or {}
+        if not _meta and not bg_by_loc.get(_lid):
+            continue
+        visited_locations.append({
+            "id": _lid,
+            "name": str(_meta.get("name") or _lid),
+            "region": str(_meta.get("region") or _meta.get("area") or ""),
+            "desc": str(_meta.get("desc") or _meta.get("description") or _meta.get("lore") or ""),
+            "tags": list(_meta.get("tags") or []),
+            "bg_url": bg_by_loc.get(_lid) or "",
+        })
+
     return {
         "phase": state.get("phase", "GENESIS"),
-        "worldline": state.get("worldline", "fsn_fuyuki"),
+        "worldline": scenario_id,
+        "scenario_title": str(scenario_meta.get("title") or ""),
+        "scenario_subtitle": str(scenario_meta.get("subtitle") or ""),
         "difficulty": state.get("difficulty", "STANDARD"),
         "start_mode": state.get("start_mode", "master"),
         "master_id": state.get("master_id"),
@@ -2122,8 +2352,37 @@ async def get_session_archive_api():
         "command_log": list(state.get("command_log") or []),
         "items": merged_items,
         "entities": entities,
+        "visited_bgs": visited_bgs,
+        "visited_locations": visited_locations,
         "records": (diegetic or {}).get("records") or {"arcs": [], "recent_entries": [], "covenants": []},
         "fog_enforced": enforce_dossier_fog,
+    }
+
+
+@app.get("/api/worldbook")
+async def get_worldbook_api():
+    """舞台『用语辞典』只读接口：严格按当前 worldbook_visibility 过滤，未解锁词条不下发。"""
+    state = load_state()
+    sid = str(state.get("session_id") or DEFAULT_SESSION_ID)
+    catalog = list_world_lore(state, session_id=sid)
+    entries: list[dict[str, Any]] = []
+    for meta in catalog.get("entries") or []:
+        detail = get_world_lore(str(meta.get("id") or ""), state, session_id=sid)
+        if not detail.get("ok"):
+            continue
+        entries.append({
+            "id": meta.get("id"),
+            "title": meta.get("title"),
+            "tags": list(meta.get("tags") or []),
+            "must_read": bool(meta.get("must_read")),
+            "visibility": meta.get("visibility"),
+            "source": meta.get("source"),
+            "content": detail.get("content") or "",
+        })
+    return {
+        "ok": True,
+        "visibility": catalog.get("visibility") or state.get("worldbook_visibility") or "public",
+        "entries": entries,
     }
 
 
@@ -2178,6 +2437,28 @@ async def test_scene(payload: dict[str, Any]):
 async def test_seal_confirm(reason: str = "检测到你明确表达了使用令咒，但尚未点亮待命开关。", intent: str = "command", timeout_s: float = 30.0):
     asyncio.create_task(run_request_seal_confirm(reason=reason, intent=intent, timeout_s=timeout_s))
     return {"ok": True, "dispatched": True}
+
+
+@app.post("/api/system/shutdown")
+async def system_shutdown(request: Request):
+    """仅限本机回环调用：用于进入界面的『退出』按钮停止插件后台服务。"""
+    client_host = request.client.host if request.client else ""
+    if client_host not in ("127.0.0.1", "::1", "localhost", "testclient"):
+        raise HTTPException(status_code=403, detail="Only local shutdown is allowed")
+
+    import threading
+
+    def _delayed_exit() -> None:
+        import time
+        time.sleep(0.35)
+        try:
+            director_manager.stop()
+        except Exception:
+            pass
+        os._exit(0)
+
+    threading.Thread(target=_delayed_exit, daemon=True).start()
+    return {"ok": True, "status": "shutting_down"}
 
 
 if os.path.exists(ASSET_DIR):

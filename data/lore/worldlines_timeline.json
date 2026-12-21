@@ -62,6 +62,13 @@
       "approx_year": 2015,
       "era_label": "2010年代中后 · 迦勒底",
       "branch": "fgo"
+    },
+    {
+      "scenario_id": "custom_sandbox",
+      "order": 990,
+      "approx_year": 2026,
+      "era_label": "占位 · 自创沙盒",
+      "branch": "mixed"
     }
   ]
 }

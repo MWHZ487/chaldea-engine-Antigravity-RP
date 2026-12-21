@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chaldea-engine/scenario-meta.schema.json",
+  "title": "Chaldea Engine 剧本元信息标准结构（scenario_meta.json）",
+  "description": "适用于 data/lore/scenarios/<scenario_id>/scenario_meta.json。任何字段增删改必须先同步更新本文件。",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "title",
+    "subtitle",
+    "timeline_year",
+    "branch",
+    "supports_servants",
+    "description",
+    "default_location",
+    "default_time",
+    "bg_hint",
+    "default_cast",
+    "summon_policy"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "剧本唯一 ID，须与父目录名一致。"
+    },
+    "title": {
+      "type": "string",
+      "description": "剧本主标题。"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "剧本副标题（作品名与年份）。"
+    },
+    "timeline_year": {
+      "type": "integer",
+      "description": "剧本主事件发生年份。"
+    },
+    "branch": {
+      "type": "string",
+      "enum": ["fate", "tsukihime", "mahoyo", "knk", "extra", "fgo", "mixed"],
+      "description": "所属型月世界线分支。"
+    },
+    "supports_servants": {
+      "type": "boolean",
+      "description": "该剧本是否启用从者召唤与职阶槽位系统。"
+    },
+    "description": {
+      "type": "string",
+      "description": "剧本简介（供前端选世界卡片展示）。"
+    },
+    "default_location": {
+      "type": "string",
+      "description": "默认开局地点 ID（须存在于 locations.json 或 locations_patch.json）。"
+    },
+    "default_time": {
+      "type": "string",
+      "enum": ["清晨", "午后", "黄昏", "深夜"],
+      "description": "默认开局时段。"
+    },
+    "bg_hint": {
+      "type": "string",
+      "description": "默认背景视觉提示词（英文）。"
+    },
+    "default_cast": {
+      "type": "object",
+      "required": ["local_characters"],
+      "properties": {
+        "local_characters": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "剧本本土非从者角色 ID 列表。"
+        },
+        "servants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot", "char_id", "facet_id", "master_id", "source"],
+            "properties": {
+              "slot": { "type": "string" },
+              "char_id": { "type": "string" },
+              "facet_id": { "type": "string" },
+              "master_id": { "type": ["string", "null"] },
+              "source": { "type": "string", "enum": ["local", "global"] },
+              "summoned_at": { "type": "string", "description": "可选。原著召唤日期（YYYY-MM-DD），供按时间轴自动推导已召席位。" }
+            }
+          },
+          "description": "默认参战从者列表（supports_servants=true 时配置）。"
+        }
+      }
+    },
+    "summon_policy": {
+      "type": "object",
+      "required": ["mode", "allow_extra_classes_default"],
+      "properties": {
+        "mode": { "type": "string" },
+        "allow_extra_classes_default": { "type": "boolean" },
+        "enforce_eastern_exclusion": { "type": "boolean" },
+        "eastern_exclusion_note": { "type": "string" }
+      },
+      "description": "剧本默认召唤策略。"
+    },
+    "plot_anchors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["tier", "hooks"],
+        "properties": {
+          "tier": { "type": "string", "enum": ["core", "major", "minor"] },
+          "hooks": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "description": "可选。核心角色剧情保命锚点表。"
+    },
+    "slot_rules": {
+      "type": "object",
+      "properties": {
+        "all_slots_replaceable": { "type": "boolean" },
+        "allow_irregular_entry": { "type": "boolean" },
+        "canon_prewar_order": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["order", "slot", "char_id", "timing", "replaceable"],
+            "properties": {
+              "order": { "type": "integer" },
+              "slot": { "type": "string" },
+              "char_id": { "type": "string" },
+              "timing": { "type": "string" },
+              "replaceable": { "type": "boolean" },
+              "depends_on": { "type": "string" }
+            }
+          }
+        },
+        "route_groups": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "initial_flag_rules": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "replacement_cascades": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "also_drop": { "type": "array", "items": { "type": "string" } },
+              "demote_to_npc": { "type": "array", "items": { "type": "string" } },
+              "set_flags": { "type": "array", "items": { "type": "string" } },
+              "clear_flags": { "type": "array", "items": { "type": "string" } },
+              "divergence_delta": { "type": "number" },
+              "summary": { "type": "string" }
+            }
+          }
+        }
+      },
+      "description": "可选。圣杯战争席位顺序、初始标记与顶替级联规则。"
+    }
+  }
+}

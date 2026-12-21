@@ -1102,12 +1102,12 @@ export function createGenesisEntry({
           </button>
           <button type="button" id="ge-title-exit" class="ge-title-item is-muted">
             <span class="ge-title-zh">退出</span>
-            <span class="ge-title-en">STAND BY</span>
+            <span class="ge-title-en">EXIT PLUGIN</span>
           </button>
         </nav>
 
         <footer class="ge-title-standby-note" id="ge-title-standby-note" hidden>
-          已进入静默待机态 · 可直接关闭宿主侧栏，或点击任意菜单唤醒。
+          插件已退出，后台服务已停止；如窗口未自动关闭，请直接关闭此页面。
         </footer>
       </div>
     `;
@@ -1122,10 +1122,41 @@ export function createGenesisEntry({
     document.getElementById("ge-title-new").addEventListener("click", () => { state.step = "world"; render(); });
     document.getElementById("ge-title-load").addEventListener("click", () => { if (typeof onOpenLoadModal === "function") onOpenLoadModal(); });
     document.getElementById("ge-title-settings").addEventListener("click", () => { if (typeof onOpenSettingsModal === "function") onOpenSettingsModal(); });
-    document.getElementById("ge-title-exit").addEventListener("click", () => {
+    const exitEl = document.getElementById("ge-title-exit");
+    exitEl.addEventListener("click", async () => {
+      exitEl.disabled = true;
       const noteEl = document.getElementById("ge-title-standby-note");
-      if (noteEl) noteEl.hidden = false;
+      if (noteEl) {
+        noteEl.textContent = "正在退出插件并停止后台服务…";
+        noteEl.hidden = false;
+      }
       if (typeof onExitStage === "function") onExitStage();
+      let shutdownOk = false;
+      let errStatus = 0;
+      try {
+        const res = await fetch("/api/system/shutdown", { method: "POST" });
+        if (res.ok) {
+          shutdownOk = true;
+        } else {
+          errStatus = res.status;
+        }
+      } catch {
+        // 服务在响应前退出导致连接断开，视为退出成功
+        shutdownOk = true;
+      }
+      if (!shutdownOk) {
+        exitEl.disabled = false;
+        if (noteEl) {
+          noteEl.textContent = errStatus === 405 || errStatus === 404
+            ? `退出接口未生效（HTTP ${errStatus}），请先重启后台服务加载最新代码。`
+            : `退出失败（HTTP ${errStatus}），请稍后重试或手动关闭后台进程。`;
+        }
+        return;
+      }
+      if (noteEl) {
+        noteEl.textContent = "插件已退出，后台服务已停止；如浏览器未自动关闭此页，请直接关闭标签页。";
+      }
+      try { window.close(); } catch { /* ignore */ }
     });
   }
 

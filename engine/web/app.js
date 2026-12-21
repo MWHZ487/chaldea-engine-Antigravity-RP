@@ -7,7 +7,7 @@
  */
 
 import { createGenesisLoader } from "./vfx/genesis_loader.js?v=20261220v6";
-import { createGenesisEntry } from "./genesis_entry.js?v=20261220v6";
+import { createGenesisEntry } from "./genesis_entry.js?v=20261221v8";
 import { COMMAND_SEAL_STYLES, playCommandSealVfx } from "./vfx/command_seal.js";
 import { createAudioPlayer } from "./audio_player.js";
 
@@ -22,6 +22,43 @@ const BODY_PART_LABELS = {
   legs: "双腿",
   feet: "双足",
   attire: "衣装"
+};
+
+const BODY_PART_ORDER = ["head", "chest", "left_arm", "right_arm", "legs", "feet", "attire"];
+const BODY_PART_EN = {
+  head: "HEAD",
+  chest: "THORAX",
+  left_arm: "L-ARM",
+  right_arm: "R-ARM",
+  legs: "LEGS",
+  feet: "FEET",
+  attire: "ATTIRE"
+};
+const SOMATIC_LEVEL_LABELS = {
+  intact: "完好",
+  light: "轻损",
+  heavy: "重创",
+  critical: "危殆",
+  unknown: "未知"
+};
+const STAT_LABELS = {
+  STR: "筋力",
+  END: "耐久",
+  AGI: "敏捷",
+  MANA: "魔力",
+  LCK: "幸运",
+  NP: "宝具"
+};
+const TIER_TITLES = {
+  0: "ORDINARY · 普通人",
+  1: "MAGUS · 正规魔术师",
+  2: "APEX HUMAN · 人类天花板",
+  3: "STANDARD SERVANT · 常规英灵",
+  4: "TOP SERVANT · 一流大英灵",
+  5: "EXEMPLAR · 破格英灵",
+  6: "DIVINE / GRAND · 神灵分灵",
+  7: "CHIEF GOD / BEAST · 主神级",
+  8: "ULTIMATE ONE · 终极一"
 };
 
 const SEAL_DEFAULT_CHANTS = {
@@ -158,6 +195,16 @@ const stageState = {
   turns: [],
   locationsData: { nodes: [], current_location: "", current_time: "", worldline: "fsn_fuyuki" },
   archiveEntities: [],
+  visitedBgs: [],
+  visitedLocations: [],
+  galleryFilter: "all",
+  codexCharId: null,
+  scenarioTitle: "",
+  scenarioSubtitle: "",
+  statusCharId: null,
+  worldbook: { visibility: "", entries: [] },
+  worldbookSearch: "",
+  worldbookAllOpen: false,
   inventoryItems: [],
   sessionRecords: { arcs: [], recent_entries: [], covenants: [] },
   fogEnforced: false,
@@ -218,13 +265,25 @@ const sealConfirmOkBtn = document.getElementById("seal-confirm-ok");
 const sealConfirmCancelBtn = document.getElementById("seal-confirm-cancel");
 
 const statusMetaEl = document.getElementById("status-meta");
-const statusBodyListEl = document.getElementById("status-body-list");
+const statusEntityTabsEl = document.getElementById("status-entity-tabs");
+const statusSheetEl = document.getElementById("status-sheet");
 const statusCommandLogEl = document.getElementById("status-command-log");
 const statusCommandLogListEl = document.getElementById("status-command-log-list");
 const mapCurrentBannerEl = document.getElementById("map-current-banner");
 const fuyukiMapSvgEl = document.getElementById("fuyuki-map-svg");
 const mapNodeListEl = document.getElementById("map-node-list");
 const loreRevealedListEl = document.getElementById("lore-revealed-list");
+const codexCharDetailEl = document.getElementById("codex-char-detail");
+const loreEntityCountEl = document.getElementById("lore-entity-count");
+const codexLocCountEl = document.getElementById("codex-loc-count");
+const codexLocGridEl = document.getElementById("codex-loc-grid");
+const worldbookListEl = document.getElementById("worldbook-list");
+const worldbookCountEl = document.getElementById("worldbook-count");
+const worldbookSearchEl = document.getElementById("worldbook-search");
+const worldbookVisibilityBadgeEl = document.getElementById("worldbook-visibility-badge");
+const worldbookToggleAllBtn = document.getElementById("worldbook-toggle-all");
+const collectionTopbarMetaEl = document.getElementById("collection-topbar-meta");
+const galleryFilterBarEl = document.getElementById("gallery-filter-bar");
 const itemsListEl = document.getElementById("items-list");
 const recordsCovenantsBoxEl = document.getElementById("records-covenants-box");
 const recordsArcsBoxEl = document.getElementById("records-arcs-box");
@@ -451,27 +510,72 @@ function openCgLightbox(item) {
 }
 
 function renderCgArchive() {
-  if (archiveCountBadgeEl) archiveCountBadgeEl.textContent = String(stageState.cgArchive.length);
+  const cgList = Array.isArray(stageState.cgArchive) ? stageState.cgArchive : [];
+  const bgList = Array.isArray(stageState.visitedBgs) ? stageState.visitedBgs : [];
+  const filter = stageState.galleryFilter || "all";
+  if (archiveCountBadgeEl) archiveCountBadgeEl.textContent = String(cgList.length + bgList.length);
+  if (galleryFilterBarEl) {
+    galleryFilterBarEl.querySelectorAll("[data-gallery-filter]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.galleryFilter === filter);
+    });
+  }
   if (!cgArchiveGridEl) return;
-  if (stageState.cgArchive.length === 0) {
-    cgArchiveGridEl.innerHTML = `<p class="muted-note">尚无已收录的剧情 CG。</p>`;
+
+  const combined = [];
+  if (filter === "all" || filter === "cg") {
+    for (const item of cgList) {
+      combined.push({
+        kind: "cg",
+        url: item.url,
+        title: item.title || item.cg_id || "未命名 CG",
+        badge: item.turn_no != null ? `ACT ${item.turn_no}` : "CG",
+        turn_no: item.turn_no,
+        cg_id: item.cg_id,
+      });
+    }
+  }
+  if (filter === "all" || filter === "bg") {
+    for (const bg of bgList) {
+      combined.push({
+        kind: "bg",
+        url: bg.url,
+        title: bg.location_name || bg.bg_id || "场景空镜",
+        badge: [bg.time_slot || "空镜", bg.day != null ? `D${bg.day}` : ""].filter(Boolean).join(" · "),
+        turn_no: null,
+        cg_id: bg.bg_id || bg.url,
+      });
+    }
+  }
+
+  if (combined.length === 0) {
+    const emptyMsg = filter === "cg"
+      ? ["尚无已收录的剧情 CG", "首次登场、宝具解放、令咒爆发、重大战损与关键转折所生成的名场面 CG 会陈列于此。"]
+      : filter === "bg"
+        ? ["尚无已触发的场景空镜", "本局实际踏足与触发过的地点背景图，会自动按去重列表收录于此。"]
+        : ["尚无已收录的画面", "剧情中触发的 CG 与实际踏足过的场景空镜，会以 16:9 画廊形式自动收录于此。"];
+    cgArchiveGridEl.innerHTML = `<div class="collection-empty">
+      <span class="collection-empty-mark" aria-hidden="true">◇</span>
+      <strong>${emptyMsg[0]}</strong>
+      <p>${emptyMsg[1]}</p>
+    </div>`;
     return;
   }
   cgArchiveGridEl.innerHTML = "";
-  for (const item of stageState.cgArchive) {
+  for (const item of combined) {
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "cg-card";
+    card.className = "cg-card" + (item.kind === "bg" ? " is-bg-card" : "");
     card.addEventListener("click", () => openCgLightbox(item));
     const img = document.createElement("img");
     img.className = "cg-card-thumb";
     img.src = item.url;
-    img.alt = item.title || item.cg_id;
+    img.alt = item.title;
+    img.loading = "lazy";
     const meta = document.createElement("div");
     meta.className = "cg-card-meta";
     meta.innerHTML = `<div class="cg-card-turn"></div><div class="cg-card-title"></div>`;
-    meta.querySelector(".cg-card-turn").textContent = item.turn_no != null ? `ACT ${item.turn_no}` : "CG";
-    meta.querySelector(".cg-card-title").textContent = item.title || item.cg_id;
+    meta.querySelector(".cg-card-turn").textContent = `${item.kind === "bg" ? "BG · " : ""}${item.badge}`;
+    meta.querySelector(".cg-card-title").textContent = item.title;
     card.append(img, meta);
     cgArchiveGridEl.appendChild(card);
   }
@@ -1253,67 +1357,720 @@ sealConfirmCancelBtn.addEventListener("click", () => submitSealConfirm(false));
 /* =====================================================================
    书本入口：STATUS / EXTRA 渲染
    ===================================================================== */
-function renderSessionArchive() {
+function escHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+/** 把 AI 填写的 7 部位中文短语归并成状态等级；body_status 的原始文本保持不动。 */
+function classifySomatic(raw) {
+  const text = String(raw ?? "").trim();
+  if (!text) return "unknown";
+  if (text.includes("完好") || /^(正常|无伤|无损|无恙|完整|无异常|未受损)$/.test(text)) return "intact";
+  if (/(黑肢|坏死|炭化|烧尽|焚毁|尽毁|全毁|已毁|毁坏|崩毁|粉碎|碎裂|断裂|断离|已断|斩断|切断|缺失|洞穿|贯穿|濒死|致命|致死|灵核崩|灵核碎|濒临)/.test(text)) return "critical";
+  if (/(重伤|重创|严重|大出血|出血不止|喷涌|骨折|撕裂|缺损|残缺|无法|失灵|失去知觉|魔力漏|漏出|反噬|烧伤|灼伤|冻伤|麻痹|破碎|崩裂|血肉模糊|焦黑|深可见骨|大量)/.test(text)) return "heavy";
+  if (/(轻伤|轻损|轻微|擦伤|划伤|挫伤|淤青|红肿|渗血|浸血|破损|开裂|焦痕|灼痛|疼痛|发麻|酸软|脏污|污损|破口|裂口|松动|磨损|焦边|褪色|皱|裂)/.test(text)) return "light";
+  return "light";
+}
+
+const SOMATIC_SEVERITY = { intact: 0, unknown: 1, light: 2, heavy: 3, critical: 4 };
+
+function gradeClassOf(rank) {
+  const g = String(rank || "").trim().toUpperCase();
+  if (g.startsWith("EX")) return "rank-ex";
+  const m = g.match(/^([A-E])/);
+  return m ? `rank-${m[1].toLowerCase()}` : "rank-none";
+}
+
+function splitRankedSkill(text) {
+  const raw = String(text ?? "").trim();
+  const bare = raw.match(/^(EX|[A-E])([+＋-]{0,3})$/);
+  if (bare) return { rank: `${bare[1]}${(bare[2] || "").replace(/＋/g, "+")}`, desc: "" };
+  const m = raw.match(/^(EX|[A-E])([+＋-]{0,3})\s*[（(]\s*([\s\S]*)$/);
+  if (!m) return { rank: "", desc: raw };
+  let desc = (m[3] || "").trim().replace(/[)）]\s*$/, "").trim();
+  return { rank: `${m[1]}${(m[2] || "").replace(/＋/g, "+")}`, desc };
+}
+
+function isMeaningfulProfileText(value) {
+  const text = String(value ?? "").trim();
+  if (!text) return false;
+  if (/^由首幕.*描写$/.test(text)) return false;
+  return true;
+}
+
+function buildSkillRowHtml(name, value) {
+  const parsed = splitRankedSkill(value);
+  const rankHtml = parsed.rank
+    ? `<span class="skill-rank ${gradeClassOf(parsed.rank)}">${escHtml(parsed.rank)}</span>`
+    : `<span class="skill-rank skill-rank--none">—</span>`;
+  return `<div class="skill-row">${rankHtml}<div class="skill-main"><div class="skill-name">${escHtml(name)}</div>${parsed.desc ? `<p class="skill-desc">${escHtml(parsed.desc)}</p>` : ""}</div></div>`;
+}
+
+const SOMATIC_ZONE_PATHS = {
+  head: "M110 15 C122 15 130 24 131 36 C133 37 134 40 133 44 C132 48 130 50 128 50 C127 57 123 64 119 67 L119 81 C116 83 104 83 101 81 L101 67 C97 64 93 57 92 50 C90 50 88 48 87 44 C86 40 87 37 89 36 C90 24 98 15 110 15 Z",
+  chest: "M99 83 C91 88 81 91 71 95 L68 129 C71 140 74 150 76 161 C79 170 79 179 75 190 C73 195 72 199 73 203 L106 214 L110 211 L114 214 L147 203 C148 199 147 195 145 190 C141 179 141 170 144 161 C146 150 149 140 152 129 L149 95 C139 91 129 88 121 83 C116 86 104 86 99 83 Z",
+  right_arm: "M68 96 C57 100 50 111 49 124 C48 137 46 148 44 159 C41 173 36 189 33 204 C31 209 28 214 24 221 C22 224 25 227 28 224 L31 219 L28 238 C28 242 32 243 34 239 L37 224 L36 244 C36 248 40 248 41 244 L43 224 L44 241 C44 244 48 244 48 240 L48 221 C49 216 49 211 47 206 C49 192 54 176 58 162 C61 151 64 140 66 130 Z",
+  left_arm: "M152 96 C163 100 170 111 171 124 C172 137 174 148 176 159 C179 173 184 189 187 204 C189 209 192 214 196 221 C198 224 195 227 192 224 L189 219 L192 238 C192 242 188 243 186 239 L183 224 L184 244 C184 248 180 248 179 244 L177 224 L176 241 C176 244 172 244 172 240 L172 221 C171 216 171 211 173 206 C171 192 166 176 162 162 C159 151 156 140 154 130 Z",
+  legs: "M73 206 L105 217 C104 236 101 258 98 279 C97 288 99 300 98 313 C96 329 94 345 94 358 L81 358 C78 343 74 328 73 313 C72 300 76 289 75 278 C71 255 70 230 73 206 Z M147 206 L115 217 C116 236 119 258 122 279 C123 288 121 300 122 313 C124 329 126 345 126 358 L139 358 C142 343 146 328 147 313 C148 300 144 289 145 278 C149 255 150 230 147 206 Z",
+  feet: "M81 361 L94 361 C95 367 95 372 91 376 C86 380 74 381 67 377 C64 375 66 370 72 368 C76 366 79 364 81 361 Z M139 361 L126 361 C125 367 125 372 129 376 C134 380 146 381 153 377 C156 375 154 370 148 368 C144 366 141 364 139 361 Z"
+};
+const SOMATIC_GUIDES_SVG = `<g class="somatic-guides" aria-hidden="true">
+  <path d="M86 102 Q100 107 110 104 Q120 107 134 102" />
+  <path d="M83 125 Q96 131 110 126 Q124 131 137 125" />
+  <path d="M110 104 L110 185" />
+  <path d="M88 151 Q110 154 132 151" />
+  <path d="M86 171 Q110 174 134 171" />
+  <path d="M84 191 L106 205 L114 205 L136 191" />
+  <path d="M79 280 Q87 284 95 280" />
+  <path d="M125 280 Q133 284 141 280" />
+</g>`;
+const SOMATIC_ZONE_ORDER = ["right_arm", "left_arm", "legs", "feet", "chest", "head"];
+
+function buildSomaticSectionHtml(ent) {
+  const parts = (ent && ent.body_status && typeof ent.body_status === "object")
+    ? ent.body_status
+    : ((stageState.bodyStatus && stageState.bodyStatus[ent.char_id]) || {});
+  const stateTextOf = part => {
+    const raw = parts && parts[part] != null ? String(parts[part]).trim() : "";
+    return raw || "未记录";
+  };
+  const levelOf = part => classifySomatic(stateTextOf(part));
+  const abnormal = BODY_PART_ORDER.filter(p => ["light", "heavy", "critical"].includes(levelOf(p)));
+  const unknownCount = BODY_PART_ORDER.filter(p => levelOf(p) === "unknown").length;
+  let summaryLevel = "intact";
+  for (const p of BODY_PART_ORDER) {
+    if (SOMATIC_SEVERITY[levelOf(p)] > SOMATIC_SEVERITY[summaryLevel]) summaryLevel = levelOf(p);
+  }
+  const summaryText = abnormal.length
+    ? `检测到 ${abnormal.length} 处异常`
+    : (unknownCount ? "部分部位尚未记录" : "全身完好");
+  const summaryNote = "将指针移到人体部位上，查看该处状态。";
+
+  const zoneHtml = SOMATIC_ZONE_ORDER.map(part => {
+    const lvl = levelOf(part);
+    const txt = stateTextOf(part);
+    return `<path class="somatic-zone sev-${lvl}" d="${SOMATIC_ZONE_PATHS[part]}" data-somatic-part="${part}" data-state-text="${escHtml(txt)}" tabindex="0" role="img" aria-label="${escHtml(`${BODY_PART_LABELS[part]}：${txt}`)}"></path>`;
+  }).join("");
+
+  const attireLevel = levelOf("attire");
+  const attireText = stateTextOf("attire");
+  const legend = ["intact", "light", "heavy", "critical"].map(lvl =>
+    `<span class="somatic-legend-item"><i class="somatic-swatch sev-${lvl}" aria-hidden="true"></i>${SOMATIC_LEVEL_LABELS[lvl]}</span>`
+  ).join("");
+
+  return `<section class="sheet-block sheet-block--somatic">
+    <div class="sheet-block-head">
+      <span class="sb-en">SOMATIC</span><span class="sb-zh">身体状态</span>
+      <span class="sb-meta">${abnormal.length ? `${abnormal.length} ABNORMAL` : "ALL CLEAR"}</span>
+    </div>
+    <div class="somatic-stage" data-summary-level="${summaryLevel}" data-summary-text="${escHtml(summaryText)}" data-summary-note="${escHtml(summaryNote)}">
+      <div class="somatic-figure">
+        <span class="somatic-figure-tag">FRONT · 正面</span>
+        <svg class="somatic-svg" viewBox="0 0 220 388" role="group" aria-label="人体部位状态图">
+          <line class="somatic-axis" x1="110" y1="6" x2="110" y2="382" aria-hidden="true"></line>
+          <g class="somatic-zones">${zoneHtml}</g>
+          ${SOMATIC_GUIDES_SVG}
+        </svg>
+      </div>
+      <div class="somatic-side">
+        <div class="somatic-readout" data-somatic-readout data-level="${summaryLevel}">
+          <div class="somatic-readout-kicker">SOMATIC SCAN</div>
+          <div class="somatic-readout-part" data-readout-part>全身</div>
+          <div class="somatic-readout-state"><i class="somatic-swatch sev-${summaryLevel}" aria-hidden="true"></i><span data-readout-state>${escHtml(summaryText)}</span></div>
+          <p class="somatic-readout-note" data-readout-note>${escHtml(summaryNote)}</p>
+        </div>
+        <div class="somatic-legend" aria-label="状态颜色图例">${legend}</div>
+        <div class="somatic-attire sev-${attireLevel}" data-somatic-part="attire" data-state-text="${escHtml(attireText)}" tabindex="0" role="img" aria-label="${escHtml(`衣装：${attireText}`)}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4 4.2 6.1 2.4 10l2.8 1.9 1.1-1.9V20h11.4V10l1.1 1.9L22.4 10l-1.8-3.9L16.5 4c-.5 1.7-2.2 2.8-4 2.8S9 5.7 8.5 4Z"/></svg>
+          <span class="somatic-attire-label"><em>ATTIRE</em>衣装</span>
+          <span class="somatic-attire-dot" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function buildStatusSheetHtml(ent) {
+  const sheet = ent.sheet || null;
+  const isServant = Boolean(ent.is_servant);
+  const roleLabel = isServant ? "SERVANT" : "MASTER";
+  const classLabel = String(ent.class_name || (isServant ? "UNKNOWN" : "MASTER")).toUpperCase();
+  const displayName = escHtml(ent.display_name || ent.true_name || ent.char_id || "未名");
+  const vitalRaw = String(ent.vital || "未明");
+  const vitalClass = vitalRaw === "存活" ? "is-alive" : (vitalRaw === "已退场" ? "is-dead" : "is-unknown");
+
+  const chips = [];
+  const nameUnknown = ent.true_name_known === false;
+  if (sheet) {
+    if (!nameUnknown) {
+      if (sheet.alignment) chips.push(sheet.alignment);
+      if (sheet.attribute) chips.push(`属性 · ${sheet.attribute}`);
+    }
+    if (sheet.gender && sheet.gender !== "未指定") chips.push(sheet.gender);
+  } else if (ent.intel_level) {
+    chips.push(`INTEL ${ent.intel_level}`);
+  }
+  if (nameUnknown) chips.push("真名未看破");
+  if (ent.is_self) chips.push("玩家角色");
+  const chipsHtml = chips.map(c => `<span class="sheet-chip">${escHtml(c)}</span>`).join("");
+
+  const stats = (sheet && sheet.stats) || {};
+  const paramRows = Object.keys(STAT_LABELS).map(key => {
+    const grade = sheet ? String(stats[key] || "—") : "?";
+    const gradeClass = sheet ? gradeClassOf(grade) : "rank-locked";
+    return `<div class="param-row"><span class="param-key">${key}</span><span class="param-zh">${STAT_LABELS[key]}</span><span class="param-grade ${gradeClass}">${escHtml(grade)}</span></div>`;
+  }).join("");
+  const tierLabel = sheet && sheet.tier != null ? (TIER_TITLES[Number(sheet.tier)] || `TIER ${sheet.tier}`) : "";
+  const paramsHtml = `<section class="sheet-block sheet-block--params">
+    <div class="sheet-block-head"><span class="sb-en">PARAMETERS</span><span class="sb-zh">能力参数</span></div>
+    <div class="param-grid">${paramRows}</div>
+    ${tierLabel ? `<div class="param-tier"><span class="param-tier-cap">灵格</span><span>${escHtml(tierLabel)}</span></div>` : ""}
+  </section>`;
+
+  const renderSkillGroup = (title, en, dict) => {
+    const rows = Object.entries(dict || {});
+    if (!rows.length) return "";
+    return `<div class="skill-group"><div class="skill-group-title">${escHtml(title)} <small>${en}</small></div><div class="skill-list">${rows.map(([n, v]) => buildSkillRowHtml(n, v)).join("")}</div></div>`;
+  };
+  const classSkills = renderSkillGroup("职阶技能", "CLASS SKILLS", sheet && sheet.class_skills);
+  const personalSkills = renderSkillGroup("固有技能", "PERSONAL SKILLS", sheet && sheet.personal_skills);
+  const skillsHtml = (classSkills || personalSkills)
+    ? `<section class="sheet-block"><div class="sheet-block-head"><span class="sb-en">SKILLS</span><span class="sb-zh">技能</span></div>${classSkills}${personalSkills}</section>`
+    : "";
+
+  const nps = (sheet && Array.isArray(sheet.noble_phantasms)) ? sheet.noble_phantasms : [];
+  const npHtml = nps.length ? `<section class="sheet-block">
+    <div class="sheet-block-head"><span class="sb-en">NOBLE PHANTASM</span><span class="sb-zh">宝具</span><span class="sb-meta">${nps.length} ARMED</span></div>
+    <div class="np-list">${nps.map(np => `<article class="np-card">
+      <div class="np-rank"><span class="np-rank-cap">RANK</span><span class="np-rank-val">${escHtml(np.rank || "—")}</span></div>
+      <div class="np-main">
+        <div class="np-head"><h4 class="np-name">${escHtml(np.name || "未名宝具")}</h4>${np.ruby ? `<span class="np-ruby">${escHtml(np.ruby)}</span>` : ""}${np.kind ? `<span class="np-kind">${escHtml(np.kind)}</span>` : ""}</div>
+        ${np.concept ? `<p class="np-concept">${escHtml(np.concept)}</p>` : ""}
+      </div>
+    </article>`).join("")}</div>
+  </section>` : "";
+
+  const baseBody = (sheet && sheet.base_body) || {};
+  const background = (sheet && sheet.background) || {};
+  const traits = (sheet && Array.isArray(sheet.traits)) ? sheet.traits.filter(Boolean) : [];
+  const features = Array.isArray(baseBody.body_features) ? baseBody.body_features.filter(f => isMeaningfulProfileText(f)) : [];
+  const bioRows = [];
+  if (isMeaningfulProfileText(baseBody.physique)) bioRows.push(["体格", "PHYSIQUE", baseBody.physique]);
+  if (isMeaningfulProfileText(baseBody.default_attire)) bioRows.push(["衣装", "ATTIRE", baseBody.default_attire]);
+  if (isMeaningfulProfileText(background.appearance)) bioRows.push(["外貌", "APPEARANCE", background.appearance]);
+  if (isMeaningfulProfileText(background.personality)) bioRows.push(["性格", "PERSONALITY", background.personality]);
+  if (isMeaningfulProfileText(background.opening_hook)) bioRows.push(["登场契机", "OPENING", background.opening_hook]);
+  if (isMeaningfulProfileText(sheet && sheet.scenario_note)) bioRows.push(["战局注记", "SCENARIO NOTE", sheet.scenario_note]);
+  const bioHtml = (bioRows.length || features.length || traits.length) ? `<section class="sheet-block sheet-block--bio">
+    <div class="sheet-block-head"><span class="sb-en">PROFILE</span><span class="sb-zh">人物</span></div>
+    ${bioRows.length ? `<dl class="bio-list">${bioRows.map(([zh, en, txt]) => `<div class="bio-row"><dt><span>${escHtml(en)}</span>${escHtml(zh)}</dt><dd>${escHtml(txt)}</dd></div>`).join("")}</dl>` : ""}
+    ${features.length ? `<div class="bio-features"><div class="bio-subhead">特征 · TRAITS OF BODY</div><ul>${features.map(f => `<li>${escHtml(f)}</li>`).join("")}</ul></div>` : ""}
+    ${traits.length ? `<div class="trait-chips">${traits.map(t => `<span class="trait-chip">${escHtml(t)}</span>`).join("")}</div>` : ""}
+  </section>` : "";
+
+  const knownAbilities = Array.isArray(ent.known_abilities) ? ent.known_abilities : [];
+  const fogHtml = !sheet ? `<section class="sheet-fog">
+    <div class="sheet-fog-mark" aria-hidden="true">UNKNOWN</div>
+    <div class="sheet-fog-copy">
+      <h3>真名尚未看破</h3>
+      <p>其灵基参数、技能与宝具仍被情报迷雾遮蔽。继续接触、目击能力，或看破真名后，档案会自动补全。</p>
+      ${knownAbilities.length ? `<div class="sheet-fog-line"><span>已目击能力</span>${escHtml(knownAbilities.join("、"))}</div>` : ""}
+      ${ent.impression_note ? `<div class="sheet-fog-line"><span>印象</span>${escHtml(ent.impression_note)}</div>` : ""}
+      ${ent.status_note ? `<div class="sheet-fog-line"><span>近况</span>${escHtml(ent.status_note)}</div>` : ""}
+      ${ent.known_contract ? `<div class="sheet-fog-line"><span>契约</span>${escHtml(ent.known_contract)}</div>` : ""}
+    </div>
+  </section>` : "";
+  const nameFogHtml = (sheet && nameUnknown) ? `<section class="sheet-fog sheet-fog--compact">
+    <div class="sheet-fog-mark" aria-hidden="true">UNKNOWN</div>
+    <div class="sheet-fog-copy">
+      <h3>真名尚未看破</h3>
+      <p>从者的真名、阵营与属性仍被情报迷雾遮蔽；灵基面板只展示契约可见的参数、技能与宝具。</p>
+    </div>
+  </section>` : "";
+
+  return `<article class="servant-sheet${sheet ? "" : " is-fogged"}">
+    <header class="sheet-hero">
+      <div class="sheet-crest" aria-hidden="true">
+        <span class="sheet-crest-cap">CLASS</span>
+        <span class="sheet-crest-class">${escHtml(classLabel)}</span>
+        <span class="sheet-crest-rule"></span>
+      </div>
+      <div class="sheet-ident">
+        <div class="sheet-kicker"><span>${roleLabel} STATUS</span><i></i><span>灵基档案</span></div>
+        <h2 class="sheet-name">${displayName}</h2>
+        <div class="sheet-chipline">${chipsHtml}</div>
+      </div>
+      <div class="sheet-vitals">
+        <span class="sheet-vital ${vitalClass}"><i aria-hidden="true"></i>${escHtml(vitalRaw)}</span>
+        ${ent.present ? `<span class="sheet-presence">当前在场</span>` : ""}
+      </div>
+    </header>
+    ${fogHtml}${nameFogHtml}
+    <div class="sheet-top">${paramsHtml}${buildSomaticSectionHtml(ent)}</div>
+    ${skillsHtml}
+    ${npHtml}
+    ${bioHtml}
+  </article>`;
+}
+
+function getSelectedStatusEntity() {
+  const entities = Array.isArray(stageState.archiveEntities) ? stageState.archiveEntities : [];
+  if (entities.length === 0) return null;
+  return entities.find(e => e.char_id === stageState.statusCharId)
+    || entities.find(e => e.is_self)
+    || entities.find(e => e.present)
+    || entities[0];
+}
+
+function renderStatusRibbon() {
+  if (!statusMetaEl) return;
   const divLabel = DIVERGENCE_BAND_LABELS[stageState.divergenceBand] || "收束";
   const isDespairAlert = stageState.difficulty === "DESPAIR"
     && (stageState.divergenceBand === "SINGULARITY" || stageState.divergenceBand === "PRUNING_ALERT");
+  const scenario = stageState.scenarioTitle || stageState.worldline || "未命名世界线";
+  const place = stageState.location || stageState.locationId || "待首幕锚定";
+  const tile = stageState.timeSlot || "未知时段";
+  statusMetaEl.innerHTML = `
+    <div class="status-ribbon-main">
+      <span class="status-ribbon-scenario">${escHtml(scenario)}</span>
+      <span class="status-ribbon-rule" aria-hidden="true"></span>
+      <span class="status-ribbon-item">${escHtml(formatDayLabel(stageState.day))}</span>
+      <span class="status-ribbon-item">${escHtml(tile)}</span>
+      <span class="status-ribbon-item">第 ${escHtml(stageState.turnNo)} 幕</span>
+      <span class="status-ribbon-item status-ribbon-place">${escHtml(place)}</span>
+    </div>
+    <div class="status-ribbon-tags">
+      <span class="status-ribbon-chip"><i class="status-seal-pip" aria-hidden="true"></i>令咒 ${escHtml(stageState.commandSeals)}/3${stageState.sealArmed ? " · 待命" : ""}</span>
+      <span class="status-ribbon-chip${isDespairAlert ? " is-alert" : ""}">世界线 · ${escHtml(divLabel)}</span>
+      <span class="status-ribbon-chip">${escHtml(stageState.difficulty || "STANDARD")}</span>
+    </div>`;
+}
 
-  const metaParts = [
-    `剧本：${stageState.worldline || "fsn_fuyuki"}`,
-    formatDayLabel(stageState.day),
-    `第 ${stageState.turnNo} 幕`,
-    stageState.location || stageState.locationId || "待首幕锚定",
-    stageState.timeSlot || "未知时段",
-    `令咒：${stageState.commandSeals}/3${stageState.sealArmed ? "（待命）" : ""}`
-  ];
-  statusMetaEl.innerHTML = "";
-  const baseSpan = document.createElement("span");
-  baseSpan.textContent = metaParts.join("  ｜  ") + "  ｜  ";
-  const divSpan = document.createElement("span");
-  divSpan.className = "divergence-tag" + (isDespairAlert ? " divergence-alert" : "");
-  divSpan.textContent = `世界线：${divLabel}`;
-  statusMetaEl.appendChild(baseSpan);
-  statusMetaEl.appendChild(divSpan);
-
-  const rawEntries = Object.entries(stageState.bodyStatus || {});
-  const allowedIds = stageState.fogEnforced
-    ? new Set(stageState.archiveEntities.map(e => e.char_id))
-    : null;
-  const entries = allowedIds
-    ? rawEntries.filter(([charId]) => allowedIds.has(charId))
-    : rawEntries;
-
-  if (entries.length === 0) {
-    statusBodyListEl.innerHTML = `<p class="muted-note">暂无角色体况数据。</p>`;
-  } else {
-    statusBodyListEl.innerHTML = "";
-    for (const [charId, parts] of entries) {
-      const entityMeta = stageState.archiveEntities.find(e => e.char_id === charId);
-      const card = document.createElement("div");
-      card.className = "char-body-card";
-      const title = document.createElement("div");
-      title.className = "char-body-title";
-      const shownName = entityMeta ? (entityMeta.display_name || entityMeta.true_name || charId) : charId;
-      const displayName = entityMeta && entityMeta.class_name && !shownName.includes(entityMeta.class_name)
-        ? `${shownName}（${entityMeta.class_name}）`
-        : shownName;
-      title.innerHTML = `<span></span><span class="muted-note">${entityMeta ? entityMeta.vital : ""}</span>`;
-      title.firstChild.textContent = displayName;
-      card.appendChild(title);
-      const grid = document.createElement("div");
-      grid.className = "body-parts-grid";
-      for (const [k, label] of Object.entries(BODY_PART_LABELS)) {
-        const val = (parts && parts[k]) || "完好";
-        const item = document.createElement("div");
-        item.className = "body-part-item" + (val !== "完好" ? " damaged" : "");
-        item.innerHTML = `${label}：<span></span>`;
-        item.querySelector("span").textContent = val;
-        grid.appendChild(item);
-      }
-      card.appendChild(grid);
-      statusBodyListEl.appendChild(card);
+function getPlayerPartyEntities() {
+  const entities = Array.isArray(stageState.archiveEntities) ? stageState.archiveEntities : [];
+  const masters = entities.filter(e => Boolean(e.is_player_master));
+  let master = masters[0] || null;
+  if (!master) {
+    master = entities.find(e => e.is_self && !e.is_servant) || null;
+  }
+  const servants = entities.filter(e => Boolean(e.is_player_servant) && (!master || e.char_id !== master.char_id));
+  if (!master && servants.length === 0 && entities.length > 0) {
+    // 兼容从者开局或旧存档无标记场景
+    const fallbackSelf = entities.find(e => e.is_self);
+    if (fallbackSelf) {
+      if (fallbackSelf.is_servant) return { master: null, servants: [fallbackSelf] };
+      return { master: fallbackSelf, servants: [] };
     }
   }
+  return { master, servants };
+}
+
+function buildServantPlaceholderHtml() {
+  return `<section class="servant-sheet status-servant-placeholder">
+    <header class="sheet-hero">
+      <div class="sheet-crest is-placeholder" aria-hidden="true">
+        <span class="sheet-crest-cap">SERVANT</span>
+        <span class="sheet-crest-class">?</span>
+        <span class="sheet-crest-rule"></span>
+      </div>
+      <div class="sheet-ident">
+        <div class="sheet-kicker"><span>SERVANT SLOT</span><i></i><span>契约虚席</span></div>
+        <h2 class="sheet-name">? ? ?</h2>
+        <div class="sheet-chipline"><span class="sheet-chip">尚未缔结契约</span></div>
+      </div>
+    </header>
+    <div class="sheet-fog sheet-fog--compact">
+      <div class="sheet-fog-mark" aria-hidden="true">EMPTY</div>
+      <div class="sheet-fog-copy">
+        <h3>尚未召唤或签约从者</h3>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderStatusEntityTabs() {
+  if (!statusEntityTabsEl) return;
+  const { master, servants } = getPlayerPartyEntities();
+  // 只有当玩家同时契约 >= 2 骑从者时，显示精简快捷定位条
+  if (servants.length < 2) {
+    statusEntityTabsEl.hidden = true;
+    statusEntityTabsEl.innerHTML = "";
+    return;
+  }
+  statusEntityTabsEl.hidden = false;
+  statusEntityTabsEl.innerHTML = "";
+  const items = [];
+  if (master) items.push({ id: master.char_id, cls: "MASTER", name: master.display_name || master.char_id });
+  for (const sv of servants) {
+    const nm = sv.true_name_known === false ? `${sv.class_name || "SERVANT"} · ?` : (sv.display_name || sv.true_name || sv.char_id);
+    items.push({ id: sv.char_id, cls: sv.class_name || "SERVANT", name: nm });
+  }
+  for (const it of items) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "status-entity-tab";
+    btn.innerHTML = `<span class="sett-class">${escHtml(it.cls)}</span><span class="sett-name">${escHtml(it.name)}</span>`;
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(`status-card-${it.id}`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    statusEntityTabsEl.appendChild(btn);
+  }
+}
+
+function renderStatusSheet() {
+  if (!statusSheetEl) return;
+  const { master, servants } = getPlayerPartyEntities();
+  if (!master && servants.length === 0) {
+    statusSheetEl.innerHTML = `<div class="status-empty"><p>暂无档案</p></div>`;
+    return;
+  }
+  const blocks = [];
+  if (master) {
+    blocks.push(`<article class="status-party-section" id="status-card-${escHtml(master.char_id)}">
+      <div class="status-party-divider"><span>MASTER</span><em>御主本人</em></div>
+      ${buildStatusSheetHtml(master)}
+    </article>`);
+  }
+  if (servants.length === 0) {
+    blocks.push(`<article class="status-party-section is-placeholder">
+      <div class="status-party-divider"><span>SERVANT</span><em>契约从者 · 虚席</em></div>
+      ${buildServantPlaceholderHtml()}
+    </article>`);
+  } else {
+    servants.forEach((sv, idx) => {
+      const tag = servants.length > 1 ? `SERVANT ${idx + 1}` : "SERVANT";
+      const label = sv.class_name ? `契约从者 · ${sv.class_name}` : "契约从者";
+      blocks.push(`<article class="status-party-section" id="status-card-${escHtml(sv.char_id)}">
+        <div class="status-party-divider"><span>${escHtml(tag)}</span><em>${escHtml(label)}</em></div>
+        ${buildStatusSheetHtml(sv)}
+      </article>`);
+    });
+  }
+  statusSheetEl.innerHTML = blocks.join("");
+}
+
+function applySomaticReadout(stage, part, rawText) {
+  if (!stage) return;
+  const level = classifySomatic(rawText);
+  stage.querySelectorAll(".is-somatic-active").forEach(n => n.classList.remove("is-somatic-active"));
+  stage.querySelectorAll(`[data-somatic-part="${part}"]`).forEach(n => n.classList.add("is-somatic-active"));
+  const readout = stage.querySelector("[data-somatic-readout]");
+  if (!readout) return;
+  readout.dataset.level = level;
+  const dot = readout.querySelector(".somatic-readout-state .somatic-swatch");
+  if (dot) dot.className = `somatic-swatch sev-${level}`;
+  const partEl = readout.querySelector("[data-readout-part]");
+  if (partEl) partEl.textContent = `${BODY_PART_LABELS[part] || part} · ${BODY_PART_EN[part] || part}`;
+  const stateEl = readout.querySelector("[data-readout-state]");
+  if (stateEl) stateEl.textContent = rawText || "未记录";
+  const noteEl = readout.querySelector("[data-readout-note]");
+  if (noteEl) noteEl.textContent = `状态判定：${SOMATIC_LEVEL_LABELS[level] || "未知"}`;
+}
+
+function resetSomaticReadout(stage) {
+  if (!stage) return;
+  stage.querySelectorAll(".is-somatic-active").forEach(n => n.classList.remove("is-somatic-active"));
+  const readout = stage.querySelector("[data-somatic-readout]");
+  if (!readout) return;
+  const level = stage.dataset.summaryLevel || "intact";
+  readout.dataset.level = level;
+  const dot = readout.querySelector(".somatic-readout-state .somatic-swatch");
+  if (dot) dot.className = `somatic-swatch sev-${level}`;
+  const partEl = readout.querySelector("[data-readout-part]");
+  if (partEl) partEl.textContent = "全身";
+  const stateEl = readout.querySelector("[data-readout-state]");
+  if (stateEl) stateEl.textContent = stage.dataset.summaryText || "";
+  const noteEl = readout.querySelector("[data-readout-note]");
+  if (noteEl) noteEl.textContent = stage.dataset.summaryNote || "";
+}
+
+function somaticZoneFromEvent(event) {
+  const target = event.target && event.target.closest ? event.target.closest("[data-somatic-part]") : null;
+  if (!target) return null;
+  const stage = target.closest(".somatic-stage");
+  return stage ? { stage, zone: target } : null;
+}
+
+document.addEventListener("pointerover", event => {
+  const hit = somaticZoneFromEvent(event);
+  if (!hit) return;
+  applySomaticReadout(hit.stage, hit.zone.getAttribute("data-somatic-part"), hit.zone.getAttribute("data-state-text") || "");
+});
+document.addEventListener("focusin", event => {
+  const hit = somaticZoneFromEvent(event);
+  if (!hit) return;
+  applySomaticReadout(hit.stage, hit.zone.getAttribute("data-somatic-part"), hit.zone.getAttribute("data-state-text") || "");
+});
+document.addEventListener("pointerout", event => {
+  const hit = somaticZoneFromEvent(event);
+  if (!hit) return;
+  if (event.relatedTarget && hit.stage.contains(event.relatedTarget)) return;
+  resetSomaticReadout(hit.stage);
+});
+document.addEventListener("focusout", event => {
+  const hit = somaticZoneFromEvent(event);
+  if (!hit) return;
+  if (event.relatedTarget && hit.stage.contains(event.relatedTarget)) return;
+  resetSomaticReadout(hit.stage);
+});
+
+function buildCodexCharDetailHtml(ent) {
+  if (!ent) {
+    return `<div class="collection-empty">
+      <span class="collection-empty-mark" aria-hidden="true">◇</span>
+      <strong>尚未收录人物志</strong>
+      <p>推进剧情并遭遇新人物后，其简介与已解锁情报会在此归档。</p>
+    </div>`;
+  }
+  const sheet = ent.sheet || null;
+  const nameUnknown = ent.true_name_known === false;
+  const isServant = Boolean(ent.is_servant);
+  const roleLabel = isServant ? "SERVANT" : "CHARACTER";
+  const cls = String(ent.class_name || (isServant ? "UNKNOWN" : "MASTER")).toUpperCase();
+  const titleName = nameUnknown && isServant ? `${cls}（真名未解明）` : (ent.display_name || ent.true_name || ent.char_id || "未名");
+
+  const metaTags = [];
+  metaTags.push(isServant ? `职阶 · ${cls}` : "御主 / 人物");
+  if (!nameUnknown && sheet) {
+    if (sheet.alignment) metaTags.push(sheet.alignment);
+    if (sheet.attribute) metaTags.push(`属性 · ${sheet.attribute}`);
+  }
+  if (sheet && sheet.gender && sheet.gender !== "未指定") metaTags.push(sheet.gender);
+  if (nameUnknown) metaTags.push("真名未看破");
+  if (ent.intel_level) metaTags.push(`INTEL ${ent.intel_level}`);
+
+  const bioRows = [];
+  if (sheet) {
+    const baseBody = sheet.base_body || {};
+    const bg = sheet.background || {};
+    if (isMeaningfulProfileText(bg.appearance)) bioRows.push(["外貌", "APPEARANCE", bg.appearance]);
+    if (isMeaningfulProfileText(bg.personality)) bioRows.push(["性格", "PERSONALITY", bg.personality]);
+    if (isMeaningfulProfileText(baseBody.physique)) bioRows.push(["体格", "PHYSIQUE", baseBody.physique]);
+    if (isMeaningfulProfileText(baseBody.default_attire)) bioRows.push(["衣装", "ATTIRE", baseBody.default_attire]);
+    if (isMeaningfulProfileText(bg.opening_hook)) bioRows.push(["生平 / 登场", "BIOGRAPHY", bg.opening_hook]);
+    if (isMeaningfulProfileText(sheet.scenario_note)) bioRows.push(["战局注记", "NOTE", sheet.scenario_note]);
+  }
+  if (ent.impression_note) bioRows.push(["当前印象", "IMPRESSION", ent.impression_note]);
+  if (ent.known_contract) bioRows.push(["已知契约", "CONTRACT", ent.known_contract]);
+  const abilities = Array.isArray(ent.known_abilities) ? ent.known_abilities.filter(Boolean) : [];
+  if (abilities.length) bioRows.push(["目击能力", "OBSERVED", abilities.join("、")]);
+
+  const traits = (sheet && Array.isArray(sheet.traits)) ? sheet.traits.filter(Boolean) : [];
+  const nps = (!nameUnknown && sheet && Array.isArray(sheet.noble_phantasms)) ? sheet.noble_phantasms : [];
+
+  return `<article class="codex-bio-article">
+    <header class="codex-bio-head">
+      <div class="sheet-kicker"><span>${roleLabel} ENTRY</span><i></i><span>人物志</span></div>
+      <h2 class="codex-bio-name">${escHtml(titleName)}</h2>
+      <div class="sheet-chipline">${metaTags.map(t => `<span class="sheet-chip">${escHtml(t)}</span>`).join("")}</div>
+    </header>
+    ${!sheet ? `<div class="sheet-fog sheet-fog--compact">
+      <div class="sheet-fog-mark" aria-hidden="true">FOG</div>
+      <div class="sheet-fog-copy">
+        <h3>情报尚不完整</h3>
+        <p>该人物的真名与详细背景尚未解明，下方仅列出目前已接触与目击到的片段情报。</p>
+      </div>
+    </div>` : ""}
+    ${bioRows.length
+      ? `<dl class="bio-list codex-bio-dl">${bioRows.map(([zh, en, txt]) => `<div class="bio-row"><dt><span>${escHtml(en)}</span>${escHtml(zh)}</dt><dd>${escHtml(txt)}</dd></div>`).join("")}</dl>`
+      : `<p class="muted-note codex-bio-empty">暂无更多已解锁的人物生平记述。</p>`}
+    ${nps.length ? `<div class="codex-bio-sub">
+      <div class="bio-subhead">已解明宝具 · NOBLE PHANTASMS</div>
+      <ul class="codex-np-simple">${nps.map(np => `<li><strong>${escHtml(np.name || "未名宝具")}</strong>${np.rank ? ` <em>${escHtml(np.rank)}</em>` : ""}${np.concept ? `<p>${escHtml(np.concept)}</p>` : ""}</li>`).join("")}</ul>
+    </div>` : ""}
+    ${traits.length ? `<div class="trait-chips">${traits.map(t => `<span class="trait-chip">${escHtml(t)}</span>`).join("")}</div>` : ""}
+  </article>`;
+}
+
+function renderLoreEntities() {
+  if (!loreRevealedListEl) return;
+  const rawEntities = Array.isArray(stageState.archiveEntities) ? stageState.archiveEntities : [];
+  // 人物图鉴仿 F/SR：不混入玩家主角自己的实时状态面板
+  const entities = rawEntities.filter(ent => !ent.is_player_master);
+  if (loreEntityCountEl) loreEntityCountEl.textContent = String(entities.length);
+  if (entities.length === 0) {
+    loreRevealedListEl.innerHTML = `<div class="empty-fate-card"><p>尚无已收录人物。</p><p class="muted-note">推进剧情并遭遇新人物后，其生平与情报将归档于此。</p></div>`;
+    if (codexCharDetailEl) codexCharDetailEl.innerHTML = buildCodexCharDetailHtml(null);
+    return;
+  }
+  const activeEnt = entities.find(e => e.char_id === stageState.codexCharId) || entities[0];
+  stageState.codexCharId = activeEnt.char_id;
+
+  loreRevealedListEl.innerHTML = "";
+  for (const ent of entities) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "codex-index-item" + (ent.char_id === activeEnt.char_id ? " active" : "");
+    const cls = ent.class_name || (ent.is_servant ? "SERVANT" : "PERSON");
+    const nameLabel = ent.true_name_known === false && ent.is_servant
+      ? `${cls} · ?`
+      : (ent.display_name || ent.true_name || ent.char_id);
+    btn.innerHTML = `<span class="codex-idx-class">${escHtml(cls)}</span>
+      <span class="codex-idx-name">${escHtml(nameLabel)}</span>
+      ${ent.true_name_known === false ? '<span class="codex-idx-fog" title="真名未解明">?</span>' : ""}`;
+    btn.addEventListener("click", () => {
+      if (stageState.codexCharId === ent.char_id) return;
+      stageState.codexCharId = ent.char_id;
+      renderLoreEntities();
+    });
+    loreRevealedListEl.appendChild(btn);
+  }
+  if (codexCharDetailEl) codexCharDetailEl.innerHTML = buildCodexCharDetailHtml(activeEnt);
+}
+
+function renderCodexLocations() {
+  if (!codexLocGridEl) return;
+  const locs = Array.isArray(stageState.visitedLocations) ? stageState.visitedLocations : [];
+  if (codexLocCountEl) codexLocCountEl.textContent = String(locs.length);
+  if (locs.length === 0) {
+    codexLocGridEl.innerHTML = `<div class="collection-empty">
+      <span class="collection-empty-mark" aria-hidden="true">◇</span>
+      <strong>尚无已到访地点</strong>
+      <p>随着时间推进与探索移动，本局踏足过的街区、宅邸与灵脉节点会在此展开。</p>
+    </div>`;
+    return;
+  }
+  codexLocGridEl.innerHTML = "";
+  for (const loc of locs) {
+    const card = document.createElement("article");
+    card.className = "codex-loc-card";
+    if (loc.bg_url) {
+      const thumbBtn = document.createElement("button");
+      thumbBtn.type = "button";
+      thumbBtn.className = "codex-loc-thumb-btn";
+      const img = document.createElement("img");
+      img.src = loc.bg_url;
+      img.alt = loc.name || loc.id;
+      img.loading = "lazy";
+      thumbBtn.appendChild(img);
+      thumbBtn.addEventListener("click", () => openCgLightbox({ url: loc.bg_url, title: loc.name || loc.id, cg_id: loc.id, turn_no: null }));
+      card.appendChild(thumbBtn);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "codex-loc-thumb-placeholder";
+      ph.innerHTML = `<span>◇</span><small>暂无空镜</small>`;
+      card.appendChild(ph);
+    }
+    const body = document.createElement("div");
+    body.className = "codex-loc-body";
+    const tags = Array.isArray(loc.tags) ? loc.tags.slice(0, 4) : [];
+    body.innerHTML = `<div class="codex-loc-head">
+        <h3>${escHtml(loc.name || loc.id)}</h3>
+        ${loc.region ? `<span class="codex-loc-region">${escHtml(loc.region)}</span>` : ""}
+      </div>
+      ${loc.desc ? `<p class="codex-loc-desc">${escHtml(loc.desc)}</p>` : `<p class="codex-loc-desc is-muted">已踏足此地，更多风物记录将在探索中补充。</p>`}
+      ${tags.length ? `<div class="trait-chips">${tags.map(t => `<span class="trait-chip">${escHtml(t)}</span>`).join("")}</div>` : ""}`;
+    card.appendChild(body);
+    codexLocGridEl.appendChild(card);
+  }
+}
+
+function renderMarkdownLite(md) {
+  const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+  const out = [];
+  let para = [];
+  let list = null;
+  const inline = s => escHtml(s)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+  const flushPara = () => {
+    if (para.length) { out.push(`<p>${inline(para.join(" "))}</p>`); para = []; }
+  };
+  const flushList = () => {
+    if (list) { out.push(`<ul>${list.map(i => `<li>${inline(i)}</li>`).join("")}</ul>`); list = null; }
+  };
+  for (const line of lines) {
+    const s = line.trim();
+    if (!s) { flushPara(); flushList(); continue; }
+    const hm = s.match(/^(#{1,4})\s+(.+)$/);
+    if (hm) {
+      flushPara(); flushList();
+      const lvl = Math.min(4, hm[1].length + 1);
+      out.push(`<h${lvl} class="wb-h">${inline(hm[2])}</h${lvl}>`);
+      continue;
+    }
+    const lm = s.match(/^[-*]\s+(.+)$/);
+    if (lm) { flushPara(); if (!list) list = []; list.push(lm[1]); continue; }
+    flushList();
+    para.push(s);
+  }
+  flushPara(); flushList();
+  return out.join("");
+}
+
+function renderWorldbook() {
+  if (!worldbookListEl) return;
+  const wb = stageState.worldbook || { entries: [] };
+  const allEntries = Array.isArray(wb.entries) ? wb.entries : [];
+  const q = String(stageState.worldbookSearch || "").trim().toLowerCase();
+  const entries = q
+    ? allEntries.filter(en =>
+        String(en.title || "").toLowerCase().includes(q)
+        || String(en.content || "").toLowerCase().includes(q)
+        || (Array.isArray(en.tags) && en.tags.some(t => String(t).toLowerCase().includes(q)))
+      )
+    : allEntries;
+  if (worldbookCountEl) worldbookCountEl.textContent = String(entries.length);
+  if (worldbookVisibilityBadgeEl) worldbookVisibilityBadgeEl.textContent = String(wb.visibility || "public").toUpperCase();
+  if (worldbookToggleAllBtn) {
+    worldbookToggleAllBtn.hidden = entries.length === 0;
+    worldbookToggleAllBtn.textContent = stageState.worldbookAllOpen ? "全部收起" : "全部展开";
+  }
+  if (entries.length === 0) {
+    worldbookListEl.innerHTML = `<div class="empty-fate-card"><p>${q ? "没有匹配该关键词的词条。" : "当前情报权限内还没有已开放的世界书词条。"}</p><p class="muted-note">${q ? "换个关键词试试看。" : "提高「世界书可见性」或推进剧情后，新的词条会在此解禁。"}</p></div>`;
+    return;
+  }
+  worldbookListEl.innerHTML = "";
+  entries.forEach((en, index) => {
+    const det = document.createElement("details");
+    det.className = "worldbook-entry";
+    det.dataset.entryId = String(en.id || "");
+    det.open = Boolean(stageState.worldbookAllOpen) || Boolean(q) || index === 0;
+    const summary = document.createElement("summary");
+    summary.className = "worldbook-summary";
+    const tags = Array.isArray(en.tags) ? en.tags : [];
+    summary.innerHTML = `<span class="wb-index">${String(index + 1).padStart(2, "0")}</span>
+      <span class="wb-title">${escHtml(en.title || en.id || "未名词条")}</span>
+      <span class="wb-tags">${tags.slice(0, 4).map(t => `<em>${escHtml(t)}</em>`).join("")}</span>
+      <span class="wb-open-hint" aria-hidden="true">＋</span>`;
+    const body = document.createElement("div");
+    body.className = "worldbook-body";
+    body.innerHTML = renderMarkdownLite(en.content || "");
+    det.appendChild(summary);
+    det.appendChild(body);
+    worldbookListEl.appendChild(det);
+  });
+}
+
+function updateCollectionTopbarMeta() {
+  if (!collectionTopbarMetaEl) return;
+  const parts = [];
+  if (stageState.scenarioTitle) parts.push(stageState.scenarioTitle);
+  parts.push(`CG ${stageState.cgArchive.length}`);
+  parts.push(`BG ${Array.isArray(stageState.visitedBgs) ? stageState.visitedBgs.length : 0}`);
+  parts.push(`WORDS ${Array.isArray(stageState.worldbook?.entries) ? stageState.worldbook.entries.length : 0}`);
+  collectionTopbarMetaEl.textContent = parts.join("  ·  ");
+}
+
+async function refreshWorldbook() {
+  try {
+    const res = await fetch("/api/worldbook");
+    if (!res.ok) return;
+    const data = await res.json();
+    stageState.worldbook = {
+      visibility: data.visibility || "",
+      entries: Array.isArray(data.entries) ? data.entries : []
+    };
+    renderWorldbook();
+    updateCollectionTopbarMeta();
+  } catch { /* ignore */ }
+}
+
+function renderSessionArchive() {
+  renderStatusRibbon();
+  renderStatusEntityTabs();
+  renderStatusSheet();
 
   const logs = Array.isArray(stageState.commandLog) ? stageState.commandLog : [];
   statusCommandLogEl.hidden = logs.length === 0;
@@ -1326,44 +2083,11 @@ function renderSessionArchive() {
     statusCommandLogListEl.appendChild(li);
   }
 
-  if (stageState.archiveEntities.length === 0) {
-    loreRevealedListEl.innerHTML = `<p class="muted-note">创世物化完成后，本局已接触角色资料将自动汇入此处。</p>`;
-  } else {
-    loreRevealedListEl.innerHTML = "";
-    for (const ent of stageState.archiveEntities) {
-      const card = document.createElement("div");
-      card.className = "lore-entity-card";
-      const nameEl = document.createElement("div");
-      nameEl.className = "lore-entity-name";
-      nameEl.textContent = ent.display_name || ent.true_name;
-      const metaEl = document.createElement("div");
-      metaEl.className = "lore-entity-meta";
-      metaEl.textContent = [
-        ent.class_name ? `职阶：${ent.class_name}` : (ent.is_servant ? "职阶：未明" : "身份：御主 / 人类"),
-        `状态：${ent.vital}${ent.present ? "（当前在场）" : ""}`,
-        ent.true_name_known === false ? "真名：未看破" : "",
-        ent.alignment ? `阵营：${ent.alignment}` : "",
-        ent.attribute ? `属性：${ent.attribute}` : "",
-        ent.known_contract ? `契约：${ent.known_contract}` : ""
-      ].filter(Boolean).join(" · ");
-      card.appendChild(nameEl);
-      card.appendChild(metaEl);
-
-      if (Array.isArray(ent.known_abilities) && ent.known_abilities.length > 0) {
-        const abEl = document.createElement("div");
-        abEl.className = "lore-entity-note";
-        abEl.textContent = `已目击能力：${ent.known_abilities.join("、")}`;
-        card.appendChild(abEl);
-      }
-      if (ent.impression_note) {
-        const impEl = document.createElement("div");
-        impEl.className = "lore-entity-note";
-        impEl.textContent = ent.impression_note;
-        card.appendChild(impEl);
-      }
-      loreRevealedListEl.appendChild(card);
-    }
-  }
+  renderCgArchive();
+  renderLoreEntities();
+  renderCodexLocations();
+  renderWorldbook();
+  updateCollectionTopbarMeta();
 
   if (itemsListEl) {
     if (!Array.isArray(stageState.inventoryItems) || stageState.inventoryItems.length === 0) {
@@ -1919,11 +2643,16 @@ async function refreshSessionArchive() {
       if (data.difficulty) stageState.difficulty = String(data.difficulty).toUpperCase();
       if (data.glo_day != null && Number.isFinite(Number(data.glo_day))) stageState.day = Math.trunc(Number(data.glo_day));
       if (data.divergence_band) stageState.divergenceBand = String(data.divergence_band).toUpperCase();
+      if (typeof data.scenario_title === "string") stageState.scenarioTitle = data.scenario_title;
+      if (typeof data.scenario_subtitle === "string") stageState.scenarioSubtitle = data.scenario_subtitle;
       if (Array.isArray(data.entities)) stageState.archiveEntities = data.entities;
+      if (Array.isArray(data.visited_bgs)) stageState.visitedBgs = data.visited_bgs;
+      if (Array.isArray(data.visited_locations)) stageState.visitedLocations = data.visited_locations;
       if (Array.isArray(data.items)) stageState.inventoryItems = data.items;
       if (data.records && typeof data.records === "object") stageState.sessionRecords = data.records;
       stageState.fogEnforced = Boolean(data.fog_enforced);
       renderSessionArchive();
+      refreshWorldbook();
     }
   } catch { /* ignore */ }
 }
@@ -2448,6 +3177,11 @@ document.getElementById("hud-book-btn").addEventListener("click", () => {
   refreshSessionArchive();
   renderMusicRoom();
   openEl("modal-book");
+  // 尚无 CG 时默认落到内容更充实的人物与辞典页；有 CG 时仍按原样从 GALLERY 开始。
+  const activePane = document.querySelector("#collection-nav .fate-nav-item.active")?.dataset.pane;
+  if (activePane === "gallery" && stageState.cgArchive.length === 0) {
+    document.querySelector('#collection-nav [data-pane="lore"]')?.click();
+  }
 });
 
 // 右下角 -> 个人状态/物品/地图 & 快捷 SAVE / LOAD
@@ -2543,14 +3277,47 @@ document.querySelectorAll("#collection-nav .fate-nav-item").forEach(btn => {
   btn.addEventListener("click", () => {
     const pane = btn.dataset.pane;
     document.querySelectorAll("#collection-nav .fate-nav-item").forEach(b => b.classList.toggle("active", b.dataset.pane === pane));
-    ["gallery", "music", "lore", "chronicle"].forEach(p => {
-      document.getElementById(`collection-pane-${p}`).hidden = p !== pane;
+    ["gallery", "characters", "locations", "glossary", "music", "chronicle"].forEach(p => {
+      const el = document.getElementById(`collection-pane-${p}`);
+      if (el) el.hidden = p !== pane;
     });
+    const detailEl = document.querySelector("#modal-book .fate-detail");
+    if (detailEl) detailEl.scrollTop = 0;
     if (pane === "music") renderMusicRoom();
-    if (pane === "lore") refreshSessionArchive();
+    if (pane === "gallery" || pane === "characters" || pane === "locations" || pane === "glossary") {
+      refreshSessionArchive();
+    }
     if (pane === "chronicle") refreshLegacyArchives();
   });
 });
+
+if (galleryFilterBarEl) {
+  galleryFilterBarEl.addEventListener("click", event => {
+    const btn = event.target && event.target.closest ? event.target.closest("[data-gallery-filter]") : null;
+    if (!btn) return;
+    stageState.galleryFilter = btn.dataset.galleryFilter || "all";
+    renderCgArchive();
+  });
+}
+
+if (worldbookSearchEl) {
+  worldbookSearchEl.addEventListener("input", () => {
+    stageState.worldbookSearch = worldbookSearchEl.value;
+    renderWorldbook();
+  });
+}
+
+if (worldbookToggleAllBtn) {
+  worldbookToggleAllBtn.addEventListener("click", () => {
+    stageState.worldbookAllOpen = !stageState.worldbookAllOpen;
+    worldbookToggleAllBtn.textContent = stageState.worldbookAllOpen ? "全部收起" : "全部展开";
+    if (worldbookListEl) {
+      worldbookListEl.querySelectorAll("details.worldbook-entry").forEach(det => {
+        det.open = stageState.worldbookAllOpen;
+      });
+    }
+  });
+}
 
 // 右下角个人状态独立弹窗左侧切换
 document.querySelectorAll("#personal-nav .fate-nav-item").forEach(btn => {
@@ -2561,6 +3328,8 @@ document.querySelectorAll("#personal-nav .fate-nav-item").forEach(btn => {
       const el = document.getElementById(`personal-pane-${p}`);
       if (el) el.hidden = p !== pane;
     });
+    const detailEl = document.querySelector("#modal-personal .fate-detail");
+    if (detailEl) detailEl.scrollTop = 0;
     if (pane === "map") refreshLocations();
     if (pane === "status" || pane === "items" || pane === "records") refreshSessionArchive();
   });
@@ -2615,11 +3384,8 @@ GenesisEntry = createGenesisEntry({
     openEl("modal-settings");
   },
   onExitStage: () => {
-    if (stageState.phase === "ACTIVE") {
-      GenesisEntry.close();
-    } else {
-      showInterceptToast({ message: "已退回静默待机封面；可随时关闭侧栏或点击「新建」开启世界线。" });
-    }
+    // 关闭音频播放，退出动作由 /api/system/shutdown 接管
+    try { if (typeof audioPlayer?.stop === "function") audioPlayer.stop(); } catch { /* ignore */ }
   },
   onDifficultyChange: diff => {
     stageState.difficulty = diff;
@@ -2667,5 +3433,6 @@ window.ChaldeaStage = {
   pushScene: handleSceneEvent,
   pushCgReady: handleCgReadyEvent,
   updateState: applyStatePatch,
-  showIntercept: showInterceptToast
+  showIntercept: showInterceptToast,
+  renderSheet: buildStatusSheetHtml
 };
