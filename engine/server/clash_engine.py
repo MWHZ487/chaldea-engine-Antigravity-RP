@@ -1,9 +1,11 @@
 """
-Chaldea Engine · V0.1 极简态势区间交锋结算器（无数值泄露）
-仅实现用户拍板的 V0.1 普通模式：
-- 基于双方灵格 tier + 概念/地形/战术词条 + 轻度波动计算相对优势比 R
+Chaldea Engine · 态势区间交锋结算器（三档难度黑盒 · 零数值泄露）
+- 基于双方灵格 tier + 概念/地形/战术词条 + 部位伤势减益 + 难度修正 + 轻度波动计算相对优势比 R
+- 支持 STANDARD / HARDCORE / DESPAIR 三档硬差异：
+  * STANDARD：标准态势裁决，仅 OVERWHELMING 致命，既有伤势不叠硬减益；
+  * HARDCORE：核心部位伤势直接扣减战斗系数（双方皆生效），违背底线背叛惩罚加重，DOMINANCE+突袭/宝具可致死；
+  * DESPAIR：重伤高额减益、玩家侧逆风压迫、高阶对魔力强抗令咒、DOMINANCE 致命战术直接致死。
 - 接入令咒待命修正（boost / command / save）并参考从者 profile.json「对魔力」判定抵抗度
-- 若指令明显违背底线，微调 betrayal_risk
 - 剥离全部内部数值，仅返回定性态势区间 band 与签发 clash_id
 """
 
@@ -67,47 +69,6 @@ def resolve_available_vfx(attacker: str, defender: str, tactic: str = "assault")
         "generic_support": gen_support,
     }
 
-VFX_REGISTRY_PATH = Path(ASSET_DIR) / "vfx" / "registry.json"
-
-
-def resolve_available_vfx(attacker: str, defender: str, tactic: str = "assault") -> dict[str, list[str]]:
-    """
-    按 asset/vfx/registry.json 为攻守双方匹配可用特效：
-    - 仅当 tactic == "np_release"（真名解放/大招回合）时开放专属宝具 ID；
-    - 普通交锋仅返回通用战斗/辅助模板，防止专属大招被当平砍滥用。
-    """
-    is_np = str(tactic or "").strip().lower() == "np_release"
-    atk_ex: list[str] = []
-    def_ex: list[str] = []
-    gen_combat: list[str] = []
-    gen_support: list[str] = []
-    if VFX_REGISTRY_PATH.is_file():
-        try:
-            items = json.loads(VFX_REGISTRY_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            items = []
-        for item in items:
-            if not isinstance(item, dict) or not item.get("vfx_id"):
-                continue
-            vid = str(item["vfx_id"])
-            owners = {str(o).strip() for o in (item.get("owners") or []) if str(o).strip()}
-            if owners:
-                if is_np:
-                    if attacker in owners:
-                        atk_ex.append(vid)
-                    if defender in owners:
-                        def_ex.append(vid)
-            elif item.get("generic") or not owners:
-                if item.get("kind") == "support":
-                    gen_support.append(vid)
-                else:
-                    gen_combat.append(vid)
-    return {
-        "attacker_exclusive": atk_ex,
-        "defender_exclusive": def_ex,
-        "generic_combat": gen_combat,
-        "generic_support": gen_support,
-    }
 
 # 8 阶灵格基础值（对齐 SPEC.md，仅供黑盒内部比值使用，绝不回传）
 TIER_BASE_POWER = {
@@ -133,6 +94,95 @@ MAGIC_RESIST_RANK_PENALTY = {
     "D": 0.02,
     "E": 0.0,
 }
+
+# 三档难度黑盒参数表（内部数值，绝不回传给导演或玩家）
+DIFFICULTY_COMBAT_PROFILES: dict[str, dict[str, Any]] = {
+    "STANDARD": {
+        "wound_penalty_per_part": 0.0,
+        "wound_penalty_cap": 0.0,
+        "player_side_mult": 1.0,
+        "tag_bonus_cap": 1.30,
+        "seal_betrayal_delta": 15,
+        "seal_mr_penalty_scale": 1.0,
+        "jitter_range": (0.92, 1.08),
+    },
+    "HARDCORE": {
+        "wound_penalty_per_part": 0.10,
+        "wound_penalty_cap": 0.32,
+        "player_side_mult": 0.95,
+        "tag_bonus_cap": 1.28,
+        "seal_betrayal_delta": 25,
+        "seal_mr_penalty_scale": 1.25,
+        "jitter_range": (0.88, 1.12),
+    },
+    "DESPAIR": {
+        "wound_penalty_per_part": 0.14,
+        "wound_penalty_cap": 0.45,
+        "player_side_mult": 0.88,
+        "tag_bonus_cap": 1.22,
+        "seal_betrayal_delta": 35,
+        "seal_mr_penalty_scale": 1.50,
+        "jitter_range": (0.85, 1.15),
+    },
+}
+
+_COMBAT_BODY_PARTS: tuple[str, ...] = ("head", "chest", "left_arm", "right_arm", "legs")
+_SEVERE_WOUND_KEYWORDS: tuple[str, ...] = (
+    "重伤", "贯穿", "断裂", "粉碎", "残废", "昏迷", "濒死", "大出血", "废", "失明", "折断", "斩断", "烧焦", "溃烂",
+)
+
+
+def _get_difficulty_profile(state: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    diff = str(state.get("difficulty") or "STANDARD").strip().upper()
+    if diff not in DIFFICULTY_COMBAT_PROFILES:
+        diff = "STANDARD"
+    return diff, DIFFICULTY_COMBAT_PROFILES[diff]
+
+
+def _collect_player_side_entities(state: dict[str, Any]) -> set[str]:
+    side: set[str] = {"player_master", "player_servant", "master"}
+    mid = str(state.get("master_id") or "").strip()
+    if mid:
+        side.add(mid)
+    wr = state.get("war_roster") or {}
+    for slot_info in (wr.get("slots") or {}).values():
+        if not isinstance(slot_info, dict):
+            continue
+        if slot_info.get("origin") == "player" or (mid and slot_info.get("master_id") == mid):
+            sv = str(slot_info.get("servant_id") or "").strip()
+            if sv:
+                side.add(sv)
+    if mid and isinstance((wr.get("masters") or {}).get(mid), dict):
+        sv2 = str(wr["masters"][mid].get("servant_id") or "").strip()
+        if sv2:
+            side.add(sv2)
+    return side
+
+
+def _compute_somatic_combat_mult(
+    state: dict[str, Any],
+    char_id: str,
+    diff_cfg: dict[str, Any],
+) -> tuple[float, int]:
+    """根据 body_status 里的核心战损短语计算战力衰减系数（攻守双方公平适用，仅硬核/绝望生效）。"""
+    per_part = float(diff_cfg.get("wound_penalty_per_part", 0.0))
+    cap = float(diff_cfg.get("wound_penalty_cap", 0.0))
+    if per_part <= 0.0 or cap <= 0.0:
+        return 1.0, 0
+    body = (state.get("body_status") or {}).get(char_id) or {}
+    if not isinstance(body, dict):
+        return 1.0, 0
+    penalty = 0.0
+    wounded_parts = 0
+    for part in _COMBAT_BODY_PARTS:
+        phrase = str(body.get(part) or "完好").strip()
+        if not phrase or phrase.startswith("完好"):
+            continue
+        wounded_parts += 1
+        is_severe = any(kw in phrase for kw in _SEVERE_WOUND_KEYWORDS)
+        penalty += per_part * (1.6 if is_severe else 1.0)
+    penalty = min(cap, penalty)
+    return max(0.45, 1.0 - penalty), wounded_parts
 
 
 def _load_session_profile(char_id: str, session_id: str = DEFAULT_SESSION_ID) -> dict[str, Any]:
@@ -190,6 +240,7 @@ def resolve_clash(
     执行 V0.1 极简交锋裁决（纯定性态势区间输出，不泄露任何数值）。
     """
     sid = state.get("session_id") or DEFAULT_SESSION_ID
+    diff_name, diff_cfg = _get_difficulty_profile(state)
     atk_prof = _load_session_profile(attacker, sid)
     def_prof = _load_session_profile(defender, sid)
 
@@ -198,10 +249,26 @@ def resolve_clash(
     atk_power = TIER_BASE_POWER.get(atk_tier, 110.0)
     def_power = TIER_BASE_POWER.get(def_tier, 110.0)
 
-    # 词条乘区（温和封顶 ±30%）
+    # 核心部位既有伤势硬减益（硬核/绝望下攻守双方均受既有伤势拖累，让事前埋伏与伤势处理真正有战略价值）
+    atk_wound_mult, atk_wounds = _compute_somatic_combat_mult(state, attacker, diff_cfg)
+    def_wound_mult, def_wounds = _compute_somatic_combat_mult(state, defender, diff_cfg)
+    atk_power *= atk_wound_mult
+    def_power *= def_wound_mult
+
+    # 玩家侧难度压迫修正（普通 1.0 / 硬核 0.95 / 绝望 0.88）
+    player_side = _collect_player_side_entities(state)
+    p_mult = float(diff_cfg.get("player_side_mult", 1.0))
+    if p_mult != 1.0:
+        if attacker in player_side and defender not in player_side:
+            atk_power *= p_mult
+        elif defender in player_side and attacker not in player_side:
+            def_power *= p_mult
+
+    # 词条乘区（按难度封顶）
     c_tags = concept_tags or []
     t_tags = terrain_tags or []
-    tag_bonus = min(1.30, 1.0 + 0.08 * len(c_tags) + 0.04 * len(t_tags))
+    tag_cap = float(diff_cfg.get("tag_bonus_cap", 1.30))
+    tag_bonus = min(tag_cap, 1.0 + 0.08 * len(c_tags) + 0.04 * len(t_tags))
     tac_mult = TACTIC_MULT.get(tactic, 1.0)
 
     # 令咒待命原子扣减与抵抗度判定
@@ -210,7 +277,8 @@ def resolve_clash(
     if seal_event is not None:
         intent = seal_event.get("intent") or "boost"
         mr_rank = _extract_magic_resist_rank(atk_prof)
-        mr_pen = MAGIC_RESIST_RANK_PENALTY.get(mr_rank, 0.0) if mr_rank else 0.0
+        mr_scale = float(diff_cfg.get("seal_mr_penalty_scale", 1.0))
+        mr_pen = min(0.55, (MAGIC_RESIST_RANK_PENALTY.get(mr_rank, 0.0) if mr_rank else 0.0) * mr_scale)
 
         if intent == "save":
             seal_mult = 1.35 * (1.0 - mr_pen * 0.5)
@@ -225,36 +293,47 @@ def resolve_clash(
         if mr_rank in ("A", "EX"):
             seal_note += "（目标具备高阶对魔力，命令生效前伴随短暂僵持。）"
 
-        # 违背从者底线时微调 betrayal_risk（内部数值，不回传）
+        # 违背从者底线时微调 betrayal_risk（按难度加重，内部数值不回传）
         if violates_servant_code:
             bonds = state.setdefault("bonds", {}).setdefault(attacker, {})
-            bonds["betrayal_risk"] = min(100, int(bonds.get("betrayal_risk", 10)) + 15)
-            seal_note += "（此举触及从者底线，契约裂痕加深。）"
+            b_inc = int(diff_cfg.get("seal_betrayal_delta", 15))
+            bonds["betrayal_risk"] = min(100, int(bonds.get("betrayal_risk", 10)) + b_inc)
+            seal_note += "（此举触及从者底线，契约裂痕明显加深。）"
     else:
         seal_mult = 1.0
 
     roller = rng or random
-    jitter = roller.uniform(0.92, 1.08)
+    j_lo, j_hi = diff_cfg.get("jitter_range", (0.92, 1.08))
+    jitter = roller.uniform(float(j_lo), float(j_hi))
     ratio = (atk_power * tag_bonus * tac_mult * seal_mult * jitter) / max(1.0, def_power)
     band = _ratio_to_band(ratio)
+
+    summary_text = BAND_DESC[band]
+    wound_notes: list[str] = []
+    if atk_wounds > 0:
+        wound_notes.append("攻方受既有伤势拖累，发力与步法明显受阻")
+    if def_wounds > 0:
+        wound_notes.append("守方带伤应战，防御与闪避留出破绽")
+    if wound_notes:
+        summary_text += f"（{'；'.join(wound_notes)}。）"
 
     report = {
         "attacker": attacker,
         "defender": defender,
         "tactic": tactic,
         "band": band,
-        "summary": BAND_DESC[band],
+        "summary": summary_text,
         "seal_used": seal_event is not None,
         "seal_note": seal_note,
         "death_verdict": False,
     }
-    # 主角光环（方案 A）：致命区间先过因果庇护，庇护耗尽后压倒性致命交锋才真正判死
+    # 主角光环（方案 A）：致命区间先过因果庇护，庇护耗尽后按难度判定致死
     intervention = try_survival_intervention(state, defender, band, tactic, rng=roller)
     if intervention:
         report["survival_intervention"] = intervention
         report["summary"] += "（目标被险象环生的变数救下，必须按 survival_intervention 写成重伤脱险，不得写死。）"
         save_state(state)
-    elif is_lethal_verdict(state, defender, band, tactic):
+    elif is_lethal_verdict(state, defender, band, tactic, rng=roller):
         report["death_verdict"] = True
         report["killed_entity"] = defender
         report["summary"] += "（致命一击命中，目标当场死亡，不可逆转。）"

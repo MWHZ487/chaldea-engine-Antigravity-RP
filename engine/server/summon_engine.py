@@ -90,6 +90,65 @@ TALENT_REGION_LABELS: dict[str, str] = {
     "africa": "非洲",
 }
 
+SERVANT_TRAIT_CATALOG: list[dict[str, Any]] = [
+    {
+        "group_id": "origin_relic",
+        "group_label": "神代与圣遗物渊源",
+        "tags": [
+            "阿瓦隆·圣剑",
+            "不列颠·圆桌",
+            "美索不达米亚·乌鲁克",
+            "最古的蛇蜕",
+            "凯尔特·赤枝",
+            "马其顿·征服",
+            "希腊神话",
+            "法兰西·圣女",
+            "日本·武士",
+            "阴阳道·神道",
+            "中华·军师",
+            "中东·暗杀者",
+            "欧洲魔术·时钟塔",
+            "教会",
+        ],
+    },
+    {
+        "group_id": "spirit_traits",
+        "group_label": "灵基特性",
+        "tags": [
+            "王",
+            "骑士",
+            "剑豪",
+            "魔术师",
+            "神性",
+            "龙",
+            "蛇",
+            "反英雄",
+            "魔性",
+            "死灵",
+            "恶魔",
+            "猛兽",
+            "机械",
+            "人型",
+            "所爱之人",
+            "宝石魔术",
+        ],
+    },
+    {
+        "group_id": "obsession_resonance",
+        "group_label": "执念与共鸣相性",
+        "tags": [
+            "正义·守护",
+            "霸道·野望",
+            "复仇·怨念",
+            "疯狂·杀戮",
+            "探索·求知",
+            "慈悲·救赎",
+            "暗杀·隐秘",
+            "狂气·毁灭",
+        ],
+    },
+]
+
 MASTER_BACKGROUND_CATALOG: list[dict[str, str]] = [
     {"id": "ordinary", "name": "普通人", "lineage_default": "一般市民 / 局外人", "desc": "没有魔术师家系传承的普通人背景。"},
     {"id": "freelance", "name": "在野魔术师", "lineage_default": "独立魔术师", "desc": "不隶属于大型魔术组织的独立魔术师。"},
@@ -263,7 +322,7 @@ BUILTIN_SCENARIO_META: dict[str, dict[str, Any]] = {
         "timeline_year": 2000,
         "branch": "tsukihime",
         "supports_servants": False,
-        "description": "2000 年静谧沿海都市。死徒蠢动与退魔血脉交织于满月之下，常规英灵召唤体系在此世界线并不存在。",
+        "description": "秋夜满月悬于三咲上空，古旧洋馆与霓虹街巷之下暗藏食血死徒、退魔血脉与直视万物死线的异能。此处无圣杯与英灵，唯有月下生死的残酷夜话。",
         "default_location": "misaki_station",
         "default_time": "深夜",
         "bg_hint": "misaki_full_moon",
@@ -965,7 +1024,7 @@ def roll_master_body_tier(
 
 
 def validate_master_build(payload: dict[str, Any]) -> dict[str, Any]:
-    """校验御主出身、身体级别对应的固定魔术回路质/量选项，以及 6 选 2 天赋。"""
+    """校验御主出身、身体级别对应的固定魔术回路质/量选项，以及 10 选 3 天赋。"""
     errors: list[str] = []
     selected_talents: list[dict[str, Any]] = []
     body_tier_info: dict[str, Any] | None = None
@@ -1152,12 +1211,18 @@ def _score_candidate_affinity(
     catalyst: str = "",
     master_alignment: str = "",
     master_traits: list[str] | None = None,
+    scenario_id: str | None = None,
+    source: str = "global",
 ) -> tuple[float, list[str]]:
     """计算单个候补从者的圣遗物/相性加权分与可读命中原因（绝不暴露底牌剧透）。"""
     if not catalyst and not master_alignment and not master_traits:
         return 1.0, []
 
     char_dir = GLOBAL_CHARS_DIR / char_id
+    if scenario_id and str(source).startswith("scenario:"):
+        sc_dir = SCENARIOS_DIR / str(scenario_id).strip() / "characters" / char_id
+        if (sc_dir / "profile.json").is_file():
+            char_dir = sc_dir
     pf = char_dir / "profile.json"
     if not pf.is_file():
         return 1.0, []
@@ -1252,6 +1317,8 @@ def summon_servant(
     allow_extra_classes: bool = False,
     allow_unsummonable: bool = False,
     include_non_default: bool = False,
+    require_catalyst_hit: bool = False,
+    extra_filter_context: dict[str, Any] | None = None,
     seed: int | None = None,
 ) -> dict[str, Any]:
     """
@@ -1274,12 +1341,19 @@ def summon_servant(
     # 分支 1：精确指定圣遗物对应英灵（如玩家开局自带阿瓦隆指定召唤某英灵）
     if catalyst_char_id:
         cid = str(catalyst_char_id).strip()
-        pf = GLOBAL_CHARS_DIR / cid / "profile.json"
-        if not pf.is_file():
+        sc_pf = (SCENARIOS_DIR / str(scenario_id).strip() / "characters" / cid / "profile.json") if scenario_id else None
+        gl_pf = GLOBAL_CHARS_DIR / cid / "profile.json"
+        if sc_pf and sc_pf.is_file():
+            pf = sc_pf
+            exact_source = f"scenario:{scenario_id}"
+        elif gl_pf.is_file():
+            pf = gl_pf
+            exact_source = "global"
+        else:
             return {"ok": False, "error": f"CATALYST_CHAR_NOT_FOUND:{cid}"}
         prof = json.loads(pf.read_text(encoding="utf-8"))
-        # 防误选硬锁 1：未显式允许时拦截 summonable=false（防止点名某英灵时拉出泳装/活动谐星/特殊变体）
-        if not prof.get("summonable", False) and not allow_unsummonable:
+        # 防误选硬锁 1：未显式允许时拦截 summonable=false（防止点名某英灵时拉出泳装/活动谐星/特殊变体；同剧本本土从者例外）
+        if exact_source == "global" and not prof.get("summonable", False) and not allow_unsummonable:
             return {
                 "ok": False,
                 "error": f"CHAR_NOT_SUMMONABLE:{cid}",
@@ -1320,11 +1394,13 @@ def summon_servant(
 
         chosen = {
             "id": cid,
+            "catalog_no": prof.get("catalog_no"),
             "hero_root": hroot,
             "true_name": prof.get("true_name", cid),
             "class_name": p_cls,
             "tier": prof.get("tier", 3),
             "status": prof.get("status", "ready"),
+            "source": exact_source,
             "matching_facets": matching_facets,
             "auto_facet": matching_facets[0] if len(matching_facets) == 1 else None,
             "needs_facet_pick": len(matching_facets) >= 2,
@@ -1357,6 +1433,7 @@ def summon_servant(
             catalyst=catalyst,
             allow_fgo=use_fgo,
             allow_extra_classes=allow_extra_classes,
+            extra_context=extra_filter_context,
         )
         if not candidates:
             return {
@@ -1374,8 +1451,13 @@ def summon_servant(
                 catalyst=catalyst,
                 master_alignment=master_alignment,
                 master_traits=master_traits,
+                scenario_id=scenario_id,
+                source=str(c.get("source") or "global"),
             )
-            if catalyst and w > 1.0 and any("圣遗物" in r for r in rs):
+            rule_mult = float(c.get("_rule_weight_mult", 1.0))
+            if rule_mult != 1.0:
+                w = max(0.01, w * rule_mult)
+            if catalyst and any("圣遗物" in r for r in rs):
                 has_catalyst_hit = True
             scored.append((c, w, rs))
 
@@ -1383,6 +1465,14 @@ def summon_servant(
         if has_catalyst_hit:
             active_pool = [item for item in scored if any("圣遗物" in r for r in item[2])]
             summon_mode = "catalyst_weighted"
+        elif require_catalyst_hit and catalyst:
+            return {
+                "ok": False,
+                "error": "CATALYST_NO_MATCH",
+                "scenario_id": scenario_id,
+                "class_name": class_name,
+                "catalyst": catalyst,
+            }
         else:
             active_pool = scored
             summon_mode = "affinity_weighted" if (master_alignment or master_traits) else "random_pool"
@@ -1411,7 +1501,7 @@ def summon_servant(
         prefer_session=False,
         allow_fgo=use_fgo,
         include_non_default=include_non_default,
-        global_only=True,
+        global_only=(str(chosen.get("source") or "global") == "global"),
     ).get(cid, {})
     filtered_options = [
         opt for opt in (raw_menu.get("options") or [])
@@ -1431,6 +1521,7 @@ def summon_servant(
         "match_reasons": reasons or ["无圣遗物·常规英灵座随机响应"],
         "servant": {
             "char_id": cid,
+            "catalog_no": chosen.get("catalog_no"),
             "true_name": chosen["true_name"],
             "class_name": chosen["class_name"],
             "hero_root": chosen["hero_root"],
@@ -1628,6 +1719,8 @@ def materialize_custom_character(
         f"- **身份**：{'自建从者（' + str(class_name) + '）' if is_servant else '玩家御主'}",
         f"- **阵营 / 属性**：{alignment} / {attribute}",
     ]
+    if is_servant and traits:
+        lore_lines.append(f"- **特性与召唤相性词条**：{'、'.join(traits)}")
     if master_meta:
         lore_lines.extend([
             f"- **出身 / 家系**：{master_meta['lineage']}",
@@ -1992,7 +2085,42 @@ def list_scenarios_catalog() -> list[dict[str, Any]]:
 
             sname = str(prof.get("true_name") or scid)
             hroot = str(prof.get("hero_root") or scid)
-            ssl = str(sv.get("slot") or prof.get("slot") or prof.get("class_name") or "").lower()
+            raw_slot = str(sv.get("slot") or prof.get("slot") or prof.get("class_name") or "").lower()
+            ssl = raw_slot
+            sv_cls_norm = str(prof.get("class_name") or raw_slot.replace("rogue_", "") or "").strip()
+            if sv_cls_norm:
+                sv_cls_norm = sv_cls_norm[0].upper() + sv_cls_norm[1:]
+            mid_raw = sv.get("master_id", prof.get("master_id"))
+            master_disp = ""
+            if mid_raw:
+                mpf = sc_dir / "characters" / str(mid_raw) / "profile.json"
+                if mpf.is_file():
+                    try:
+                        master_disp = str(json.loads(mpf.read_text(encoding="utf-8")).get("true_name") or mid_raw)
+                    except Exception:
+                        master_disp = str(mid_raw)
+                else:
+                    master_disp = str(mid_raw)
+            allowed_fids, pref_fids = resolve_worldline_facets(
+                prof,
+                scenario_id=sid,
+                allow_fgo=str(sid).lower().startswith("fgo"),
+                strict_summon_pool=False,
+            ) if prof else ([], [])
+            sv_facet_opts = [
+                {
+                    "facet_id": fid,
+                    "is_default": fid in pref_fids,
+                }
+                for fid in allowed_fids
+            ]
+            declared_fid = str(sv.get("facet_id") or "").strip()
+            default_fid = (
+                declared_fid
+                if (declared_fid and declared_fid in allowed_fids)
+                else (pref_fids[0] if pref_fids else (allowed_fids[0] if allowed_fids else ""))
+            )
+            is_non_slot = raw_slot.startswith("rogue_") or raw_slot in ("ruler", "archer_extra")
             default_servant_ids.append(scid)
             if hroot not in seen_sv_roots:
                 seen_sv_roots.add(hroot)
@@ -2004,7 +2132,15 @@ def list_scenarios_catalog() -> list[dict[str, Any]]:
                 "name": sname,
                 "kind": "servant",
                 "slot": ssl,
-                "master_id": sv.get("master_id", prof.get("master_id")),
+                "class_name": sv_cls_norm,
+                "alignment": str(prof.get("alignment") or ""),
+                "attribute": str(prof.get("attribute") or ""),
+                "traits": [str(t).strip() for t in (prof.get("traits") or []) if str(t).strip()],
+                "master_id": mid_raw,
+                "master_name": master_disp,
+                "is_non_slot": is_non_slot,
+                "default_facet_id": default_fid,
+                "facet_options": sv_facet_opts,
                 "source": sv_source,
             })
 
@@ -2081,6 +2217,13 @@ def archive_completed_campaign(
     session_id: str | None = None,
     state: dict[str, Any] | None = None,
     extra_fgo_profile: dict[str, Any] | None = None,
+    ending_type: str = "NORMAL_END",
+    unlocked_achievements: list[dict[str, Any]] | None = None,
+    custom_epitaph: dict[str, Any] | None = None,
+    campaign_stats: dict[str, Any] | None = None,
+    archive_id_override: str | None = None,
+    ending_badge: str = "",
+    ending_subtitle: str = "",
 ) -> dict[str, Any]:
     """
     结案归档当前战役，生成永久跨局继承档案（data/legacy_archives/{archive_id}.json）：
@@ -2148,7 +2291,17 @@ def archive_completed_campaign(
         for item in ps:
             inherited_talents.append({"name": str(item)[:24], "detail": str(item)})
 
-    archive_id = f"leg_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
+    valid_endings = ("TRUE_END", "GOOD_END", "NORMAL_END", "SPECIAL_END", "BAD_END", "PRUNED_END", "RETIRED_END")
+    norm_ending_type = str(ending_type or "NORMAL_END").strip().upper()
+    if norm_ending_type not in valid_endings:
+        norm_ending_type = "NORMAL_END"
+    is_bad_ending = norm_ending_type in ("BAD_END", "PRUNED_END")
+
+    archive_id = (
+        str(archive_id_override).strip()
+        if archive_id_override and _VALID_ID_RE.match(str(archive_id_override).strip())
+        else f"leg_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
+    )
     clean_tags = [str(t).strip() for t in (fgo_tags or []) if str(t).strip()]
     if not clean_tags:
         clean_tags = ["人型", "御主", worldline]
@@ -2156,6 +2309,10 @@ def archive_completed_campaign(
     record: dict[str, Any] = {
         "archive_id": archive_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
+        "ending_type": norm_ending_type,
+        "ending_badge": str(ending_badge or "").strip()[:32],
+        "ending_subtitle": str(ending_subtitle or "").strip()[:48],
+        "is_bad_ending": is_bad_ending,
         "ending_title": str(ending_title or f"{worldline} · 终局归档").strip(),
         "master_id": str(resolved_master_id),
         "master_name": resolved_master_name,
@@ -2174,9 +2331,12 @@ def archive_completed_campaign(
         "arc_summaries": arcs,
         "fgo_tags": clean_tags,
         "fgo_profile": dict(extra_fgo_profile or {}),
-        "heroic_spirit_eligible": True,
+        "heroic_spirit_eligible": not is_bad_ending,
         "coc_skill_points": coc_points,
         "inherited_talents": inherited_talents,
+        "unlocked_achievements": list(unlocked_achievements or []),
+        "custom_epitaph": dict(custom_epitaph) if isinstance(custom_epitaph, dict) else None,
+        "campaign_stats": dict(campaign_stats or {}),
         "keepsake_assets": [
             {
                 "name": a.get("name"),
@@ -2316,6 +2476,7 @@ def get_genesis_options_bundle() -> dict[str, Any]:
         "seal_styles": SEAL_STYLE_CATALOG,
         "master_backgrounds": MASTER_BACKGROUND_CATALOG,
         "master_body_tiers": MASTER_BODY_TIERS,
+        "servant_trait_catalog": SERVANT_TRAIT_CATALOG,
         "genesis_rules": {
             "master_talent_draw": MASTER_TALENT_DRAW_COUNT,
             "master_talent_pick": MASTER_TALENT_PICK_COUNT,

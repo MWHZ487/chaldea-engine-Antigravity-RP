@@ -1,0 +1,75 @@
+{
+  "scenario_id": "fproto_1999",
+  "title": "第二次东京圣杯战争",
+  "subtitle": "Fate/Prototype · 1999",
+  "timeline_year": 1999,
+  "branch": "fate",
+  "supports_servants": true,
+  "description": "第一次战争八年后的 1999 年东京。沙条绫香在袭击中与立下守护誓言的男性亚瑟王重逢；然而大圣杯深处，黑化的姐姐沙条爱歌与六骑污秽英灵正等待着最终复仇。",
+  "default_location": "tokyo_1999_downtown",
+  "default_time": "深夜",
+  "bg_hint": "late 1990s millennium Tokyo city street under stormy night sky",
+  "default_cast": {
+    "local_characters": [
+      "sajyou_ayaka",
+      "sajyou_manaka_dark",
+      "reikan_misaya",
+      "sancraid_phahn"
+    ],
+    "servants": [
+      {
+        "slot": "saber",
+        "char_id": "arthur_pendragon",
+        "facet_id": "proto1999_saber",
+        "master_id": "sajyou_ayaka",
+        "source": "local"
+      },
+      {
+        "slot": "archer",
+        "char_id": "gilgamesh_proto",
+        "facet_id": "proto1999_archer",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "lancer",
+        "char_id": "cu_chulainn_proto",
+        "facet_id": "proto1999_lancer",
+        "master_id": "reikan_misaya",
+        "source": "local"
+      },
+      {
+        "slot": "rider",
+        "char_id": "perseus",
+        "facet_id": "proto1999_rider",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "berserker",
+        "char_id": "heracles_proto",
+        "facet_id": "proto1999_berserker",
+        "master_id": "sancraid_phahn",
+        "source": "local"
+      }
+    ]
+  },
+  "summon_policy": {
+    "mode": "angel_ladder_corrupted",
+    "allow_extra_classes_default": false
+  },
+  "plot_anchors": {
+    "sajyou_ayaka": {
+      "tier": "core",
+      "hooks": [
+        "亚瑟以风王结界及时吹开致命攻击并横剑护主"
+      ]
+    },
+    "arthur_pendragon": {
+      "tier": "core",
+      "hooks": [
+        "圣剑清澈光辉强行击碎袭来的黑暗咒术"
+      ]
+    }
+  }
+}

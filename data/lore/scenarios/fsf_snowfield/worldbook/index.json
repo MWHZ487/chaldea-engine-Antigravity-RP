@@ -1,0 +1,221 @@
+{
+  "version": "1.0",
+  "scope": "fsf_snowfield",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "fsf_opening_state",
+      "title": "雪原市双重圣杯开局与迷雾",
+      "file": "fsf_opening_state.md",
+      "visibility": "mage_common",
+      "tags": [
+        "opening",
+        "snowfield"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "fsf_double_war_rules",
+      "title": "双重圣杯战争异常规则",
+      "file": "fsf_double_war_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "rules",
+        "double_war"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "fsf_geography",
+      "title": "雪原市关键地标",
+      "file": "fsf_geography.md",
+      "visibility": "public",
+      "tags": [
+        "geography",
+        "snowfield"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "雪原双重圣杯规则覆写",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "holy_grail"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "summon_rules",
+      "title": "雪原召唤与虚伪令咒规则",
+      "file": "summon_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "summon",
+        "command_seal"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "fsf_factions_overview",
+      "title": "雪原各方表侧与暗流格局",
+      "file": "fsf_factions_overview.md",
+      "visibility": "mage_common",
+      "tags": [
+        "faction",
+        "police",
+        "clock_tower"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "trigger_tags": [
+        "snowfield_police",
+        "snowfield_central",
+        "dumas",
+        "orlando_reeve",
+        "faldeus_dioland",
+        "hansa_cervantes",
+        "jester_karture",
+        "zealot",
+        "jack_the_ripper_berserker",
+        "flat_escardos"
+      ]
+    },
+    {
+      "id": "fsf_watcher_and_mud",
+      "title": "Watcher 与圣杯碎片黑泥",
+      "file": "fsf_watcher_and_mud.md",
+      "visibility": "restricted",
+      "tags": [
+        "secret",
+        "watcher",
+        "mud"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "当西格玛接触异常试炼、或阿尔喀德斯展露黑泥/扭曲灵基时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "swamp_cabin",
+        "snowfield_canyon"
+      ],
+      "trigger_tags": [
+        "swamp_cabin",
+        "alcides",
+        "sigma",
+        "watcher",
+        "bazdilot_cordelion"
+      ],
+      "hint_on_flags": [
+        "fsf_alcides_mud_seen",
+        "fsf_watcher_whisper"
+      ],
+      "reveal_on_flags": [
+        "fsf_watcher_revealed",
+        "fsf_mud_revealed"
+      ]
+    },
+    {
+      "id": "fsf_canon_timeline",
+      "title": "原世界线事件脉络",
+      "file": "fsf_canon_timeline.md",
+      "visibility": "restricted",
+      "tags": [
+        "timeline",
+        "canon"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "仅在低偏离度下导演核对阶段氛围时暗面查阅，严禁剧透或强拉剧情。",
+      "hint_on_inspect_locations": [
+        "crystal_tower",
+        "ishtar_temple"
+      ],
+      "trigger_tags": [
+        "crystal_tower",
+        "ishtar_temple",
+        "central_hospital"
+      ],
+      "hint_on_flags": [
+        "fsf_true_war_unveiled"
+      ]
+    },
+    {
+      "id": "fsf_true_war_truth",
+      "title": "雪原异常魔力与幕后暗流",
+      "file": "fsf_true_war_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "secret",
+        "true_war",
+        "prelati",
+        "faldeus"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "当玩家接触法迪乌斯、普勒拉蒂、巴兹迪洛特或察觉雪原存在超过七骑的异常阵营时暗面查阅，严禁提前泄密真战争名单。",
+      "hint_on_flags": [
+        "fsf_prelati_mirage_seen",
+        "fsf_true_assassin_spotted"
+      ],
+      "reveal_on_flags": [
+        "fsf_true_war_unveiled"
+      ],
+      "hint_on_inspect_locations": [
+        "snowfield_opera",
+        "snowfield_police"
+      ],
+      "trigger_tags": [
+        "francesca_prelati",
+        "faldeus_dioland",
+        "bazdilot_cordelion",
+        "hippolyta",
+        "doris_lusendra",
+        "true_assassin_fsf",
+        "humbaba",
+        "haruri_borzak"
+      ]
+    },
+    {
+      "id": "fsf_ishtar_and_thia_truth",
+      "title": "森林异常天象与费拉特周边异变",
+      "file": "fsf_ishtar_and_thia_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "secret",
+        "ishtar",
+        "gugalanna",
+        "thia"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "当伊斯塔神殿出现青金石雷云或费拉特遭遇致命狙击时暗面查阅；揭示前仅描写天象异常与非人违和感。",
+      "hint_on_flags": [
+        "fsf_ishtar_storm_omen",
+        "fsf_flat_anomaly"
+      ],
+      "reveal_on_flags": [
+        "fsf_gugalanna_awakened",
+        "fsf_thia_awakened"
+      ],
+      "hint_on_inspect_locations": [
+        "ishtar_temple",
+        "crystal_tower"
+      ],
+      "trigger_tags": [
+        "filia_ishtar",
+        "humbaba",
+        "flat_escardos",
+        "ishtar_temple",
+        "crystal_tower"
+      ]
+    }
+  ]
+}

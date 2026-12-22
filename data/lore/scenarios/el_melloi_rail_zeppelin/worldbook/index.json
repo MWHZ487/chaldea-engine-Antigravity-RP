@@ -1,0 +1,159 @@
+{
+  "version": "1.0",
+  "scope": "el_melloi_rail_zeppelin",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "rz_opening_state",
+      "title": "2003年魔眼搜集列车开局与基调",
+      "file": "rz_opening_state.md",
+      "visibility": "public",
+      "tags": [
+        "opening",
+        "rail_zeppelin",
+        "2003",
+        "mystery"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "servant_system",
+      "title": "无从者体系世界线覆写",
+      "file": "servant_system.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "no_servant",
+        "power_system"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "rail_zeppelin_rules",
+      "title": "魔眼搜集列车铁律与车厢结构",
+      "file": "rail_zeppelin_rules.md",
+      "visibility": "public",
+      "tags": [
+        "rules",
+        "train",
+        "auction",
+        "manager"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "mystic_eyes_grades",
+      "title": "魔眼色彩等级与交易常识",
+      "file": "mystic_eyes_grades.md",
+      "visibility": "mage_common",
+      "tags": [
+        "mystic_eyes",
+        "auction",
+        "ranks"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "trigger_tags": [
+        "zeppelin_car3_auction_hall",
+        "zeppelin_car4_vault",
+        "mystic_eyes"
+      ]
+    },
+    {
+      "id": "clock_tower_factions",
+      "title": "时钟塔派阀与列车宾客",
+      "file": "clock_tower_factions.md",
+      "visibility": "mage_common",
+      "tags": [
+        "clock_tower",
+        "factions",
+        "el_melloi",
+        "astromancy"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "forest_of_einnashe",
+      "title": "艾因纳什之森（异常停靠点）",
+      "file": "forest_of_einnashe.md",
+      "visibility": "mage_common",
+      "tags": [
+        "einnashe",
+        "forest",
+        "vampire",
+        "stop"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "trigger_tags": [
+        "forest_of_einnashe_station",
+        "einnashe"
+      ]
+    },
+    {
+      "id": "rhongomyniad_and_add",
+      "title": "格蕾与亚德：封印圣枪秘辛",
+      "file": "rhongomyniad_and_add.md",
+      "visibility": "restricted",
+      "tags": [
+        "gray",
+        "add",
+        "rhongomyniad",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "当格蕾被迫摘下兜帽、亚德解放限定解除武装或遭遇绝境战斗时，可暗面查阅核对十三拘束机制。",
+      "hint_on_inspect_locations": [
+        "clock_tower_el_melloi_class"
+      ],
+      "trigger_tags": [
+        "gray",
+        "zeppelin_roof_top",
+        "forest_of_einnashe_station"
+      ]
+    },
+    {
+      "id": "heartless_faker_truth",
+      "title": "哈特雷斯与假面从者之谜",
+      "file": "heartless_faker_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "heartless",
+        "faker",
+        "conspiracy",
+        "restricted"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "当假面袭击者登场、调查失窃圣遗物、或探索隐藏车厢/金库时暗面查阅；未破案前严禁直呼哈特雷斯与妹妹身份。",
+      "hint_on_inspect_locations": [
+        "zeppelin_hidden_car",
+        "zeppelin_car4_vault"
+      ],
+      "trigger_tags": [
+        "doctor_heartless",
+        "hephaestion_faker",
+        "zeppelin_hidden_car",
+        "zeppelin_roof_top"
+      ]
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "无正规圣杯战争世界线覆写",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "no_grail_war",
+        "clock_tower"
+      ],
+      "must_read": false,
+      "status": "ready"
+    }
+  ]
+}

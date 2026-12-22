@@ -159,7 +159,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "aozaki_tsuna",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "坡道洋馆外的异常魔力闪光",
           "encounter_type": "scene_echo",
@@ -197,7 +197,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kumari_kojika",
-        "divergence_delta": 6,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "学生会室里的未批文件",
           "encounter_type": "scout_trace",
@@ -235,7 +235,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "suuse_yuika",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "黄昏合田教会的静谧茶杯",
           "encounter_type": "scout_trace",
@@ -272,7 +272,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "aozaki_touko_1989",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "歪芯灵脉林地的金色兽毛",
           "encounter_type": "ambush_trace",
@@ -309,7 +309,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "lugh_beowulf",
-        "divergence_delta": 12,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "坡道暮色中的卢恩残印",
           "encounter_type": "patrol_trace",
@@ -346,7 +346,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "fumizuka_eiri",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "荒废旋转木马下的血色冰痕",
           "encounter_type": "ambush_trace",
@@ -383,7 +383,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kuonji_alice",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "夜空下残存的青色星屑",
           "encounter_type": "scene_echo",
@@ -420,7 +420,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "aozaki_touko_1989",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "晨光里归于平静的久远寺邸",
           "encounter_type": "scene_echo",
@@ -455,13 +455,336 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "aozaki_tsuna",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "灵脉石室里的陈旧刻痕",
           "encounter_type": "scout_trace",
           "surface_clue": "山林深处石碑爬满青苔，风声在树洞间低吟",
           "deep_clue": "地脉核心残存着前代苍崎当主留下的古老警戒术式"
         }
+      }
+    },
+    {
+      "id": "ev_mahoyo_dyn_leyline_tremor",
+      "title": "歪芯灵脉的秋夜微震",
+      "brief": "战局偏离时，三咲森林深处的歪芯灵脉提前发生轻微魔力脉动，周边电器失灵、夜鸟惊飞。",
+      "window": {
+        "day_range": [
+          3,
+          10
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "misaki_leyline",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [],
+        "optional": [
+          "aozaki_aoko",
+          "kuonji_alice",
+          "aozaki_touko_1989"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 14,
+        "forbidden_flags": [
+          "leyline_tremor_active"
+        ]
+      },
+      "prep_clue": {
+        "surface": "杉树林深处浮起一层微弱发亮的苍白雾气，落叶在无风夜里打着旋微微离地颤动",
+        "deep": "原本被强行按住的古老灵脉节点正出现不安的波动与共振"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "leyline_tremor_active"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_mahoyo_dyn_beowulf_prowl",
+      "title": "三咲大桥上的金色兽影",
+      "brief": "外来强敌驱使的神秘野兽在连接新旧城区的桥面巡行试探，释放出令野犬不敢靠近的古老威压。",
+      "window": {
+        "day_range": [
+          4,
+          11
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "misaki_bridge",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "lugh_beowulf"
+        ],
+        "optional": [
+          "aozaki_aoko",
+          "shizuki_soujuurou"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 16,
+        "bypass_min_divergence_flags": [
+          "leyline_tremor_active"
+        ],
+        "forbidden_flags": [
+          "beowulf_defeated",
+          "beowulf_exposed"
+        ]
+      },
+      "prep_clue": {
+        "surface": "黄昏后的三咲大桥栏杆上跃过一道金发少年般的敏捷身影，过往摩托车的车灯竟骤然黯淡了一瞬",
+        "deep": "那道看似轻松随性的气息却几乎完全免疫现代魔术，宛如行走的古代幻想种"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "beowulf_exposed"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_mahoyo_dyn_church_caution",
+      "title": "合田教会的深夜警示灯",
+      "brief": "若三咲神秘异常泄露增多，合田教会悄然收紧对综合医院与旧影院区域的夜巡与遮蔽。",
+      "window": {
+        "day_range": [
+          5,
+          13
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "goda_church",
+      "tendency": 0.8,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "fumizuka_eiri"
+        ],
+        "optional": [
+          "suuse_yuika",
+          "suuse_ritsuka",
+          "aozaki_aoko"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 18,
+        "forbidden_flags": [
+          "mahoyo_church_alert"
+        ]
+      },
+      "prep_clue": {
+        "surface": "向来早已熄灯的山丘木造小教堂在子夜依然亮着温暖却严肃的烛火，门前石阶停放着一辆沾满落叶的黑色轿车",
+        "deep": "圣堂教会地方司祭正准备为即将爆发的魔术冲突提前做好表侧遮蔽预案"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "mahoyo_church_alert"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_mahoyo_dyn_touko_ploy",
+      "title": "旧影院后巷的卢恩伏线",
+      "brief": "苍崎橙子提前在坂道商业街与旧影院后巷埋下警戒人偶与卢恩符纹，静待妹妹落入圈套。",
+      "window": {
+        "day_range": [
+          7,
+          13
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "misaki_cinema_alley",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "aozaki_touko_1989"
+        ],
+        "optional": [
+          "aozaki_aoko",
+          "kuonji_alice"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 20,
+        "forbidden_flags": [
+          "touko_1989_defeated",
+          "mahoyo_touko_ploy_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "昭和旧影院褪色海报旁砖墙缝隙闪过一抹微弱赤色划痕，潮湿后巷里竟弥漫着极淡的木偶漆料与焦烟气息",
+        "deep": "精妙的高阶卢恩触发阵已被悄悄嵌入表侧街景，正静静锁定外来魔术师的脚步"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "mahoyo_touko_ploy_done"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_mahoyo_dyn_ploy_kickshaw_stir",
+      "title": "坡道洋馆的童话夜巡",
+      "brief": "外来威胁逼近久远寺洋馆时，古老的童话使魔悄然现身巡游围墙，警告一切妄图越界之人。",
+      "window": {
+        "day_range": [
+          8,
+          14
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "kuonji_manor",
+      "tendency": 0.85,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "kuonji_alice"
+        ],
+        "optional": [
+          "aozaki_aoko",
+          "aozaki_touko_1989"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 22,
+        "bypass_min_divergence_flags": [
+          "beowulf_exposed"
+        ],
+        "forbidden_flags": [
+          "alice_incapacitated",
+          "mahoyo_ploy_stir_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "洋馆铁门外夜雾里传来整齐得诡异的木屐与齿轮轻响，数只羽色幽暗的鸟雀静静停满枯枝齐刷刷俯视坡道",
+        "deep": "久远寺家秘传的古老童话使魔已被提前唤醒并接管洋馆防卫"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "mahoyo_ploy_stir_done"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_mahoyo_dyn_fifth_magic_rift",
+      "title": "旧游乐园上空的苍青裂隙",
+      "brief": "（沙盒终局危机）当偏离失控时，第五魔法的庞大因果反噬提前在废弃游乐园上空绽裂，时间与昼夜光影剧烈错乱。",
+      "window": {
+        "day_range": [
+          10,
+          15
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "misaki_amusement_park",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "aozaki_aoko",
+          "kuonji_alice",
+          "aozaki_touko_1989",
+          "shizuki_soujuurou"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 30,
+        "forbidden_flags": [
+          "fifth_magic_awakened"
+        ]
+      },
+      "prep_clue": {
+        "surface": "锈蚀摩天轮后方的夜空竟划开一道耀眼夺目的苍青色星光裂隙，掉落半空的秋叶在瞬间凝固又倒飞上枝头",
+        "deep": "足以触及时间与因果本源的『魔法』余波正在失控扩张"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "fifth_magic_awakened"
+        ],
+        "divergence_delta": 6
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_mahoyo_dyn_counter_force_correction",
+      "title": "秋夜青雾下的无名清扫者（抑止力介入）",
+      "brief": "仅绝望模式（DESPAIR）且跌入特异化/剪定警戒时触发：世界修正力向 1989 年三咲町投放无名清扫者。",
+      "window": {
+        "day_range": [
+          4,
+          15
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "misaki_station",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "aozaki_aoko",
+          "aozaki_touko_1989",
+          "aozaki_tsuna"
+        ]
+      },
+      "preconditions": {
+        "require_counter_force": true,
+        "forbidden_flags": [
+          "counter_force_intervention_triggered"
+        ]
+      },
+      "prep_clue": {
+        "surface": "1989 年三咲站前霓虹昏暗如血，电线塔顶端静立着一道披残破暗红外套的冷寂孤影",
+        "deep": "一股绝对冷酷的世界修正压力封锁了小镇全部出口"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "counter_force_intervention_triggered"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
       }
     }
   ]

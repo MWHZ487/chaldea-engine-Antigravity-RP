@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "scope": "scenario:mahoyo_misaki",
+  "scope": "mahoyo_misaki",
   "status": "ready",
   "entries": [
     {
@@ -13,6 +13,19 @@
         "mahoyo",
         "misaki",
         "1989"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "servant_system",
+      "title": "无从者体系世界线覆写",
+      "file": "servant_system.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "no_servant",
+        "power_system"
       ],
       "must_read": true,
       "status": "ready"
@@ -80,7 +93,16 @@
         "restricted"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当剧情进入三咲灵脉核心冲突、青子濒临绝境或讨论第五魔法本质时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "misaki_leyline"
+      ],
+      "trigger_tags": [
+        "aozaki_aoko",
+        "misaki_leyline",
+        "misaki_amusement_park"
+      ]
     },
     {
       "id": "soujuurou_and_beowulf_truth",
@@ -93,7 +115,16 @@
         "restricted"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当贝奥武夫展露压倒性神秘抗性，或草十郎卷入致命危机时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "misaki_amusement_park"
+      ],
+      "trigger_tags": [
+        "shizuki_soujuurou",
+        "lugh_beowulf",
+        "misaki_amusement_park"
+      ]
     }
   ]
 }

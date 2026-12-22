@@ -165,7 +165,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "hisui",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "黄昏静谧的总耶远野邸",
           "encounter_type": "scout_trace",
@@ -203,7 +203,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "放学后的早归布告栏",
           "encounter_type": "scout_trace",
@@ -237,7 +237,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "高级酒店顶层的异常封锁",
           "encounter_type": "scene_echo",
@@ -273,7 +273,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "noel",
-        "divergence_delta": 10,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "雨夜公寓外遗落的雨伞",
           "encounter_type": "patrol_trace",
@@ -307,7 +307,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "公园小巷中的非人爪痕",
           "encounter_type": "patrol_trace",
@@ -342,7 +342,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 12,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "结出厚霜的酒店大堂",
           "encounter_type": "ambush_trace",
@@ -377,7 +377,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "mario_gallo_bestino",
-        "divergence_delta": 12,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "紧急停运的总耶市中心车站",
           "encounter_type": "ambush_trace",
@@ -414,7 +414,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "冰火交错的车站广场废墟",
           "encounter_type": "ambush_trace",
@@ -452,7 +452,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "arcueid",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "冻结的百货地下商业街",
           "encounter_type": "ambush_trace",
@@ -489,7 +489,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kohaku",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "安静无人的客房与药茶",
           "encounter_type": "scout_trace",
@@ -524,7 +524,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 10,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "公园与废院边缘的打斗痕",
           "encounter_type": "ambush_trace",
@@ -560,7 +560,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "mario_gallo_bestino",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "散落黑键与档案的寂静公寓",
           "encounter_type": "scene_echo",
@@ -594,7 +594,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": null,
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "黄昏教室外的两张电影票根",
           "encounter_type": "scene_echo",
@@ -629,7 +629,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "mario_gallo_bestino",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "松动井盖下的暗红血迹",
           "encounter_type": "scout_trace",
@@ -665,7 +665,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 12,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "长椅旁的傀儡丝线断口",
           "encounter_type": "ambush_trace",
@@ -700,7 +700,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "月光下崩坏的操场与校舍",
           "encounter_type": "ambush_trace",
@@ -736,7 +736,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "arcueid",
-        "divergence_delta": 12,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "监控断线的深夜车站外围",
           "encounter_type": "patrol_trace",
@@ -770,7 +770,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": null,
-        "divergence_delta": 10,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "隐入晨雾的千年白城",
           "encounter_type": "scene_echo",
@@ -808,7 +808,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "tohno_shiki",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "被白光夷平的公园林地",
           "encounter_type": "ambush_trace",
@@ -843,13 +843,338 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "mario_gallo_bestino",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "雨霁破晓的总耶高中天台",
           "encounter_type": "scene_echo",
           "surface_clue": "黎明雨后的天空泛起微光，校园安静如新生",
           "deep_clue": "残留的圣堂祈祷、空想具现化与消除罗亚后的清澄气息"
         }
+      }
+    },
+    {
+      "id": "ev_tmr_dyn_souya_frost_spread",
+      "title": "总耶地下街的异常寒潮",
+      "brief": "只要第十九祖弗洛夫仍潜伏在总耶地下，异常的灼热焦痕与突降白霜便会持续向商业街与车站外溢。",
+      "window": {
+        "day_range": [
+          2,
+          8
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "underground_mall",
+      "tendency": 0.9,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "vlov_arkhangel"
+        ],
+        "optional": [
+          "arcueid",
+          "ciel",
+          "tohno_shiki"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 0,
+        "forbidden_flags": [
+          "vlov_dead",
+          "souya_frost_alert"
+        ],
+        "exclude_flags": [
+          "vlov_dead"
+        ]
+      },
+      "prep_clue": {
+        "surface": "明明是温暖秋夜，总耶地下通道扶手却结满白霜，邻近通风口竟同时残留着焦黑高温的烟尘味",
+        "deep": "某种兼具极度高温与绝对冻结双相特征的死徒原理正在地下巢穴外泄"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "souya_frost_alert"
+        ],
+        "divergence_delta": 0
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tmr_dyn_north_alley_shadow",
+      "title": "北口暗巷的无声猎杀",
+      "brief": "总耶北口监控频频出现短暂雪花噪点，疑似非人类存在频繁出没，引起教会眼线紧张。",
+      "window": {
+        "day_range": [
+          3,
+          10
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "souya_north_alley",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [],
+        "optional": [
+          "tohno_shiki_roa",
+          "noel",
+          "ciel"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 16,
+        "forbidden_flags": [
+          "tmr_north_alley_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "北口霓虹招牌底下地面残留几片尚未融化的冷霜与发暗鞋印，街角摄像头无故断电",
+        "deep": "暗巷已成为多股隐秘势力暗中交错试探的危险盲区"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tmr_north_alley_done"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tmr_dyn_mario_coverup",
+      "title": "总耶支部的紧急封锁令",
+      "brief": "偏离升高后，代理司祭马里奥决定加强对总耶医院与车站的信息封锁，排查异常目击者。",
+      "window": {
+        "day_range": [
+          5,
+          13
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "souya_church",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "mario_gallo_bestino"
+        ],
+        "optional": [
+          "ciel",
+          "noel"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 18,
+        "forbidden_flags": [
+          "souya_coverup_crisis"
+        ]
+      },
+      "prep_clue": {
+        "surface": "总耶综合医院与站前广场周围停着数辆无牌黑色厢车，戴耳机的年轻神职人员冷静注视着每一位夜间行人",
+        "deep": "圣堂教会总耶支部正在铺开高规格隐匿结界与肃清调令"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "souya_coverup_crisis"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tmr_dyn_noel_cracks",
+      "title": "黄昏校园的失控颤抖",
+      "brief": "弗洛夫受挫或战局剧变后，那位看似温和的女教师在无人校舍与公园边缘显露出令人不安的崩坏迹象。",
+      "window": {
+        "day_range": [
+          7,
+          14
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "souya_park",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "noel"
+        ],
+        "optional": [
+          "ciel",
+          "mario_gallo_bestino"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 20,
+        "bypass_min_divergence_flags": [
+          "noel_provoked",
+          "arcueid_exposed",
+          "vlov_dead"
+        ],
+        "forbidden_flags": [
+          "noel_turned_or_dead",
+          "tmr_noel_crack_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "深夜公园长椅上坐着一名抓紧头发低声抽泣的年轻女性，脚边散落着几枚沾血的金属碎件与高跟鞋",
+        "deep": "某位执行者的理智正濒临彻底崩断，极可能因嫉恨走向非人深渊"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tmr_noel_crack_done"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tmr_dyn_sewer_resonance",
+      "title": "学校下水道的腐朽回声",
+      "brief": "总耶地下排水系统里浮现出异常炽烈的魔力残渣与低语，暗藏的转生威胁正蓄势反扑。",
+      "window": {
+        "day_range": [
+          8,
+          14
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "souya_sewer",
+      "tendency": 0.85,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "tohno_shiki_roa"
+        ],
+        "optional": [
+          "ciel",
+          "tohno_shiki"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 24,
+        "forbidden_flags": [
+          "shiki_roa_eliminated",
+          "tmr_sewer_echo_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "校园旁排水井盖缝隙里冒出微弱的闷热腐气，夜间经过的学生隐约听见管道深处传来非人的细碎笑声",
+        "deep": "地下暗渠正被改造成隐蔽的吸血巢穴与能量汇流点"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tmr_sewer_echo_done"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tmr_dyn_blue_moon_collapse",
+      "title": "苍蓝满月下的光辉异变",
+      "brief": "（沙盒终局危机）当偏离突破临界点，总耶市高层天际被苍蓝与绯红交错的玻璃月辉彻底笼罩，表侧结界濒临撕裂。",
+      "window": {
+        "day_range": [
+          10,
+          15
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "souya_station",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "arcueid",
+          "ciel",
+          "mario_gallo_bestino",
+          "tohno_shiki"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 32,
+        "forbidden_flags": [
+          "tmr_moon_collapse_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "2014 年都市霓虹在同一秒剧烈闪烁，高耸玻璃幕墙上倒映的满月竟分裂成异常耀眼的苍白光轮",
+        "deep": "某种足以颠覆现代城市认知的星球级神秘释放正在总耶上空汇聚"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tmr_moon_collapse_done"
+        ],
+        "divergence_delta": 6
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_tmr_dyn_counter_force_correction",
+      "title": "蓝月裂隙的无名清扫者（抑止力介入）",
+      "brief": "仅绝望模式（DESPAIR）且跌入特异化/剪定警戒时触发：世界修正力向 2014 年总耶市投放无名清扫者。",
+      "window": {
+        "day_range": [
+          4,
+          15
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "souya_shopping",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "arcueid",
+          "ciel",
+          "mario_gallo_bestino"
+        ]
+      },
+      "preconditions": {
+        "require_counter_force": true,
+        "forbidden_flags": [
+          "counter_force_intervention_triggered"
+        ]
+      },
+      "prep_clue": {
+        "surface": "总耶繁华商业街顶棚上立着一道披残破暗红外套的沉默孤影，LED 大屏在瞬间尽数黑屏",
+        "deep": "一股令人浑身血液冻结的绝对抹除意志锁定了因果偏离的中心"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "counter_force_intervention_triggered"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
       }
     }
   ]

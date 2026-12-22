@@ -257,7 +257,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "空荡校舍的微弱结界痕",
           "encounter_type": "scout_trace",
@@ -294,7 +294,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rider",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "操场栏杆的异常切痕",
           "encounter_type": "patrol_trace",
@@ -332,7 +332,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:lancer",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "旧住宅区的灵脉闪爆",
           "encounter_type": "scout_trace",
@@ -369,7 +369,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "shirou",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "老宅清晨的异常静谧",
           "encounter_type": "patrol_trace",
@@ -406,7 +406,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 6,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "优等生的缺席与传闻",
           "encounter_type": "coverup_incident",
@@ -442,7 +442,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kirei",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "闭门不纳的郊外礼拜堂",
           "encounter_type": "coverup_incident",
@@ -480,7 +480,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rider",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "空教室的锁链刮痕",
           "encounter_type": "scout_trace",
@@ -519,7 +519,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:berserker",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "中央公园巨力塌坑",
           "encounter_type": "skirmish_withdraw",
@@ -557,7 +557,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "shirou",
-        "divergence_delta": 4,
+        "divergence_delta": 2,
         "alt_variant": {
           "title": "商店街的燃气警示告示",
           "encounter_type": "coverup_incident",
@@ -598,7 +598,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rider",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "教学楼顶的不明人影",
           "encounter_type": "scout_trace",
@@ -640,7 +640,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:assassin",
-        "divergence_delta": 12,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "古刹石阶的整齐切痕",
           "encounter_type": "scout_trace",
@@ -681,7 +681,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "rin",
-        "divergence_delta": 6,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "校方临时消毒停课通知",
           "encounter_type": "coverup_incident",
@@ -723,7 +723,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rider",
-        "divergence_delta": 12,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "夜空散去的血雾残光",
           "encounter_type": "skirmish_withdraw",
@@ -765,7 +765,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:caster",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "老宅外围警报结界触发",
           "encounter_type": "scout_trace",
@@ -806,7 +806,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "shinji",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "冷寂坡道尽头的异响",
           "encounter_type": "scout_trace",
@@ -849,7 +849,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:berserker",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "密林外围结界撕裂",
           "encounter_type": "skirmish_withdraw",
@@ -891,7 +891,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:berserker",
-        "divergence_delta": 16,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "深山町北侧废墟般的庭院",
           "encounter_type": "skirmish_withdraw",
@@ -932,7 +932,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "gilgamesh",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "大桥桥面的金色焦痕",
           "encounter_type": "skirmish_withdraw",
@@ -973,7 +973,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kirei",
-        "divergence_delta": 12,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "礼拜堂内的暗红残光",
           "encounter_type": "scout_trace",
@@ -1016,7 +1016,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "gilgamesh",
-        "divergence_delta": 20,
+        "divergence_delta": 10,
         "alt_variant": {
           "title": "圆藏山夜空的旋涡异象",
           "encounter_type": "scout_trace",
@@ -1057,7 +1057,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 6,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "洋馆客房的契约草稿",
           "encounter_type": "scout_trace",
@@ -1099,7 +1099,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:caster",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "街巷停电与魔术弹坑",
           "encounter_type": "patrol_trace",
@@ -1142,7 +1142,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:assassin",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "山门阶前的剑痕与焦土",
           "encounter_type": "skirmish_withdraw",
@@ -1185,7 +1185,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kuzuki",
-        "divergence_delta": 6,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "空无一人的教师办公室",
           "encounter_type": "scout_trace",
@@ -1229,7 +1229,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:caster",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "寺前广场的强夺痕",
           "encounter_type": "skirmish_withdraw",
@@ -1273,7 +1273,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "礼拜堂长椅的斩裂痕",
           "encounter_type": "skirmish_withdraw",
@@ -1315,7 +1315,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "gilgamesh",
-        "divergence_delta": 16,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "密林古堡的黄金余烬",
           "encounter_type": "skirmish_withdraw",
@@ -1359,7 +1359,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:lancer",
-        "divergence_delta": 12,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "教会外墙的魔术崩解痕",
           "encounter_type": "skirmish_withdraw",
@@ -1400,7 +1400,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "rin",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "洋馆地下的高能魔力波动",
           "encounter_type": "scout_trace",
@@ -1442,7 +1442,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 16,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "古堡废墟的漫天剑影残响",
           "encounter_type": "skirmish_withdraw",
@@ -1485,7 +1485,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:saber",
-        "divergence_delta": 12,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "圆藏山麓的深夜剑鸣",
           "encounter_type": "skirmish_withdraw",
@@ -1527,7 +1527,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "gilgamesh",
-        "divergence_delta": 20,
+        "divergence_delta": 10,
         "alt_variant": {
           "title": "圆藏山巅的暴走魔力柱",
           "encounter_type": "scout_trace",
@@ -1608,7 +1608,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "sakura",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "坡道尽头的阴沉老宅",
           "encounter_type": "scout_trace",
@@ -1650,7 +1650,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:assassin",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "山门阶梯的无主长刀残影",
           "encounter_type": "scout_trace",
@@ -1690,7 +1690,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:assassin",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "未远川水面的阴冷涟漪",
           "encounter_type": "skirmish_withdraw",
@@ -1731,7 +1731,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:assassin",
-        "divergence_delta": 12,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "公园失踪案与无声寒气",
           "encounter_type": "coverup_incident",
@@ -1773,7 +1773,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:assassin",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "古刹夜幕下的漆黑狂潮",
           "encounter_type": "skirmish_withdraw",
@@ -1815,7 +1815,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rider",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "校园突发疏散与石化异迹",
           "encounter_type": "coverup_incident",
@@ -1858,7 +1858,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "hassan_of_the_cursed_arm",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "西山密林的焦土与断刃",
           "encounter_type": "skirmish_withdraw",
@@ -1900,7 +1900,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "shirou",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "老宅内压抑的封印祈祷",
           "encounter_type": "scout_trace",
@@ -1940,7 +1940,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "gilgamesh",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "坡道暗巷的金色碎片",
           "encounter_type": "skirmish_withdraw",
@@ -1983,7 +1983,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "zouken",
-        "divergence_delta": 16,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "虫窟洞开的空寂洋馆",
           "encounter_type": "scout_trace",
@@ -2029,7 +2029,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "sakura",
-        "divergence_delta": 20,
+        "divergence_delta": 10,
         "alt_variant": {
           "title": "地下空洞的坍塌震动",
           "encounter_type": "scout_trace",
@@ -2083,50 +2083,465 @@
       "route_id": "hf_route_active"
     },
     {
-      "id": "ev_sandbox_day4_night_open_assassin_slot",
-      "title": "第七席合法空缺与暗处补唤",
-      "brief": "因柳洞寺未出现违规伪从者占坑，暗处势力得以借合法第七席空缺补唤真 Assassin，圆藏山亦成为无主大灵脉。",
+      "id": "ev_fsn_dyn_church_basement",
+      "title": "教会地下室孤儿魔力精炼暴露",
+      "brief": "战局偏离导致冬木教会幕后耗魔加剧，礼拜堂地下室长期维系的生体魔力精炼阵开始向外渗出焦苦气味与惨白微光；玩家在场可直接撞破教会暗线，不在场则留下永久深层物证。",
       "window": {
-        "day": 4,
-        "time_slot": "深夜"
+        "day_range": [
+          3,
+          9
+        ]
       },
+      "prep_hours": 4,
+      "location_id": "kotomine_church",
+      "tendency": 1.0,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "kirei"
+        ],
+        "optional": [
+          "gilgamesh",
+          "rin"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 20,
+        "max_divergence": 100,
+        "required_facts": [],
+        "required_flags": [],
+        "forbidden_flags": [
+          "church_basement_exposed"
+        ]
+      },
+      "prep_clue": {
+        "surface": "冬木教会后墙石缝渗出异样焦苦气味，夜风静下来时隐约夹杂着极微弱的呻吟与冰冷寒意",
+        "deep": "礼拜堂地底深处存在长期运转的生体魔力榨取术式，惨白微弱的魔力细流正源源不断输往教堂深处某间密闭暗室"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "church_basement_exposed"
+        ],
+        "divergence_delta": 4,
+        "wake_actors": {
+          "kirei": {
+            "activity_weight": 0.72,
+            "dynamic_goal": "封锁教会地下室泄露迹象并借势试探靠近教会的参战者，伺机以备用令咒操盘",
+            "goal_stage": "executing"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3,
+        "alt_variant": {
+          "title": "礼拜堂地底骤冷的残存术式",
+          "encounter_type": "scout_trace",
+          "surface_clue": "冬木教会后侧铁门半掩着，冷风里飘出陈旧熏香与铁锈混杂的刺鼻味道",
+          "deep_clue": "地下室的魔力榨取术式已被仓促切断，但石壁上残留着大量干涸的魔力结晶与暗室通道痕迹",
+          "permanent": true
+        }
+      }
+    },
+    {
+      "id": "ev_fsn_dyn_ryuudou_vacancy",
+      "title": "无主柳洞寺大灵脉争夺战",
+      "brief": "圆藏山柳洞寺失去神代魔术结界庇护后成为无主大灵脉，冬木土地管理者远坂凛优先出手布设宝石楔子稳控灵脉，暗处其他势力亦虎视眈眈；玩家可在筹备期先手入驻或正面争夺。",
+      "window": {
+        "day_range": [
+          2,
+          8
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "ryuudou_temple",
+      "tendency": 1.0,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "rin"
+        ],
+        "optional": [
+          "kirei",
+          "zouken"
+        ]
+      },
+      "preconditions": {
+        "any_flags": [
+          "caster_preempted",
+          "medea_dead"
+        ],
+        "forbidden_flags": [
+          "ryuudou_contested",
+          "caster_at_ryuudou"
+        ]
+      },
+      "prep_clue": {
+        "surface": "圆藏山长石阶深夜频繁出现陌生的脚印与微弱灵光，山门外偶见穿深红外套的双马尾少女在高处巡视地形",
+        "deep": "冬木第一大灵脉失去古老结界庇护，正统地脉管理者的宝石楔子与暗处使魔正争相在山门外围布设夺点阵脚"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ryuudou_contested"
+        ],
+        "wake_actors": {
+          "rin": {
+            "activity_weight": 0.85,
+            "dynamic_goal": "抢先稳控无主柳洞寺大灵脉防神秘泄露，并盘查一切靠近圆藏山的参战者",
+            "goal_stage": "executing"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SUBSTITUTE",
+        "fallback_actor": "kirei",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4,
+        "alt_variant": {
+          "title": "圆藏山石阶的暗影夺点",
+          "encounter_type": "scout_trace",
+          "surface_clue": "柳洞寺山门两侧的石灯笼忽明忽暗，湿滑石阶上留着成片杂乱的足印与枯叶焦痕",
+          "deep_clue": "原定管理者缺席后，暗处势力已悄然在圆藏山灵脉外围钉下隐秘楔子，正试图独占这处冬木最强灵脉"
+        }
+      }
+    },
+    {
+      "id": "ev_fsn_dyn_zouken_true_assassin",
+      "title": "脏砚趁空席补唤真 Assassin",
+      "brief": "检测到冬木大圣杯第七席 Assassin 容器真正空缺后，蛰伏暗处的枯瘦老者启动血肉虫阵强行补唤戴着苍白骷髅面具的暗杀者；筹备期 8 小时内玩家若及时撞破毁阵或重创施术者，补唤将直接流产。",
+      "window": {
+        "day_range": [
+          4,
+          8
+        ]
+      },
+      "prep_hours": 8,
       "location_id": "matou_residence",
-      "tendency": 0.85,
+      "tendency": 1.0,
+      "sandbox_eligible": true,
       "participants": {
         "required": [
           "zouken"
         ],
         "optional": [
-          "sakura",
-          "hassan_of_the_cursed_arm"
+          "sakura"
         ]
       },
       "preconditions": {
-        "max_divergence": 85,
-        "required_facts": [],
         "required_flags": [
-          "assassin_slot_open"
+          "true_assassin_slot_open"
         ],
         "forbidden_flags": [
-          "caster_at_ryuudou"
+          "assassin_preempted",
+          "zouken_dead",
+          "zouken_summoned_true_assassin"
         ]
+      },
+      "prep_clue": {
+        "surface": "深山町荒僻老宅与圆藏山外围石阶堆积着反常的枯死甲虫，夜风里混着铁锈与腐土的腥气，林影间隐约闪过一名枯瘦佝偻老者的轮廓",
+        "deep": "某种以虫群与血肉为媒介的禁忌召唤术式正在暗处加速成型，试图借冬木地脉的残缺空洞强行牵引一道黑袍骷髅面具的诡异魔力影象，数小时内便将成阵"
       },
       "on_trigger": {
         "set_flags": [
+          "zouken_summoned_true_assassin",
           "true_assassin_legitimate_slot"
+        ],
+        "clear_flags": [
+          "true_assassin_slot_open",
+          "assassin_slot_open"
+        ],
+        "divergence_delta": 5,
+        "wake_actors": {
+          "zouken": {
+            "activity_weight": 0.48,
+            "dynamic_goal": "驱使新召出的黑袍面具刺客潜伏狩猎落单从者，伺机夺取圣杯容器",
+            "goal_stage": "executing"
+          }
+        },
+        "materialize_servant": {
+          "servant_id": "hassan_of_the_cursed_arm",
+          "class_name": "Assassin",
+          "master_id": "zouken",
+          "activity_weight": 0.92,
+          "reason": "间桐脏砚趁第七席真 Assassin 合法空缺完成补唤，咒腕哈桑正式现界入局。"
+        }
+      },
+      "on_missing": {
+        "required": "INVALIDATED",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4,
+        "alt_variant": {
+          "title": "深山老宅流产的虫群召唤阵",
+          "encounter_type": "scout_trace",
+          "surface_clue": "荒僻老宅墙外散落着大片焦黑蜷缩的甲虫残骸，腥臭气味在夜风里迅速散开",
+          "deep_clue": "原本即将成型的禁忌召唤阵在最后关头遭到重创中断，暗处的第七席强行补唤彻底流产"
+        }
+      }
+    },
+    {
+      "id": "ev_fsn_dyn_gilgamesh_audience",
+      "title": "金发王者的深夜试探与招揽",
+      "brief": "战局偏离到足以勾起兴致的程度后，潜伏于新都高处的金发红瞳男子走入冬木夜色；玩家在场时直接对准玩家现身试探或抛出傲慢招揽，玩家不在场时亦允许在幕后接触本局高威胁 NPC 并留下醒目外貌目击线索。",
+      "window": {
+        "day_range": [
+          5,
+          11
         ]
+      },
+      "prep_hours": 4,
+      "location_id": "shinto_central",
+      "tendency": 1.0,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "gilgamesh"
+        ],
+        "optional": [
+          "kirei"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 35,
+        "max_divergence": 100,
+        "forbidden_flags": [
+          "gilgamesh_active_in_city",
+          "gilgamesh_absent"
+        ]
+      },
+      "prep_clue": {
+        "surface": "深夜新都高楼顶层与未远川大桥钢架上，隐约立着一名身穿暗色现代风衣（或异样鎏金甲胄）的金发红瞳男子，周遭路灯微颤、街区野狗瞬间噤声",
+        "deep": "那名金发红瞳男子周身散发出远超寻常的庞大魔力压与近似实体的现世存在感，正居高临下审视并锁定冬木城内变数最大的目标"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "gilgamesh_active_in_city"
+        ],
+        "divergence_delta": 4,
+        "wake_actors": {
+          "gilgamesh": {
+            "activity_weight": 0.65,
+            "dynamic_goal": "脱离教会暗处巡视冬木，亲自试探并招揽玩家或最具威胁的破局者",
+            "goal_stage": "executing"
+          }
+        }
       },
       "on_missing": {
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
-        "fallback_slot": "slot:assassin",
-        "divergence_delta": 8,
-        "alt_variant": {
-          "title": "深山坡道的阴冷魔力脉动",
-          "encounter_type": "scout_trace",
-          "surface_clue": "间桐邸周边夜间虫鸣骤停，路灯接连闪烁",
-          "deep_clue": "老旧宅邸地下隐约传来召唤仪式完成的低沉回响"
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_fsn_dyn_shadow_raid_einzbern",
+      "title": "黑泥暗影突袭爱因兹贝伦城",
+      "brief": "高偏离战局加速了污染容器的躁动，漆黑魔力潮汐沿地脉扑向爱因兹贝伦森林古堡争夺小圣杯；若间桐樱存活则由黑影失控驱动突袭，若樱已阵亡而间桐脏砚尚在，老虫子会另想办法以虫群奇袭与污秽圣杯残片强攻古堡。",
+      "window": {
+        "day_range": [
+          7,
+          13
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "einzbern_forest",
+      "tendency": 1.0,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "illya"
+        ],
+        "optional": [
+          "sakura",
+          "zouken",
+          "heracles"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 30,
+        "max_divergence": 100,
+        "any_alive": [
+          "sakura",
+          "zouken"
+        ],
+        "forbidden_flags": [
+          "einzbern_shadow_raid"
+        ]
+      },
+      "prep_clue": {
+        "surface": "爱因兹贝伦密林外围积雪反常发黑融化、枯虫遍地，整片雪林的飞鸟与野兽在一夜间彻底绝迹",
+        "deep": "带着不祥污秽气息的漆黑魔力潮汐（或密密麻麻涌动腐臭的暗处虫群）正沿地脉逼近雪林古堡，目标直指古堡中的银发少女"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "einzbern_shadow_raid"
+        ],
+        "divergence_delta": 5,
+        "wake_actors": {
+          "illya": {
+            "activity_weight": 0.85,
+            "dynamic_goal": "动用森林古堡全部炼金防线与守护战力抵御突袭，保住小圣杯核心",
+            "goal_stage": "desperate"
+          },
+          "zouken": {
+            "activity_weight": 0.55,
+            "dynamic_goal": "趁古堡混乱强夺爱因兹贝伦小圣杯；若樱已不在则不惜透支虫群另谋容器",
+            "goal_stage": "executing"
+          }
         }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4,
+        "alt_variant": {
+          "title": "雪林古堡外围的焦黑蚀痕",
+          "encounter_type": "fierce_clash",
+          "surface_clue": "爱因兹贝伦密林雪地上留下大面积融化发黑的放射状蚀痕，古堡外墙残留着剧烈魔力碰撞的裂口",
+          "deep_clue": "古堡防线曾遭污秽黑泥或暗处虫群强行突袭，虽勉强击退来犯者，但森林结界已出现明显缺口"
+        }
+      }
+    },
+    {
+      "id": "ev_fsn_dyn_leyline_tumor",
+      "title": "地脉之瘤",
+      "brief": "十年前冬木大火与圣杯残骸在地底凝结成的畸变节点「地脉之瘤」因战局高偏离剧烈肿胀溢流，新都旧火灾区与未远川两岸突发大面积煤气异味与市民昏厥，大圣杯蓄魔被迫加速并把全城推入提前决战窗口。",
+      "window": {
+        "day_range": [
+          6,
+          14
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "shinto_park",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "rin",
+          "kirei",
+          "shirou"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 40,
+        "max_divergence": 100,
+        "forbidden_flags": [
+          "leyline_tumor_erupting"
+        ]
+      },
+      "prep_clue": {
+        "surface": "新都公园旧火灾区与未远川两岸突发大面积刺鼻煤气异味，路灯接连高频闪烁，行经路人频频捂头昏厥",
+        "deep": "埋藏在冬木地底十年的畸变节点「地脉之瘤」因高烈度战局开始剧烈肿胀溢流，大圣杯蓄魔被迫加速，整座冬木的空气魔力浓度正在失控抬升"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "leyline_tumor_erupting"
+        ],
+        "divergence_delta": 6
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_fsn_dyn_lancer_rune_deal",
+      "title": "蓝衣枪兵的卢恩留手与暗中交易",
+      "brief": "战局偏离且幕后驱使者的卑劣指令愈演愈烈，身穿深蓝紧身战衣、肩扛赤红长枪的高挑身影在未远川桥畔刻下古老卢恩暗记，暗中向顺眼的阵营递出停战或反水试探；默认巴泽特已大概率遇害，仅当玩家主动救活巴泽特时附带「从者隔空感知原御主存续」的感应暗线。",
+      "window": {
+        "day_range": [
+          4,
+          10
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "fuyuki_bridge",
+      "tendency": 1.0,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "cu_chulainn"
+        ],
+        "optional": [
+          "kirei",
+          "bazett"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 22,
+        "max_divergence": 100,
+        "forbidden_flags": [
+          "lancer_preempted",
+          "lancer_willing_to_defect"
+        ]
+      },
+      "prep_clue": {
+        "surface": "未远川桥畔与港口生锈铁栏上刻着一道不易察觉的古老卢恩暗记，附近偶有身穿深蓝紧身战衣、肩扛赤红长枪的高挑身影一闪而过",
+        "deep": "那道古老卢恩字符里藏着克制敌意的约谈暗号，暗含这名蓝衣枪兵对幕后驱使者卑劣行径的烦躁，正私下向看得顺眼的同路人递出试探性的停战信号"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "lancer_willing_to_defect"
+        ],
+        "wake_actors": {
+          "cu_chulainn": {
+            "activity_weight": 0.9,
+            "dynamic_goal": "借卢恩暗记私下接触顺眼的阵营寻求停战或反水契机，摆脱卑劣指令束缚",
+            "goal_stage": "pivoting"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_fsn_dyn_counter_force_correction",
+      "title": "猩红夜空的异界清扫者（抑止力介入）",
+      "brief": "仅在绝望模式（DESPAIR）且世界线跌入特异化/剪定警戒时触发：世界本身的修正力开始向冬木投放无名清扫者，优先锁定并抹除造成极端因果偏离的源头。",
+      "window": {
+        "day_range": [
+          4,
+          16
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "shinto_central",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "rin",
+          "kirei",
+          "shirou",
+          "gilgamesh"
+        ]
+      },
+      "preconditions": {
+        "require_counter_force": true,
+        "forbidden_flags": [
+          "counter_force_intervention_triggered"
+        ]
+      },
+      "prep_clue": {
+        "surface": "冬木夜空的云层泛起极不自然的铁锈暗红，夜风里混着火药与焦铁的冰冷腥气，高楼天台边缘掠过一道披着残破暗红外套、目光冷冽如死物的孤影",
+        "deep": "无形的沉重压迫笼罩整片街区，那道暗红身影周身不带任何常规魔术师的供魔链条，仿佛世界本身的修正力已将这片因果极度扭曲的区域列为清除目标"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "counter_force_intervention_triggered"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
       }
     }
   ]

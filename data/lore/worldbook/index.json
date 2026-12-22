@@ -170,7 +170,14 @@
         "reverse_side"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当剧情涉及根源探索、抑止力/守护者降临或表里世界壁障时，可暗面查阅以准确裁决代价。",
+      "trigger_tags": [
+        "root",
+        "counter_force",
+        "alch",
+        "guardian"
+      ]
     },
     {
       "id": "five_magics",
@@ -183,7 +190,14 @@
         "reality_marble"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当剧情触及魔法使、固有结界、直死之魔眼或空想具现化等规格外概念时暗面查阅。",
+      "trigger_tags": [
+        "magic",
+        "aoko_aozaki",
+        "touko_aozaki",
+        "reality_marble"
+      ]
     },
     {
       "id": "secrecy_and_coverup",
@@ -254,7 +268,13 @@
         "human_order"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当世界偏离度升至特异化/剪定警戒，或涉及平行世界干涉时暗面查阅。",
+      "trigger_tags": [
+        "singularity",
+        "pruning",
+        "divergence"
+      ]
     }
   ]
 }

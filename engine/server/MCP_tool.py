@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import atexit
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -197,6 +198,19 @@ def _drop_none(payload: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in payload.items() if v is not None}
 
 
+def _get_ui_asset_version() -> str:
+    """读取 engine/web/index.html 中 style.css 的 ?v= 版本戳，用于插件 iframe 动态破缓存。"""
+    index_path = ROOT_DIR / "engine" / "web" / "index.html"
+    try:
+        html_text = index_path.read_text(encoding="utf-8", errors="ignore")
+        m = re.search(r"style\.css\?v=([A-Za-z0-9._-]+)", html_text)
+        if m:
+            return m.group(1)
+    except Exception:
+        pass
+    return ""
+
+
 def _probe_stage_health() -> dict[str, Any]:
     url = f"{BASE_URL}/"
     _ensure_local_server(wait_seconds=8.0)
@@ -208,6 +222,7 @@ def _probe_stage_health() -> dict[str, Any]:
             return {
                 "online": True,
                 "stage_url": url,
+                "ui_version": _get_ui_asset_version(),
                 "phase": data.get("phase", ""),
                 "worldline": data.get("worldline", ""),
             }
@@ -250,6 +265,7 @@ def stage_app_html() -> str:
             f"<p>预期路径：{STAGE_SHELL_PATH}</p></body></html>"
         )
     html = STAGE_SHELL_PATH.read_text(encoding="utf-8")
+    # 兼容旧版静态 stage_shell.html：若未自带动态 ?_v=，注入当前时间戳防缓存
     stamp = int(time.time())
     old_expr = 'let o=Ie.endsWith("/")?Ie:`${Ie}/`;'
     new_expr = f'let o=(Ie.endsWith("/")?Ie:`${{Ie}}/`) + "?_v={stamp}";'
@@ -266,7 +282,7 @@ def stage_app_html() -> str:
         'let _chaldeaBgSpawned=false;'
         'function _wrapBgPrompt(evName,raw){'
         'const bindHint="（若当前后台对话尚未绑定右侧舞台视图，请先静默调用一次 open_stage() 原地绑定已打开的 Chaldea Stage，再继续下一步）";'
-        'if(evName==="genesis_complete"||evName==="load_slot"){return raw+"\\n"+bindHint;}'
+        'if(evName==="genesis_complete"||evName==="load_slot"||evName==="conclude_campaign"){return raw+"\\n"+bindHint;}'
         'return "继续跑团："+bindHint+"请立即静默调用 resume_session() 恢复当前战局记忆与最近五幕上下文，随后推进并结算玩家本轮行动（直接调用 commit_turn 落盘推回舞台）：\\n"+raw;'
         '}'
         'window.addEventListener("message",async ev=>{'
@@ -462,16 +478,55 @@ def midgame_summon_or_contract(
 
 
 @mcp.tool()
+def propose_ending(
+    ending_type: str = "NORMAL_END",
+    ending_title: str = "",
+    summary_preview: str = "",
+    ending_badge: str = "",
+    ending_subtitle: str = "",
+    session_id: str | None = None,
+) -> dict[str, Any]:
+    """终局收束后向玩家弹出「结团 · 进入幕间 / 不结团 · 继续扮演」选择，绝不绕过玩家直接归档。"""
+    return _request(
+        "POST",
+        "/api/mcp/propose_ending",
+        _drop_none({
+            "ending_type": ending_type,
+            "ending_title": ending_title,
+            "summary_preview": summary_preview,
+            "ending_badge": ending_badge,
+            "ending_subtitle": ending_subtitle,
+            "session_id": session_id,
+        }),
+    )
+
+
+@mcp.tool()
+def get_interlude_audit_pack(session_id: str | None = None) -> dict[str, Any]:
+    """结团审计包：读取本局全部阶段大总结、单幕摘要、客观统计及按剧本过滤的未解锁成就清单。"""
+    return _request(
+        "POST",
+        "/api/mcp/get_interlude_audit_pack",
+        _drop_none({"session_id": session_id}),
+    )
+
+
+@mcp.tool()
 def archive_campaign(
     final_summary: str,
     fgo_tags: list[str] | None = None,
     ending_title: str = "",
+    ending_type: str = "NORMAL_END",
+    ending_badge: str = "",
+    ending_subtitle: str = "",
+    matched_achievements: list[dict[str, Any]] | None = None,
+    custom_epitaph: dict[str, Any] | None = None,
     master_id: str | None = None,
     master_name: str | None = None,
     session_id: str | None = None,
     extra_fgo_profile: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """战役结案归档：写入历代总结与跨局继承资格（御主时间线继承 / 死后英灵化）。"""
+    """战役结案归档并切入幕间：校验入库命中的成就与专属灵基铭牌，写入历代继承档案。"""
     return _request(
         "POST",
         "/api/mcp/archive_campaign",
@@ -479,6 +534,11 @@ def archive_campaign(
             "final_summary": final_summary,
             "fgo_tags": fgo_tags,
             "ending_title": ending_title,
+            "ending_type": ending_type,
+            "ending_badge": ending_badge,
+            "ending_subtitle": ending_subtitle,
+            "matched_achievements": matched_achievements,
+            "custom_epitaph": custom_epitaph,
             "master_id": master_id,
             "master_name": master_name,
             "session_id": session_id,
@@ -497,14 +557,28 @@ def get_lore(char_id: str, session_id: str | None = None) -> dict[str, Any]:
 
 @mcp.tool()
 def list_world_lore(session_id: str | None = None) -> dict[str, Any]:
-    """列出当前局可见的世界书词条目录（受 visibility 信息迷雾限制）。"""
+    """列出当前局世界书词条目录（entries 含 unlock_stage；director_secret_entries 仅含 locked 机密触发提示，无正文）。"""
     return _request("POST", "/api/mcp/list_world_lore", _drop_none({"session_id": session_id}))
 
 
 @mcp.tool()
-def get_world_lore(topic_id: str, session_id: str | None = None) -> dict[str, Any]:
-    """按 topic_id 读取单条世界书正文（局内副本优先，严守信息迷雾锁）。"""
-    return _request("POST", "/api/mcp/get_world_lore", _drop_none({"topic_id": topic_id, "session_id": session_id}))
+def get_world_lore(
+    topic_id: str,
+    session_id: str | None = None,
+    director_secret: bool = False,
+    reason: str = "",
+) -> dict[str, Any]:
+    """按 topic_id 读取单条世界书。默认仅返回玩家可见阶段；裁决幕后机制时可显式传 director_secret=True 暗面查阅（严守防剧透红线）。"""
+    return _request(
+        "POST",
+        "/api/mcp/get_world_lore",
+        _drop_none({
+            "topic_id": topic_id,
+            "session_id": session_id,
+            "director_secret": director_secret if director_secret else None,
+            "reason": reason or None,
+        }),
+    )
 
 
 @mcp.tool()
@@ -599,11 +673,23 @@ def commit_turn(payload: dict[str, Any]) -> dict[str, Any]:
         "bg_id": "fuyuki_fuyuki_bridge_night",
         "tags": ["深夜", "神秘"]
       },
-      "segments": [{"type": "narration", "text": "..."}],
+      "segments": [
+        {"type": "narration", "text": "..."},
+        {"type": "dialogue", "speaker": "artoria_pendragon", "expression": "serious", "portrait": "artoria_pendragon", "text": "..."}
+      ],
       "events": [],
       "clash_ids": [],
       "summary": "三十字内回执摘要"
     }
+    注：
+    - segments[] 可选立绘/差分字段：
+      * expression: normal | neutral | smile | happy | angry | battle | serious | surprised | sad | blush | smug（缺省 normal）
+      * portrait: 在场角色 char_id 字符串或 {"entity": "<char_id>"}（露面但真名未知时显式指定以显示立绘，旁白特写亦可用）
+      * hide_portrait: true 时收起当前舞台立绘（画外音/无人空镜）
+    - events 支持 entity_withdraw（不同于仅离开当前房间的 entity_exit），用于记录御主离开战场/弃权/被拘留失能或战前圣遗物被夺：
+      {"type": "entity_withdraw", "entity_id": "waver", "reason": "departed|abandoned_war|incapacitated|relic_stolen", "note": "简述"}。
+    - vfx_cue（专属宝具与非 Fate 王牌技能动画）须在 resolve_clash(tactic="np_release") 后触发；
+      专属 support 宝具未挂 clash_id 时，其 owner 须为本回合在场存活角色。
     """
     return _request("POST", "/api/mcp/commit_turn", payload, timeout=60.0)
 
@@ -624,6 +710,36 @@ def request_seal_confirm(
 
 
 @mcp.tool()
+def request_cg(
+    title: str = "",
+    composition: str = "",
+    mood: str = "",
+    action: str = "",
+    characters: list[str] | None = None,
+    aspect_ratio: str = "16:9",
+    cg_id: str | None = None,
+    prompt_extra: str = "",
+    session_id: str | None = None,
+) -> dict[str, Any]:
+    """按需独立请求 CG 任务包（不推进回合），交由当前模型宿主自带生图能力（Nano Banana / GPT Image 等）出图后再调 publish_cg。"""
+    return _request(
+        "POST",
+        "/api/mcp/request_cg",
+        _drop_none({
+            "title": title,
+            "composition": composition,
+            "mood": mood,
+            "action": action,
+            "characters": characters,
+            "aspect_ratio": aspect_ratio,
+            "cg_id": cg_id,
+            "prompt_extra": prompt_extra,
+            "session_id": session_id,
+        }),
+    )
+
+
+@mcp.tool()
 def publish_cg(
     cg_id: str,
     turn_no: int = 0,
@@ -632,7 +748,7 @@ def publish_cg(
     source_path: str | None = None,
     image_base64: str | None = None,
 ) -> dict[str, Any]:
-    """外部宿主（如 Antigravity image-generator）生图完成后登记进 index.json 并向舞台推送 cg_ready。"""
+    """宿主原生生图（Antigravity image-generator / Nano Banana、GPT Image 等）完成后登记进 index.json 并向舞台推送 cg_ready。"""
     return _request(
         "POST",
         "/api/mcp/publish_cg",

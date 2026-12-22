@@ -278,91 +278,91 @@
         "clear_flags": [
           "caster_at_ryuudou"
         ],
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "summary": "原 Caster 美狄亚未现世：伪 Assassin 佐佐木小次郎取消违规召唤，葛木宗一郎维持普通教师日常，第七席 Assassin 合法空缺向暗处开放。"
       },
       "artoria_pendragon": {
         "set_flags": [
           "saber_replaced"
         ],
-        "divergence_delta": 16,
+        "divergence_delta": 8,
         "summary": "原 Saber 席位改写：卫宫邸阿瓦隆感应链发生偏转，原著剑阶主从因果重置。"
       },
       "emiya": {
         "set_flags": [
           "archer_replaced"
         ],
-        "divergence_delta": 16,
+        "divergence_delta": 8,
         "summary": "原 Archer 席位改写：远坂阵营不再绑定来自未来的守护者，UBW 身份冲突自然消解。"
       },
       "cu_chulainn": {
         "set_flags": [
           "lancer_replaced"
         ],
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "summary": "原 Lancer 席位改写：教会侧夜间高速侦察与巴泽特旧契约链随之重算。"
       },
       "medusa": {
         "set_flags": [
           "rider_replaced"
         ],
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "summary": "原 Rider 席位改写：间桐侧伪臣之书与学园鲜血神殿布置相应变动。"
       },
       "heracles": {
         "set_flags": [
           "berserker_replaced"
         ],
-        "divergence_delta": 16,
+        "divergence_delta": 8,
         "summary": "原 Berserker 席位改写：爱因兹贝伦阵营核心战力与古堡战略随之重算。"
       },
       "gilgamesh": {
         "set_flags": [
           "gilgamesh_absent"
         ],
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "summary": "受肉英雄王缺席本局：教会地下不再潜伏第八骑独立观察者。"
       },
       "shirou": {
         "set_flags": [
           "shirou_replaced"
         ],
-        "divergence_delta": 20,
+        "divergence_delta": 10,
         "summary": "卫宫士郎席位被顶替：原著三条路线主角锚点解除，全盘转入高自由度演化。"
       },
       "rin": {
         "set_flags": [
           "rin_replaced"
         ],
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "summary": "远坂凛席位被顶替：冬木地脉管理者与学园表侧规则说明人选重算。"
       },
       "sakura": {
         "set_flags": [
           "sakura_replaced"
         ],
-        "divergence_delta": 20,
+        "divergence_delta": 10,
         "summary": "间桐樱席位变动：间桐家伪圣杯容器与 HF 黑影诱因相应改写。"
       },
       "illya": {
         "set_flags": [
           "illya_replaced"
         ],
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "summary": "伊莉雅席位变动：爱因兹贝伦小圣杯容器与森林城堡阵营立场重算。"
       },
       "kirei": {
         "set_flags": [
           "kirei_replaced"
         ],
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "summary": "言峰绮礼席位变动：冬木教会监督役立场与幕后推手格局重塑。"
       },
       "zouken": {
         "set_flags": [
           "zouken_replaced"
         ],
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "summary": "间桐脏砚席位变动：间桐家暗处干预与真 Assassin 补唤链重算。"
       }
     }

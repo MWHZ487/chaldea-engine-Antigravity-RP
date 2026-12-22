@@ -162,7 +162,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "hisui",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "紧闭大门的远野宅邸",
           "encounter_type": "scout_trace",
@@ -196,7 +196,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "酒店走廊的异常空房",
           "encounter_type": "scene_echo",
@@ -230,7 +230,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "暗巷中的死者残影",
           "encounter_type": "patrol_trace",
@@ -266,7 +266,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 12,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "被黑雾笼罩的商务酒店",
           "encounter_type": "ambush_trace",
@@ -301,7 +301,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "焦黑的公园草坪与兽爪痕",
           "encounter_type": "ambush_trace",
@@ -335,7 +335,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "街头咖啡馆的空位",
           "encounter_type": "scout_trace",
@@ -371,7 +371,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 6,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "无声化灰的死者街巷",
           "encounter_type": "patrol_trace",
@@ -405,7 +405,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": null,
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "暮色商业街的电影票根",
           "encounter_type": "scene_echo",
@@ -439,7 +439,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": null,
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "红月笼罩的空荡公园",
           "encounter_type": "scene_echo",
@@ -475,7 +475,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ciel",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "校园走廊的崩坏与雷击焦痕",
           "encounter_type": "ambush_trace",
@@ -509,7 +509,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": null,
-        "divergence_delta": 10,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "消散于晨光的白城幻影",
           "encounter_type": "scene_echo",
@@ -545,7 +545,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "inui_arihiko",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "茶道部空室的咖喱余香",
           "encounter_type": "scout_trace",
@@ -581,7 +581,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "arcueid",
-        "divergence_delta": 10,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "钉入砖墙的漆黑剑影",
           "encounter_type": "ambush_trace",
@@ -615,7 +615,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": null,
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "黄昏长椅上的旧十字挂坠",
           "encounter_type": "scene_echo",
@@ -650,7 +650,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "arcueid",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "崩解的黑色兽潮残痕",
           "encounter_type": "ambush_trace",
@@ -685,7 +685,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "tohno_akiha",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "晨光下的白石裂痕",
           "encounter_type": "scene_echo",
@@ -722,7 +722,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kohaku",
-        "divergence_delta": 10,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "走廊骤降的诡异低温",
           "encounter_type": "scout_trace",
@@ -758,7 +758,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "hisui",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "灼烧庭院的绯红余烬",
           "encounter_type": "ambush_trace",
@@ -792,7 +792,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kohaku",
-        "divergence_delta": 10,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "庭院石阶上的旧小刀",
           "encounter_type": "scene_echo",
@@ -830,7 +830,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "tohno_akiha",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "打碎在走廊的药瓶碎片",
           "encounter_type": "scout_trace",
@@ -866,7 +866,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "hisui",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "书房桌角褪色的红缎带",
           "encounter_type": "scene_echo",
@@ -900,12 +900,849 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "hisui",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "向阳坡道上的空行李箱痕迹",
           "encounter_type": "scene_echo",
           "surface_clue": "三咲町车站口阳光明媚，只留下一盆刚修剪过的盆栽",
           "deep_clue": "沉重宅邸的阴影终于散去，留下了重新开始的约定"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_dyn_alley_blood_spree",
+      "title": "暗巷连环失踪加剧",
+      "brief": "只要三咲暗巷的死徒威胁仍未被根除，夜间失踪与血腥怪谈便会持续加剧（无视偏离度门槛）。",
+      "window": {
+        "day_range": [
+          2,
+          10
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "misaki_alley",
+      "tendency": 0.9,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [],
+        "optional": [
+          "nero_chaos",
+          "arcueid",
+          "ciel"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 0,
+        "forbidden_flags": [
+          "tm_alley_spree_alert"
+        ],
+        "exclude_flags": [
+          "nero_chaos_dead",
+          "roa_dead"
+        ]
+      },
+      "prep_clue": {
+        "surface": "深夜水泥暗巷散发浓重的铁锈与湿腥味，几盏坏掉的路灯下野猫全都绝迹，警戒黄带悄悄多出两道",
+        "deep": "非人类捕食者正频繁在这一带狩猎，残余的血腥魔力令人皮肤发紧"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tm_alley_spree_alert"
+        ],
+        "divergence_delta": 0
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tm_dyn_nero_beast_prowl",
+      "title": "雾夜低吼的黑兽群",
+      "brief": "黑之兽尼禄提前释放部分黑犬兽群试探三咲市区与公园，玩家可在前兆期间截击或协助转移平民。",
+      "window": {
+        "day_range": [
+          3,
+          9
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "misaki_park",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "nero_chaos"
+        ],
+        "optional": [
+          "arcueid",
+          "tohno_shiki"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 16,
+        "bypass_min_divergence_flags": [
+          "nero_lair_exposed"
+        ],
+        "forbidden_flags": [
+          "nero_chaos_dead",
+          "tm_beast_prowl_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "公园灌木丛后传来极不自然的低沉犬吠与爪刮水泥声，空气里飘来类似动物园铁笼般的浓烈腥气",
+        "deep": "大量由纯粹混沌魔力凝成的使魔兽群正在夜雾中合围街区"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tm_beast_prowl_done",
+          "nero_lair_exposed"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tm_dyn_satsuki_night_change",
+      "title": "放学后的苍白同学",
+      "brief": "战局偏离中，某位原本普通的同班少女神色愈发苍白畏光，深夜独自徘徊在商店街后巷，随时可能彻底异化。",
+      "window": {
+        "day_range": [
+          4,
+          12
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "misaki_shopping",
+      "tendency": 0.8,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "yumizuka_satsuki"
+        ],
+        "optional": [
+          "tohno_shiki",
+          "inui_arihiko"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 18,
+        "bypass_min_divergence_flags": [
+          "satsuki_bitten"
+        ],
+        "forbidden_flags": [
+          "satsuki_dead",
+          "tm_satsuki_crisis_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "黄昏收摊后的商店街后巷立着一个穿校服的瘦弱背影，她紧紧抱住手臂避开昏黄灯柱，呼吸急促得像发着高烧",
+        "deep": "少女体内的生命韵律正剧烈畸变，某种尚未稳固的吸血冲动正在苏醒"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tm_satsuki_crisis_done",
+          "satsuki_bitten"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tm_dyn_tohno_crimson_heat",
+      "title": "远野邸深廊的异常高温",
+      "brief": "远野家暗流提前松动，宅邸夜间室温骤升、走廊灯影灼热扭曲，预示潜藏的血脉秘密即将破闸。",
+      "window": {
+        "day_range": [
+          5,
+          13
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "tohno_mansion",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "tohno_akiha"
+        ],
+        "optional": [
+          "kohaku",
+          "hisui",
+          "tohno_shiki"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 20,
+        "forbidden_flags": [
+          "tohno_secret_exposed"
+        ]
+      },
+      "prep_clue": {
+        "surface": "洋馆西翼走廊的木框烫得吓人，庭院边几株秋草竟在微凉秋夜里无声蜷曲焦枯",
+        "deep": "某种源自远野家血统的异常掠夺性热量正悄然失去抑制"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tohno_secret_exposed",
+          "akiha_inverted"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tm_dyn_church_cleanup_order",
+      "title": "三咲夜空的银光封锁线",
+      "brief": "若异常案件暴露度过高，圣堂教会加强对三咲车站与医院的暗中封锁，任何夜行超自然者都将面临无差别排查。",
+      "window": {
+        "day_range": [
+          6,
+          14
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "misaki_station",
+      "tendency": 0.85,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "ciel"
+        ],
+        "optional": [
+          "tohno_shiki",
+          "arcueid"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 22,
+        "forbidden_flags": [
+          "tm_church_lockdown"
+        ]
+      },
+      "prep_clue": {
+        "surface": "末班电车停运后，站前广场多出几名穿着深色风衣、神情冷硬的陌生面孔，手机信号断断续续地失去连接",
+        "deep": "教会善后班已布设低阶认知干扰与警备网，准备随时强制清除泄密源头"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tm_church_lockdown"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_tm_dyn_roa_red_moon_echo",
+      "title": "玻璃满月下的异常血潮",
+      "brief": "（沙盒终局危机）偏离失控时，宿敌蛇骸提前唤醒三咲地下积聚的血之共鸣，整座城镇笼罩在猩红满月般的压抑雾气中。",
+      "window": {
+        "day_range": [
+          8,
+          15
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "misaki_high_school",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "roa",
+          "tohno_shiki_roa",
+          "arcueid",
+          "ciel",
+          "tohno_shiki"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 30,
+        "forbidden_flags": [
+          "tm_red_moon_crisis",
+          "roa_dead"
+        ]
+      },
+      "prep_clue": {
+        "surface": "挂在学园教学楼上方的苍白满月边缘渗出不祥赤晕，夜间水洼倒映的天空宛如混入锈血",
+        "deep": "某种积攒十七世怨念的转生共鸣正强行覆写整片街区的生命节奏"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "tm_red_moon_crisis",
+          "shiki_roa_awakened"
+        ],
+        "divergence_delta": 6
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_tm_dyn_counter_force_correction",
+      "title": "猩红满月下的无名清扫者（抑止力介入）",
+      "brief": "仅绝望模式（DESPAIR）且跌入特异化/剪定警戒时触发：世界修正力向三咲町投放无名清扫者。",
+      "window": {
+        "day_range": [
+          4,
+          15
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "misaki_downtown",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "aozaki_aoko_tsukihime",
+          "arcueid",
+          "ciel"
+        ]
+      },
+      "preconditions": {
+        "require_counter_force": true,
+        "forbidden_flags": [
+          "counter_force_intervention_triggered"
+        ]
+      },
+      "prep_clue": {
+        "surface": "三咲寂静的电线杆与屋顶上方掠过一道披着残破暗红外套的孤影，周围虫鸣与风声骤然断绝",
+        "deep": "一股不属于真祖、死徒或教会的冰冷抹除压迫锁死了整条街区"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "counter_force_intervention_triggered"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_tm_day0_aoko_memory",
+      "title": "归家前夜·魔眼杀眼镜的记忆",
+      "brief": "志贵在三咲公园长椅独坐，回忆起八年前救命恩人苍崎青子赐予眼镜并叮嘱珍重日常的约定。",
+      "window": {
+        "day": 0,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_park",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "tohno_shiki"
+        ],
+        "optional": [
+          "aozaki_aoko_tsukihime"
+        ]
+      },
+      "preconditions": {},
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 1,
+        "alt_variant": {
+          "title": "夜风中空荡的公园长椅",
+          "surface_clue": "公园入口路灯下空无一人，草坪边缘残留轻微的夜露压痕"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_day1_tohno_rules",
+      "title": "远野家训·秋叶的门禁",
+      "brief": "远野秋叶正式宣告远野家严谨门禁与宵禁规矩，安排翡翠贴身照料志贵、琥珀统筹饮食与医药。",
+      "window": {
+        "day": 1,
+        "time_slot": "清晨"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_akiha"
+        ],
+        "optional": [
+          "hisui",
+          "kohaku"
+        ]
+      },
+      "preconditions": {},
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 2,
+        "alt_variant": {
+          "title": "无人主持的静谧早膳",
+          "surface_clue": "远野邸餐桌上早茶已凉，大门门禁告示仍端正摆在玄关"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_day2_satsuki_alley_hint",
+      "title": "放学后的商店街·五月的忧心",
+      "brief": "放学后志贵在三咲商店街偶遇弓冢五月，小镇接连传出夜归者失踪与奇异血案的流言。",
+      "window": {
+        "day": 2,
+        "time_slot": "黄昏"
+      },
+      "location_id": "misaki_shopping",
+      "tendency": 0.75,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "yumizuka_satsuki"
+        ],
+        "optional": [
+          "inui_arihiko"
+        ]
+      },
+      "preconditions": {
+        "exclude_flags": [
+          "satsuki_dead"
+        ]
+      },
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 2,
+        "alt_variant": {
+          "title": "黄昏提前拉闸的商店街",
+          "surface_clue": "三咲商店街的店铺比往常早了一小时收摊，告示栏贴着新的夜归警示"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_day4_mansion_gate",
+      "title": "白昼闯门·远野邸前的金发少女",
+      "brief": "爱尔奎特线：无视人类常识的爱尔奎特在午后径直堵在远野邸大门邀志贵外出，险些与秋叶正面撞见。",
+      "window": {
+        "day": 4,
+        "time_slot": "午后"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.7,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid"
+        ],
+        "optional": [
+          "tohno_akiha",
+          "hisui"
+        ]
+      },
+      "preconditions": {
+        "exclude_flags": [
+          "arcueid_weakened"
+        ]
+      },
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 3,
+        "alt_variant": {
+          "title": "院墙外轻盈离去的足音",
+          "surface_clue": "远野邸铸铁门前留着几道陌生的浅鞋印，门铃像是被人胡乱按过好几下"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_arc_day8_school_roa_whisper",
+      "title": "夜间校舍·走廊里的蛇影",
+      "brief": "爱尔奎特线：三咲高中夜间走廊浮现腐败死徒气息，罗亚的残影在黑暗中低声试探志贵的记忆裂隙。",
+      "window": {
+        "day": 8,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_high_school",
+      "tendency": 0.75,
+      "participants": {
+        "required": [
+          "tohno_shiki"
+        ],
+        "optional": [
+          "roa",
+          "tohno_shiki_roa"
+        ]
+      },
+      "preconditions": {
+        "exclude_flags": [
+          "roa_dead"
+        ]
+      },
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 4,
+        "alt_variant": {
+          "title": "被冷雾浸透的教学楼走廊",
+          "surface_clue": "夜间旧校舍窗玻璃蒙着一层不合时节的冷雾，地面隐约留有拖拽污痕"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_ciel_day4_rooftop_curry",
+      "title": "茶道部的咖喱香气·学姐试探",
+      "brief": "希耶尔线：希耶尔以轻松日常为掩护在高中午休与志贵共进咖喱面包，暗中观察志贵的眼镜与夜行伤痕。",
+      "window": {
+        "day": 4,
+        "time_slot": "午后"
+      },
+      "location_id": "misaki_high_school",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "ciel"
+        ],
+        "optional": [
+          "inui_arihiko"
+        ]
+      },
+      "preconditions": {},
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 2,
+        "alt_variant": {
+          "title": "空无一人的茶道部室",
+          "surface_clue": "茶道部窗口微开，桌面留着一只尚带余温的咖喱面包纸袋"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_ciel_day10_arc_berserk",
+      "title": "月下嫉妒·真祖的失控逼近",
+      "brief": "希耶尔线：因被志贵拒绝协作并心生嫉妒，爱尔奎特的吸血冲动彻底暴走，夜间公园弥漫窒息般的压迫感。",
+      "window": {
+        "day": 10,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_park",
+      "tendency": 0.75,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "arcueid",
+          "ciel"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "exclude_flags": [
+          "arcueid_weakened"
+        ]
+      },
+      "on_missing": {
+        "policy": "MUTATE",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "被震裂的公园石阶",
+          "surface_clue": "三咲公园中央石阶凭空裂开蛛网状深纹，空气冷得让人皮肤发痛",
+          "deep_clue": "真祖级失控冲击曾在此短暂停留，随后朝高处住宅区逼近"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_akiha_day4_mansion_taboo",
+      "title": "西翼宵禁·赤热微风的禁忌",
+      "brief": "里线开端：志贵违背宵禁夜探远野邸西翼长廊，感受到灼热异常的红赤朱气机与秋叶压抑的呼吸。",
+      "window": {
+        "day": 4,
+        "time_slot": "深夜"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_akiha"
+        ],
+        "optional": [
+          "kohaku"
+        ]
+      },
+      "preconditions": {},
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 3,
+        "alt_variant": {
+          "title": "烫手的西翼拉门木框",
+          "surface_clue": "深夜远野邸西翼木框残留异常干燥高温，庭院枯叶卷曲如遭炙烤"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_far_day5_satsuki_tragedy",
+      "title": "里线共通悲剧·暗巷呼唤的五月",
+      "brief": "里线核心悲剧：已彻底堕为新生吸血鬼的弓冢五月在三咲暗巷颤抖呼唤志贵，在求生与崩溃之间滑向不可逆的终局。",
+      "window": {
+        "day": 5,
+        "time_slot": "深夜"
+      },
+      "location_id": "misaki_alley",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "yumizuka_satsuki"
+        ],
+        "optional": [
+          "tohno_shiki_roa"
+        ]
+      },
+      "preconditions": {
+        "exclude_flags": [
+          "satsuki_dead"
+        ]
+      },
+      "on_missing": {
+        "policy": "MUTATE",
+        "divergence_delta": 7,
+        "alt_variant": {
+          "title": "染红的校服缎带与空巷",
+          "surface_clue": "暗巷铁丝网挂着半截撕裂的校服缎带，地面散落着早已干涸的血迹",
+          "deep_clue": "刚诞生不久的新生死徒曾在此爆发剧烈饥渴后仓皇逃向学园后林"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_akiha_day7_shiki_roa_ambush",
+      "title": "林道伏击·远野四季现身",
+      "brief": "秋叶线：容貌诡异熟悉的远野四季潜伏在学园后门林道袭杀志贵，首次撕开远野本家尘封多年的灭门秘密。",
+      "window": {
+        "day": 7,
+        "time_slot": "深夜"
+      },
+      "location_id": "school_back_alley",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_shiki_roa"
+        ],
+        "optional": [
+          "tohno_akiha"
+        ]
+      },
+      "preconditions": {
+        "exclude_flags": [
+          "shiki_roa_eliminated"
+        ]
+      },
+      "on_missing": {
+        "policy": "MUTATE",
+        "divergence_delta": 6,
+        "alt_variant": {
+          "title": "林道上折断的树枝与寒血",
+          "surface_clue": "学园后门坡道树皮留有深重锐器划痕，夜风里混杂着刺鼻铁腥味",
+          "deep_clue": "潜藏于远野家暗处的猎杀者已在志贵必经之路上踩点埋伏"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_akiha_day9_school_clash",
+      "title": "黄昏校舍·槛发与兄妹死斗",
+      "brief": "秋叶线：面对闯入校园逼迫志贵的四季，秋叶彻底解放远野之血与掠夺之炎「槛发」，誓死阻截失控兄长。",
+      "window": {
+        "day": 9,
+        "time_slot": "黄昏"
+      },
+      "location_id": "misaki_high_school",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "tohno_akiha",
+          "tohno_shiki_roa"
+        ],
+        "optional": [
+          "tohno_shiki"
+        ]
+      },
+      "preconditions": {
+        "exclude_flags": [
+          "shiki_roa_eliminated"
+        ]
+      },
+      "on_missing": {
+        "policy": "MUTATE",
+        "divergence_delta": 7,
+        "alt_variant": {
+          "title": "夕阳下焦黑的窗棂与裂痕",
+          "surface_clue": "放学后的教学楼外墙平白出现大片焦黑灼痕，走廊温度闷热难耐",
+          "deep_clue": "远野血脉独有的掠夺之炎曾在此剧烈爆发，双方均负重创退去"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_hisui_day5_sickbed_confinement",
+      "title": "病榻隔绝·翡翠的沉默照料",
+      "brief": "翡翠线：志贵高热晕厥卧床，被秋叶勒令隔离于洋馆客房；翡翠默默日夜守在床畔，悄然流露不安与依恋。",
+      "window": {
+        "day": 5,
+        "time_slot": "午后"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.75,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "hisui"
+        ],
+        "optional": [
+          "kohaku",
+          "tohno_akiha"
+        ]
+      },
+      "preconditions": {},
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 2,
+        "alt_variant": {
+          "title": "紧闭窗帘的二楼客房",
+          "surface_clue": "二楼东侧客房厚窗帘整日拉严，门外小几上静置着未动过的退热药盘"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_hisui_day7_basement_memory",
+      "title": "梦魇苏醒·尘封的地下室碎片",
+      "brief": "翡翠线：高热梦魇之中，志贵断续浮现七夜一族覆灭与远野邸地下阴暗旧室的破碎记忆，开始怀疑自身来历。",
+      "window": {
+        "day": 7,
+        "time_slot": "深夜"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "hisui"
+        ],
+        "optional": [
+          "kohaku"
+        ]
+      },
+      "preconditions": {},
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 3,
+        "alt_variant": {
+          "title": "深夜未熄的旧廊灯光",
+          "surface_clue": "远野邸深处旧廊在凌晨亮着微弱壁灯，隐约传来压抑的呼吸与纸门轻响"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_hisui_day8_mansion_hunt",
+      "title": "暗廊猎杀·发狂四季闯入洋馆",
+      "brief": "翡翠线：失控的远野四季在深夜强闯远野邸长廊搜捕志贵，洋馆瞬间化作无法逃脱的封闭猎场。",
+      "window": {
+        "day": 8,
+        "time_slot": "深夜"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.8,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "tohno_shiki_roa",
+          "hisui"
+        ],
+        "optional": [
+          "kohaku"
+        ]
+      },
+      "preconditions": {
+        "exclude_flags": [
+          "shiki_roa_eliminated"
+        ]
+      },
+      "on_missing": {
+        "policy": "MUTATE",
+        "divergence_delta": 7,
+        "alt_variant": {
+          "title": "洋馆外墙被抓裂的暗痕",
+          "surface_clue": "远野邸后庭纸门破开数道裂口，廊道榻榻米上溅落数点暗红血迹",
+          "deep_clue": "失控的潜伏者已掌握洋馆内部结构，随时可能再次袭来"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_kohaku_day5_garden_smile",
+      "title": "花圃药香·微笑面具的细微裂痕",
+      "brief": "琥珀线：午后庭院花圃间琥珀照例微笑递茶，话语与调药习惯却在不经意间流露一丝难以捕捉的空洞与寒意。",
+      "window": {
+        "day": 5,
+        "time_slot": "午后"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.75,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "kohaku"
+        ],
+        "optional": [
+          "hisui"
+        ]
+      },
+      "preconditions": {},
+      "on_missing": {
+        "policy": "SKIP",
+        "divergence_delta": 2,
+        "alt_variant": {
+          "title": "风中散落的药草花瓣",
+          "surface_clue": "后院花圃边缘遗落一只洗得发白的茶壶与剪枝小刀，空气飘着苦涩草药味"
+        }
+      }
+    },
+    {
+      "id": "ev_tm_kohaku_day8_twin_swap_secret",
+      "title": "旧屋日记·双子身份与庭院决战前夕",
+      "brief": "琥珀线：志贵从旧屋与残留日记中拼凑出双子互换身份与远野槙久往事的真相，琥珀多年隐忍的复仇面具即将彻底撕落。",
+      "window": {
+        "day": 8,
+        "time_slot": "深夜"
+      },
+      "location_id": "tohno_mansion",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "tohno_shiki",
+          "kohaku",
+          "hisui"
+        ],
+        "optional": [
+          "tohno_shiki_roa"
+        ]
+      },
+      "preconditions": {},
+      "on_missing": {
+        "policy": "MUTATE",
+        "divergence_delta": 7,
+        "alt_variant": {
+          "title": "被撕去末页的泛黄日记",
+          "surface_clue": "旧屋抽屉敞开着，地上散落几张被揉皱又展平的泛黄信笺",
+          "deep_clue": "远野邸女仆与前任当主之间的陈年秘密正接近彻底引爆的临界点"
         }
       }
     }

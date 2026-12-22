@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "scope": "scenario:fz_fuyuki",
+  "scope": "fz_fuyuki",
   "status": "ready",
   "entries": [
     {
@@ -121,7 +121,16 @@
         "restricted"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当玩家探查圆藏山大圣杯地下空洞、或战争接近终局回收多名从者灵魂时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "mount_enzou_cavern",
+        "kotomine_church"
+      ],
+      "trigger_tags": [
+        "mount_enzou_cavern",
+        "kotomine_church"
+      ]
     },
     {
       "id": "fz_vessel_irisviel_truth",
@@ -134,7 +143,15 @@
         "restricted"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当爱丽丝菲尔虚弱昏厥、遭敌方掳走，或玩家深入调查爱因兹贝伦城时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "einzbern_forest"
+      ],
+      "trigger_tags": [
+        "irisviel",
+        "einzbern_forest"
+      ]
     }
   ]
 }

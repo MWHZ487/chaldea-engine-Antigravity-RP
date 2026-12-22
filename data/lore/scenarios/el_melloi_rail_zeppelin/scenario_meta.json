@@ -1,0 +1,75 @@
+{
+  "scenario_id": "el_melloi_rail_zeppelin",
+  "title": "魔眼搜集列车 · Rail Zeppelin",
+  "subtitle": "Lord El-Melloi II's Case Files · 2003",
+  "timeline_year": 2003,
+  "branch": "fate",
+  "supports_servants": false,
+  "description": "2003年伦敦时钟塔前夕，埃尔梅罗二世因旧友圣遗物失窃而受邀登上交易稀有魔眼的幽灵列车。浓雾、密室谋杀、天体科千金与假面强敌交织于疾驰的铁轨之上。",
+  "default_location": "rail_zeppelin_platform",
+  "default_time": "深夜",
+  "bg_hint": "misty European night stone railway platform as an opulent antique black brass mystic steam train arrives",
+  "default_cast": {
+    "local_characters": [
+      "lord_el_melloi_ii",
+      "gray",
+      "hephaestion_faker",
+      "doctor_heartless",
+      "olga_marie_young",
+      "trisha_fellows",
+      "kairi_shishigou",
+      "hishiri_adashino",
+      "reines_el_melloi",
+      "melvin_weins",
+      "karabo_frampton",
+      "yvette_l_lehrman",
+      "rail_zeppelin_manager"
+    ],
+    "servants": []
+  },
+  "summon_policy": {
+    "mode": "no_summon_mystery",
+    "allow_extra_classes_default": false,
+    "enforce_eastern_exclusion": false,
+    "eastern_exclusion_note": "本世界为2003年时钟塔与魔眼搜集列车魔术推理篇，无正规七骑圣杯战争；列车上存在极少数被哈特雷斯以伪仪式召唤的特异存在，仅沙盒模式开放玩家自选召唤。"
+  },
+  "plot_anchors": {
+    "lord_el_melloi_ii": {
+      "tier": "core",
+      "hooks": [
+        "格蕾在千钧一发间提着亚德挡在二世身前弹开杀招",
+        "二世敏锐察觉术式破绽并借地形与烟雾惊险避开要害"
+      ]
+    },
+    "gray": {
+      "tier": "core",
+      "hooks": [
+        "亚德自动变形为漆黑重盾强行格挡致命一击"
+      ]
+    },
+    "olga_marie_young": {
+      "tier": "core",
+      "hooks": [
+        "天体科防御礼装自动激发星光护幕偏转致命伤害"
+      ]
+    },
+    "hephaestion_faker": {
+      "tier": "major",
+      "hooks": [
+        "以暗紫雷霆强行震退敌人并借高速战车脱身"
+      ]
+    },
+    "doctor_heartless": {
+      "tier": "major",
+      "hooks": [
+        "预先布设的替代人偶与转移阵替其承受攻击，真身隐入暗门后方"
+      ]
+    },
+    "kairi_shishigou": {
+      "tier": "major",
+      "hooks": [
+        "经验老辣地甩出死灵替身护符与咒弹烟雾强行拉开距离"
+      ]
+    }
+  }
+}

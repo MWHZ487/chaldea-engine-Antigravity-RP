@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "scope": "scenario:fsr_edo",
+  "scope": "fsr_edo",
   "status": "ready",
   "entries": [
     {
@@ -93,7 +93,7 @@
         "alliance",
         "edo"
       ],
-      "must_read": false,
+      "must_read": true,
       "status": "ready"
     },
     {
@@ -120,7 +120,18 @@
         "restricted"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当玩家勘查宽永寺/浅草寺/江户城灵脉核心，或触及大规模支配魔术时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "kanei_ji",
+        "asakusa_temple",
+        "edo_castle"
+      ],
+      "trigger_tags": [
+        "kanei_ji",
+        "asakusa_temple",
+        "edo_castle"
+      ]
     },
     {
       "id": "kaya_fifteenth_servant",
@@ -133,7 +144,16 @@
         "restricted"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当剧情提及『第十五骑』、香耶遭遇掳掠危机、或与 Saber 对香耶产生异样共鸣时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "asakusa"
+      ],
+      "trigger_tags": [
+        "asakusa",
+        "miyamoto_iori",
+        "ogasawara_kaya"
+      ]
     }
   ]
 }

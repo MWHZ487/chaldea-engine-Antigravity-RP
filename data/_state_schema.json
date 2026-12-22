@@ -38,11 +38,11 @@
     "inherited_from"
   ],
   "properties": {
-    "phase": { "type": "string", "description": "当前阶段（如 GENESIS / ACTIVE / ENDED）。" },
+    "phase": { "type": "string", "description": "当前阶段（如 GENESIS / ACTIVE / INTERLUDE / ENDED）。" },
     "worldline": { "type": "string", "description": "当前剧本 scenario_id。" },
     "session_id": { "type": "string", "description": "当前局隔离目录 ID（默认 current）。" },
     "difficulty": { "type": "string", "description": "难度轨（STANDARD / HARDCORE / DESPAIR）。" },
-    "start_mode": { "type": "string", "description": "开局身份模式（如 master / servant）。" },
+    "start_mode": { "type": "string", "description": "开局身份模式（master / servant / inherit_master / inherit_servant）。" },
     "worldline_mode": { "type": "string", "description": "世界线自由度模式（CANON / SEMI_SANDBOX / FREE_SANDBOX 等）。" },
     "worldbook_visibility": { "type": "string", "enum": ["public", "mage_common", "restricted"] },
     "divergence_band": { "type": "string", "description": "世界线偏离度档位。" },
@@ -59,6 +59,7 @@
     "command_log": { "type": "array" },
     "alive_masters": { "type": "array", "items": { "type": "string" } },
     "dead_masters": { "type": "array", "items": { "type": "string" } },
+    "departed_masters": { "type": "array", "items": { "type": "string" }, "description": "已主动离开战场、放弃参战或被拘留失能的存活御主（与 dead_masters 区分）。" },
     "alive_servants": { "type": "array", "items": { "type": "string" } },
     "dead_servants": { "type": "array", "items": { "type": "string" } },
     "present_entities": { "type": "array", "items": { "type": "string" } },
@@ -70,12 +71,29 @@
     "completed_worldlines": { "type": "array", "items": { "type": "string" } },
     "inherited_from": { "type": ["string", "null"] },
     "master_id": { "type": ["string", "null"], "description": "当前局玩家主控御主或主角角色 ID。" },
+    "player_servant": { "type": ["string", "null"], "description": "从者开局模式（servant / inherit_servant）下玩家主控从者的 char_id。" },
     "opening_context": { "type": "object", "description": "首幕时间锚点、地点模式、玩家开场钩子与战前时间线摘要。" },
-    "war_roster": { "type": "object", "description": "本局全战场主从编制真值表（御主三态 INTACT / DISPLACED / REASSIGNED 与席位归属）。" },
+    "war_roster": { "type": "object", "description": "本局全战场主从编制真值表（御主状态 INTACT / PENDING_SUMMON / DISPLACED / REASSIGNED / DEPARTED / DEAD、席位归属与战前延迟召唤队列 pending_summons）。" },
     "slot_locks": { "type": "object", "description": "当前局职阶槽位锁与动态空席状态（locked_classes / open_classes / masterless_servants）。" },
     "plot_anchors_override": { "type": "object", "description": "角色级动态保命钩子覆写表（如 DISPLACED 原作御主切换为无从者单人底牌）。" },
     "plot_shields": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 }, "description": "因果庇护剩余层数。" },
     "plot_alert": { "type": "object", "additionalProperties": { "type": "boolean" }, "description": "已触发因果庇护进入戒备的角色表。" },
-    "sandbox_switches": { "type": "object", "description": "自由沙盒召唤与容器权限开关（allow_extra_classes / allow_fgo_pool / allow_duplicate_class）。" }
+    "ending_state": {
+      "type": "object",
+      "description": "当前局终局探测信号、手动结团解锁状态、AI结团提案与归档ID。",
+      "properties": {
+        "can_conclude": { "type": "boolean" },
+        "unlock_reasons": { "type": "array", "items": { "type": "string" } },
+        "end_signals": { "type": "array", "items": { "type": "object" } },
+        "proposal": { "type": ["object", "null"] },
+        "last_archive_id": { "type": ["string", "null"] }
+      }
+    },
+    "sandbox_switches": { "type": "object", "description": "自由沙盒召唤与容器权限开关（allow_extra_classes / allow_fgo_pool / allow_duplicate_class）。" },
+    "unlocked_worldbook": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "enum": ["hint", "revealed"] },
+      "description": "本局已对玩家揭晓的机密世界书进度映射（topic_id -> 'hint' 征兆层 | 'revealed' 真相层）；未列入者视为 locked。"
+    }
   }
 }

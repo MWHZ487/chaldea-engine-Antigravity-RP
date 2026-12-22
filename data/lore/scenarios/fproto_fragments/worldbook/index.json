@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "scope": "fproto_fragments",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "fproto_frag_opening",
+      "title": "1991东京第一次圣杯战争开局",
+      "file": "fproto_frag_opening.md",
+      "visibility": "mage_common",
+      "tags": [
+        "opening",
+        "tokyo_1991"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "fproto_frag_rules",
+      "title": "天使阶梯与羽毛令咒规则",
+      "file": "fproto_frag_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "rules",
+        "angel_hierarchy"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "tokyo_1991_overview",
+      "title": "1991年东京舞台与表侧地理",
+      "file": "tokyo_1991_overview.md",
+      "visibility": "public",
+      "tags": [
+        "geography",
+        "tokyo_1991"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "东京圣杯战争规则覆写",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "holy_grail"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "fproto_frag_beast_truth",
+      "title": "根源少女与灾厄之兽真相",
+      "file": "fproto_frag_beast_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "secret",
+        "beast",
+        "manaka"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "当沙条爱歌展露异常位格、或玩家勘查东京大圣杯空洞/东京湾大神殿时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "great_grail_cavern",
+        "sajyou_mansion"
+      ],
+      "trigger_tags": [
+        "sajyou_manaka",
+        "great_grail_cavern",
+        "tokyo_bay_temple"
+      ]
+    },
+    {
+      "id": "fproto_frag_timeline",
+      "title": "1991原世界线脉络",
+      "file": "fproto_frag_timeline.md",
+      "visibility": "restricted",
+      "tags": [
+        "timeline",
+        "canon"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "仅在低偏离度下导演核对阶段推进时暗面查阅，严禁剧透或强拉剧情。",
+      "hint_on_inspect_locations": [
+        "tokyo_bay_temple"
+      ],
+      "trigger_tags": [
+        "tokyo_bay_temple",
+        "reikan_mansion"
+      ]
+    }
+  ]
+}

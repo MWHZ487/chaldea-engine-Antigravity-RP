@@ -48,7 +48,55 @@ export function createAudioPlayer({ AudioCtor = globalThis.Audio } = {}) {
   let unlocked = false;
   let pendingBgm = null;
   let fadeTimer = null;
+  let activePool = [];
+  let recentPlayedIds = [];
   const listeners = new Set();
+
+  function recordRecentPlayed(bgmId) {
+    if (!bgmId) return;
+    recentPlayedIds = recentPlayedIds.filter(x => x !== bgmId);
+    recentPlayedIds.push(bgmId);
+    if (recentPlayedIds.length > 5) recentPlayedIds.shift();
+  }
+
+  function playNextRandomFromPool() {
+    if (!Array.isArray(activePool) || activePool.length <= 1) return { status: "no_pool" };
+    const candidates = activePool.filter(t => t && t.url && (t.bgm_id || t.url) !== currentBgmId);
+    if (!candidates.length) return { status: "no_candidate" };
+    const recentSet = new Set(recentPlayedIds);
+    const weights = candidates.map(t => (recentSet.has(t.bgm_id || t.url) ? 0.2 : 1.0));
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    let chosen = candidates[candidates.length - 1];
+    for (let i = 0; i < candidates.length; i += 1) {
+      r -= weights[i];
+      if (r <= 0) {
+        chosen = candidates[i];
+        break;
+      }
+    }
+    return crossfadeBgm({
+      ...chosen,
+      fade_ms: 900,
+      pool: activePool
+    });
+  }
+
+  function updatePool(pool) {
+    if (!Array.isArray(pool) || pool.length === 0) {
+      activePool = [];
+    } else {
+      activePool = pool.filter(t => t && t.url).map(t => ({ ...t }));
+    }
+    const usePoolCycle = activePool.length > 1;
+    const slot = slots[activeSlotIdx];
+    if (slot) {
+      slot.loop = !usePoolCycle;
+      slot.onended = usePoolCycle ? () => { playNextRandomFromPool(); } : null;
+    }
+    notify();
+    return { status: "pool_updated", size: activePool.length };
+  }
 
   function notify() {
     const snapshot = getState();
@@ -129,33 +177,54 @@ export function createAudioPlayer({ AudioCtor = globalThis.Audio } = {}) {
     if (!payload || !payload.url) return { status: "ignored" };
     const bgmId = payload.bgm_id || payload.url;
     const targetTrackVol = clamp01(payload.volume ?? 0.5);
-    const loop = payload.loop !== false;
+    const hasMultiPool = Array.isArray(payload.pool) && payload.pool.length > 1;
+    const nextPool = hasMultiPool ? payload.pool.filter(t => t && t.url).map(t => ({ ...t })) : null;
+    const loop = hasMultiPool ? false : (payload.loop !== false);
     const fadeMs = Math.max(0, Number(payload.fade_ms ?? 1200));
 
-    // 同曲不重播：保持无缝循环
+    // 同曲不重播：保持无缝播放，并同步最新候选池
     if (currentBgmId === bgmId && unlocked) {
       currentTrackBaseVol = targetTrackVol;
-      slots[activeSlotIdx].volume = effectiveBgmVol(targetTrackVol);
+      if (Array.isArray(payload.pool) || payload.pool === null) {
+        activePool = nextPool || [];
+      }
+      const curSlot = slots[activeSlotIdx];
+      curSlot.loop = !(activePool.length > 1);
+      curSlot.onended = activePool.length > 1 ? () => { playNextRandomFromPool(); } : null;
+      curSlot.volume = effectiveBgmVol(targetTrackVol);
       return { status: "same_track_kept", bgm_id: bgmId };
     }
 
     // 未解锁前先排队，等待首次交互
     if (!unlocked) {
-      pendingBgm = { bgm_id: bgmId, url: payload.url, volume: targetTrackVol, loop, fade_ms: fadeMs };
+      if (Array.isArray(payload.pool) || payload.pool === null) {
+        activePool = nextPool || [];
+      }
+      pendingBgm = {
+        bgm_id: bgmId,
+        url: payload.url,
+        volume: targetTrackVol,
+        loop,
+        fade_ms: fadeMs,
+        pool: hasMultiPool ? nextPool : payload.pool
+      };
       notify();
       return { status: "queued_until_unlock", bgm_id: bgmId };
     }
 
     clearFade();
+    activePool = nextPool || [];
 
     const oldIdx = activeSlotIdx;
     const newIdx = 1 - activeSlotIdx;
     const oldSlot = slots[oldIdx];
     const newSlot = slots[newIdx];
 
+    oldSlot.onended = null;
     attachErrorGuard(newSlot, `${bgmId} (${payload.url})`);
     newSlot.src = payload.url;
     newSlot.loop = loop;
+    newSlot.onended = hasMultiPool ? () => { playNextRandomFromPool(); } : null;
     newSlot.currentTime = 0;
     newSlot.volume = 0;
 
@@ -166,6 +235,7 @@ export function createAudioPlayer({ AudioCtor = globalThis.Audio } = {}) {
     currentBgmId = bgmId;
     currentTrackBaseVol = targetTrackVol;
     activeSlotIdx = newIdx;
+    recordRecentPlayed(bgmId);
 
     const playPromise = newSlot.play();
     if (playPromise && typeof playPromise.catch === "function") {
@@ -298,6 +368,8 @@ export function createAudioPlayer({ AudioCtor = globalThis.Audio } = {}) {
   return {
     unlock,
     crossfadeBgm,
+    updatePool,
+    playNextRandomFromPool,
     pauseBgm,
     resumeBgm,
     playSfx,

@@ -80,8 +80,159 @@
       }
     ]
   },
+  "plot_anchors": {
+    "kiritsugu": {
+      "tier": "core",
+      "hooks": [
+        "固有时间制御瞬间加速侧闪，配合起源弹与烟雾弹打断了致命追击",
+        "埋伏在制高点的久宇舞弥及时开火压制，逼退近身袭击者"
+      ]
+    },
+    "irisviel": {
+      "tier": "core",
+      "hooks": [
+        "体内小圣杯的庞大魔力与阿瓦隆残响在濒死一刻触发强效自愈，勉强稳住生机",
+        "Saber 在危急瞬间跨距现界挥剑格开致命杀招"
+      ]
+    },
+    "waver": {
+      "tier": "core",
+      "hooks": [
+        "征服王的雷霆战车轰鸣破空而至，一把拎起御主冲破死局",
+        "韦伯借街巷掩体与魔术干扰狼狈脱险，仅受重伤"
+      ]
+    },
+    "kirei_fz": {
+      "tier": "core",
+      "hooks": [
+        "八极拳刚猛卸力与黑键迎击使他在致命一击前抽身，仅受重创",
+        "冬木教会的结界与言峰璃正暗中布置的支援打乱了袭击节奏"
+      ]
+    },
+    "tokiomi": {
+      "tier": "core",
+      "hooks": [
+        "红宝石魔杖释放的炙热火墙与远坂邸结界反制硬生生逼退偷袭者",
+        "来自金光涟漪中的冷冽刀锋突然落下，震退试图越界染指其臣下的袭击者"
+      ]
+    },
+    "kayneth": {
+      "tier": "major",
+      "hooks": [
+        "自律防御礼装「月灵髓液」瞬间化作水银壁障挡下致命要害",
+        "Lancer 察觉魔力异动高速驰援，以双枪架开杀招"
+      ]
+    },
+    "kariya": {
+      "tier": "major",
+      "hooks": [
+        "黑甲狂战士裹挟黑雾轰然现身，以骇人狂气硬生生截断杀招",
+        "体内失控的刻印虫群狂乱反扑，替宿主换得一线喘息"
+      ]
+    },
+    "artoria_pendragon": {
+      "tier": "major",
+      "hooks": [
+        "高阶直觉在杀招落下前发出预警，硬生生偏开灵核要害",
+        "御主方令咒与魔力支援在最后瞬间稳住灵基"
+      ]
+    },
+    "gilgamesh": {
+      "tier": "major",
+      "hooks": [
+        "王之财宝自发开启的黄金涟漪弹开了致命偷袭"
+      ]
+    },
+    "diarmuid_ua_duibhne": {
+      "tier": "major",
+      "hooks": [
+        "心眼（真）与敏捷身法使其在千钧一发之际以双枪挑偏致命攻击"
+      ]
+    },
+    "iskandar": {
+      "tier": "major",
+      "hooks": [
+        "神威车轮掀起的雷霆冲锋强行撞开包围，重伤突围"
+      ]
+    },
+    "gilles_de_rais": {
+      "tier": "major",
+      "hooks": [
+        "螺湮城教本召唤出的触手群潮代受致命伤，借黑雾遁入河岸"
+      ]
+    },
+    "lancelot": {
+      "tier": "major",
+      "hooks": [
+        "无穷之武练与漆黑雾气使其在混战中强行架开致命一击"
+      ]
+    },
+    "hassan_of_the_hundred_personas": {
+      "tier": "major",
+      "hooks": [
+        "遭击杀的仅是众多人格分身之一，主群体借气息遮断迅速撤入暗处"
+      ]
+    }
+  },
   "summon_policy": {
+    "mode": "relaxed",
     "allow_extra_classes_default": false,
-    "eastern_exclusion_note": "严格遵循冬木系统六十年正规周期，排除额外职阶与无特例的日本本土英灵。"
+    "enforce_eastern_exclusion": false,
+    "eastern_exclusion_note": "冬木正规召唤不硬禁日本/东亚英灵（无触媒随机池轻降权，有圣遗物 100% 放行）；Assassin 哈桑铁律仅作用于无触媒召唤。"
+  },
+  "slot_rules": {
+    "all_slots_replaceable": true,
+    "allow_irregular_entry": true,
+    "canon_prewar_order": [
+      {
+        "order": 1,
+        "slot": "saber",
+        "char_id": "artoria_pendragon",
+        "timing": "开战前约两周（爱因兹贝伦以阿瓦隆召唤）",
+        "replaceable": true
+      },
+      {
+        "order": 2,
+        "slot": "archer",
+        "char_id": "gilgamesh",
+        "timing": "开战前约两周（远坂时臣以最古蛇蜕召唤）",
+        "replaceable": true
+      },
+      {
+        "order": 3,
+        "slot": "lancer",
+        "char_id": "diarmuid_ua_duibhne",
+        "timing": "开战前约十日（肯尼斯以凯尔特圣遗物召唤）",
+        "replaceable": true
+      },
+      {
+        "order": 4,
+        "slot": "assassin",
+        "char_id": "hassan_of_the_hundred_personas",
+        "timing": "开战前数日（言峰绮礼以词源触媒召唤）",
+        "replaceable": true
+      },
+      {
+        "order": 5,
+        "slot": "rider",
+        "char_id": "iskandar",
+        "timing": "开战前数日（韦伯窃取亚历山大披风召唤）",
+        "replaceable": true
+      },
+      {
+        "order": 6,
+        "slot": "berserker",
+        "char_id": "lancelot",
+        "timing": "开战前夕（间桐雁夜以狂化咒文召唤）",
+        "replaceable": true
+      },
+      {
+        "order": 7,
+        "slot": "caster",
+        "char_id": "gilles_de_rais",
+        "timing": "开战最末席（雨生龙之介偶发血阵召唤，默认多米诺挤出位）",
+        "replaceable": true
+      }
+    ]
   }
 }

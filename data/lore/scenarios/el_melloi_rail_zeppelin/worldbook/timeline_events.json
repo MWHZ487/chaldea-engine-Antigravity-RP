@@ -1,0 +1,883 @@
+{
+  "scenario_id": "el_melloi_rail_zeppelin",
+  "status": "ready",
+  "activity_weights": {
+    "lord_el_melloi_ii": 1.0,
+    "gray": 0.95,
+    "hephaestion_faker": 0.9,
+    "olga_marie_young": 0.85,
+    "kairi_shishigou": 0.85,
+    "hishiri_adashino": 0.78,
+    "doctor_heartless": 0.72,
+    "trisha_fellows": 0.65,
+    "karabo_frampton": 0.65,
+    "yvette_l_lehrman": 0.65,
+    "melvin_weins": 0.6,
+    "reines_el_melloi": 0.55,
+    "rail_zeppelin_manager": 0.45
+  },
+  "actor_anchors": {
+    "lord_el_melloi_ii": {
+      "home_base": "zeppelin_car2_cabins",
+      "patrol_zone": [
+        "zeppelin_car1_dining",
+        "zeppelin_car2_cabins",
+        "zeppelin_car3_auction_hall",
+        "zeppelin_car5_observation"
+      ],
+      "roam_mode": "roamer"
+    },
+    "gray": {
+      "home_base": "zeppelin_car2_cabins",
+      "patrol_zone": [
+        "zeppelin_car1_dining",
+        "zeppelin_car2_cabins",
+        "zeppelin_car3_auction_hall",
+        "zeppelin_roof_top"
+      ],
+      "roam_mode": "tethered"
+    },
+    "hephaestion_faker": {
+      "home_base": "zeppelin_hidden_car",
+      "patrol_zone": [
+        "zeppelin_hidden_car",
+        "zeppelin_roof_top",
+        "forest_of_einnashe_station"
+      ],
+      "roam_mode": "tethered"
+    },
+    "doctor_heartless": {
+      "home_base": "zeppelin_hidden_car",
+      "patrol_zone": [
+        "zeppelin_hidden_car",
+        "zeppelin_car3_auction_hall",
+        "forest_of_einnashe_station"
+      ],
+      "roam_mode": "tethered"
+    },
+    "olga_marie_young": {
+      "home_base": "zeppelin_car2_cabins",
+      "patrol_zone": [
+        "zeppelin_car1_dining",
+        "zeppelin_car2_cabins",
+        "zeppelin_car3_auction_hall"
+      ],
+      "roam_mode": "tethered"
+    },
+    "trisha_fellows": {
+      "home_base": "zeppelin_car2_cabins",
+      "patrol_zone": [
+        "zeppelin_car1_dining",
+        "zeppelin_car2_cabins",
+        "zeppelin_car3_auction_hall"
+      ],
+      "roam_mode": "tethered"
+    },
+    "kairi_shishigou": {
+      "home_base": "zeppelin_car1_dining",
+      "patrol_zone": [
+        "zeppelin_car1_dining",
+        "zeppelin_car3_auction_hall",
+        "zeppelin_car6_engine",
+        "forest_of_einnashe_station"
+      ],
+      "roam_mode": "roamer"
+    },
+    "hishiri_adashino": {
+      "home_base": "zeppelin_car1_dining",
+      "patrol_zone": [
+        "zeppelin_car1_dining",
+        "zeppelin_car2_cabins",
+        "zeppelin_car3_auction_hall",
+        "zeppelin_car4_vault"
+      ],
+      "roam_mode": "roamer"
+    },
+    "reines_el_melloi": {
+      "home_base": "clock_tower_el_melloi_class",
+      "patrol_zone": [
+        "clock_tower_el_melloi_class"
+      ],
+      "roam_mode": "bound"
+    },
+    "melvin_weins": {
+      "home_base": "zeppelin_car1_dining",
+      "patrol_zone": [
+        "zeppelin_car1_dining",
+        "zeppelin_car2_cabins",
+        "zeppelin_car5_observation"
+      ],
+      "roam_mode": "tethered"
+    },
+    "karabo_frampton": {
+      "home_base": "zeppelin_car5_observation",
+      "patrol_zone": [
+        "zeppelin_car2_cabins",
+        "zeppelin_car3_auction_hall",
+        "zeppelin_car5_observation"
+      ],
+      "roam_mode": "tethered"
+    },
+    "yvette_l_lehrman": {
+      "home_base": "zeppelin_car1_dining",
+      "patrol_zone": [
+        "zeppelin_car1_dining",
+        "zeppelin_car3_auction_hall",
+        "zeppelin_car5_observation"
+      ],
+      "roam_mode": "roamer"
+    },
+    "rail_zeppelin_manager": {
+      "home_base": "zeppelin_car3_auction_hall",
+      "patrol_zone": [
+        "zeppelin_car3_auction_hall",
+        "zeppelin_car4_vault"
+      ],
+      "roam_mode": "bound"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_rz_01_relic_theft",
+      "title": "圣遗物失窃与黑金邀请函",
+      "brief": "埃尔梅罗教室内保管的征服王遗物遭神秘盗走，现场只留下一张前往魔眼搜集列车的黑金车票。",
+      "window": {
+        "day": -2,
+        "time_slot": "黄昏"
+      },
+      "location_id": "clock_tower_el_melloi_class",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii"
+        ],
+        "optional": [
+          "gray",
+          "reines_el_melloi",
+          "melvin_weins"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 95
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_rz_02_boarding_mist",
+      "title": "雾夜登车与群雄齐聚",
+      "brief": "黑铁黄铜蒸汽列车驶入隐秘月台，二世一行、奥尔加玛丽与特丽莎、狮子劫、化野等宾客悉数登车。",
+      "window": {
+        "day": 1,
+        "time_slot": "深夜"
+      },
+      "location_id": "rail_zeppelin_platform",
+      "tendency": 0.98,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii",
+          "rail_zeppelin_manager"
+        ],
+        "optional": [
+          "gray",
+          "olga_marie_young",
+          "trisha_fellows",
+          "kairi_shishigou",
+          "melvin_weins",
+          "yvette_l_lehrman"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 95
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_rz_03_dining_undercurrent",
+      "title": "餐车初会与铁律重申",
+      "brief": "经理重申列车『禁私斗』铁律；各怀鬼胎的时钟塔魔术师与自由佣兵在琥珀灯光下相互试探。",
+      "window": {
+        "day": 1,
+        "time_slot": "深夜"
+      },
+      "location_id": "zeppelin_car1_dining",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii"
+        ],
+        "optional": [
+          "hishiri_adashino",
+          "kairi_shishigou",
+          "olga_marie_young",
+          "trisha_fellows",
+          "yvette_l_lehrman",
+          "melvin_weins"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 90
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_rz_04_trisha_first_murder",
+      "title": "密室初案与消失的未来视",
+      "brief": "清晨包厢走廊传来惊呼，天体科助手特丽莎遭遇惨剧，稀有的未来视线索随之陷入迷雾。",
+      "window": {
+        "day": 2,
+        "time_slot": "清晨"
+      },
+      "location_id": "zeppelin_car2_cabins",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "trisha_fellows",
+          "olga_marie_young"
+        ],
+        "optional": [
+          "lord_el_melloi_ii",
+          "gray",
+          "rail_zeppelin_manager"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "forbidden_flags": [
+          "trisha_saved",
+          "trisha_dead"
+        ]
+      },
+      "on_trigger": {
+        "set_flags": [
+          "trisha_dead"
+        ],
+        "divergence_delta": 0
+      },
+      "on_missing": {
+        "required": "MUTATE",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 8,
+        "alt_variant": {
+          "title": "包厢门缝里的碎镜与空室",
+          "encounter_type": "scout_trace",
+          "surface_clue": "门把手上的铜锁悄无声息滑落，地毯残留一缕冰冷的微弱以太焦味",
+          "deep_clue": "似乎有人刚刚尝试在2号车厢下手，却被变故惊动而仓促抽身"
+        }
+      }
+    },
+    {
+      "id": "ev_rz_05_manager_ultimatum",
+      "title": "经理的通牒与限期查案",
+      "brief": "经理将埃尔梅罗二世委任为临时顾问，下令在抵达终站前查出践踏铁律的真凶。",
+      "window": {
+        "day": 2,
+        "time_slot": "午后"
+      },
+      "location_id": "zeppelin_car3_auction_hall",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii",
+          "rail_zeppelin_manager"
+        ],
+        "optional": [
+          "hishiri_adashino",
+          "kairi_shishigou",
+          "gray"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 85
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_rz_06_auction_preview",
+      "title": "魔眼拍卖预展与珍品异动",
+      "brief": "水晶陈列柜中闪烁着各类高品级魔眼，伊薇特与二世发现拍品清单似乎被人为动过手脚。",
+      "window": {
+        "day": 2,
+        "time_slot": "黄昏"
+      },
+      "location_id": "zeppelin_car3_auction_hall",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii"
+        ],
+        "optional": [
+          "yvette_l_lehrman",
+          "olga_marie_young",
+          "hishiri_adashino",
+          "karabo_frampton"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 85
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_rz_07_masked_rooftop_ambush",
+      "title": "车顶疾风中的假面袭击者",
+      "brief": "疾驰夜色中车顶骤起紫色幽雷，一名佩戴假面、压迫感远超常规魔术师的不明身影骤然袭向侦探一行。",
+      "window": {
+        "day": 2,
+        "time_slot": "深夜"
+      },
+      "location_id": "zeppelin_roof_top",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "hephaestion_faker",
+          "gray"
+        ],
+        "optional": [
+          "lord_el_melloi_ii",
+          "kairi_shishigou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "forbidden_flags": [
+          "faker_defeated"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 5
+      }
+    },
+    {
+      "id": "ev_rz_08_vault_inspection",
+      "title": "封印金库的异常共振",
+      "brief": "获准进入4号保管金库查验，二世敏锐察觉多枚封印结晶竟被当作某种更大仪式的共鸣阵点。",
+      "window": {
+        "day": 3,
+        "time_slot": "清晨"
+      },
+      "location_id": "zeppelin_car4_vault",
+      "tendency": 0.86,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii",
+          "rail_zeppelin_manager"
+        ],
+        "optional": [
+          "gray",
+          "hishiri_adashino",
+          "yvette_l_lehrman"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 82
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_rz_09_karabo_past_sight",
+      "title": "过去视回溯与断片真相",
+      "brief": "前法政科成员卡拉博冒着旧伤反噬的风险揭开眼罩，窥见案发一瞬间的关键阴影。",
+      "window": {
+        "day": 3,
+        "time_slot": "午后"
+      },
+      "location_id": "zeppelin_car5_observation",
+      "tendency": 0.84,
+      "participants": {
+        "required": [
+          "karabo_frampton",
+          "lord_el_melloi_ii"
+        ],
+        "optional": [
+          "gray",
+          "olga_marie_young"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 80,
+        "forbidden_flags": [
+          "karabo_dead"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_rz_10_reines_remote_brief",
+      "title": "莱妮丝的远端密电",
+      "brief": "远在伦敦的莱妮丝传回旧档案：列车的异常路线正指向某个曾被时钟塔封禁的禁忌名字。",
+      "window": {
+        "day": 3,
+        "time_slot": "黄昏"
+      },
+      "location_id": "zeppelin_car2_cabins",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii",
+          "reines_el_melloi"
+        ],
+        "optional": [
+          "gray",
+          "melvin_weins"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 85
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_rz_11_einnashe_arrival",
+      "title": "异常停靠：艾因纳什之森",
+      "brief": "列车在午夜骤然减速驶入弥漫淡红血雾的废弃站台，诡异林海的根须紧贴铁轨蠕动。",
+      "window": {
+        "day": 4,
+        "time_slot": "深夜"
+      },
+      "location_id": "forest_of_einnashe_station",
+      "tendency": 0.94,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii"
+        ],
+        "optional": [
+          "gray",
+          "kairi_shishigou",
+          "olga_marie_young",
+          "hishiri_adashino",
+          "doctor_heartless"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 78,
+        "forbidden_flags": [
+          "einnashe_repelled"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 5
+      }
+    },
+    {
+      "id": "ev_rz_12_forest_skirmish",
+      "title": "血雾林海与眷属围攻",
+      "brief": "林间异化枝条与红雾突袭站台，狮子劫以死灵咒弹与心脏手雷强硬开辟防线，保护众人。",
+      "window": {
+        "day": 5,
+        "time_slot": "清晨"
+      },
+      "location_id": "forest_of_einnashe_station",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "kairi_shishigou"
+        ],
+        "optional": [
+          "lord_el_melloi_ii",
+          "gray",
+          "olga_marie_young",
+          "yvette_l_lehrman"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 78,
+        "forbidden_flags": [
+          "einnashe_repelled"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_rz_13_heartless_unmasked",
+      "title": "隐藏车厢与幕后真容揭晓",
+      "brief": "二世终于推理出整起连环死局的最后一块拼图，推开无编号隐藏车厢的厚重暗门直面幕后之人。",
+      "window": {
+        "day": 5,
+        "time_slot": "黄昏"
+      },
+      "location_id": "zeppelin_hidden_car",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii",
+          "doctor_heartless"
+        ],
+        "optional": [
+          "gray",
+          "hephaestion_faker",
+          "hishiri_adashino"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75,
+        "forbidden_flags": [
+          "heartless_dead"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 6
+      }
+    },
+    {
+      "id": "ev_rz_14_faker_chariot_duel",
+      "title": "暗紫战车与雷霆决战",
+      "brief": "假面身影于狂风呼啸的列车顶部彻底解放神代战车与紫雷，唯有圣枪限定解放方能正面抗衡。",
+      "window": {
+        "day": 5,
+        "time_slot": "深夜"
+      },
+      "location_id": "zeppelin_roof_top",
+      "tendency": 0.93,
+      "participants": {
+        "required": [
+          "hephaestion_faker",
+          "gray"
+        ],
+        "optional": [
+          "lord_el_melloi_ii",
+          "kairi_shishigou"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 72,
+        "forbidden_flags": [
+          "faker_defeated"
+        ]
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 7
+      }
+    },
+    {
+      "id": "ev_rz_15_engine_seal_break",
+      "title": "引擎室终局与结界崩解",
+      "brief": "伪仪式反噬导致蒸汽魔导引擎失控，众人齐力稳住核心、斩断林海纠缠令列车冲破血雾。",
+      "window": {
+        "day": 6,
+        "time_slot": "清晨"
+      },
+      "location_id": "zeppelin_car6_engine",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii"
+        ],
+        "optional": [
+          "gray",
+          "kairi_shishigou",
+          "melvin_weins",
+          "hishiri_adashino",
+          "rail_zeppelin_manager"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 75
+      },
+      "on_trigger": {
+        "set_flags": [
+          "einnashe_repelled"
+        ],
+        "divergence_delta": 0
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 5
+      }
+    },
+    {
+      "id": "ev_rz_16_dawn_disembark",
+      "title": "拂晓终点与各自归途",
+      "brief": "晨光穿过散尽的英伦浓雾，魔眼搜集列车缓缓停靠；劫后余生的乘客各自踏上归途。",
+      "window": {
+        "day": 7,
+        "time_slot": "清晨"
+      },
+      "location_id": "rail_zeppelin_platform",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "lord_el_melloi_ii"
+        ],
+        "optional": [
+          "gray",
+          "olga_marie_young",
+          "kairi_shishigou",
+          "melvin_weins",
+          "yvette_l_lehrman",
+          "reines_el_melloi"
+        ]
+      },
+      "preconditions": {
+        "max_divergence": 95
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 1
+      }
+    },
+    {
+      "id": "ev_rz_dyn_01_adashino_deal",
+      "title": "法政科的密谈筹码",
+      "brief": "当偏离度升高时，化野菱理主动邀你在尾端观景厅以情报交换秘密通行权。",
+      "window": {
+        "day_range": [
+          2,
+          6
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "zeppelin_car5_observation",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "hishiri_adashino"
+        ],
+        "optional": [
+          "lord_el_melloi_ii"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 10
+      },
+      "prep_clue": {
+        "surface": "尾端观景厅的磨砂玻璃门后飘出一缕淡淡的东方抹茶清香，似乎有人特意留出了一张空座",
+        "deep": "某种微细如发丝的监测波动正悄无声息沿地毯缝隙蔓延"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "adashino_contacted"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_rz_dyn_02_vault_theft",
+      "title": "金库封印被暗中撬动",
+      "brief": "高偏离局势下有人企图提前搬空4号保管金库的高阶魔眼结晶。",
+      "window": {
+        "day_range": [
+          2,
+          6
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "zeppelin_car4_vault",
+      "tendency": 0.82,
+      "participants": {
+        "required": [
+          "rail_zeppelin_manager"
+        ],
+        "optional": [
+          "lord_el_melloi_ii",
+          "yvette_l_lehrman",
+          "hishiri_adashino"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 14
+      },
+      "prep_clue": {
+        "surface": "经过4号车厢外廊时，门缝里的铜质封印指示灯诡异地闪烁了两次暗红",
+        "deep": "高密度的魔眼共鸣正在铁门背后无声聚集，随时可能引发连锁爆裂"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "vault_breached"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_rz_dyn_03_faker_warning",
+      "title": "午夜廊道的紫色雷光",
+      "brief": "假面身影提前现身逼近调查者，要求远离车尾深处的秘密。",
+      "window": {
+        "day_range": [
+          2,
+          6
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "zeppelin_car2_cabins",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "hephaestion_faker"
+        ],
+        "optional": [
+          "gray",
+          "kairi_shishigou"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 16,
+        "forbidden_flags": [
+          "faker_defeated"
+        ]
+      },
+      "prep_clue": {
+        "surface": "走廊尽头的黄铜壁灯骤然滋啦作响，空气里瞬间弥漫起暴雨前夕般的臭氧寒意",
+        "deep": "一股远超普通人类的凛冽存在感正隔着两道木门冷漠注视此地"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "faker_warned"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_rz_dyn_04_early_forest_bleed",
+      "title": "提前蔓延的绯红雾气",
+      "brief": "偏离过高时，森林异变提前沿着铁轨渗透进客厢，逼迫众人提前进入危机。",
+      "window": {
+        "day_range": [
+          3,
+          6
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "zeppelin_car5_observation",
+      "tendency": 0.88,
+      "participants": {
+        "required": [],
+        "optional": [
+          "kairi_shishigou",
+          "olga_marie_young",
+          "gray",
+          "lord_el_melloi_ii"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 22,
+        "forbidden_flags": [
+          "einnashe_repelled"
+        ]
+      },
+      "prep_clue": {
+        "surface": "车窗外飞掠的夜雾不知何时泛起令人不适的淡绯色，玻璃边缘悄悄爬上了几缕干枯藤影",
+        "deep": "铁轨下方正传来密集如潮的植物吮吸脉动"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "forest_bleed_early"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_rz_dyn_05_pseudo_grail_runaway",
+      "title": "伪仪式暴走：失控的黑金汽笛",
+      "brief": "（沙盒终局危机）隐藏车厢的伪圣杯共鸣彻底失控，整列魔眼搜集列车被拖入扭曲的时空隧道。",
+      "window": {
+        "day_range": [
+          4,
+          10
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "zeppelin_hidden_car",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "doctor_heartless"
+        ],
+        "optional": [
+          "hephaestion_faker",
+          "lord_el_melloi_ii",
+          "gray",
+          "hishiri_adashino"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 28,
+        "forbidden_flags": [
+          "heartless_dead",
+          "pseudo_grail_resolved"
+        ]
+      },
+      "prep_clue": {
+        "surface": "整列火车的汽笛骤然拉出非人的高频长鸣，所有包厢里的怀表指针在同一瞬间逆向狂转",
+        "deep": "一股媲美大型降灵仪式的可怕以太洪流正在车尾无编号车厢内失控膨胀"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "pseudo_grail_resolved"
+        ],
+        "divergence_delta": 8
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    }
+  ]
+}

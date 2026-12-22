@@ -1,0 +1,74 @@
+[
+  {
+    "id": "tokyo_1999_downtown",
+    "name": "东京市区（1999）",
+    "concealment": "low",
+    "tags": [
+      "urban",
+      "starting"
+    ],
+    "visual_hint": "late 1990s millennium Tokyo streetscape under moody twilight"
+  },
+  {
+    "id": "sajyou_home_1999",
+    "name": "沙条邸",
+    "concealment": "high",
+    "tags": [
+      "residential",
+      "stronghold"
+    ],
+    "visual_hint": "quiet traditional-modern Tokyo home carrying memories of eight years ago"
+  },
+  {
+    "id": "ayaka_school",
+    "name": "绫香的学校",
+    "concealment": "medium",
+    "tags": [
+      "school",
+      "mystery",
+      "battlefield"
+    ],
+    "visual_hint": "empty nocturnal Japanese high school twisted by labyrinthine bounded field"
+  },
+  {
+    "id": "industrial_factory",
+    "name": "临海工场区",
+    "concealment": "medium",
+    "tags": [
+      "industrial",
+      "battlefield"
+    ],
+    "visual_hint": "rusting Tokyo bayfront steel factory lit by pale fog lamps"
+  },
+  {
+    "id": "tokyo_bay_1999",
+    "name": "东京湾沿岸",
+    "concealment": "low",
+    "tags": [
+      "coastal",
+      "battlefield"
+    ],
+    "visual_hint": "storm-lashed Tokyo Bay pier reflecting blinding golden and crimson flashes"
+  },
+  {
+    "id": "grail_abyss_1999",
+    "name": "大圣杯深渊",
+    "concealment": "high",
+    "tags": [
+      "underground",
+      "climax",
+      "corrupted"
+    ],
+    "visual_hint": "nightmarish subterranean sanctuary pulsing with black mud and cursed light"
+  },
+  {
+    "id": "reikan_ruin",
+    "name": "玲珑馆邸",
+    "concealment": "high",
+    "tags": [
+      "mansion",
+      "cursed"
+    ],
+    "visual_hint": "decaying noble residence thick with lingering dark curse"
+  }
+]

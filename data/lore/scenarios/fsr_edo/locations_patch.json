@@ -3,147 +3,245 @@
     "id": "asakusa",
     "name": "浅草长屋街",
     "concealment": "low",
-    "tags": ["urban", "residential", "starting"],
-    "visual_hint": "busy Edo street with wooden tenements and temple gate"
+    "tags": [
+      "urban",
+      "residential",
+      "starting"
+    ],
+    "visual_hint": "busy Edo street with wooden tenements and temple gate",
+    "description": "盈月录瓦版：· 敬请品尝来自伊势的木下米花糖听说浅草发售了一款前所未有的点心。它米香浓郁，口感爽脆，咬上一口满嘴香甜。名叫“木下米花糖”。由伊势的木下官左卫门在神宫的门前町推出，无论男女老少都能轻松享用。虽然只是小点心，吃下去却能管饱。你问天下哪有这种好吃的？不信的话就去浅草的小摊排个队吧。 · 幽灵长屋住户现身这件事发生在浅草住宅街的巷子里。倒不是因为里面有幽灵居住才叫幽灵长屋，而是说那间屋子已经破到快要变成幽灵的程度。听说不久前，有个年轻男子住"
   },
   {
     "id": "asakusa_temple",
     "name": "浅草寺",
     "concealment": "medium",
-    "tags": ["temple", "landmark", "spiritual"],
+    "tags": [
+      "temple",
+      "landmark",
+      "spiritual"
+    ],
     "visual_hint": "iconic red-gated Edo Buddhist temple crowded with pilgrims and lantern stalls"
   },
   {
     "id": "yoshiwara_miuraya",
     "name": "吉原·三浦屋",
     "concealment": "medium",
-    "tags": ["urban", "brothel", "stronghold"],
-    "visual_hint": "lantern-lit Edo pleasure quarter wooden pavilion"
+    "tags": [
+      "urban",
+      "brothel",
+      "stronghold"
+    ],
+    "visual_hint": "lantern-lit Edo pleasure quarter wooden pavilion",
+    "description": "盈月录瓦版：· 第二代高尾太夫是一顾倾城的美女？虽是小道消息，不过吉原常客之间盛传，某个藩国的藩主因为高尾太夫不肯从他而对她拔刀相向。是真是假就不得而知。毕竟是人称吉原第一的游女，背后怎少得了因嫉妒而肆意造谣之人。但是有藩主迷上太夫，愿意为她掏空藩库一事肯定错不了。"
   },
   {
     "id": "shinagawa_port",
     "name": "品川港",
     "concealment": "low",
-    "tags": ["coastal", "port", "foreign"],
-    "visual_hint": "Edo bay harbor with merchant junks and piers"
+    "tags": [
+      "coastal",
+      "port",
+      "foreign"
+    ],
+    "visual_hint": "Edo bay harbor with merchant junks and piers",
+    "description": "盈月录瓦版：· 春夏秋冬，四季皆宜的品川如果把日本桥看作东海道的起点，那品川就是东海道的首座驿站。分为南北两个区域的巨大宿场吸引众多旅客造访，就连参勤交代的大名在下榻之际也视品川为首选，蜂拥至本阵。对于江户居民而言，那里更是能享受四季风情的游憩好去处。"
   },
   {
     "id": "takanawa",
     "name": "高轮海道",
     "concealment": "low",
-    "tags": ["coastal", "road", "transit"],
+    "tags": [
+      "coastal",
+      "road",
+      "transit"
+    ],
     "visual_hint": "southern Edo coastal post road linking Shinagawa bay with central town gates"
   },
   {
     "id": "yokosuka",
     "name": "横须贺据点",
     "concealment": "high",
-    "tags": ["coastal", "workshop", "battlefield"],
-    "visual_hint": "fortified rocky bay with western-style magecraft camp"
+    "tags": [
+      "coastal",
+      "workshop",
+      "battlefield"
+    ],
+    "visual_hint": "fortified rocky bay with western-style magecraft camp",
+    "description": "盈月录瓦版：· 出现在横须贺的西洋大船相信消息灵通的人士应该都已经听说，并慌作一团了吧。毕竟有消息称，横须贺的港口停着西洋船啊。要说西洋船有多大，那可要比寻常商船大上一倍还不止。看到一大群凶神恶煞的西洋人接连从船上下来，就连武士大人都忍不住直打哆嗦。听说那艘船是来做什么特殊生意的。"
   },
   {
     "id": "kanei_ji",
     "name": "上野宽永寺",
     "concealment": "medium",
-    "tags": ["temple", "leyline", "stronghold"],
+    "tags": [
+      "temple",
+      "leyline",
+      "stronghold"
+    ],
     "visual_hint": "grand Edo Buddhist temple compound amid dark cedars"
   },
   {
     "id": "okachimachi",
     "name": "御徒町",
     "concealment": "low",
-    "tags": ["urban", "residential", "samurai"],
-    "visual_hint": "lively Edo lower-samurai and merchant quarter between Asakusa and Ueno"
+    "tags": [
+      "urban",
+      "residential",
+      "samurai"
+    ],
+    "visual_hint": "lively Edo lower-samurai and merchant quarter between Asakusa and Ueno",
+    "description": "盈月录瓦版：· 行将出人头地的徒士之镇江户城东北部的宽永寺南方一带，是什么时候开始被称为御徒町来着？这个名字的由来十分简单，因为那里有许多禁止骑马的武士御徒组的房舍。你知道吗？其实在那一带除了御徒组外，还有很多其他组的房舍。"
   },
   {
     "id": "akasaka",
     "name": "赤坂战场",
     "concealment": "low",
-    "tags": ["urban", "battlefield", "ruins"],
-    "visual_hint": "burning Edo hillside district under night sky"
+    "tags": [
+      "urban",
+      "battlefield",
+      "ruins"
+    ],
+    "visual_hint": "burning Edo hillside district under night sky",
+    "description": "盈月录瓦版：【在赤坂住宅街高视阔步的是……】赤坂是江户数一数二的住宅街，连纪伊德川家都在这里建有别邸。估计消息灵通的人已经知道了，据说最近那里住了唐人……听说那名唐人是个被称作“国姓爷”的大人物，因为被赐予大明皇帝的姓氏，所以叫做国姓爷。"
   },
   {
     "id": "edo_castle",
     "name": "江户城",
     "concealment": "high",
-    "tags": ["castle", "leyline", "climax"],
+    "tags": [
+      "castle",
+      "leyline",
+      "climax"
+    ],
     "visual_hint": "towering Japanese castle keep engulfed in crimson haze"
   },
   {
     "id": "babyloniya",
     "name": "巴比伦贰屋",
     "concealment": "medium",
-    "tags": ["shop", "neutral", "ruler"],
+    "tags": [
+      "shop",
+      "neutral",
+      "ruler"
+    ],
     "visual_hint": "opulent Edo crepe silk shop stacked with fine fabrics"
   },
   {
     "id": "nihonbashi",
     "name": "日本桥",
     "concealment": "low",
-    "tags": ["urban", "bridge", "trade"],
-    "visual_hint": "crowded arched wooden bridge over Edo canal"
+    "tags": [
+      "urban",
+      "bridge",
+      "trade"
+    ],
+    "visual_hint": "crowded arched wooden bridge over Edo canal",
+    "description": "盈月录瓦版：· 选佃岛的白鱼？还是富津的葛鲷？你去过日本桥的鱼河岸吗？一长串店铺从头到尾，卖的全都是鱼。让人一看到就忍不住垂涎三尺。尤其引人注目的有全身仿佛晶莹透明的白鱼，以及鳞片金光闪烁的鲷鱼。哪一种都是过去我们平民百姓想都不敢想的奢侈玩意。"
   },
   {
     "id": "kyobashi",
     "name": "京桥",
     "concealment": "low",
-    "tags": ["urban", "bridge", "commercial"],
+    "tags": [
+      "urban",
+      "bridge",
+      "commercial"
+    ],
     "visual_hint": "bustling canal-side merchant district south of Nihonbashi with timber warehouses"
   },
   {
     "id": "kanda",
     "name": "神田町",
     "concealment": "low",
-    "tags": ["urban", "dojo", "residential"],
-    "visual_hint": "Edo samurai-artisan quarter with quiet dojo courtyard"
+    "tags": [
+      "urban",
+      "dojo",
+      "residential"
+    ],
+    "visual_hint": "Edo samurai-artisan quarter with quiet dojo courtyard",
+    "description": "盈月录瓦版：· 热闹非凡的张孔堂，连日挤满浪人和姑娘各位知道神田有间大受欢迎的学堂吗？听说是教授军事的学堂，从昔日的著名军师张良和孔明的名字中各取一字而命名为“张孔堂”。要按精通三国志的我说，孔明是字而不是名，人家其实叫诸葛亮才对。总而言之，大批浪人纷至沓来，接二连三成了学堂的学生。"
   },
   {
     "id": "suidobashi",
     "name": "水道桥",
     "concealment": "medium",
-    "tags": ["bridge", "border", "outskirts"],
-    "visual_hint": "wooden aqueduct bridge overlooking the Kanda River north of Edo Castle"
+    "tags": [
+      "bridge",
+      "border",
+      "outskirts"
+    ],
+    "visual_hint": "wooden aqueduct bridge overlooking the Kanda River north of Edo Castle",
+    "description": "盈月录瓦版：· 托上水道之福，今天也能喝到美味的水说到神田上水，那可是把水从井之头池中引到江户市内，让我们有水喝的命脉。听说过去的水源地在小石川，因此曾被称为小石川上水。不管怎么说，江户居民日益增多，水变得越来越不够用。"
   },
   {
     "id": "ueno_park",
     "name": "上野台地",
     "concealment": "medium",
-    "tags": ["park", "leyline", "outskirts"],
-    "visual_hint": "elevated wooded Edo hillside overlooking temple roofs"
+    "tags": [
+      "park",
+      "leyline",
+      "outskirts"
+    ],
+    "visual_hint": "elevated wooded Edo hillside overlooking temple roofs",
+    "description": "盈月录瓦版：· 不忍池，原本是忍者的池子？既然天海僧正是宽永寺的创建者，那可想而知，近在咫尺的不忍池也正是他的手笔。那位大人将不忍池比作淡海，也就是近江海，并仿造淡海的竹生岛，在池里修筑了弁天岛，还在其中种满一大片莲花。但将其命名为“不忍池”的理由却众说纷纭。"
   },
   {
     "id": "torigoe_shrine",
     "name": "鸟越神社",
     "concealment": "medium",
-    "tags": ["shrine", "spiritual", "neutral"],
-    "visual_hint": "weathered Shinto shrine framed by mossy stone lanterns"
+    "tags": [
+      "shrine",
+      "spiritual",
+      "neutral"
+    ],
+    "visual_hint": "weathered Shinto shrine framed by mossy stone lanterns",
+    "description": "盈月录瓦版：【供奉那位皇子大人的神社……】浅草南部有座名为鸟越大明神的神社，祀奉着古时候的英雄日本武尊。听说过去曾因其传说而被称为“白鸟神社”。接下来的话就不能外传了：神君家康公在江户建立幕府之前，隅田川沿岸广阔的浅草一带皆是神社的领地。"
   },
   {
     "id": "zojo_ji",
     "name": "增上寺",
     "concealment": "medium",
-    "tags": ["temple", "spiritual", "south"],
+    "tags": [
+      "temple",
+      "spiritual",
+      "south"
+    ],
     "visual_hint": "imposing red-gated Edo temple beside grave markers"
   },
   {
     "id": "kawasaki_daishi",
     "name": "川崎大师",
     "concealment": "high",
-    "tags": ["temple", "outskirts", "ritual"],
-    "visual_hint": "secluded Edo pilgrimage temple along misty road"
+    "tags": [
+      "temple",
+      "outskirts",
+      "ritual"
+    ],
+    "visual_hint": "secluded Edo pilgrimage temple along misty road",
+    "description": "盈月录瓦版：· 平间寺的“平间”源自何处？同样广受江户居民欢迎的川崎大师称寺院的名字为“平间寺”，关于其由来有各种说法。一说是个名叫平间兼乘的人捕鱼的时候捞到了弘法大师的像……我总觉得不是那么回事。名气那么大的和尚能拿一个来路不明的家伙的名字给寺院命名吗？应该不会吧。我觉得另一种说法更靠谱。"
   },
   {
     "id": "rokugo_bridge",
     "name": "六乡大桥",
     "concealment": "low",
-    "tags": ["bridge", "border", "combat"],
-    "visual_hint": "long timber bridge spanning wide moonlit river"
+    "tags": [
+      "bridge",
+      "border",
+      "combat"
+    ],
+    "visual_hint": "long timber bridge spanning wide moonlit river",
+    "description": "盈月录瓦版：· 第三代六乡大桥未来将会如何？各位知道位于东海道与多摩川交汇处的六乡，是从什么时候开始有桥的吗？这其实要追溯到关原大战爆发的庆长五年。这座长度超过百间的六乡大桥，据说建成当时，曾被称为日本无双呢。第一代大桥最终不敌泛滥的多摩川而损毁，第二代大桥在十三年后的庆长十八年竣工落成。"
   },
   {
     "id": "kanagawa_port",
     "name": "神奈川港",
     "concealment": "medium",
-    "tags": ["port", "coastal", "transit"],
-    "visual_hint": "coastal post-town dockyard lined with dark warehouses"
+    "tags": [
+      "port",
+      "coastal",
+      "transit"
+    ],
+    "visual_hint": "coastal post-town dockyard lined with dark warehouses",
+    "description": "盈月录瓦版：· 看海圣地，神奈川港舍我其谁从日本桥往西朝东海道方向走二里半，就到拥有大规模宿场街的神奈川港。众所周知，那一带都是港口，无论海景、货物吞吐量还是渔获品质，神奈川都是顶尖。至少我这么觉得。加上最近陆奥国的贡米从东边航路运过来的时候，好像也会绕安房一圈在神奈川卸货。"
   }
 ]

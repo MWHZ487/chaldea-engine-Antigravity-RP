@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "scope": "scenario:fsn_fuyuki",
+  "scope": "fsn_fuyuki",
   "status": "ready",
   "entries": [
     {
@@ -8,7 +8,12 @@
       "title": "第五次战争开局与基调",
       "file": "fsn_opening_state.md",
       "visibility": "mage_common",
-      "tags": ["opening", "fsn", "fuyuki", "fog_of_war"],
+      "tags": [
+        "opening",
+        "fsn",
+        "fuyuki",
+        "fog_of_war"
+      ],
       "must_read": true,
       "status": "ready"
     },
@@ -17,7 +22,12 @@
       "title": "冬木市分区与表侧地理",
       "file": "fuyuki_city_overview.md",
       "visibility": "public",
-      "tags": ["fuyuki", "geography", "city", "public"],
+      "tags": [
+        "fuyuki",
+        "geography",
+        "city",
+        "public"
+      ],
       "must_read": true,
       "status": "ready"
     },
@@ -26,7 +36,12 @@
       "title": "冬木圣杯战争规则",
       "file": "holy_grail_general.md",
       "visibility": "mage_common",
-      "tags": ["holy_grail", "fuyuki", "ritual", "override"],
+      "tags": [
+        "holy_grail",
+        "fuyuki",
+        "ritual",
+        "override"
+      ],
       "must_read": false,
       "status": "ready"
     },
@@ -35,7 +50,12 @@
       "title": "冬木召唤与槽位限制",
       "file": "summon_rules.md",
       "visibility": "mage_common",
-      "tags": ["summon", "fuyuki", "slot", "override"],
+      "tags": [
+        "summon",
+        "fuyuki",
+        "slot",
+        "override"
+      ],
       "must_read": false,
       "status": "ready"
     },
@@ -44,7 +64,12 @@
       "title": "冬木实战感知与受肉例外",
       "file": "servant_combat_rules.md",
       "visibility": "mage_common",
-      "tags": ["combat", "detection", "incarnation", "override"],
+      "tags": [
+        "combat",
+        "detection",
+        "incarnation",
+        "override"
+      ],
       "must_read": false,
       "status": "ready"
     },
@@ -53,7 +78,12 @@
       "title": "冬木御三家与势力制衡",
       "file": "fuyuki_three_families.md",
       "visibility": "mage_common",
-      "tags": ["factions", "tohsaka", "matou", "einzbern"],
+      "tags": [
+        "factions",
+        "tohsaka",
+        "matou",
+        "einzbern"
+      ],
       "must_read": false,
       "status": "ready"
     },
@@ -62,7 +92,12 @@
       "title": "冬木教会监督与善后规则",
       "file": "fuyuki_supervision_church.md",
       "visibility": "mage_common",
-      "tags": ["church", "secrecy", "supervisor", "coverup"],
+      "tags": [
+        "church",
+        "secrecy",
+        "supervisor",
+        "coverup"
+      ],
       "must_read": false,
       "status": "ready"
     },
@@ -71,7 +106,12 @@
       "title": "席位替换与世界线分流",
       "file": "fuyuki_war_slots_and_divergence.md",
       "visibility": "mage_common",
-      "tags": ["divergence", "slots", "route", "rule"],
+      "tags": [
+        "divergence",
+        "slots",
+        "route",
+        "rule"
+      ],
       "must_read": false,
       "status": "ready"
     },
@@ -80,7 +120,12 @@
       "title": "冬木灵脉与关键据点判定",
       "file": "fuyuki_leyline_and_sites.md",
       "visibility": "mage_common",
-      "tags": ["leyline", "workshop", "bounded_field", "locations"],
+      "tags": [
+        "leyline",
+        "workshop",
+        "bounded_field",
+        "locations"
+      ],
       "must_read": false,
       "status": "ready"
     },
@@ -89,7 +134,12 @@
       "title": "十年前冬木大火（表侧记忆）",
       "file": "fuyuki_fourth_war_aftermath.md",
       "visibility": "public",
-      "tags": ["history", "fire", "1994", "public"],
+      "tags": [
+        "history",
+        "fire",
+        "1994",
+        "public"
+      ],
       "must_read": false,
       "status": "ready"
     },
@@ -98,27 +148,70 @@
       "title": "概念遗物：阿瓦隆机制",
       "file": "avalon_relic.md",
       "visibility": "restricted",
-      "tags": ["relic", "avalon", "healing", "restricted"],
+      "tags": [
+        "relic",
+        "avalon",
+        "healing",
+        "restricted"
+      ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当卫宫士郎（或阿瓦隆宿主）遭受致命伤却异常自愈、或敌方侦测到圣剑剑鞘气息时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "emiya_residence"
+      ],
+      "trigger_tags": [
+        "emiya_residence",
+        "emiya_shirou",
+        "artoria_pendragon"
+      ]
     },
     {
       "id": "fuyuki_grail_truth",
       "title": "大圣杯真相与黑泥污染",
       "file": "fuyuki_grail_truth.md",
       "visibility": "restricted",
-      "tags": ["grail_truth", "angra_mainyu", "mud", "restricted"],
+      "tags": [
+        "grail_truth",
+        "angra_mainyu",
+        "mud",
+        "restricted"
+      ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当玩家潜入圆藏山地下空洞、拷问教会监督者或接触黑泥气息时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "mount_enzou_cavern",
+        "kotomine_church"
+      ],
+      "trigger_tags": [
+        "mount_enzou_cavern",
+        "kotomine_church",
+        "kotomine_kirei"
+      ]
     },
     {
       "id": "heavens_feel_shadow_truth",
       "title": "天之杯、伪圣杯与黑影机制",
       "file": "heavens_feel_shadow_truth.md",
       "visibility": "restricted",
-      "tags": ["heavens_feel", "shadow", "third_magic", "restricted"],
+      "tags": [
+        "heavens_feel",
+        "shadow",
+        "third_magic",
+        "restricted"
+      ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当黑影现身、间桐邸地下虫窟被勘查、或进入 HF 倾向线时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "matou_residence"
+      ],
+      "trigger_tags": [
+        "matou_residence",
+        "matou_zouken",
+        "matou_sakura"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { playTemplate } from '../core/player.js';
 import { ramp, randomSource } from '../core/light.js';
 
-// 084 · 黑泥潮是能力演出。舞台原点在画面中心，浪头原画朝左。
+// 084 · 提亚马特 · 反创世纪（Nega-Genesis）。舞台原点在画面中心，浪头原画朝左。
 const defaults = { id:'tiamat_black_tide', mainColor:'#AD78FA', subColor:'#FFABDF', durationMs:5200 };
 const pulse = (t,a,b,c,d) => ramp(a,b,t) * (1-ramp(c,d,t));
 const put = (el,transform,opacity) => {

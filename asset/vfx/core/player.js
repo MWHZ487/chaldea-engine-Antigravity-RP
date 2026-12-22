@@ -128,22 +128,43 @@ export function playTemplate(container, opts, defaults, draw) {
       caption.className='vfx-chant';
       caption.setAttribute('aria-label',chant);
       Object.assign(caption.style,{
-        position:'absolute',bottom:'7%',left:'5%',right:'5%',textAlign:'center',
+        position:'absolute',bottom:'5.5%',left:'6%',right:'6%',textAlign:'center',
         color:'white',whiteSpace:'pre-line',pointerEvents:'none',overflowWrap:'anywhere',
-        font:'600 clamp(16px,2.2vw,29px)/1.55 var(--font-serif,serif)',letterSpacing:'.14em',
-        textShadow:`0 1px 4px #172037,0 0 10px ${main}`
+        font:'600 clamp(14px,1.9vw,24px)/1.52 var(--font-serif,"Noto Serif SC","Songti SC",serif)',
+        letterSpacing:'.11em',padding:'8px 18px',borderRadius:'6px',
+        background:'radial-gradient(ellipse at center, rgba(6,10,20,0.78) 0%, rgba(6,10,20,0.52) 60%, rgba(6,10,20,0.08) 100%)',
+        textShadow:`0 2px 6px rgba(4,7,16,0.95), 0 0 12px ${main}`
       });
       container.append(caption);
-      const chars=Array.from(chant);
-      // 长文本按小组点亮，限制同时创建的动画数量。
-      const stride=Math.ceil(chars.length/96);
-      for(let i=0;i<chars.length;i+=stride){
-        const span=container.ownerDocument.createElement('span');
-        span.textContent=chars.slice(i,i+stride).join('');caption.append(span);
-        const t=.02+.42*i/chars.length;
-        animate(span,t,t+.115,[{opacity:0,color:main},{opacity:1,color:sub,offset:.48,textShadow:`0 0 14px ${sub},0 0 5px white`},{opacity:1,color:'white'}]);
-      }
-      animate(caption,.81,1,[{opacity:1},{opacity:0}]);
+      const rawLines=chant.split(/\r?\n/);
+      const totalChars=Math.max(1,Array.from(chant).length);
+      let cursorIdx=0;
+      rawLines.forEach((lineText,lineIdx)=>{
+        const trimmedLine=lineText.trim();
+        if(!trimmedLine){cursorIdx+=lineText.length+1;return;}
+        const isTrueNameLine=trimmedLine.startsWith('『')||trimmedLine.startsWith('《')||(rawLines.length>1&&lineIdx===rawLines.length-1);
+        const lineEl=container.ownerDocument.createElement('div');
+        lineEl.style.cssText=isTrueNameLine
+          ? `margin-top:3px;font-size:1.18em;font-weight:700;letter-spacing:.16em;color:#fff9e6;text-shadow:0 2px 8px rgba(4,7,16,0.98),0 0 16px ${main},0 0 6px ${sub};`
+          : 'opacity:0.96;';
+        caption.append(lineEl);
+        const chars=Array.from(lineText);
+        const stride=Math.max(1,Math.ceil(totalChars/96));
+        for(let i=0;i<chars.length;i+=stride){
+          const span=container.ownerDocument.createElement('span');
+          span.textContent=chars.slice(i,i+stride).join('');
+          lineEl.append(span);
+          const normPos=Math.min(1,(cursorIdx+i)/totalChars);
+          const t=isTrueNameLine ? (.24+.30*normPos) : (.02+.38*normPos);
+          animate(span,t,Math.min(.78,t+.12),[
+            {opacity:0,color:main,transform:isTrueNameLine?'translateY(4px)':'none'},
+            {opacity:1,color:sub,offset:.48,textShadow:`0 0 16px ${sub},0 0 6px white`},
+            {opacity:1,color:isTrueNameLine?'#fff9e6':'white',transform:'translateY(0)'}
+          ]);
+        }
+        cursorIdx+=chars.length+1;
+      });
+      animate(caption,.84,1,[{opacity:1},{opacity:0}]);
     }
     animate(svg,0,1,[{opacity:0},{opacity:1,offset:.07},{opacity:1,offset:.87},{opacity:0}]);
     if(layers.length){

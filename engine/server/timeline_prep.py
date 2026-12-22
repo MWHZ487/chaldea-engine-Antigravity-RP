@@ -89,7 +89,7 @@ def _synthesize_prep_clues(ev: dict[str, Any]) -> tuple[str, str]:
     if any(k in blob for k in ("交锋", "遭遇", "追击", "侦察", "巡查", "duel", "clash", "scout", "lancer", "archer")):
         return (
             "附近街区的飞鸟与野猫成群惊散，高处铁架边缘残留着刚落脚不久的轻捷踏痕",
-            "屋脊与制高点留有高阶灵基短暂驻足侦察的魔力余韵，某骑从者已将此片区域锁定为接下来的交战或索敌目标",
+            "高处屋脊与制高点残留着非人级高速起落的魔力震荡，似乎有人已将此片区域锁定为接下来的交战或索敌目标",
         )
     return (
         "这片区域的气氛比平日异样冷清，暗处似乎有人刚刚完成过一轮事前布置",
@@ -158,14 +158,15 @@ def scan_and_stage_preparing_events(
     - 在目标地点一次性投放表层与深层战前前兆线索。
     """
     mode = str(state.get("worldline_mode") or "LOOSE").strip().upper()
-    if mode in ("SANDBOX", "FREE_SANDBOX"):
-        return []
+    is_sandbox = mode in ("SANDBOX", "FREE_SANDBOX")
 
     alive_set = set(state.get("alive_servants") or []) | set(state.get("alive_masters") or [])
     present_set = set(state.get("present_entities") or [])
     revealed_set = set(state.get("revealed_facts") or [])
     world_flags_set = set(shadow.get("world_flags") or [])
     known_tokens = revealed_set | world_flags_set
+    div_idx = int(shadow.get("divergence_index", 0))
+    cf_active = bool(shadow.get("counter_force_active", False))
 
     events_state = shadow.setdefault("events_state", {})
     prep_map = shadow.setdefault("preparing_events", {})
@@ -179,18 +180,40 @@ def scan_and_stage_preparing_events(
         eid = str(ev.get("id") or "").strip()
         if not eid:
             continue
+        if is_sandbox and not bool(ev.get("sandbox_eligible", False)):
+            continue
         cur_st = events_state.get(eid, "pending")
         if cur_st not in ("pending", "preparing"):
             continue
 
-        ev_abs = compute_event_abs_hour(ev, slot_hour_map=slot_hour_map)
-        if ev_abs is None:
-            continue
-        hours_until = ev_abs - cur_abs_hour
-        if not (0 < hours_until <= max(1, int(lookahead_hours))):
-            continue
+        win = ev.get("window") or {}
+        day_range = win.get("day_range")
+        is_floating = isinstance(day_range, (list, tuple)) and len(day_range) == 2
+        trigger_abs_override: int | None = None
+        if is_floating:
+            min_d, max_d = int(day_range[0]), int(day_range[1])
+            if not (min_d <= cur_day <= max_d):
+                continue
+            prep_h = int(ev.get("prep_hours", 4))
+            if prep_h <= 0:
+                continue
+            existing_prep = prep_map.get(eid) if isinstance(prep_map.get(eid), dict) else None
+            if cur_st == "preparing" and existing_prep and existing_prep.get("trigger_abs_hour") is not None:
+                trigger_abs_override = int(existing_prep["trigger_abs_hour"])
+                hours_until = max(0, trigger_abs_override - cur_abs_hour)
+            else:
+                trigger_abs_override = cur_abs_hour + prep_h
+                hours_until = prep_h
+            ev_abs = trigger_abs_override
+        else:
+            ev_abs = compute_event_abs_hour(ev, slot_hour_map=slot_hour_map)
+            if ev_abs is None:
+                continue
+            hours_until = ev_abs - cur_abs_hour
+            if not (0 < hours_until <= max(1, int(lookahead_hours))):
+                continue
 
-        # 路线互斥与偏移度上限预检
+        # 路线互斥与偏移度/旗标预检
         r_group = str(ev.get("route_group") or "").strip()
         r_id = str(ev.get("route_id") or "").strip()
         if r_group and r_id and locked_routes.get(r_group) and locked_routes[r_group] != r_id:
@@ -198,16 +221,32 @@ def scan_and_stage_preparing_events(
 
         pre = ev.get("preconditions") or {}
         max_div = pre.get("max_divergence")
-        if max_div is not None and int(shadow.get("divergence_index", 0)) > int(max_div):
+        if max_div is not None and div_idx > int(max_div):
+            continue
+        min_div = pre.get("min_divergence")
+        bypass_div_tokens = set(pre.get("bypass_min_divergence_flags") or [])
+        div_bypassed = bool(bypass_div_tokens and (bypass_div_tokens & known_tokens))
+        if min_div is not None and not div_bypassed and div_idx < int(min_div):
+            continue
+        if pre.get("require_counter_force") and not cf_active:
             continue
 
         req_tokens = set(pre.get("required_facts") or []) | set(pre.get("required_flags") or [])
         if req_tokens and not req_tokens.issubset(known_tokens):
             continue
+        any_tokens = set(pre.get("any_flags") or []) | set(pre.get("any_facts") or [])
+        if any_tokens and not (any_tokens & known_tokens):
+            continue
 
         forbid_tokens = set(pre.get("forbidden_flags") or []) | set(pre.get("forbidden_facts") or [])
         if forbid_tokens and (forbid_tokens & known_tokens):
             continue
+
+        any_alive_refs = list(pre.get("any_alive") or [])
+        if any_alive_refs:
+            has_any_alive = any(resolve_participant_fn(str(ref), state, alive_set) is not None for ref in any_alive_refs)
+            if not has_any_alive:
+                continue
 
         parts = ev.get("participants") or {}
         req_refs = list(parts.get("required") or [])
@@ -280,6 +319,7 @@ def scan_and_stage_preparing_events(
                 "entered_prep_slot": cur_slot,
                 "entered_prep_abs_hour": cur_abs_hour,
                 "target_abs_hour": ev_abs,
+                "trigger_abs_hour": trigger_abs_override,
                 "hours_until": hours_until,
                 "staging_phase": "on_site" if hours_until <= NEAR_STAGING_HOURS else "workshop_muster",
                 "baseline_body": baseline_body,

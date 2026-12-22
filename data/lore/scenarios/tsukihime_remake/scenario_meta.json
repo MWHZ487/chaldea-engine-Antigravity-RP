@@ -27,6 +27,7 @@
     "servants": []
   },
   "summon_policy": {
+    "mode": "no_summon_mystery",
     "allow_extra_classes_default": false,
     "enforce_eastern_exclusion": false,
     "eastern_exclusion_note": "本世界无圣杯战争与从者召唤，战力核心为直死之魔眼、真祖空想具现化与光体化、死徒二十七祖原理血戒及埋葬机关第七圣典。"
@@ -38,6 +39,39 @@
       "tsukihime_r_route": [
         "moon_princess_route_active",
         "midnight_rainbow_route_active"
+      ]
+    }
+  },
+  "plot_anchors": {
+    "tohno_shiki": {
+      "tier": "core",
+      "hooks": [
+        "七夜退魔血脉与直死嗅觉在致命一瞬错开要害，留下重创",
+        "魔眼杀眼镜滑落瞬间的死线警示逼退偷袭"
+      ]
+    },
+    "arcueid": {
+      "tier": "core",
+      "hooks": [
+        "真祖再生之力强行重塑重创躯体，但月夜威压骤然减弱"
+      ]
+    },
+    "ciel": {
+      "tier": "major",
+      "hooks": [
+        "不死诅咒与教会武装强行扛下致命一击后抽身退开"
+      ]
+    },
+    "mario_gallo_bestino": {
+      "tier": "major",
+      "hooks": [
+        "教会操偶术式与替身木偶替他承下致命杀招"
+      ]
+    },
+    "tohno_akiha": {
+      "tier": "major",
+      "hooks": [
+        "红赤朱血脉反噬迸发灼热波纹逼退近身袭击"
       ]
     }
   }

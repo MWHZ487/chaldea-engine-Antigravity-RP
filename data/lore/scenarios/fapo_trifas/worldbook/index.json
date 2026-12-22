@@ -1,0 +1,111 @@
+{
+  "version": "1.0",
+  "scope": "fapo_trifas",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "fapo_opening_state",
+      "title": "图利法斯圣杯大战开局与迷雾",
+      "file": "fapo_opening_state.md",
+      "visibility": "mage_common",
+      "tags": [
+        "opening",
+        "trifas"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "fapo_rules",
+      "title": "红黑阵营与 Ruler 裁定规则",
+      "file": "fapo_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "rules",
+        "ruler",
+        "red_black"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "trifas_geography",
+      "title": "图利法斯地理与隐匿环境",
+      "file": "trifas_geography.md",
+      "visibility": "public",
+      "tags": [
+        "geography",
+        "trifas"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "图利法斯大圣杯规则覆写",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "holy_grail"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "summon_rules",
+      "title": "圣杯大战双阵营召唤规则",
+      "file": "summon_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "summon"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "fapo_amakusa_third_magic_truth",
+      "title": "监督官的真实身份与第三魔法阴谋",
+      "file": "fapo_amakusa_third_magic_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "secret",
+        "ruler",
+        "third_magic"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "当玩家接触红方指挥异常、调查空中庭园核心或与言峰四郎正面交涉时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "trifas_church",
+        "hanging_gardens"
+      ],
+      "trigger_tags": [
+        "amakusa_shirou",
+        "trifas_church",
+        "hanging_gardens"
+      ]
+    },
+    {
+      "id": "fapo_timeline",
+      "title": "圣杯大战原世界线脉络",
+      "file": "fapo_timeline.md",
+      "visibility": "restricted",
+      "tags": [
+        "timeline",
+        "canon"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "仅在低偏离度下导演核对阶段推进时暗面查阅，严禁剧透或强拉剧情。",
+      "hint_on_inspect_locations": [
+        "great_grail_underground"
+      ],
+      "trigger_tags": [
+        "great_grail_underground",
+        "yggdmillennia_castle"
+      ]
+    }
+  ]
+}

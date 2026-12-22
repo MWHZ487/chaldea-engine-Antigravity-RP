@@ -1,0 +1,166 @@
+{
+  "scenario_id": "fapo_trifas",
+  "status": "ready",
+  "activity_weights": {
+    "siegfried": 0.8,
+    "chiron": 0.8,
+    "vlad_iii": 0.8,
+    "astolfo": 0.8,
+    "avicebron": 0.8,
+    "jack_the_ripper": 0.8,
+    "frankenstein": 0.8,
+    "mordred": 0.8,
+    "karna": 0.8,
+    "atalante": 0.8,
+    "achilles": 0.8,
+    "shakespeare": 0.8,
+    "semiramis": 0.8,
+    "spartacus": 0.8,
+    "jeanne_darc": 0.8,
+    "amakusa_shirou": 0.8,
+    "sieg": 0.8,
+    "shishigou_kairi": 0.8,
+    "darnic": 0.8,
+    "fiore": 0.8,
+    "caules": 0.8
+  },
+  "actor_anchors": {
+    "jeanne_darc": {
+      "home_base": "trifas_church",
+      "patrol_zone": [
+        "trifas_church",
+        "trifas_town",
+        "trifas_forest"
+      ],
+      "roam_mode": "roamer"
+    },
+    "sieg": {
+      "home_base": "trifas_town",
+      "patrol_zone": [
+        "trifas_town",
+        "trifas_forest",
+        "trifas_church"
+      ],
+      "roam_mode": "roamer"
+    },
+    "amakusa_shirou": {
+      "home_base": "hanging_gardens",
+      "patrol_zone": [
+        "hanging_gardens",
+        "trifas_church"
+      ],
+      "roam_mode": "tethered"
+    },
+    "semiramis": {
+      "home_base": "hanging_gardens",
+      "patrol_zone": [
+        "hanging_gardens"
+      ],
+      "roam_mode": "bound"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_fapo_01_start",
+      "title": "圣杯大战开幕",
+      "day": 1,
+      "time_slot": "深夜",
+      "location_id": "trifas_town",
+      "required": [
+        "jeanne_darc"
+      ],
+      "divergence_delta": 3,
+      "surface": "图利法斯远山城堡灯火骤亮，夜空传来远方沉闷魔力雷鸣。",
+      "deep": "红黑十四骑与 Ruler 贞德同时现界，圣杯大战打响。"
+    },
+    {
+      "id": "ev_fapo_02_sieg_escape",
+      "title": "齐格出逃与屠龙之心",
+      "day": 2,
+      "time_slot": "深夜",
+      "location_id": "trifas_forest",
+      "required": [
+        "sieg",
+        "astolfo",
+        "siegfried"
+      ],
+      "divergence_delta": 6,
+      "surface": "林间响起骏鹰嘶鸣与苍蓝光波炸裂的震动。",
+      "deep": "阿斯托尔福放走人造人齐格，齐格飞将龙之心脏赠予齐格后消散。"
+    },
+    {
+      "id": "ev_fapo_03_castle_siege",
+      "title": "图利法斯攻防战",
+      "day": 4,
+      "time_slot": "深夜",
+      "location_id": "trifas_plains",
+      "required": [
+        "spartacus",
+        "mordred"
+      ],
+      "divergence_delta": 8,
+      "surface": "荒原上响起震耳欲聋的狂笑与雷光爆炸，城堡外墙崩塌。",
+      "deep": "斯巴达克斯失控冲垮千界树城堡防线，黑方转入暗处。"
+    },
+    {
+      "id": "ev_fapo_04_fog_jack",
+      "title": "迷雾猎杀与杰克",
+      "day": 5,
+      "time_slot": "深夜",
+      "location_id": "foggy_backstreet",
+      "required": [
+        "jack_the_ripper"
+      ],
+      "divergence_delta": 5,
+      "surface": "城镇数条暗巷被冰冷浓雾吞没，路灯晕成模糊暗斑。",
+      "deep": "开膛手杰克与六导玲霞结契，在图利法斯展开迷雾猎杀。"
+    },
+    {
+      "id": "ev_fapo_05_darnic_fall",
+      "title": "达尼克的堕落",
+      "day": 7,
+      "time_slot": "深夜",
+      "location_id": "yggdmillennia_castle",
+      "required": [
+        "darnic",
+        "vlad_iii",
+        "amakusa_shirou"
+      ],
+      "divergence_delta": 10,
+      "surface": "城堡上空翻涌起猩红蝙蝠云雾与灼目圣光。",
+      "deep": "达尼克与弗拉德融合化作吸血鬼，遭天草四郎以洗礼咏唱讨伐。"
+    },
+    {
+      "id": "ev_fapo_06_gardens_climax",
+      "title": "巴比伦空中庭园决战",
+      "day": 10,
+      "time_slot": "黄昏",
+      "location_id": "hanging_gardens",
+      "required": [
+        "karna",
+        "sieg",
+        "achilles",
+        "chiron"
+      ],
+      "divergence_delta": 12,
+      "surface": "巨型浮空要塞阴影遮蔽整座城镇，天穹闪耀太阳雷枪与赤红雷霆。",
+      "deep": "师徒决战与太阳枪对决齐格打响，联军强攻空中庭园。"
+    },
+    {
+      "id": "ev_fapo_07_third_magic",
+      "title": "最终决战与化龙祈愿",
+      "day": 12,
+      "time_slot": "深夜",
+      "location_id": "great_grail_underground",
+      "required": [
+        "jeanne_darc",
+        "sieg",
+        "amakusa_shirou"
+      ],
+      "divergence_delta": 15,
+      "surface": "圣洁白光穿透大地直抵苍穹，整片世界仿佛骤然凝固。",
+      "deep": "红莲之圣女燃尽自身，齐格击破天草后化龙法夫纳携大圣杯入世界内侧。"
+    }
+  ],
+  "dynamic_events": []
+}

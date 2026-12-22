@@ -1,0 +1,87 @@
+{
+  "scenario_id": "fproto_fragments",
+  "title": "苍银的碎片 · 第一次东京圣杯战",
+  "subtitle": "Fate/Prototype Fragments · 1991",
+  "timeline_year": 1991,
+  "branch": "fate",
+  "supports_servants": true,
+  "description": "1991年世纪末的东京。七位被授予「天使阶梯」位阶的御主与七骑英灵争夺圣杯——而连接根源的第一阶「炽天使」沙条爱歌，正以纯粹的「恋心」碾压整场战争。",
+  "default_location": "tokyo_downtown",
+  "default_time": "深夜",
+  "bg_hint": "early 1990s rain-slicked Tokyo avenues glowing under neon lights at midnight",
+  "default_cast": {
+    "local_characters": [
+      "sajyou_manaka",
+      "sajyou_ayaka_child"
+    ],
+    "servants": [
+      {
+        "slot": "saber",
+        "char_id": "arthur_pendragon",
+        "facet_id": "proto_saber",
+        "master_id": "sajyou_manaka",
+        "source": "local"
+      },
+      {
+        "slot": "archer",
+        "char_id": "arash",
+        "facet_id": "proto_archer",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "lancer",
+        "char_id": "brynhildr",
+        "facet_id": "proto_lancer",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "rider",
+        "char_id": "ozymandias",
+        "facet_id": "proto_rider",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "caster",
+        "char_id": "paracelsus",
+        "facet_id": "proto_caster",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "assassin",
+        "char_id": "hassan_of_the_serenity",
+        "facet_id": "proto_assassin",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "berserker",
+        "char_id": "henry_jekyll",
+        "facet_id": "proto_berserker",
+        "master_id": null,
+        "source": "local"
+      }
+    ]
+  },
+  "summon_policy": {
+    "mode": "angel_ladder",
+    "allow_extra_classes_default": false
+  },
+  "plot_anchors": {
+    "sajyou_manaka": {
+      "tier": "core",
+      "hooks": [
+        "连接根源的绝对压制在刹那间粉碎了袭来的术式"
+      ]
+    },
+    "arthur_pendragon": {
+      "tier": "core",
+      "hooks": [
+        "不可视的风王结界瞬间偏转了致命打击"
+      ]
+    }
+  }
+}

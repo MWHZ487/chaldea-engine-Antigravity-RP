@@ -1,0 +1,118 @@
+{
+  "scenario_id": "fproto_1999",
+  "status": "ready",
+  "activity_weights": {
+    "arthur_pendragon": 0.8,
+    "gilgamesh_proto": 0.8,
+    "cu_chulainn_proto": 0.8,
+    "heracles_proto": 0.8,
+    "perseus": 0.8,
+    "sajyou_ayaka": 0.8,
+    "sajyou_manaka_dark": 0.8,
+    "reikan_misaya": 0.8,
+    "sancraid_phahn": 0.8
+  },
+  "actor_anchors": {
+    "sajyou_ayaka": {
+      "home_base": "sajyou_home_1999",
+      "patrol_zone": [
+        "sajyou_home_1999",
+        "tokyo_1999_downtown",
+        "ayaka_school"
+      ],
+      "roam_mode": "roamer"
+    },
+    "arthur_pendragon": {
+      "home_base": "sajyou_home_1999",
+      "patrol_zone": [
+        "sajyou_home_1999",
+        "tokyo_1999_downtown",
+        "tokyo_bay_1999"
+      ],
+      "roam_mode": "roamer"
+    },
+    "sajyou_manaka_dark": {
+      "home_base": "grail_abyss_1999",
+      "patrol_zone": [
+        "grail_abyss_1999"
+      ],
+      "roam_mode": "bound"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_p99_01_reunion",
+      "title": "袭击与重逢",
+      "day": 1,
+      "time_slot": "深夜",
+      "location_id": "tokyo_1999_downtown",
+      "required": [
+        "sajyou_ayaka",
+        "arthur_pendragon",
+        "cu_chulainn_proto"
+      ],
+      "divergence_delta": 3,
+      "surface": "深夜街头爆发凛冽风暴与枪影碰撞，一道苍银剑光护住黑发少女。",
+      "deep": "亚瑟回应八年前的誓言救下绫香，两人重缔契约。"
+    },
+    {
+      "id": "ev_p99_02_school_maze",
+      "title": "学校的异界化",
+      "day": 3,
+      "time_slot": "深夜",
+      "location_id": "ayaka_school",
+      "required": [
+        "sajyou_ayaka",
+        "perseus"
+      ],
+      "divergence_delta": 5,
+      "surface": "校舍走廊在月光下扭曲成无尽迷宫，随即被一阵清风悄然抚平。",
+      "deep": "Caster设下异界结界，Rider珀尔修斯暗中解除救下绫香。"
+    },
+    {
+      "id": "ev_p99_03_excalibur_enki",
+      "title": "圣剑与终结剑",
+      "day": 6,
+      "time_slot": "深夜",
+      "location_id": "tokyo_bay_1999",
+      "required": [
+        "arthur_pendragon",
+        "gilgamesh_proto"
+      ],
+      "divergence_delta": 10,
+      "surface": "东京湾上空骤然聚集遮天暴雨与炽白星芒，整座海湾被蒸发腾起巨大白雾。",
+      "deep": "Saber解放半数以上十三拘束，正面斩断Enki击败原型英雄王。"
+    },
+    {
+      "id": "ev_p99_04_lancer_pact",
+      "title": "绫香与Lancer的契约",
+      "day": 9,
+      "time_slot": "深夜",
+      "location_id": "reikan_ruin",
+      "required": [
+        "sajyou_ayaka",
+        "cu_chulainn_proto",
+        "reikan_misaya"
+      ],
+      "divergence_delta": 7,
+      "surface": "荒废洋馆中传来枪鸣与哀叹，沉重黑雾缓缓散开。",
+      "deep": "库·丘林以超度美沙夜为条件与绫香结成临时同盟救回Saber。"
+    },
+    {
+      "id": "ev_p99_05_dark_manaka",
+      "title": "黑化的爱歌与终局决战",
+      "day": 12,
+      "time_slot": "深夜",
+      "location_id": "grail_abyss_1999",
+      "required": [
+        "sajyou_manaka_dark",
+        "sajyou_ayaka",
+        "arthur_pendragon"
+      ],
+      "divergence_delta": 15,
+      "surface": "地下深处涌出令人战栗的漆黑浊流，六道模糊的强大暗影一字排开。",
+      "deep": "黑化爱歌携六骑黑化英灵现身，终局生死决战彻底爆发。"
+    }
+  ],
+  "dynamic_events": []
+}

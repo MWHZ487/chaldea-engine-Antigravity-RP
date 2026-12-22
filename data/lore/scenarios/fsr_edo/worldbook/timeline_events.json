@@ -18,12 +18,14 @@
     "hieda_no_are": 0.5,
     "koga_saburo": 0.8,
     "miyamoto_musashi": 1.0,
-    "gilgamesh": 0.7,
-    "arjuna": 0.7,
-    "circe": 0.6,
-    "cu_chulainn": 0.9,
-    "li_shuwen": 0.7,
-    "tamamo_aria": 0.6
+    "gilgamesh": 0.25,
+    "arjuna": 0.2,
+    "circe": 0.15,
+    "cu_chulainn": 0.2,
+    "li_shuwen": 0.2,
+    "tamamo_aria": 0.15,
+    "kiso_yoshinaka": 0.2,
+    "samson": 0.15
   },
   "actor_anchors": {
     "miyamoto_iori": {
@@ -187,60 +189,59 @@
     "gilgamesh": {
       "home_base": "babyloniya",
       "patrol_zone": [
-        "babyloniya",
-        "asakusa",
-        "nihonbashi"
+        "babyloniya"
       ],
-      "roam_mode": "tethered"
+      "roam_mode": "bound"
     },
     "cu_chulainn": {
       "home_base": "torigoe_shrine",
       "patrol_zone": [
-        "torigoe_shrine",
-        "asakusa",
-        "okachimachi",
-        "rokugo_bridge"
+        "torigoe_shrine"
       ],
-      "roam_mode": "roamer"
+      "roam_mode": "bound"
     },
     "arjuna": {
       "home_base": "kanda",
       "patrol_zone": [
-        "kanda",
-        "suidobashi",
-        "akasaka",
-        "ueno_park"
+        "kanda"
       ],
-      "roam_mode": "roamer"
+      "roam_mode": "bound"
     },
     "tamamo_aria": {
       "home_base": "yoshiwara_miuraya",
       "patrol_zone": [
-        "yoshiwara_miuraya",
-        "asakusa",
-        "nihonbashi",
-        "kyobashi"
+        "yoshiwara_miuraya"
       ],
-      "roam_mode": "tethered"
+      "roam_mode": "bound"
     },
     "circe": {
       "home_base": "kawasaki_daishi",
       "patrol_zone": [
-        "kawasaki_daishi",
-        "rokugo_bridge",
-        "shinagawa_port"
+        "kawasaki_daishi"
+      ],
+      "roam_mode": "bound"
+    },
+    "li_shuwen": {
+      "home_base": "nihonbashi",
+      "patrol_zone": [
+        "nihonbashi",
+        "kanda"
       ],
       "roam_mode": "tethered"
     },
-    "li_shuwen": {
-      "home_base": "kanda",
+    "kiso_yoshinaka": {
+      "home_base": "ueno_park",
       "patrol_zone": [
-        "kanda",
-        "nihonbashi",
-        "okachimachi",
-        "zojo_ji"
+        "ueno_park"
       ],
-      "roam_mode": "roamer"
+      "roam_mode": "bound"
+    },
+    "samson": {
+      "home_base": "yoshiwara_miuraya",
+      "patrol_zone": [
+        "yoshiwara_miuraya"
+      ],
+      "roam_mode": "bound"
     }
   },
   "events": [
@@ -269,7 +270,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:lancer",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "浅草长屋外的深夜刀痕",
           "encounter_type": "ambush_trace",
@@ -305,7 +306,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ogasawara_kaya",
-        "divergence_delta": 6,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "静寂的浅草长屋早膳",
           "encounter_type": "scout_trace",
@@ -342,7 +343,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "人潮暗涌的日本桥头",
           "encounter_type": "patrol_trace",
@@ -378,7 +379,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "benitama_book",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "灯火微明的缩缅布店",
           "encounter_type": "scene_echo",
@@ -414,7 +415,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rogue_saber",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "鸟越鸟居下的锐利枪痕",
           "encounter_type": "patrol_trace",
@@ -448,15 +449,15 @@
         "required_facts": []
       },
       "on_missing": {
-        "required": "SUBSTITUTE",
-        "optional": "DROP_OPTIONAL",
-        "fallback_slot": "slot:rogue_berserker",
-        "divergence_delta": 12,
+        "policy": "MUTATE",
+        "divergence_delta": 5,
         "alt_variant": {
-          "title": "屏风合拢的三浦屋宴席",
-          "encounter_type": "scene_echo",
-          "surface_clue": "红灯笼下酒香未散，榻榻米却被无形剑压压出两道浅印",
-          "deep_clue": "二天一流般的凌厉气场在窗棂边稍纵即逝"
+          "title": "三浦屋闭门·游廓悬赏暗流",
+          "surface_clue": "吉原三浦屋今夜破例提前落下朱门，几名神色紧绷的浪人守在廓口盘查往来佩刀客",
+          "deep_clue": "失去既定席位或遭遇变故的吉原阵营不再设宴试探，转而依托商街情报网与无主豪杰暗中戒备",
+          "set_flags": [
+            "yoshiwara_lockdown"
+          ]
         }
       }
     },
@@ -484,15 +485,16 @@
         "required_facts": []
       },
       "on_missing": {
-        "required": "SKIP",
-        "optional": "DROP_OPTIONAL",
-        "fallback_slot": "slot:rider",
+        "policy": "MUTATE",
         "divergence_delta": 6,
         "alt_variant": {
-          "title": "神田道场散去的浪人足迹",
-          "encounter_type": "scout_trace",
-          "surface_clue": "演武场木地板沾满泥脚印，兵书讲义仍摊在案头",
-          "deep_clue": "墙角布有防止窃听的低阶军略结界"
+          "title": "神田失守·雷鬼失控前兆",
+          "surface_clue": "神田张孔堂道场大门虚掩、门徒四散奔逃，屋檐上空莫名滚动着沉闷的紫黑旱雷",
+          "deep_clue": "失去正雪理智约束或遭变数打乱后，危险的骑兵灵基正脱离秩序滑向狂暴破坏",
+          "set_flags": [
+            "shousetsu_order_broken",
+            "ushi_gozen_unstable"
+          ]
         }
       }
     },
@@ -523,7 +525,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:assassin",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "品川码头的异国缆绳与雾气",
           "encounter_type": "patrol_trace",
@@ -559,7 +561,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 5,
+        "divergence_delta": 2,
         "alt_variant": {
           "title": "潮声里的航海密信残片",
           "encounter_type": "scout_trace",
@@ -595,15 +597,16 @@
         "required_facts": []
       },
       "on_missing": {
-        "required": "MUTATE",
-        "optional": "DROP_OPTIONAL",
-        "fallback_slot": "yui_shousetsu",
-        "divergence_delta": 16,
+        "policy": "MUTATE",
+        "divergence_delta": 6,
         "alt_variant": {
-          "title": "横须贺海岸的焦黑蛇痕",
-          "encounter_type": "ambush_trace",
-          "surface_clue": "营垒木栅大面积倾塌，海滩布满黑火药炸坑",
-          "deep_clue": "西方大蛇术式遭狂暴雷霆与怨灵之力强行撕裂"
+          "title": "横须贺封港·失绳之蛇潜逃",
+          "surface_clue": "横须贺港外海升起厚重白雾，停泊的商船纷纷解缆避难，海面偶见异常巨大的漆黑波纹",
+          "deep_clue": "多罗蒂娅阵营未能如期收束，危险的暗杀者宝具失控迹象开始向神奈川沿线扩散",
+          "set_flags": [
+            "yokosuka_quarantine",
+            "koga_saburo_unleashed"
+          ]
         }
       }
     },
@@ -635,7 +638,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:saber",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "浅草屋檐下的无声足音",
           "encounter_type": "ambush_trace",
@@ -668,15 +671,15 @@
         "required_facts": []
       },
       "on_missing": {
-        "required": "MUTATE",
-        "optional": "DROP_OPTIONAL",
-        "fallback_slot": "slot:rogue_caster",
-        "divergence_delta": 14,
+        "policy": "MUTATE",
+        "divergence_delta": 6,
         "alt_variant": {
-          "title": "增上寺石灯笼间的灰烬",
-          "encounter_type": "ambush_trace",
-          "surface_clue": "黄昏寺门前漂浮着焦黑纸灰与呛人烟味",
-          "deep_clue": "石阶缝隙里渗透出岛原怨念与漆黑火焰的残渣"
+          "title": "增上寺灰烬·无人制约的怨火",
+          "surface_clue": "增上寺石灯笼整排无风熄灭，墓园土坡上飘起带着冷焦味的暗红火星",
+          "deep_clue": "地右卫门未按原轨与各方周旋，转而提前在寺社地脉蓄积足以波及浅草的复仇火势",
+          "set_flags": [
+            "zojo_ji_grudge_surge"
+          ]
         }
       }
     },
@@ -707,7 +710,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rogue_archer",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "上野松林中的刀弓余震",
           "encounter_type": "patrol_trace",
@@ -743,7 +746,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:assassin",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "六乡桥面的湿滑刀痕",
           "encounter_type": "patrol_trace",
@@ -779,7 +782,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rogue_caster",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "川崎古刹的妖异芳香",
           "encounter_type": "scout_trace",
@@ -815,15 +818,15 @@
         "required_facts": []
       },
       "on_missing": {
-        "required": "MUTATE",
-        "optional": "DROP_OPTIONAL",
-        "fallback_slot": "yui_shousetsu",
-        "divergence_delta": 18,
+        "policy": "MUTATE",
+        "divergence_delta": 8,
         "alt_variant": {
-          "title": "宽永寺崩碎的五芒符阵",
-          "encounter_type": "ambush_trace",
-          "surface_clue": "寺庙大殿瓦顶碎裂塌陷，地面绘有庞大朱墨阵图",
-          "deep_clue": "大规模阴阳术式反噬后的浊气与灵脉断流清晰可感"
+          "title": "宽永寺群雄混战·盈月夺器乱局",
+          "surface_clue": "上野山顶传来剧烈的钟鸣与震动，数道截然不同的灵压同时扑向山麓林道",
+          "deep_clue": "主办者土御门泰广既定的统治阵线瓦解，残余各方阵营脱离剧本提前向盈月之器发起惨烈争夺",
+          "set_flags": [
+            "kanei_ji_free_for_all"
+          ]
         }
       }
     },
@@ -855,7 +858,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "zheng_chenggong",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "晨雾中分岔的车辙与血迹",
           "encounter_type": "scene_echo",
@@ -889,15 +892,15 @@
         "required_facts": []
       },
       "on_missing": {
-        "required": "MUTATE",
-        "optional": "DROP_OPTIONAL",
-        "fallback_slot": "slot:saber",
-        "divergence_delta": 16,
+        "policy": "MUTATE",
+        "divergence_delta": 8,
         "alt_variant": {
-          "title": "赤坂高地的余烬与焦土",
-          "encounter_type": "ambush_trace",
-          "surface_clue": "半片街区仍冒着滚滚白烟，夕阳被火云染成暗红",
-          "deep_clue": "江户地脉全部能量正向北面的江户城急剧汇聚"
+          "title": "赤坂残烟·江户多线火海",
+          "surface_clue": "不仅赤坂山丘，神田与浅草方向的天际同时泛起刺目赤红火光，夜空宛如裂开",
+          "deep_clue": "各方失去了郑成功阵营的缓冲与牵制，盈月终局冲突失控扩散至江户多处核心街区",
+          "set_flags": [
+            "edo_multi_front_fire"
+          ]
         }
       }
     },
@@ -928,15 +931,16 @@
         "required_facts": []
       },
       "on_missing": {
-        "required": "MUTATE",
-        "optional": "DROP_OPTIONAL",
-        "fallback_slot": "slot:ruler",
-        "divergence_delta": 18,
+        "policy": "MUTATE",
+        "divergence_delta": 10,
         "alt_variant": {
-          "title": "烈焰映照的江户天守石垣",
-          "encounter_type": "scene_echo",
-          "surface_clue": "本丸城墙在火光中摇曳，武士呼喊声渐次沉寂",
-          "deep_clue": "盈月之器释放的愿望漩涡已到达临界崩溃点"
+          "title": "无主天守·失控盈月自溃",
+          "surface_clue": "江户城天守阁上方月轮染上诡异铁锈赤光，整座内城的井水与灯火一齐剧烈震颤",
+          "deep_clue": "缺乏原定终局对决者，过载的盈月之器正自行吞噬剩余灵脉，迫使所有幸存参战者直面崩坏灾厄",
+          "set_flags": [
+            "waxing_moon_corrupted",
+            "edo_castle_collapse"
+          ]
         }
       }
     },
@@ -967,13 +971,419 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "ogasawara_kaya",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "黎明初绽的庆安江户街景",
           "encounter_type": "scene_echo",
           "surface_clue": "晨光照过重新打开门窗的浅草屋舍，市井渐醒",
           "deep_clue": "持续二十余日的灵脉狂潮彻底归于沉寂"
         }
+      }
+    },
+    {
+      "id": "ev_fsr_dyn_yasuhiro_leyline_drain",
+      "title": "宽永寺暗阵汲取地脉",
+      "brief": "土御门泰广在宽永寺深处极度隐蔽地启动阴阳收束阵，仅在高偏离或严密探查下才会显露一丝蛛丝马迹。",
+      "window": {
+        "day_range": [
+          4,
+          15
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "kanei_ji",
+      "tendency": 0.9,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "tsuchimikado_yasuhiro"
+        ],
+        "optional": [
+          "hieda_no_are",
+          "ogasawara_kaya"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 18,
+        "bypass_min_divergence_flags": [
+          "yasuhiro_exposed",
+          "caster_preempted"
+        ],
+        "forbidden_flags": [
+          "yasuhiro_leyline_drain_active",
+          "yasuhiro_dead"
+        ]
+      },
+      "prep_clue": {
+        "surface": "上野台地深处的夜雾比往常微凉了半分，寺墙根下的野猫低伏退避，寻常行人几乎察觉不出任何异样",
+        "deep": "一套极度隐蔽的阴阳宗家地脉收束阵正在宽永寺地下悄然抽离江户灵脉，借此加速汇聚异常魔力"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "yasuhiro_leyline_drain_active",
+          "yasuhiro_exposed"
+        ],
+        "divergence_delta": 4,
+        "wake_actors": {
+          "tsuchimikado_yasuhiro": {
+            "activity_weight": 0.9,
+            "dynamic_goal": "强行加速宽永寺大阵灵脉收束，排除扰乱仪式秩序的外来变数",
+            "goal_stage": "executing"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3,
+        "alt_variant": {
+          "title": "宽永寺石阶遗留的焦黑符纸",
+          "encounter_type": "ritual_trace",
+          "surface_clue": "石阶缝隙夹着数张化为灰烬的朱红纸符，周遭草木叶片诡异地朝同一方向枯黄",
+          "deep_clue": "一轮大规模地脉抽吸仪式刚刚收束转移"
+        }
+      }
+    },
+    {
+      "id": "ev_fsr_dyn_chiemon_grudge_fire",
+      "title": "增上寺墓地的暗红余火",
+      "brief": "战局剧烈偏离时，地右卫门带着深重怨恨在增上寺与江户南侧街区点燃阴冷黑焰试探强敌，逼迫各阵营正面回应他的复仇怒火。",
+      "window": {
+        "day_range": [
+          5,
+          14
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "zojo_ji",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "chiemon"
+        ],
+        "optional": [
+          "jeanne_darc",
+          "dorothea_coyett"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 16,
+        "bypass_min_divergence_flags": [
+          "lancer_preempted"
+        ],
+        "forbidden_flags": [
+          "chiemon_grudge_fire_done",
+          "chiemon_dead"
+        ]
+      },
+      "prep_clue": {
+        "surface": "黄昏后的寺社墓园上空飘起没有柴烟味的灰烬，几盏纸灯笼里竟跃动着诡异暗红与炭黑夹杂的冷焰",
+        "deep": "一股沉重到近乎凝成实质的复仇怨气正沿着墓碑间蔓延，吸引并挑衅周围强大的灵基靠近"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "chiemon_grudge_fire_done"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_fsr_dyn_ushi_gozen_storm",
+      "title": "江户城上空的紫黑旱雷",
+      "brief": "偏离升高或由井正雪阵营受挫时，江户城深处积聚的紫黑雷霆骤然失控撕裂夜云，警告全城参战者某种非人的灭世力量正在挣脱束缚。",
+      "window": {
+        "day_range": [
+          8,
+          19
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "edo_castle",
+      "tendency": 0.9,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "ushi_gozen"
+        ],
+        "optional": [
+          "yui_shousetsu",
+          "kiso_yoshinaka",
+          "miyamoto_iori"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 24,
+        "bypass_min_divergence_flags": [
+          "yui_shousetsu_dead",
+          "waxing_moon_corrupted"
+        ],
+        "forbidden_flags": [
+          "ushi_gozen_storm_triggered",
+          "ushi_gozen_eliminated"
+        ]
+      },
+      "prep_clue": {
+        "surface": "晴朗满月之夜，江户城天守阁上方却骤然聚拢起厚重的紫黑雷云，空气里弥漫着刺鼻铁锈与臭氧焦味，街犬伏地哀鸣",
+        "deep": "极高密度的神代雷霆与魔性威压正在天守阁地脉节点剧烈震荡，随时可能化作覆盖全城的天罚"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ushi_gozen_storm_triggered"
+        ],
+        "divergence_delta": 5,
+        "wake_actors": {
+          "ushi_gozen": {
+            "activity_weight": 1.0,
+            "dynamic_goal": "趁乱释放地脉积聚的雷暴力量，迫使全城面对不可逆的清算",
+            "goal_stage": "executing"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_fsr_dyn_babyloniya_bounty",
+      "title": "巴比伦贰屋的异例悬赏",
+      "brief": "盈月战局出现意外变数时，巴比伦贰屋少当家面向最有意思的参战者抛出稀有奇货交易与限时委托，借此筛选能把余兴演下去的役者。",
+      "window": {
+        "day_range": [
+          3,
+          16
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "babyloniya",
+      "tendency": 0.9,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "gilgamesh"
+        ],
+        "optional": [
+          "circe",
+          "miyamoto_iori",
+          "zheng_chenggong"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 14,
+        "forbidden_flags": [
+          "babyloniya_bounty_issued"
+        ]
+      },
+      "prep_clue": {
+        "surface": "日本桥商街一家门面阔绰的缩缅布店前破例挂起绯金灯笼，店伙计逢着眼生的佩刀客便微笑递出一枚烙着星纹的木牌",
+        "deep": "店中那位豪奢的主人对近期江户突然出现的变数产生了浓厚兴致，正以罕见报酬招揽能为其助兴的参战者"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "babyloniya_bounty_issued"
+        ],
+        "divergence_delta": 2
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 1
+      }
+    },
+    {
+      "id": "ev_fsr_dyn_dorothea_port_ward",
+      "title": "横须贺海雾中的异国术阵",
+      "brief": "多罗蒂娅在海上航路察觉战局异变，悄然在横须贺与品川湾之间扩张炼金警戒结界，封堵外来侦察。",
+      "window": {
+        "day_range": [
+          6,
+          15
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "yokosuka",
+      "tendency": 0.8,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "dorothea_coyett"
+        ],
+        "optional": [
+          "koga_saburo",
+          "zheng_chenggong"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 18,
+        "forbidden_flags": [
+          "dorothea_port_ward_active",
+          "dorothea_dead"
+        ]
+      },
+      "prep_clue": {
+        "surface": "品川至横须贺的海面上泛起一层不随海风飘散的青白薄雾，罗盘指针在靠近礁石码头时疯狂旋转",
+        "deep": "某种非江户阴阳术式的异域炼金水纹结界正悄悄锁死海上进出通道"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "dorothea_port_ward_active"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_fsr_dyn_asakusa_unknown_resonance",
+      "title": "浅草长屋夜半的无名共鸣",
+      "brief": "当江户灵脉震荡加剧或浅草周边爆发激战时，浅草某处寂静长屋骤然逸出难以归类的清澈未知波动，惊动周边强者纷纷暗中试探（严守外貌与感官描写，严禁提前点破载体真名与编号）。",
+      "window": {
+        "day_range": [
+          7,
+          17
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "asakusa",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "ogasawara_kaya"
+        ],
+        "optional": [
+          "miyamoto_iori",
+          "yamato_takeru",
+          "tsuchimikado_yasuhiro"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 22,
+        "bypass_min_divergence_flags": [
+          "kaya_endangered",
+          "yasuhiro_leyline_drain_active"
+        ],
+        "forbidden_flags": [
+          "asakusa_unknown_resonance_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "浅草寺后街的屋檐风铃在无风深夜自行轻颤，一道微凉却异常澄澈的气息从某座普通木造长屋纸门缝隙里短暂溢出，引得夜行野猫齐刷刷停步回望",
+        "deep": "那股波动不属于目前已被观测到的任何一方阵营，却与高空渐渐盈满的月轮隐隐产生共振"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "asakusa_unknown_resonance_done",
+          "kaya_endangered"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_fsr_dyn_waxing_moon_overflow",
+      "title": "赤坂残焰与盈月溢出",
+      "brief": "（沙盒终局危机）当世界线高度偏离时，聚满执念与怨气的盈月之器在赤坂至江户城上空提前浮现裂痕，污秽赤焰倾泻威胁整个江户，迫使各阵营与无主强者共同抉择毁灭或篡夺。",
+      "window": {
+        "day_range": [
+          12,
+          22
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "akasaka",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "miyamoto_iori",
+          "yamato_takeru",
+          "yui_shousetsu",
+          "ushi_gozen",
+          "tsuchimikado_yasuhiro",
+          "gilgamesh"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 32,
+        "forbidden_flags": [
+          "waxing_moon_corrupted"
+        ]
+      },
+      "prep_clue": {
+        "surface": "高悬于赤坂山丘上方的明月边缘晕开一圈刺目的铁锈赤雾，无数细碎火星无声飘落屋瓦，井水与茶碗里的倒影尽数染作浑浊暗红",
+        "deep": "汇聚全城灵脉与祭品的仪式核心已经过载裂开，某种足以焚毁关东的灾厄正在突破表层外壳"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "waxing_moon_corrupted"
+        ],
+        "divergence_delta": 6
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_fsr_dyn_counter_force_correction",
+      "title": "绯月下的无名清扫者（抑止力介入）",
+      "brief": "仅在绝望模式（DESPAIR）且世界线跌入特异化/剪定警戒时触发：世界修正力向庆安江户投放无名清扫者，优先锁定并抹除造成极端偏离的源头。",
+      "window": {
+        "day_range": [
+          5,
+          21
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "nihonbashi",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "miyamoto_iori",
+          "gilgamesh",
+          "tsuchimikado_yasuhiro",
+          "cu_chulainn"
+        ]
+      },
+      "preconditions": {
+        "require_counter_force": true,
+        "forbidden_flags": [
+          "counter_force_intervention_triggered"
+        ]
+      },
+      "prep_clue": {
+        "surface": "庆安江户深夜的云层被染成极不自然的铁锈暗红，日本桥木栏与高耸屋脊上骤然现出一道披着残破暗红织衣、周身裹挟焦铁冷气的孤影",
+        "deep": "那道身影不带任何现世御主供魔的丝线，却散发着令周边一切怪异与魔术回路冻结的绝对抹除压迫感"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "counter_force_intervention_triggered"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
       }
     }
   ]

@@ -12,7 +12,7 @@
     },
     "scope": {
       "type": "string",
-      "description": "作用域：总世界书填 'global'，分世界书填对应 scenario_id。"
+      "description": "作用域：总世界书填 'global'，分世界书填对应 <scenario_id>。"
     },
     "status": {
       "type": "string",
@@ -58,6 +58,30 @@
             "type": "string",
             "enum": ["ready", "placeholder"],
             "description": "词条审定状态。"
+          },
+          "director_trigger": {
+            "type": "string",
+            "description": "仅导演可见的触发指引：说明何时应以 director_secret=true 暗面查阅该机密词条，以及何时推进至 hint/revealed。"
+          },
+          "hint_on_flags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "当 world_flags 命中任一标记时自动将该机密词条推进至 hint（征兆层）。"
+          },
+          "reveal_on_flags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "当 world_flags 命中任一标记时自动将该机密词条推进至 revealed（真相层）。"
+          },
+          "hint_on_inspect_locations": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "当玩家对这些 location_id 执行 inspect_scene 深度勘查时自动推进至 hint（征兆层）。"
+          },
+          "trigger_tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "供 get_scene_brief 轻量提醒 matched_worldbook 的地点 ID、角色 ID 或事件标签。"
           }
         }
       }

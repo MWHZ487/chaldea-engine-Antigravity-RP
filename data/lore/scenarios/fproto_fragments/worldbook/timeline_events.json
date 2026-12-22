@@ -1,0 +1,158 @@
+{
+  "scenario_id": "fproto_fragments",
+  "status": "ready",
+  "activity_weights": {
+    "arthur_pendragon": 0.8,
+    "arash": 0.8,
+    "brynhildr": 0.8,
+    "ozymandias": 0.8,
+    "paracelsus": 0.8,
+    "hassan_of_the_serenity": 0.8,
+    "henry_jekyll": 0.8,
+    "sajyou_manaka": 0.8,
+    "sajyou_ayaka_child": 0.8
+  },
+  "actor_anchors": {
+    "sajyou_manaka": {
+      "home_base": "sajyou_mansion",
+      "patrol_zone": [
+        "sajyou_mansion",
+        "tokyo_downtown",
+        "reikan_mansion"
+      ],
+      "roam_mode": "roamer"
+    },
+    "arthur_pendragon": {
+      "home_base": "sajyou_mansion",
+      "patrol_zone": [
+        "sajyou_mansion",
+        "tokyo_downtown",
+        "mount_okutama"
+      ],
+      "roam_mode": "roamer"
+    },
+    "ozymandias": {
+      "home_base": "tokyo_bay_temple",
+      "patrol_zone": [
+        "tokyo_bay_temple"
+      ],
+      "roam_mode": "bound"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_frag_01_summon",
+      "title": "召唤与坠入爱河",
+      "day": 1,
+      "time_slot": "深夜",
+      "location_id": "sajyou_mansion",
+      "required": [
+        "sajyou_manaka",
+        "arthur_pendragon"
+      ],
+      "divergence_delta": 3,
+      "surface": "沙条邸上空掠过转瞬即逝的纯白星光，整片街区虫鸣骤然止息。",
+      "deep": "沙条爱歌以炽天使之位召唤亚瑟·潘德拉贡，瞬间坠入爱河。"
+    },
+    {
+      "id": "ev_frag_02_lancer_clash",
+      "title": "初战·对布伦希尔德",
+      "day": 3,
+      "time_slot": "深夜",
+      "location_id": "tokyo_downtown",
+      "required": [
+        "arthur_pendragon",
+        "brynhildr"
+      ],
+      "divergence_delta": 5,
+      "surface": "繁华街区被寒霜与风压割裂，行人玻璃无声碎裂。",
+      "deep": "Saber与Lancer在东京街头展开初战，爱歌以对军魔术压阵。"
+    },
+    {
+      "id": "ev_frag_03_serenity",
+      "title": "哈桑的臣服",
+      "day": 4,
+      "time_slot": "深夜",
+      "location_id": "shinjuku_alley",
+      "required": [
+        "sajyou_manaka",
+        "hassan_of_the_serenity"
+      ],
+      "divergence_delta": 5,
+      "surface": "暗巷里弥漫着一闪而逝的甜腥紫雾，随即彻底归于沉寂。",
+      "deep": "爱歌体质完全免疫剧毒，静谧哈桑拜倒在其裙下。"
+    },
+    {
+      "id": "ev_frag_04_paracelsus",
+      "title": "玲珑馆入侵与Caster折服",
+      "day": 5,
+      "time_slot": "深夜",
+      "location_id": "reikan_mansion",
+      "required": [
+        "sajyou_manaka",
+        "paracelsus"
+      ],
+      "divergence_delta": 6,
+      "surface": "西式洋馆外层的厚重魔术结界仿佛被随手抹去的粉笔灰般无声瓦解。",
+      "deep": "爱歌闯入玲珑馆家并折服炼金术师帕拉塞尔苏斯，埋下美沙夜诅咒。"
+    },
+    {
+      "id": "ev_frag_05_okutama",
+      "title": "奥多摩的遭遇",
+      "day": 8,
+      "time_slot": "黄昏",
+      "location_id": "mount_okutama",
+      "required": [
+        "arthur_pendragon",
+        "arash"
+      ],
+      "divergence_delta": 6,
+      "surface": "山林间回荡着箭矢划破云层的尖啸与重剑碰撞的铿锵巨响。",
+      "deep": "Saber与大英雄阿拉什在奥多摩山林势均力敌交锋。"
+    },
+    {
+      "id": "ev_frag_06_tokyo_bay",
+      "title": "东京湾大神殿与流星一条",
+      "day": 11,
+      "time_slot": "深夜",
+      "location_id": "tokyo_bay_temple",
+      "required": [
+        "ozymandias",
+        "arash",
+        "arthur_pendragon"
+      ],
+      "divergence_delta": 10,
+      "surface": "东京湾海面骤然升起耀眼如太阳的金色金字塔巨影，随即被一道贯穿天穹的流星撕裂。",
+      "deep": "阿拉什以灵核为代价释放流星一条击碎太阳船，临终托付救世之责。"
+    },
+    {
+      "id": "ev_frag_07_garden_oath",
+      "title": "花园中的誓言",
+      "day": 13,
+      "time_slot": "黄昏",
+      "location_id": "sajyou_mansion",
+      "required": [
+        "arthur_pendragon",
+        "sajyou_ayaka_child"
+      ],
+      "divergence_delta": 5,
+      "surface": "沙条邸花园里响起温柔低语，微风卷起几片白花。",
+      "deep": "亚瑟向幼年绫香献上永恒守护的骑士誓言。"
+    },
+    {
+      "id": "ev_frag_08_beast",
+      "title": "背刺与灾厄之兽",
+      "day": 14,
+      "time_slot": "深夜",
+      "location_id": "great_grail_cavern",
+      "required": [
+        "sajyou_manaka",
+        "arthur_pendragon"
+      ],
+      "divergence_delta": 15,
+      "surface": "整座东京地脉剧烈震颤，地底涌起灼眼纯白与漆黑交织的灭世光辉。",
+      "deep": "亚瑟背刺爱歌将其投入大圣杯，解放六道封印讨伐幼体Beast。"
+    }
+  ],
+  "dynamic_events": []
+}

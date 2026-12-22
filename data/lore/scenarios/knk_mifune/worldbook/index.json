@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "scope": "scenario:knk_mifune",
+  "scope": "knk_mifune",
   "status": "ready",
   "entries": [
     {
@@ -13,6 +13,19 @@
         "knk",
         "mifune",
         "1998"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "servant_system",
+      "title": "无从者体系世界线覆写",
+      "file": "servant_system.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "no_servant",
+        "power_system"
       ],
       "must_read": true,
       "status": "ready"
@@ -66,7 +79,12 @@
         "rules"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "trigger_tags": [
+        "ogawa_apartment",
+        "reien_academy",
+        "origin"
+      ]
     },
     {
       "id": "demon_hunter_families",
@@ -79,7 +97,11 @@
         "touko"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "trigger_tags": [
+        "ryougi_manor",
+        "garan_no_dou"
+      ]
     },
     {
       "id": "root_and_counter_force",
@@ -94,7 +116,16 @@
         "restricted"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当玩家勘查小川公寓、追查荒耶宗莲或触及两仪式体内『第三人格』时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "ogawa_apartment"
+      ],
+      "trigger_tags": [
+        "ogawa_apartment",
+        "ryougi_manor",
+        "mifune_hospital"
+      ]
     },
     {
       "id": "touko_puppet_revival_truth",
@@ -107,7 +138,15 @@
         "restricted"
       ],
       "must_read": false,
-      "status": "ready"
+      "status": "ready",
+      "director_trigger": "当苍崎橙子遭遇致命攻击或玩家潜入伽蓝之洞二/三层工房时暗面查阅，避免把橙子错写死。",
+      "hint_on_inspect_locations": [
+        "garan_no_dou"
+      ],
+      "trigger_tags": [
+        "garan_no_dou",
+        "aozaki_touko"
+      ]
     }
   ]
 }

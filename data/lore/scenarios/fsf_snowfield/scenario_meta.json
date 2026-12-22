@@ -1,0 +1,165 @@
+{
+  "scenario_id": "fsf_snowfield",
+  "title": "雪原双重圣杯战争",
+  "subtitle": "Fate/Strange Fake · 2009",
+  "timeline_year": 2009,
+  "branch": "fate",
+  "supports_servants": true,
+  "description": "美国内华达州沙漠都市雪原市。当地家族构筑的「伪」与国家机构策划的「真」两套系统重叠，十四骑从者与 Watcher 在黑泥与阴谋中混战。",
+  "default_location": "snowfield_central",
+  "default_time": "黄昏",
+  "bg_hint": "sun-baked Nevada desert city Snowfield at dusk with towering glass skyscraper",
+  "default_cast": {
+    "local_characters": [
+      "ayaka_sajyou_fsf",
+      "sigma",
+      "tine_chelc",
+      "orlando_reeve",
+      "tsubaki_kuruoka",
+      "flat_escardos",
+      "jester_karture",
+      "hansa_cervantes",
+      "faldeus_dioland",
+      "bazdilot_cordelion",
+      "doris_lusendra",
+      "haruri_borzak",
+      "filia_ishtar",
+      "silver_wolf"
+    ],
+    "servants": [
+      {
+        "slot": "saber",
+        "char_id": "richard_i",
+        "facet_id": "fsf_lionheart",
+        "master_id": "ayaka_sajyou_fsf",
+        "source": "local"
+      },
+      {
+        "slot": "archer",
+        "char_id": "gilgamesh",
+        "facet_id": "fsf_hero_king",
+        "master_id": "tine_chelc",
+        "source": "local"
+      },
+      {
+        "slot": "lancer",
+        "char_id": "enkidu",
+        "facet_id": "fsf_chain_of_heaven",
+        "master_id": "silver_wolf",
+        "source": "local"
+      },
+      {
+        "slot": "rider",
+        "char_id": "pale_rider",
+        "facet_id": "fsf_pale_rider",
+        "master_id": "tsubaki_kuruoka",
+        "source": "local"
+      },
+      {
+        "slot": "caster",
+        "char_id": "dumas",
+        "facet_id": "fsf_dumas",
+        "master_id": "orlando_reeve",
+        "source": "local"
+      },
+      {
+        "slot": "assassin",
+        "char_id": "zealot",
+        "facet_id": "fsf_zealot",
+        "master_id": "jester_karture",
+        "source": "local"
+      },
+      {
+        "slot": "berserker",
+        "char_id": "jack_the_ripper_berserker",
+        "facet_id": "fsf_jack_berserker",
+        "master_id": "flat_escardos",
+        "source": "local"
+      },
+      {
+        "slot": "watcher",
+        "char_id": "watcher",
+        "facet_id": "fsf_watcher",
+        "master_id": "sigma",
+        "source": "local"
+      },
+      {
+        "slot": "avenger",
+        "char_id": "alcides",
+        "facet_id": "fsf_avenger_archer",
+        "master_id": "bazdilot_cordelion",
+        "source": "local"
+      },
+      {
+        "slot": "true_rider",
+        "char_id": "hippolyta",
+        "facet_id": "fsf_hippolyta",
+        "master_id": "doris_lusendra",
+        "source": "local"
+      },
+      {
+        "slot": "true_caster",
+        "char_id": "francesca_prelati",
+        "facet_id": "fsf_prelati",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "true_assassin",
+        "char_id": "true_assassin_fsf",
+        "facet_id": "fsf_true_assassin",
+        "master_id": "faldeus_dioland",
+        "source": "local"
+      },
+      {
+        "slot": "true_berserker",
+        "char_id": "humbaba",
+        "facet_id": "fsf_humbaba",
+        "master_id": "haruri_borzak",
+        "source": "local"
+      }
+    ]
+  },
+  "summon_policy": {
+    "mode": "double_war_flexible",
+    "allow_extra_classes_default": true
+  },
+  "plot_anchors": {
+    "ayaka_sajyou_fsf": {
+      "tier": "core",
+      "hooks": [
+        "理查一世以神速横剑挡下致命袭杀并护着绫香脱身"
+      ]
+    },
+    "sigma": {
+      "tier": "core",
+      "hooks": [
+        "Watcher 的低语提前示警，佣兵本能令西格玛翻滚避开要害"
+      ]
+    },
+    "tine_chelc": {
+      "tier": "major",
+      "hooks": [
+        "金色涟漪骤然展开，冰冷宝具震退一切越界袭杀者"
+      ]
+    },
+    "faldeus_dioland": {
+      "tier": "major",
+      "hooks": [
+        "暗中下令狙击班与真暗杀者封锁退路，避免过早暴露真战争布局"
+      ]
+    },
+    "francesca_prelati": {
+      "tier": "major",
+      "hooks": [
+        "以螺湮城幻象混淆全场感知，笑嘻嘻地从死角脱身"
+      ]
+    },
+    "orlando_reeve": {
+      "tier": "major",
+      "hooks": [
+        "警官队以大仲马打造的拟似宝具火网掩护局长撤离"
+      ]
+    }
+  }
+}

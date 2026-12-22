@@ -289,7 +289,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rider",
-        "divergence_delta": 12,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "冬木码头的集装箱斩痕",
           "encounter_type": "ambush_trace",
@@ -310,8 +310,8 @@
       "tendency": 0.9,
       "participants": {
         "required": [
-          "slot:archer",
-          "slot:assassin"
+          "gilgamesh",
+          "hassan_of_the_hundred_personas"
         ],
         "optional": [
           "tokiomi",
@@ -321,18 +321,21 @@
       },
       "preconditions": {
         "max_divergence": 80,
-        "required_facts": []
+        "required_facts": [],
+        "forbidden_flags": [
+          "kirei_assassin_preempted"
+        ]
       },
       "on_missing": {
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kirei_fz",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
-          "title": "远坂邸庭院的金色涟漪残迹",
+          "title": "远坂邸庭院的焦黑孔洞",
           "encounter_type": "scene_echo",
           "surface_clue": "宅邸围墙毫无破损，唯有庭院草坪残留几枚焦黑孔洞",
-          "deep_clue": "疑似伪造退场的灵体碎裂痕迹，监控者暗中转移了视线"
+          "deep_clue": "疑似伪造退场的灵体碎裂痕迹，暗处监控者已悄然转移视线"
         }
       }
     },
@@ -351,20 +354,23 @@
           "risei"
         ],
         "optional": [
-          "slot:caster",
+          "gilles_de_rais",
           "ryuunosuke",
           "tokiomi"
         ]
       },
       "preconditions": {
         "max_divergence": 75,
-        "required_facts": []
+        "required_facts": [],
+        "forbidden_flags": [
+          "bluebeard_absent"
+        ]
       },
       "on_missing": {
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kirei_fz",
-        "divergence_delta": 10,
+        "divergence_delta": 5,
         "alt_variant": {
           "title": "冬木教堂门前的临时停战告示",
           "encounter_type": "scout_trace",
@@ -402,7 +408,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "maiya",
-        "divergence_delta": 15,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "冬木大酒店的坍塌警戒线",
           "encounter_type": "ambush_trace",
@@ -425,7 +431,7 @@
         "required": [
           "kiritsugu",
           "kayneth",
-          "slot:caster"
+          "gilles_de_rais"
         ],
         "optional": [
           "irisviel",
@@ -437,13 +443,16 @@
       },
       "preconditions": {
         "max_divergence": 70,
-        "required_facts": []
+        "required_facts": [],
+        "forbidden_flags": [
+          "bluebeard_absent"
+        ]
       },
       "on_missing": {
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "irisviel",
-        "divergence_delta": 16,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "森林古堡廊道的弹孔与水银迹",
           "encounter_type": "ambush_trace",
@@ -464,8 +473,8 @@
       "tendency": 0.9,
       "participants": {
         "required": [
-          "slot:rider",
-          "slot:assassin"
+          "iskandar",
+          "hassan_of_the_hundred_personas"
         ],
         "optional": [
           "waver",
@@ -482,7 +491,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 15,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "古堡林地中骤停的砂砾风声",
           "encounter_type": "scene_echo",
@@ -503,9 +512,9 @@
       "tendency": 0.92,
       "participants": {
         "required": [
-          "slot:saber",
-          "slot:archer",
-          "slot:rider"
+          "artoria_pendragon",
+          "gilgamesh",
+          "iskandar"
         ],
         "optional": [
           "irisviel",
@@ -520,7 +529,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "irisviel",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "古堡庭院里未饮尽的黄金酒樽",
           "encounter_type": "scene_echo",
@@ -541,8 +550,8 @@
       "tendency": 0.95,
       "participants": {
         "required": [
-          "slot:caster",
-          "slot:saber"
+          "gilles_de_rais",
+          "artoria_pendragon"
         ],
         "optional": [
           "slot:lancer",
@@ -555,18 +564,21 @@
       },
       "preconditions": {
         "max_divergence": 75,
-        "required_facts": []
+        "required_facts": [],
+        "forbidden_flags": [
+          "bluebeard_absent"
+        ]
       },
       "on_missing": {
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:rider",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "未远川畔的焦臭水雾与强光残影",
           "encounter_type": "ambush_trace",
           "surface_clue": "河水异常浑浊腥臭，两岸芦苇被炙热气浪整齐压倒",
-          "deep_clue": "对城宝具蒸发庞大魔力造物后的神圣余波仍未消散"
+          "deep_clue": "超高阶光束宝具蒸发庞大魔力造物后的炽烈余波仍未消散"
         }
       }
     },
@@ -598,7 +610,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 16,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "深夜教堂与远坂邸的死寂钟声",
           "encounter_type": "scene_echo",
@@ -621,7 +633,7 @@
         "required": [
           "kiritsugu",
           "kayneth",
-          "slot:lancer"
+          "diarmuid_ua_duibhne"
         ],
         "optional": [
           "sola_ui",
@@ -637,12 +649,12 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "maiya",
-        "divergence_delta": 15,
+        "divergence_delta": 7,
         "alt_variant": {
-          "title": "废弃仓库外的折断红枪",
+          "title": "废弃仓库外的寂静血痕",
           "encounter_type": "ambush_trace",
           "surface_clue": "冷清仓库地面留有狙击弹痕与零星血泊",
-          "deep_clue": "自我强制证文的约束力骤然崩解，双枪骑士的灵基彻底退场"
+          "deep_clue": "某种强制魔术誓约的约束力骤然崩解，一道高阶枪阶灵基彻底退场"
         }
       }
     },
@@ -658,8 +670,8 @@
       "tendency": 0.95,
       "participants": {
         "required": [
-          "slot:rider",
-          "slot:archer"
+          "iskandar",
+          "gilgamesh"
         ],
         "optional": [
           "waver"
@@ -673,12 +685,12 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:saber",
-        "divergence_delta": 14,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "冬木大桥崩裂的沥青路面",
           "encounter_type": "scene_echo",
           "surface_clue": "红色大桥夜间紧急封桥，钢缆发出异常低沉的嗡鸣",
-          "deep_clue": "空间断层被乖离剑撕裂后的极高能余韵久久盘旋"
+          "deep_clue": "撕裂空间断层的极高能风暴余韵仍在桥面上空久久盘旋"
         }
       }
     },
@@ -694,8 +706,8 @@
       "tendency": 0.9,
       "participants": {
         "required": [
-          "slot:saber",
-          "slot:berserker"
+          "artoria_pendragon",
+          "lancelot"
         ],
         "optional": [
           "kariya"
@@ -709,7 +721,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kariya",
-        "divergence_delta": 12,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "新都地下车库的碎柱与黑雾",
           "encounter_type": "ambush_trace",
@@ -745,7 +757,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "slot:archer",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "新都剧场废墟的黑色泥浆前兆",
           "encounter_type": "ambush_trace",
@@ -783,7 +795,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kirei_fz",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "赤红天幕下的焦黑废墟",
           "encounter_type": "scene_echo",
@@ -819,7 +831,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kirei_fz",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "暮色石阶上的微弱勘测符",
           "encounter_type": "scout_trace",
@@ -856,7 +868,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "sakura_fz",
-        "divergence_delta": 6,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "间桐邸地下室的腐臭与低鸣",
           "encounter_type": "scout_trace",
@@ -892,7 +904,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "irisviel",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "空无一人的隐秘安全屋",
           "encounter_type": "scout_trace",
@@ -928,13 +940,488 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "rin_fz",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "空旷客厅里的旧行李箱痕",
           "encounter_type": "scene_echo",
           "surface_clue": "远坂邸玄关整洁冷清，只留下一把备用的黑色雨伞",
           "deep_clue": "主家已将非战斗眷属转移出战争核心区域"
         }
+      }
+    },
+    {
+      "id": "ev_fz_dyn_kiritsugu_sniper_hunt",
+      "title": "雨夜制高点的无声狙杀",
+      "brief": "战局偏离或卫宫切嗣失去原定剑阶席位独行后，他与久宇舞弥彻底转入现代暗杀战：在冬木中心大厦等高点架设狙击与监听动线，绕开从者直取敌方御主本体；玩家在场可反侦察设伏或正面交火。",
+      "window": {
+        "day_range": [
+          3,
+          10
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "fuyuki_center_building",
+      "tendency": 1.0,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "kiritsugu"
+        ],
+        "optional": [
+          "maiya",
+          "irisviel"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 18,
+        "bypass_min_divergence_flags": [
+          "kiritsugu_displaced",
+          "saber_preempted"
+        ],
+        "max_divergence": 100,
+        "forbidden_flags": [
+          "kiritsugu_shadow_hunt_active"
+        ]
+      },
+      "prep_clue": {
+        "surface": "新都高层写字楼顶层风口闪过一星短暂烟火微光与冷硬镜片反光，街角电话亭附近飘着极淡的枪油与劣质薄荷烟味",
+        "deep": "有人绕开常规魔术侦察，正以现代狙击视野与定向爆破动线锁定冬木魔术师据点，猎杀目标直指御主本体而非高阶灵基"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "kiritsugu_shadow_hunt_active"
+        ],
+        "divergence_delta": 3,
+        "wake_actors": {
+          "kiritsugu": {
+            "activity_weight": 1.0,
+            "dynamic_goal": "依托新都高点视野与现代枪械爆破，绕开从者正面交锋定向暗猎高威胁御主",
+            "goal_stage": "executing"
+          },
+          "maiya": {
+            "activity_weight": 0.9,
+            "dynamic_goal": "配合切嗣进行外围反侦察、截断退路与狙击掩护",
+            "goal_stage": "executing"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2,
+        "alt_variant": {
+          "title": "高楼天台残留的黄铜弹壳与冷烟蒂",
+          "encounter_type": "ambush_trace",
+          "surface_clue": "写字楼天台护栏旁落着两枚冰凉的薄荷烟蒂与一道细长支架压痕，冷雨正冲刷着淡淡的火药味",
+          "deep_clue": "隐蔽狙击阵地已刚刚撤离，某种专克魔术回路的特制弹药气息仍微弱残留在风中"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_dyn_kirei_awakening_pact",
+      "title": "教堂密室的绯酒与夺契暗谋",
+      "brief": "仅在吉尔伽美什与言峰绮礼同时存活时可能触发：最古王者在冬木教会密室以绯酒与冷酷质问彻底点破黑衣神父潜藏的愉悦崩坏本性，将其推向弑师夺契的背叛深渊（若无闪闪在场则不会自动触发，但绮礼人设仍保留可被玩家或他人动态激发的崩坏倾向）。",
+      "window": {
+        "day_range": [
+          5,
+          12
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "kotomine_church",
+      "tendency": 1.0,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "kirei_fz",
+          "gilgamesh"
+        ],
+        "optional": [
+          "tokiomi",
+          "risei"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 22,
+        "bypass_min_divergence_flags": [
+          "kirei_assassin_preempted",
+          "fz_assassin_eliminated"
+        ],
+        "max_divergence": 100,
+        "forbidden_flags": [
+          "kirei_pleasure_awakened",
+          "gilgamesh_dead"
+        ]
+      },
+      "prep_clue": {
+        "surface": "深夜冬木教会偏殿窗缝漏出摇曳烛光与醇厚红酒香气，高大黑衣神父与一名金发红瞳、姿容傲慢的男子隔桌低语，笑声冷冽刺骨",
+        "deep": "教会中立监督体系内部裂痕乍现，黑衣神父体内压抑已久的扭曲魔力与备用令咒异常躁动，似正与那名金发红瞳男子酝酿背叛原定同盟的夺契阴谋"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "kirei_pleasure_awakened"
+        ],
+        "divergence_delta": 4,
+        "wake_actors": {
+          "kirei_fz": {
+            "activity_weight": 0.95,
+            "dynamic_goal": "彻底放任内心愉悦崩坏倾向，伺机借助教会备用令咒夺取强力从者契约并挑动各方死斗",
+            "goal_stage": "executing"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3,
+        "alt_variant": {
+          "title": "礼拜堂偏室倾倒的高脚酒杯",
+          "encounter_type": "scene_echo",
+          "surface_clue": "教会偏室木桌上留着两只沾有深红酒渍的高脚杯，空气中残留着冷冽檀香与令人不安的压迫感",
+          "deep_clue": "这里曾爆发过一场足以改变教会立场的密谈，监督体系的中立假象已然松动"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_dyn_clocktower_mercenary_raid",
+      "title": "顶层水银要塞与圣遗物追猎",
+      "brief": "面对战局偏离、席位被抢或圣遗物失窃，时钟塔降灵科阵营将冬木大酒店整层改造成满布自律水银与对咒/幻术礼装的魔术要塞，向外撒出探针追猎挑衅者；若肯尼斯已阵亡而索拉尚存，则由索拉强硬接管残余据点与令咒。",
+      "window": {
+        "day_range": [
+          4,
+          11
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "fuyuki_hyatt",
+      "tendency": 1.0,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [],
+        "optional": [
+          "kayneth",
+          "sola_ui",
+          "waver",
+          "diarmuid_ua_duibhne"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 20,
+        "bypass_min_divergence_flags": [
+          "lancer_preempted",
+          "kayneth_displaced",
+          "iskandar_cloak_stolen"
+        ],
+        "max_divergence": 100,
+        "any_alive": [
+          "kayneth",
+          "sola_ui"
+        ],
+        "forbidden_flags": [
+          "kayneth_fortress_lockdown"
+        ]
+      },
+      "prep_clue": {
+        "surface": "新都高层酒店整层清场停业，玻璃幕墙在夜色下泛起诡异的银色液态反光，顶层窗前隐约立着身着考究礼服的西洋贵族身影",
+        "deep": "整层建筑已被高密度自律流质礼装、对咒术防壁与多层警戒结界彻底改造成魔术要塞，银色液态探针正沿街道排查失窃圣遗物与挑衅者下落"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "kayneth_fortress_lockdown"
+        ],
+        "divergence_delta": 3,
+        "wake_actors": {
+          "kayneth": {
+            "activity_weight": 0.9,
+            "dynamic_goal": "依托酒店水银要塞与专精礼装强势追猎盗走圣遗物或抢占席位的挑衅者",
+            "goal_stage": "executing"
+          },
+          "sola_ui": {
+            "activity_weight": 0.78,
+            "dynamic_goal": "盯紧酒店防线与魔力供输主动权，若肯尼斯失势或阵亡则立刻接管残余阵营",
+            "goal_stage": "executing"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2,
+        "alt_variant": {
+          "title": "酒店走廊残留的银色液滴痕迹",
+          "encounter_type": "scout_trace",
+          "surface_clue": "高层酒店外围拉起维修围挡，空调外机边缘挂着几粒违背重力缓慢滚动的银白液珠",
+          "deep_clue": "高阶降灵系魔术工房仍处于严密戒备状态，任何贸然靠近者都将触发自律反击"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_dyn_sola_command_usurp",
+      "title": "幽灵洋馆的令咒篡夺",
+      "brief": "战局重压或肯尼斯在袭击中魔术回路受损/身体残废转入隐秘洋馆休养后，红发贵妇索拉在魅惑魔眼与对联姻的厌倦双重催化下，于幽灵洋馆内图谋强夺令咒与指挥主导权（半沙盒下含 75% 概率检定）；玩家路过可撞破内讧或趁虚而入。",
+      "window": {
+        "day_range": [
+          7,
+          14
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "edelfelt_mansion",
+      "tendency": 0.75,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "sola_ui",
+          "diarmuid_ua_duibhne"
+        ],
+        "optional": [
+          "kayneth"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 24,
+        "max_divergence": 100,
+        "forbidden_flags": [
+          "sola_usurped_command"
+        ]
+      },
+      "prep_clue": {
+        "surface": "教会后山荒废的西洋公馆深夜透出冷白灯光，一名神情偏执的红发贵妇与眼角带泪痣、神色隐忍的黑发高挑男子在廊柱阴影下低声争执",
+        "deep": "洋馆内弥漫着令人不安的魅惑魔力残波与外科魔术药剂气味，一道原本系于重伤或残废原御主身上的魔力供输与令咒链条正在被强行改道夺权"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "sola_usurped_command"
+        ],
+        "divergence_delta": 3,
+        "wake_actors": {
+          "sola_ui": {
+            "activity_weight": 0.85,
+            "dynamic_goal": "凭夺得的令咒主导权独占麾下骑士效忠，在幽灵洋馆独立指挥后续战斗",
+            "goal_stage": "executing"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2,
+        "alt_variant": {
+          "title": "荒废洋馆二楼的碎裂药瓶与冷血迹",
+          "encounter_type": "scene_echo",
+          "surface_clue": "幽灵洋馆雕花铁门虚掩，二楼窗帘后残留着刺鼻消毒水味与被打翻的医药托盘",
+          "deep_clue": "原本同属一家的魔术师阵营已在此爆发剧烈内裂，指挥权悄然易手"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_dyn_zouken_opportunism",
+      "title": "暗巷虫潮与老鬼破例试探",
+      "brief": "原本在四战冷眼旁观的间桐脏砚因雁夜出局或战局高偏离嗅到可乘之机，打破蛰伏姿态放出大量探测虫群渗透冬木地脉，伺机暗算落单御主并到乱局中捡漏圣杯碎片或窥伺小圣杯容器。",
+      "window": {
+        "day_range": [
+          5,
+          13
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "matou_residence",
+      "tendency": 1.0,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "zouken_fz"
+        ],
+        "optional": [
+          "kariya",
+          "sakura_fz",
+          "irisviel"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 28,
+        "bypass_min_divergence_flags": [
+          "kariya_displaced",
+          "berserker_preempted",
+          "kariya_dead"
+        ],
+        "max_divergence": 100,
+        "forbidden_flags": [
+          "zouken_fz_active"
+        ]
+      },
+      "prep_clue": {
+        "surface": "深山町阴暗老宅围墙外与暗巷排水沟爬满反常躁动的黑褐色怪虫，湿冷夜风混着腐土腥气，路灯阴影中立着一名干瘦如枯木的佝偻老者",
+        "deep": "蛰伏冬木数百年的古旧魔术师正打破旁观姿态，放出大量探测虫群沿地脉渗透全城，暗中搜寻失主灵基破绽与可供捡漏的小圣杯容器"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "zouken_fz_active"
+        ],
+        "divergence_delta": 4,
+        "wake_actors": {
+          "zouken_fz": {
+            "activity_weight": 0.72,
+            "dynamic_goal": "驱使暗巷虫群试探落单参战者，趁乱抢夺小圣杯容器破绽或搜罗圣杯碎片",
+            "goal_stage": "executing"
+          }
+        }
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2,
+        "alt_variant": {
+          "title": "深山町暗渠中枯死的黑褐甲虫群",
+          "encounter_type": "scout_trace",
+          "surface_clue": "深山町数条背街暗巷的井盖缝隙堆满发黑枯死的怪异甲虫，散发出令人作呕的腐朽甜腥",
+          "deep_clue": "某股古老阴冷的虫使魔术网络已悄然铺向冬木核心灵地，幕后老鬼正式开始捡漏试探"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_dyn_lesser_grail_awakening",
+      "title": "银发人偶的容器异变（小圣杯提前苏醒）",
+      "brief": "FZ 对应 FSN《地脉之瘤》的世界机制终局加速危机（自由沙盒亦有效）：战局高偏离与灵魂载荷剧增令爱因兹贝伦小圣杯容器提前进入不稳定苏醒态（若爱丽丝菲尔已退场则转为冬木地底大圣杯不完全降临震颤），把全城势力强行拉入提前决战窗口。",
+      "window": {
+        "day_range": [
+          7,
+          15
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "einzbern_forest",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "irisviel",
+          "kiritsugu",
+          "artoria_pendragon",
+          "kirei_fz",
+          "zouken_fz"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 35,
+        "max_divergence": 100,
+        "forbidden_flags": [
+          "lesser_grail_destabilizing"
+        ]
+      },
+      "prep_clue": {
+        "surface": "西郊密林与新都市民会馆工地夜空骤然闷热低沉、飞鸟惊散，林间寒雾中偶见一名脸色苍白如雪、步履虚浮的银发白衣女子（若其已不在则转为地底传来沉闷如心跳的震颤）",
+        "deep": "冬木大圣杯灵脉蓄魔失衡提速，容器承受着远超预期的灵魂载荷，极细微却令人窒息的污秽暗流已开始沿节点渗漏，全城决战窗口被迫提前"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "lesser_grail_destabilizing"
+        ],
+        "divergence_delta": 6
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_fz_ryuunosuke_mortal_spree",
+      "title": "无魔之刃：暗巷连环悬案与警方封锁",
+      "brief": "非偏离度事件（不论偏离度高低与是否处于沙盒，只要雨生龙之介存活且未召出蓝胡子就会必然发生）：战前便已暗杀 42 人的雨生龙之介即便失去召唤机会，仍会以普通连环凶杀犯身份在未远川河岸与深山町持续作案，引来警方密集戒严压缩魔术师夜战隐匿空间。",
+      "window": {
+        "day_range": [
+          3,
+          9
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "mion_riverbank",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "ryuunosuke"
+        ],
+        "optional": [
+          "waver",
+          "kirei_fz"
+        ]
+      },
+      "preconditions": {
+        "required_flags": [
+          "bluebeard_absent"
+        ],
+        "forbidden_flags": [
+          "ryuunosuke_mortal_case_active"
+        ]
+      },
+      "prep_clue": {
+        "surface": "未远川桥下与深山町旧公寓拉起明黄色警方警戒线，巡逻警车鸣笛远比往夜密集，暗巷墙角偶见一名哼着怪调、笑容爽朗亢奋的年轻男子拎着旧旅行袋走过",
+        "deep": "这并非高阶灵基引发的魔术异象，却因连环血腥命案与普通警方的密集布控严重压缩了夜战隐匿空间，令各阵营魔术师不得不提防表侧搜查意外撞破"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ryuunosuke_mortal_case_active"
+        ],
+        "divergence_delta": 0
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 0,
+        "alt_variant": {
+          "title": "未远川河堤旁的黄色警戒线",
+          "encounter_type": "scout_trace",
+          "surface_clue": "河堤下坡草丛被拉上警方封锁带，几名便衣警员打着手电在雨中反复勘查脚印",
+          "deep_clue": "无魔术痕迹的恶性连环凶案正持续惊动冬木表侧警方，夜间隐蔽行动难度陡增"
+        }
+      }
+    },
+    {
+      "id": "ev_fz_dyn_counter_force_correction",
+      "title": "猩红夜空的异界清扫者（抑止力介入）",
+      "brief": "仅在绝望模式（DESPAIR）且世界线跌入特异化/剪定警戒时触发：世界本身的修正力向 1994 年冬木投放无名清扫者，优先锁定并抹除造成极端因果偏离的源头。",
+      "window": {
+        "day_range": [
+          4,
+          16
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "shinto_central",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "kiritsugu",
+          "kirei_fz",
+          "gilgamesh",
+          "waver"
+        ]
+      },
+      "preconditions": {
+        "require_counter_force": true,
+        "forbidden_flags": [
+          "counter_force_intervention_triggered"
+        ]
+      },
+      "prep_clue": {
+        "surface": "1994 年冬木微雨夜空的云层染上极不自然的铁锈暗红，高楼天台与未远川铁桥上方掠过一道披着残破暗红外套、周身萦绕火药与焦铁冷气的孤影",
+        "deep": "那道身影不带任何现世御主的供魔锁链，却散发着令魔术回路冻结的绝对抹除压迫感，仿佛世界本身的修正机制已将造成极端因果偏离的区域列为清除目标"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "counter_force_intervention_triggered"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
       }
     }
   ]

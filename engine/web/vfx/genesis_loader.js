@@ -64,8 +64,8 @@ export function createGenesisLoader({ onSkip, onRetry } = {}) {
     isDespair = despairMode;
     overlay.classList.toggle("mode-despair", despairMode);
 
-    const main = despairMode ? "#e11d48" : "#38bdf8";
-    const sub = despairMode ? "#fbbf24" : "#e2d1a0";
+    const main = despairMode ? "#ff2e58" : "#4cc9fa";
+    const sub = despairMode ? "#fda4af" : "#bae6fd";
 
     document.getElementById("moon-halo").setAttribute("fill", `url(#moon-halo-${despairMode ? "despair" : "summon"})`);
     document.getElementById("moon-disc").setAttribute("fill", `url(#moon-body-${despairMode ? "despair" : "summon"})`);

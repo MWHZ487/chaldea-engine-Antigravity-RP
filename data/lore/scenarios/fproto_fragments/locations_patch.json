@@ -1,0 +1,88 @@
+[
+  {
+    "id": "tokyo_downtown",
+    "name": "东京市区",
+    "concealment": "low",
+    "tags": [
+      "urban",
+      "starting"
+    ],
+    "visual_hint": "early 1990s Tokyo neon avenues under night rain"
+  },
+  {
+    "id": "sajyou_mansion",
+    "name": "沙条邸",
+    "concealment": "high",
+    "tags": [
+      "residential",
+      "stronghold",
+      "leyline"
+    ],
+    "visual_hint": "quiet prestigious Japanese estate surrounded by blooming garden"
+  },
+  {
+    "id": "reikan_mansion",
+    "name": "玲珑馆邸",
+    "concealment": "high",
+    "tags": [
+      "mansion",
+      "workshop",
+      "stronghold"
+    ],
+    "visual_hint": "dark western-style noble mansion shrouded in arcane barrier"
+  },
+  {
+    "id": "mount_okutama",
+    "name": "奥多摩山林",
+    "concealment": "high",
+    "tags": [
+      "forest",
+      "mountain",
+      "battlefield"
+    ],
+    "visual_hint": "misty cedar forest high in Mount Okutama at twilight"
+  },
+  {
+    "id": "tokyo_bay_temple",
+    "name": "东京湾大神殿",
+    "concealment": "low",
+    "tags": [
+      "coastal",
+      "temple",
+      "divine",
+      "climax"
+    ],
+    "visual_hint": "colossal golden ancient Egyptian pyramid temple hovering above Tokyo Bay"
+  },
+  {
+    "id": "great_grail_cavern",
+    "name": "大圣杯地穴",
+    "concealment": "high",
+    "tags": [
+      "underground",
+      "leyline",
+      "climax"
+    ],
+    "visual_hint": "massive subterranean cavern glowing with ominous crimson grail energy"
+  },
+  {
+    "id": "shinjuku_alley",
+    "name": "新宿暗巷",
+    "concealment": "medium",
+    "tags": [
+      "urban",
+      "night"
+    ],
+    "visual_hint": "narrow 1991 Tokyo side street lit by humming streetlamp"
+  },
+  {
+    "id": "tokyo_church",
+    "name": "东京圣堂",
+    "concealment": "medium",
+    "tags": [
+      "church",
+      "neutral"
+    ],
+    "visual_hint": "solemn stone cathedral lit by candlelight"
+  }
+]

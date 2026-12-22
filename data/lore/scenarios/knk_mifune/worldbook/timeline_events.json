@@ -178,7 +178,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "akimi_daisuke",
-        "divergence_delta": 6,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "雨夜暗巷里的旧案传闻",
           "encounter_type": "scout_trace",
@@ -213,7 +213,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "akimi_daisuke",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "午后病房的空荡病床",
           "encounter_type": "scene_echo",
@@ -250,7 +250,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "aozaki_touko",
-        "divergence_delta": 16,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "跨江大桥上被拧断的钢架",
           "encounter_type": "ambush_trace",
@@ -288,7 +288,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "seo_shizune",
-        "divergence_delta": 10,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "黄昏街角未引爆的定时雷管",
           "encounter_type": "patrol_trace",
@@ -325,7 +325,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "aozaki_touko",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "冷雾弥漫的巫条大厦天台",
           "encounter_type": "scene_echo",
@@ -361,7 +361,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kokutou_mikiya",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "暗巷深处拉上帘幕的占卜屋",
           "encounter_type": "scout_trace",
@@ -397,7 +397,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kokutou_mikiya",
-        "divergence_delta": 10,
+        "divergence_delta": 6,
         "alt_variant": {
           "title": "螺旋状排布的小川公寓灯火",
           "encounter_type": "scout_trace",
@@ -435,7 +435,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kokutou_mikiya",
-        "divergence_delta": 18,
+        "divergence_delta": 9,
         "alt_variant": {
           "title": "崩解塌陷的小川公寓结界",
           "encounter_type": "ambush_trace",
@@ -473,7 +473,7 @@
         "required": "SUBSTITUTE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "asagami_fujino",
-        "divergence_delta": 12,
+        "divergence_delta": 7,
         "alt_variant": {
           "title": "礼园女学院空荡的礼拜堂",
           "encounter_type": "patrol_trace",
@@ -510,7 +510,7 @@
         "required": "MUTATE",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "kokutou_mikiya",
-        "divergence_delta": 15,
+        "divergence_delta": 8,
         "alt_variant": {
           "title": "雨夜废屋门前的血痕与折刀",
           "encounter_type": "ambush_trace",
@@ -546,7 +546,7 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "aozaki_touko",
-        "divergence_delta": 5,
+        "divergence_delta": 3,
         "alt_variant": {
           "title": "伽蓝之洞桌上的牛皮纸档案袋",
           "encounter_type": "scout_trace",
@@ -580,13 +580,347 @@
         "required": "SKIP",
         "optional": "DROP_OPTIONAL",
         "fallback_slot": "aozaki_touko",
-        "divergence_delta": 8,
+        "divergence_delta": 4,
         "alt_variant": {
           "title": "晨雪覆盖的观布子人行道",
           "encounter_type": "scene_echo",
           "surface_clue": "积雪上延伸着两串并排前行的足迹，渐渐融入晨雾",
           "deep_clue": "盘踞城市一整年的异样死气已尽数沉寂"
         }
+      }
+    },
+    {
+      "id": "ev_knk_dyn_fujou_mist",
+      "title": "巫条大厦上空的低空幽影",
+      "brief": "在巫条雾绘事件未彻底解决前，废弃巫条大厦上空的低空幽影与坠落怪谈将持续存在（无视偏离度门槛）。",
+      "window": {
+        "day_range": [
+          3,
+          12
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "fujou_building",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "kirie_fujou"
+        ],
+        "optional": [
+          "ryougi_shiki",
+          "kokutou_mikiya",
+          "aozaki_touko"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 0,
+        "forbidden_flags": [
+          "fujou_mist_done",
+          "fujou_mist_alert"
+        ],
+        "exclude_flags": [
+          "fujou_mist_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "废弃高楼破损玻璃窗外飘浮着数道模糊的白色人影轮廓，楼下潮湿街道弥漫着令人头晕的寒雾",
+        "deep": "一股虚无空灵的精神牵引正在悄悄诱使脆弱的路人走向高处边缘"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "fujou_mist_alert"
+        ],
+        "divergence_delta": 0
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_knk_dyn_fujino_bridge_distort",
+      "title": "跨江大桥上的扭曲钢缆",
+      "brief": "偏离升高时，观布子跨江大桥在雨夜里发出不堪重负的金属哀鸣，某种无形超能力正在街头暴走。",
+      "window": {
+        "day_range": [
+          4,
+          13
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "mifune_bridge",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "asagami_fujino"
+        ],
+        "optional": [
+          "ryougi_shiki",
+          "akimi_daisuke"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 16,
+        "forbidden_flags": [
+          "fujino_incident_done",
+          "fujino_triggered"
+        ]
+      },
+      "prep_clue": {
+        "surface": "冷雨中的跨江铁桥护栏竟诡异地像湿面团般螺旋拧弯，空气里飘荡着微弱的痛哼与金属断裂爆响",
+        "deep": "极高强度的非魔术超常歪曲力正毫无节制地撕裂现代钢构建筑"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "fujino_triggered",
+          "fujino_incident_done"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_knk_dyn_bomber_alert",
+      "title": "繁华街垃圾桶的滴答声",
+      "brief": "观布子繁华街暗流升温，某名潜藏的炸弹狂人在街头留下危险陷阱，警方与未来视少年同时察觉异常。",
+      "window": {
+        "day_range": [
+          5,
+          14
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "mifune_downtown",
+      "tendency": 0.8,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "kamekura_mitsuru"
+        ],
+        "optional": [
+          "akimi_daisuke",
+          "kokutou_mikiya",
+          "ryougi_shiki"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 16,
+        "forbidden_flags": [
+          "knk_bomber_alert_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "霓虹闪烁的繁华街角落堆着一只无主的黑色纸袋，隐约飘出一丝刺鼻化工火药味与极细微的电子计时声",
+        "deep": "有人正在人群密集处布置连环爆破测试，随时会酿成表侧重大惨案"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "knk_bomber_alert_done"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_knk_dyn_reien_amnesia",
+      "title": "礼园女学院的失语晚钟",
+      "brief": "玄雾皋月加快了在礼园的语言与记忆实验，夜间学院钟声异常回响，学生神情渐趋木然。",
+      "window": {
+        "day_range": [
+          9,
+          17
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "reien_academy",
+      "tendency": 0.85,
+      "sandbox_eligible": false,
+      "participants": {
+        "required": [
+          "kurogiri_satsuki"
+        ],
+        "optional": [
+          "kokutou_azaka",
+          "seo_shizune"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 18,
+        "forbidden_flags": [
+          "kurogiri_dead",
+          "knk_reien_alert_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "红砖校舍的走廊里回荡着奇怪的重复低语，几名路过女学生的眼神短暂失焦，连自己的名字都停顿了半拍",
+        "deep": "一种基于『统一语言』的高阶精神干涉结界正在悄悄覆盖整座寄宿学院"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "knk_reien_alert_done"
+        ],
+        "divergence_delta": 3
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_knk_dyn_lio_warehouse_hunt",
+      "title": "旧仓库区的雨夜腥风",
+      "brief": "无需等待式身份暴露，白纯里绪已在观布子旧仓库区暗中低门槛潜伏猎食。",
+      "window": {
+        "day_range": [
+          10,
+          19
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "mifune_warehouse",
+      "tendency": 0.85,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "shirazumi_lio"
+        ],
+        "optional": [
+          "ryougi_shiki",
+          "kokutou_mikiya"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 0,
+        "bypass_min_divergence_flags": [
+          "araya_dead"
+        ],
+        "forbidden_flags": [
+          "shirazumi_lio_dead",
+          "knk_lio_hunt_done"
+        ],
+        "any_flags": [],
+        "exclude_flags": [
+          "shirazumi_lio_dead"
+        ]
+      },
+      "prep_clue": {
+        "surface": "荒废仓库生锈的卷帘门上溅满新鲜暗红痕迹，潮湿夜风夹杂着野兽喘息般急促沉重的嘶鸣",
+        "deep": "某个被唤醒畸形起源的猎食者正躲在黑暗仓库里伺机扑向下一名目标"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "knk_lio_hunt_done",
+          "shiki_exposed"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_knk_dyn_spiral_seal_expand",
+      "title": "小川公寓的螺旋时间畸变",
+      "brief": "（沙盒终局危机）荒耶宗莲强行提前扩张小川公寓的矛盾螺旋结界，周边街区时钟错乱、行人重复同一段记忆。",
+      "window": {
+        "day_range": [
+          10,
+          20
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "ogawa_apartment",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "araya_souren"
+        ],
+        "optional": [
+          "aozaki_touko",
+          "ryougi_shiki",
+          "enjou_tomoe"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 28,
+        "forbidden_flags": [
+          "araya_dead",
+          "spiral_seal_cracked"
+        ]
+      },
+      "prep_clue": {
+        "surface": "整栋螺旋形混凝土公寓外的路灯在同一秒明灭，表盘指针竟诡异地倒退了一格，行人恍惚间反复走过同一段人行横道",
+        "deep": "覆盖数十户人家的巨大死生结界已经提前闭合，正将内部居民压榨为通向根源的燃料"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "spiral_seal_cracked"
+        ],
+        "divergence_delta": 6
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_knk_dyn_counter_force_correction",
+      "title": "冷雨霓虹下的无名清扫者（抑止力介入）",
+      "brief": "仅绝望模式（DESPAIR）且跌入特异化/剪定警戒时触发：世界修正力向 1998 年观布子市投放无名清扫者。",
+      "window": {
+        "day_range": [
+          4,
+          20
+        ]
+      },
+      "prep_hours": 4,
+      "location_id": "mifune_station",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [],
+        "optional": [
+          "aozaki_touko",
+          "ryougi_shiki",
+          "araya_souren"
+        ]
+      },
+      "preconditions": {
+        "require_counter_force": true,
+        "forbidden_flags": [
+          "counter_force_intervention_triggered"
+        ]
+      },
+      "prep_clue": {
+        "surface": "观布子站前冷雨突然悬停在半空，屋檐阴影里站着一道披着残破暗红外套的冷寂孤影",
+        "deep": "一股凌驾于普通魔术结界之上的抹除意志正在重新校准这片街区的因果"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "counter_force_intervention_triggered"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
       }
     }
   ]

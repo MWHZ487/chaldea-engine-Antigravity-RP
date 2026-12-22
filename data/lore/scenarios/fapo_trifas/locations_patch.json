@@ -1,0 +1,86 @@
+[
+  {
+    "id": "yggdmillennia_castle",
+    "name": "千界树城堡",
+    "concealment": "high",
+    "tags": [
+      "castle",
+      "stronghold",
+      "leyline"
+    ],
+    "visual_hint": "imposing gothic Romanian castle on a misty hillside with arcane wards"
+  },
+  {
+    "id": "trifas_town",
+    "name": "图利法斯市镇",
+    "concealment": "low",
+    "tags": [
+      "urban",
+      "starting"
+    ],
+    "visual_hint": "cobblestone Eastern European town beneath overcast sky"
+  },
+  {
+    "id": "great_grail_underground",
+    "name": "地下大圣杯",
+    "concealment": "high",
+    "tags": [
+      "underground",
+      "leyline",
+      "climax"
+    ],
+    "visual_hint": "cathedral-sized subterranean vault housing a radiant floating golden grail"
+  },
+  {
+    "id": "hanging_gardens",
+    "name": "巴比伦空中庭园",
+    "concealment": "high",
+    "tags": [
+      "aerial",
+      "fortress",
+      "climax"
+    ],
+    "visual_hint": "colossal floating ancient Babylonian citadel suspended above storm clouds"
+  },
+  {
+    "id": "trifas_forest",
+    "name": "图利法斯森林",
+    "concealment": "high",
+    "tags": [
+      "forest",
+      "battlefield"
+    ],
+    "visual_hint": "dense foggy Transylvanian forest at midnight"
+  },
+  {
+    "id": "foggy_backstreet",
+    "name": "迷雾暗巷",
+    "concealment": "high",
+    "tags": [
+      "urban",
+      "fog",
+      "night"
+    ],
+    "visual_hint": "thick supernatural fog blanketing narrow stone alleys"
+  },
+  {
+    "id": "trifas_church",
+    "name": "图利法斯圣堂",
+    "concealment": "medium",
+    "tags": [
+      "church",
+      "neutral"
+    ],
+    "visual_hint": "candlelit gothic church in rural Romania"
+  },
+  {
+    "id": "trifas_plains",
+    "name": "城堡外荒原",
+    "concealment": "low",
+    "tags": [
+      "plains",
+      "battlefield"
+    ],
+    "visual_hint": "muddy windswept plain beneath flashing red thunderclouds"
+  }
+]

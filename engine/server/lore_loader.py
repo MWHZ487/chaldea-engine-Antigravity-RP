@@ -247,12 +247,15 @@ def list_summon_candidates(
     scenario_id: str | None = None,
     allow_fgo: bool | None = None,
     allow_extra_classes: bool = True,
+    include_scenario_native: bool = True,
 ) -> list[dict[str, Any]]:
     """
-    从全局 characters/ 筛选可用于常规召唤/顶替召唤的候补从者：
-    - 过滤 summonable: false；
-    - 按侧面 TAG 与 default 过滤：非 FGO 世界观仅接受含 "history" 的侧面，FGO 世界观接受 "history" 或 "fgo"；
-      空 tags ([]) 不允许被随机召唤；同池内优先选用 default=true 切面（排除御主绑定/灾厄非默认切面）；
+    从全局 characters/（及可选同剧本 characters/ 本土从者）筛选可用于常规召唤/顶替召唤的候补从者：
+    - 全局池过滤 summonable: false；
+    - 若传入 scenario_id 且 include_scenario_native=True，同剧本专属从者（如 FSR 周瑜/枪阶贞德/狂阶武藏等）
+      优先覆盖同名全局版本进入开放候补池（是否允许被抽中仍由各世界 rules.py.filter_candidates 精滤）；
+    - 按侧面 TAG 与 default 过滤：非 FGO 世界观仅接受含 "history" 的侧面（本土从者含 scenario:<id>），
+      FGO 世界观接受 "history" 或 "fgo"；空 tags ([]) 不允许被随机抽出；
     - 当合规默认候选侧面 >= 2 时标记 needs_facet_pick=True，交由 AI 通过 list_facets 拍板或等权随机。
     """
     exclude_ids = exclude_char_ids or set()
@@ -261,50 +264,114 @@ def list_summon_candidates(
     use_fgo = bool(allow_fgo) if allow_fgo is not None else bool(
         scenario_id and str(scenario_id).strip().lower().startswith("fgo")
     )
-    results: list[dict[str, Any]] = []
+    by_id: dict[str, dict[str, Any]] = {}
 
-    if not GLOBAL_CHARS_DIR.is_dir():
-        return results
-
-    for p in sorted(GLOBAL_CHARS_DIR.iterdir()):
-        if not _is_valid_char_dir(p) or p.name in exclude_ids:
-            continue
-        prof = json.loads((p / "profile.json").read_text(encoding="utf-8"))
-        if not prof.get("summonable", False):
-            continue
-        if require_ready and prof.get("status") != "ready":
-            continue
-        if prof.get("hero_root") in exclude_roots:
-            continue
-        p_cls = str(prof.get("class_name") or "").strip().lower()
-        if target_cls:
-            if p_cls != target_cls:
+    if GLOBAL_CHARS_DIR.is_dir():
+        for p in sorted(GLOBAL_CHARS_DIR.iterdir()):
+            if not _is_valid_char_dir(p) or p.name in exclude_ids:
                 continue
-        elif not allow_extra_classes and p_cls not in STANDARD_SEVEN_CLASSES:
-            continue
+            prof = json.loads((p / "profile.json").read_text(encoding="utf-8"))
+            if not prof.get("summonable", False):
+                continue
+            if require_ready and prof.get("status") != "ready":
+                continue
+            if prof.get("hero_root") in exclude_roots:
+                continue
+            p_cls = str(prof.get("class_name") or "").strip().lower()
+            if target_cls:
+                if p_cls != target_cls:
+                    continue
+            elif not allow_extra_classes and p_cls not in STANDARD_SEVEN_CLASSES:
+                continue
 
-        allowed_facets, matching_facets = resolve_worldline_facets(
-            prof,
-            scenario_id=scenario_id,
-            allow_fgo=use_fgo,
-            strict_summon_pool=True,
-        )
-        if not matching_facets:
-            continue
+            allowed_facets, matching_facets = resolve_worldline_facets(
+                prof,
+                scenario_id=scenario_id,
+                allow_fgo=use_fgo,
+                strict_summon_pool=True,
+            )
+            if not matching_facets:
+                continue
 
-        results.append({
-            "id": prof.get("id", p.name),
-            "hero_root": prof.get("hero_root", p.name),
-            "true_name": prof.get("true_name", p.name),
-            "class_name": prof.get("class_name"),
-            "tier": prof.get("tier", 3),
-            "status": prof.get("status", "ready"),
-            "matching_facets": matching_facets,
-            "allowed_facets": allowed_facets,
-            "auto_facet": matching_facets[0] if len(matching_facets) == 1 else None,
-            "needs_facet_pick": len(matching_facets) >= 2,
-        })
-    return results
+            cid = str(prof.get("id", p.name))
+            by_id[cid] = {
+                "id": cid,
+                "catalog_no": prof.get("catalog_no"),
+                "hero_root": prof.get("hero_root", p.name),
+                "true_name": prof.get("true_name", p.name),
+                "class_name": prof.get("class_name"),
+                "tier": prof.get("tier", 3),
+                "status": prof.get("status", "ready"),
+                "source": "global",
+                "traits": list(prof.get("traits") or []),
+                "alignment": str(prof.get("alignment") or ""),
+                "matching_facets": matching_facets,
+                "allowed_facets": allowed_facets,
+                "auto_facet": matching_facets[0] if len(matching_facets) == 1 else None,
+                "needs_facet_pick": len(matching_facets) >= 2,
+            }
+
+    if include_scenario_native and scenario_id:
+        sc_chars_dir = SCENARIOS_DIR / str(scenario_id).strip() / "characters"
+        if sc_chars_dir.is_dir():
+            for p in sorted(sc_chars_dir.iterdir()):
+                if not _is_valid_char_dir(p) or p.name in exclude_ids:
+                    continue
+                try:
+                    prof = json.loads((p / "profile.json").read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                p_cls_raw = str(prof.get("class_name") or "").strip()
+                is_sv = bool(p_cls_raw) or str(prof.get("role") or "").strip().lower() == "servant"
+                if not is_sv or not p_cls_raw:
+                    continue
+                if require_ready and prof.get("status") != "ready":
+                    continue
+                hroot = str(prof.get("hero_root") or p.name)
+                if hroot in exclude_roots:
+                    continue
+                p_cls = p_cls_raw.lower()
+                if target_cls:
+                    if p_cls != target_cls:
+                        continue
+                elif not allow_extra_classes and p_cls not in STANDARD_SEVEN_CLASSES:
+                    continue
+
+                allowed_facets, matching_facets = resolve_worldline_facets(
+                    prof,
+                    scenario_id=scenario_id,
+                    allow_fgo=use_fgo,
+                    strict_summon_pool=False,
+                )
+                if not matching_facets:
+                    facets_cfg = prof.get("facets") if isinstance(prof.get("facets"), dict) else {}
+                    matching_facets = [
+                        str(fid) for fid, fi in facets_cfg.items()
+                        if isinstance(fi, dict) and bool(fi.get("default", False))
+                    ] or list(facets_cfg.keys())
+                    allowed_facets = list(facets_cfg.keys())
+                if not matching_facets:
+                    continue
+
+                cid = str(prof.get("id", p.name))
+                by_id[cid] = {
+                    "id": cid,
+                    "catalog_no": prof.get("catalog_no"),
+                    "hero_root": hroot,
+                    "true_name": prof.get("true_name", p.name),
+                    "class_name": p_cls_raw,
+                    "tier": prof.get("tier", 3),
+                    "status": prof.get("status", "ready"),
+                    "source": f"scenario:{scenario_id}",
+                    "traits": list(prof.get("traits") or []),
+                    "alignment": str(prof.get("alignment") or ""),
+                    "matching_facets": matching_facets,
+                    "allowed_facets": allowed_facets,
+                    "auto_facet": matching_facets[0] if len(matching_facets) == 1 else None,
+                    "needs_facet_pick": len(matching_facets) >= 2,
+                }
+
+    return [by_id[k] for k in sorted(by_id.keys())]
 
 
 def pick_random_replacement_servant(
@@ -354,6 +421,7 @@ def materialize_session_cast(
     session_id: str = DEFAULT_SESSION_ID,
     reset_existing: bool = True,
     allow_global_fallback: bool = False,
+    selected_facets: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """
     将本局实际出场的全部角色复制到 data/sessions/{session_id}/characters/：
@@ -365,7 +433,8 @@ def materialize_session_cast(
     - 若存在 scenarios/{scenario_id}/overrides/{cid}.json，合并到局内副本 profile.json
     """
     replaced = replaced_slots or {}
-    dropped_ids = set(replaced.keys())
+    dropped_ids = {k for k, v in replaced.items() if k and k != v}
+    sel_facets = selected_facets or {}
 
     # 本世界设定优先：解析 scenario_meta.json 声明的席位替换连锁规则
     sc_meta = load_scenario_meta(scenario_id)
@@ -378,6 +447,8 @@ def materialize_session_cast(
     triggered_cascades: list[str] = []
 
     for orig_cid in list(replaced.keys()):
+        if replaced.get(orig_cid) == orig_cid:
+            continue
         rule = cascades_map.get(orig_cid)
         if not isinstance(rule, dict):
             continue
@@ -431,13 +502,28 @@ def materialize_session_cast(
     for cid in final_ids:
         is_summon_addition = cid in replaced.values() or (extra_summons and cid in extra_summons)
         # 区分来源边界：
-        # - 新召唤/顶替召唤从者（is_summon_addition=True）严格从全局英灵座 characters/ 抽取，防止被本世界独占版遮蔽；
+        # - 新召唤/顶替召唤从者（is_summon_addition=True）默认从全局英灵座 characters/ 抽取；
+        #   但若 selected_facets 显式指定了剧本本土切面，或全局库不存在该角色（如 FSR 独有从者），则回退至当前剧本本土档案；
         # - 原生世界阵容（is_summon_addition=False）优先从本世界 scenarios/<id>/characters/ 物化。
-        resolved = resolve_char_source(
-            cid,
-            scenario_id=None if is_summon_addition else scenario_id,
-            allow_global=is_fgo or bool(is_summon_addition) or allow_global_fallback,
-        )
+        if is_summon_addition:
+            req_fid = str(sel_facets.get(cid) or "").strip()
+            prefer_native = bool(
+                req_fid
+                and (SCENARIOS_DIR / scenario_id / "characters" / cid / "facets" / f"{req_fid}.md").is_file()
+                and not (GLOBAL_CHARS_DIR / cid / "facets" / f"{req_fid}.md").is_file()
+            )
+            if prefer_native:
+                resolved = resolve_char_source(cid, scenario_id=scenario_id, allow_global=True)
+            else:
+                resolved = resolve_char_source(cid, scenario_id=None, allow_global=True)
+                if resolved is None:
+                    resolved = resolve_char_source(cid, scenario_id=scenario_id, allow_global=False)
+        else:
+            resolved = resolve_char_source(
+                cid,
+                scenario_id=scenario_id,
+                allow_global=is_fgo or allow_global_fallback,
+            )
         if resolved is None:
             errors.append(f"CHAR_NOT_FOUND:{cid}")
             continue
@@ -696,6 +782,135 @@ def _load_session_dropped_ids(session_id: str) -> set[str]:
         return set()
 
 
+def _filter_motivation_by_bond(prof: dict[str, Any], bond_entry: dict[str, Any] | int | None) -> dict[str, Any]:
+    """按当前羁绊阶段裁剪 motivation_profile 中的高羁绊敏感子项，防止开局剧透或白给。"""
+    mp = prof.get("motivation_profile")
+    if not isinstance(mp, dict):
+        return prof
+
+    stage_idx = _bond_stage_index(bond_entry)
+    out_prof = dict(prof)
+    out_mp = dict(mp)
+
+    # 1. grail_wish.rewrite_hint 仅在羁绊阶段三及以上（stage_idx >= 2）解锁
+    gw = out_mp.get("grail_wish")
+    if isinstance(gw, dict):
+        gw_copy = dict(gw)
+        if stage_idx < 2 and "rewrite_hint" in gw_copy:
+            gw_copy.pop("rewrite_hint", None)
+        out_mp["grail_wish"] = gw_copy
+
+    # 2. 若角色档案附带了结构化 bond_layers，严格按当前阶段裁剪
+    bl = out_mp.get("bond_layers")
+    if isinstance(bl, dict):
+        bl_copy: dict[str, Any] = {}
+        if "low" in bl:
+            bl_copy["low"] = bl["low"]
+        if stage_idx >= 2 and "mid" in bl:
+            bl_copy["mid"] = bl["mid"]
+        if stage_idx >= 3 and "high" in bl:
+            bl_copy["high"] = bl["high"]
+        out_mp["bond_layers"] = bl_copy
+
+    out_prof["motivation_profile"] = out_mp
+    return out_prof
+
+
+def find_active_special_ties(
+    entity_ids: list[str] | set[str],
+    state: dict[str, Any],
+    session_id: str | None = None,
+    max_hits: int = 4,
+) -> list[dict[str, str]]:
+    """
+    检查同场（台前在场或后台撞车）角色之间是否命中 motivation_profile.special_ties，
+    返回轻量化关系/失态触发提示，供 get_scene_brief 与 pending_shadow_jobs 主动推送给导演。
+    """
+    clean_ids = list(dict.fromkeys(str(x).strip() for x in (entity_ids or []) if str(x).strip()))
+    if len(clean_ids) < 2:
+        return []
+
+    sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    scenario_id = str(state.get("worldline") or "").strip() or None
+    session_chars = get_session_dir(sid) / "characters"
+
+    profiles: dict[str, dict[str, Any]] = {}
+    match_tokens: dict[str, set[str]] = {}
+    for cid in clean_ids:
+        pf = session_chars / cid / "profile.json"
+        prof: dict[str, Any] | None = None
+        if pf.is_file():
+            try:
+                prof = json.loads(pf.read_text(encoding="utf-8"))
+            except Exception:
+                prof = None
+        if prof is None:
+            resolved = resolve_char_source(cid, scenario_id=scenario_id, allow_global=True)
+            if resolved is not None:
+                try:
+                    prof = json.loads((resolved[0] / "profile.json").read_text(encoding="utf-8"))
+                except Exception:
+                    prof = None
+        if not isinstance(prof, dict):
+            continue
+        profiles[cid] = prof
+        toks: set[str] = {cid.lower()}
+        if prof.get("hero_root"):
+            toks.add(str(prof["hero_root"]).strip().lower())
+        if prof.get("true_name"):
+            toks.add(str(prof["true_name"]).strip().lower())
+        if prof.get("class_name"):
+            toks.add(str(prof["class_name"]).strip().lower())
+        if prof.get("role"):
+            toks.add(str(prof["role"]).strip().lower())
+        for t in prof.get("traits") or []:
+            st = str(t or "").strip().lower()
+            if st:
+                toks.add(st)
+        match_tokens[cid] = toks
+
+    hits: list[dict[str, str]] = []
+    seen_pairs: set[tuple[str, str, str]] = set()
+    for a_id in clean_ids:
+        prof_a = profiles.get(a_id)
+        if not prof_a:
+            continue
+        mp = prof_a.get("motivation_profile")
+        ties = mp.get("special_ties") if isinstance(mp, dict) else None
+        if not isinstance(ties, list):
+            continue
+        for tie in ties:
+            if not isinstance(tie, dict):
+                continue
+            target_raw = str(tie.get("target") or "").strip()
+            target_low = target_raw.lower()
+            extra_tags = {str(x).strip().lower() for x in (tie.get("target_tags") or []) if str(x).strip()}
+            for b_id in clean_ids:
+                if b_id == a_id:
+                    continue
+                b_toks = match_tokens.get(b_id) or {b_id.lower()}
+                matched = False
+                if target_low and (target_low in b_toks or any(target_low in tk for tk in b_toks if len(target_low) >= 2)):
+                    matched = True
+                elif extra_tags and (extra_tags & b_toks):
+                    matched = True
+                if not matched:
+                    continue
+                key = (a_id, b_id, target_raw)
+                if key in seen_pairs:
+                    continue
+                seen_pairs.add(key)
+                hits.append({
+                    "actor_id": a_id,
+                    "target_id": b_id,
+                    "relation": str(tie.get("relation") or "").strip(),
+                    "trigger": str(tie.get("trigger") or "").strip(),
+                })
+                if len(hits) >= max(1, int(max_hits)):
+                    return hits
+    return hits
+
+
 def get_lore(
     char_id: str,
     state: dict[str, Any],
@@ -777,8 +992,8 @@ def get_lore(
         "facet_slice": facet_slice,
         # 3. 通用背景
         "lore": lore_text,
-        # 4. 只读硬属性
-        "profile": prof,
+        # 4. 只读硬属性（motivation_profile 已按当前羁绊阶段自动过滤高羁绊敏感子项）
+        "profile": _filter_motivation_by_bond(prof, bond_entry),
     }
 
 
@@ -837,6 +1052,11 @@ def materialize_session_worldbook(
                 "must_read": bool(entry.get("must_read", False)),
                 "status": entry.get("status") or "ready",
                 "source": source_tag,
+                "director_trigger": str(entry.get("director_trigger") or "").strip(),
+                "hint_on_flags": [str(x).strip() for x in (entry.get("hint_on_flags") or []) if str(x).strip()],
+                "reveal_on_flags": [str(x).strip() for x in (entry.get("reveal_on_flags") or []) if str(x).strip()],
+                "hint_on_inspect_locations": [str(x).strip() for x in (entry.get("hint_on_inspect_locations") or []) if str(x).strip()],
+                "trigger_tags": [str(x).strip() for x in (entry.get("trigger_tags") or []) if str(x).strip()],
             }
 
     _ingest_dir(GLOBAL_WORLDBOOK_DIR, "global")
@@ -874,8 +1094,104 @@ def materialize_session_worldbook(
     }
 
 
+WORLDBOOK_STAGE_ORDER: dict[str, int] = {
+    "locked": 0,
+    "hint": 1,
+    "revealed": 2,
+    "open": 3,
+}
+_VALID_WORLDBOOK_UNLOCK_STAGES = frozenset({"hint", "revealed"})
+_HINT_FOOTER = "\n\n> *……更深层的因果仍笼罩在迷雾之中，有待进一步调查与印证。*"
+
+
+def _extract_worldbook_stage_content(md_text: str, stage: str) -> tuple[str, bool]:
+    """
+    两段式世界书切片：
+    - stage == "hint"：仅返回标题/前言 + `## 征兆与表层传闻` 小节（遇 `## 核心真相` 或 `<!-- KB_ENRICH_START -->` 立即截断）；
+      若未写显式 `## 征兆与表层传闻` 标题，回退返回前 1 个 `##` 小节或前 35% 非空行。
+    - stage in ("revealed", "open")：返回完整正文，has_more=False。
+    """
+    raw = str(md_text or "").strip()
+    if stage in ("revealed", "open"):
+        return raw, False
+    if not raw:
+        return "", False
+
+    # 剥除尾部 KB_ENRICH 摘录避免征兆层误泄真相
+    body_clean = re.split(r"<!--\s*KB_ENRICH_START\s*-->", raw, maxsplit=1)[0].strip()
+
+    # 优先识别显式 `## 征兆与表层传闻` 与 `## 核心真相`
+    m_hint = re.search(r"(^|\n)##\s*征兆与表层传闻\s*\n", body_clean)
+    if m_hint:
+        preamble = body_clean[:m_hint.start()].strip()
+        after_hint = body_clean[m_hint.start():].lstrip("\n")
+        # 切到下一个二级标题（如 `## 核心真相`）之前
+        next_h2 = re.search(r"\n##\s+(?!征兆与表层传闻)", after_hint)
+        hint_section = after_hint[:next_h2.start()].strip() if next_h2 else after_hint.strip()
+        out = f"{preamble}\n\n{hint_section}".strip() if preamble else hint_section
+        has_more = bool(re.search(r"##\s*核心真相", body_clean)) or (next_h2 is not None)
+        return (out + _HINT_FOOTER if has_more else out), has_more
+
+    # 回退：若存在 `## 核心真相`，截取其之前全部内容
+    m_truth = re.search(r"\n##\s*核心真相", body_clean)
+    if m_truth:
+        return body_clean[:m_truth.start()].strip() + _HINT_FOOTER, True
+
+    # 回退：截取至第二个 `##` 或前 35% 行
+    h2_matches = list(re.finditer(r"(?m)^##\s+", body_clean))
+    if len(h2_matches) >= 2:
+        return body_clean[:h2_matches[1].start()].strip() + _HINT_FOOTER, True
+    lines = [ln for ln in body_clean.splitlines()]
+    cut = max(2, int(len(lines) * 0.35))
+    return "\n".join(lines[:cut]).strip() + _HINT_FOOTER, True
+
+
 def _visibility_rank(level: str | None) -> int:
     return VISIBILITY_LEVELS.get(str(level or "mage_common"), 1)
+
+
+def get_worldbook_unlock_stage(entry: dict[str, Any], state: dict[str, Any]) -> str:
+    """判定词条对当前玩家的可见阶段：open / revealed / hint / locked。"""
+    max_rank = _visibility_rank(state.get("worldbook_visibility", "mage_common"))
+    if _visibility_rank(entry.get("visibility")) <= max_rank:
+        return "open"
+    unlocked_map = state.get("unlocked_worldbook") if isinstance(state.get("unlocked_worldbook"), dict) else {}
+    cur = str(unlocked_map.get(str(entry.get("id") or "")) or "").strip().lower()
+    if cur == "revealed":
+        return "revealed"
+    if cur == "hint":
+        return "hint"
+    return "locked"
+
+
+def promote_worldbook_stage(
+    state: dict[str, Any],
+    topic_id: str,
+    target_stage: str,
+    *,
+    reason: str = "",
+    title: str = "",
+) -> dict[str, Any] | None:
+    """单调递增升级机密世界书解锁阶段（locked -> hint -> revealed，永不回退）。"""
+    tid = str(topic_id or "").strip()
+    stg = str(target_stage or "").strip().lower()
+    if not tid or stg not in _VALID_WORLDBOOK_UNLOCK_STAGES:
+        return None
+    unlocked_map = state.setdefault("unlocked_worldbook", {})
+    if not isinstance(unlocked_map, dict):
+        unlocked_map = {}
+        state["unlocked_worldbook"] = unlocked_map
+    cur = str(unlocked_map.get(tid) or "locked").strip().lower()
+    if WORLDBOOK_STAGE_ORDER.get(stg, 0) <= WORLDBOOK_STAGE_ORDER.get(cur, 0):
+        return None
+    unlocked_map[tid] = stg
+    return {
+        "topic_id": tid,
+        "title": title or tid,
+        "from_stage": cur,
+        "to_stage": stg,
+        "reason": str(reason or "").strip(),
+    }
 
 
 def _resolve_worldbook_entries(
@@ -924,46 +1240,172 @@ def _resolve_worldbook_entries(
                 "status": entry.get("status") or "ready",
                 "source": entry.get("source") or tier_tag,
                 "resolved_from": tier_tag,
+                "director_trigger": str(entry.get("director_trigger") or "").strip(),
+                "hint_on_flags": [str(x).strip() for x in (entry.get("hint_on_flags") or []) if str(x).strip()],
+                "reveal_on_flags": [str(x).strip() for x in (entry.get("reveal_on_flags") or []) if str(x).strip()],
+                "hint_on_inspect_locations": [str(x).strip() for x in (entry.get("hint_on_inspect_locations") or []) if str(x).strip()],
+                "trigger_tags": [str(x).strip() for x in (entry.get("trigger_tags") or []) if str(x).strip()],
                 "_md_path": src_dir / rel_file,
             }
 
     return [merged[eid] for eid in order]
 
 
+def evaluate_auto_worldbook_unlocks(
+    state: dict[str, Any],
+    *,
+    flags: set[str] | None = None,
+    inspected_location: str | None = None,
+    session_id: str | None = None,
+) -> list[dict[str, Any]]:
+    """根据 world_flags 与 inspect_scene 地点声明式钩子自动推进受限世界书阶段（只升不降）。"""
+    sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    loc = str(inspected_location or "").strip()
+    flag_set = {str(x).strip() for x in (flags or set()) if str(x).strip()}
+    if not loc and not flag_set:
+        return []
+
+    max_rank = _visibility_rank(state.get("worldbook_visibility", "mage_common"))
+    promoted: list[dict[str, Any]] = []
+    for e in _resolve_worldbook_entries(state, session_id=sid):
+        if _visibility_rank(e.get("visibility")) <= max_rank:
+            continue
+        eid = e["id"]
+        title = str(e.get("title") or eid)
+        if flag_set and (flag_set & set(e.get("reveal_on_flags") or [])):
+            res = promote_worldbook_stage(state, eid, "revealed", reason="触发核心真相标记", title=title)
+            if res:
+                promoted.append(res)
+            continue
+        if loc and loc in set(e.get("hint_on_inspect_locations") or []):
+            res = promote_worldbook_stage(state, eid, "hint", reason=f"勘查地点 {loc}", title=title)
+            if res:
+                promoted.append(res)
+        elif flag_set and (flag_set & set(e.get("hint_on_flags") or [])):
+            res = promote_worldbook_stage(state, eid, "hint", reason="触发关键线索标记", title=title)
+            if res:
+                promoted.append(res)
+    return promoted
+
+
+def suggest_worldbook_topics(
+    state: dict[str, Any],
+    *,
+    location_id: str = "",
+    present_entities: set[str] | list[str] | None = None,
+    world_flags: set[str] | None = None,
+    session_id: str | None = None,
+    max_hits: int = 3,
+) -> list[dict[str, Any]]:
+    """供 get_scene_brief() 返回的轻量词条提醒（不含正文，防 AI 忘查绿灯/机密词条）。"""
+    sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    loc = str(location_id or "").strip()
+    ents = {str(x).strip() for x in (present_entities or []) if str(x).strip()}
+    flags = {str(x).strip() for x in (world_flags or set()) if str(x).strip()}
+    tokens = ents | flags | ({loc} if loc else set())
+    if not tokens:
+        return []
+
+    hits: list[tuple[int, dict[str, Any]]] = []
+    for e in _resolve_worldbook_entries(state, session_id=sid):
+        if e.get("must_read"):
+            continue
+        score = 0
+        loc_hooks = set(e.get("hint_on_inspect_locations") or [])
+        t_tags = set(e.get("trigger_tags") or [])
+        f_hooks = set(e.get("hint_on_flags") or []) | set(e.get("reveal_on_flags") or [])
+        if loc and loc in loc_hooks:
+            score += 4
+        if tokens & t_tags:
+            score += 3
+        if flags & f_hooks:
+            score += 4
+        if loc and loc in set(e.get("tags") or []):
+            score += 2
+        if score <= 0:
+            continue
+        ustg = get_worldbook_unlock_stage(e, state)
+        # 已完全对玩家开放且无额外钩子的普通词条轻降权；未完全揭晓的机密词条优先提醒导演留意
+        if ustg in ("locked", "hint"):
+            score += 1
+        hits.append((
+            score,
+            {
+                "id": e["id"],
+                "title": e["title"],
+                "unlock_stage": ustg,
+                **({"director_trigger": e["director_trigger"]} if e.get("director_trigger") and ustg != "open" else {}),
+            },
+        ))
+
+    hits.sort(key=lambda x: (-x[0], x[1]["id"]))
+    return [item for _, item in hits[:max(1, int(max_hits))]]
+
+
 def list_world_lore(
     state: dict[str, Any],
     session_id: str | None = None,
+    include_director_secrets: bool = True,
 ) -> dict[str, Any]:
-    """按「当前档案 > 当前世界观 > 总世界观」与当前情报权限返回可见词条的轻量目录（不返回正文）。"""
+    """
+    按「当前档案 > 当前世界观 > 总世界观」与当前情报权限返回轻量目录（不含正文）：
+    - entries：对玩家可见的 open / hint / revealed 词条；
+    - director_secret_entries（仅 include_director_secrets=True 时返回）：尚未对玩家开放的 locked 机密索引（仅含触发时机提示）。
+    """
     sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
-    max_rank = _visibility_rank(state.get("worldbook_visibility", "mage_common"))
-    visible = []
+    visible: list[dict[str, Any]] = []
+    secrets: list[dict[str, Any]] = []
     for e in _resolve_worldbook_entries(state, session_id=sid):
-        if _visibility_rank(e.get("visibility")) <= max_rank:
-            visible.append({
-                "id": e["id"],
-                "title": e["title"],
-                "tags": e["tags"],
-                "must_read": e["must_read"],
-                "visibility": e["visibility"],
-                "source": e["source"],
-                "resolved_from": e["resolved_from"],
-                "status": e["status"],
-            })
-    return {
+        ustg = get_worldbook_unlock_stage(e, state)
+        if ustg == "locked":
+            if include_director_secrets:
+                secrets.append({
+                    "id": e["id"],
+                    "title": e["title"],
+                    "tags": e["tags"],
+                    "visibility": e["visibility"],
+                    "unlock_stage": "locked",
+                    "director_trigger": e.get("director_trigger") or "",
+                    "source": e["source"],
+                    "resolved_from": e["resolved_from"],
+                })
+            continue
+        visible.append({
+            "id": e["id"],
+            "title": e["title"],
+            "tags": e["tags"],
+            "must_read": e["must_read"],
+            "visibility": e["visibility"],
+            "unlock_stage": ustg,
+            "source": e["source"],
+            "resolved_from": e["resolved_from"],
+            "status": e["status"],
+        })
+    out: dict[str, Any] = {
         "ok": True,
         "session_id": sid,
         "visibility": state.get("worldbook_visibility", "mage_common"),
         "entries": visible,
     }
+    if include_director_secrets:
+        out["director_secret_entries"] = secrets
+    return out
 
 
 def get_world_lore(
     topic_id: str,
     state: dict[str, Any],
     session_id: str | None = None,
+    director_secret: bool = False,
+    reason: str = "",
 ) -> dict[str, Any]:
-    """按「当前档案 > 当前世界观 > 总世界观」读取单条世界书；超出 worldbook_visibility 权限硬拒。"""
+    """
+    按「当前档案 > 当前世界观 > 总世界观」读取单条世界书（支持方案 A 导演暗面调阅 + 两段式渐进揭示）：
+    - open：正常返回全文；
+    - locked / hint / revealed：
+      * 若 director_secret=True：返回全文并附带 player_knowledge_stage 与 spoiler_guard 强警示（绝不自动解锁给玩家）；
+      * 若 director_secret=False：locked 硬拒；hint 仅返回征兆层并标 has_more=True；revealed 返回全文。
+    """
     sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
     entries = _resolve_worldbook_entries(state, session_id=sid)
     if not entries:
@@ -973,17 +1415,64 @@ def get_world_lore(
     if entry is None:
         return {"ok": False, "error": f"WORLDBOOK_TOPIC_NOT_FOUND:{topic_id}"}
 
-    max_rank = _visibility_rank(state.get("worldbook_visibility", "mage_common"))
-    if _visibility_rank(entry.get("visibility")) > max_rank:
+    ustg = get_worldbook_unlock_stage(entry, state)
+    md_path: Path = entry["_md_path"]
+    raw_content = md_path.read_text(encoding="utf-8") if md_path.is_file() else ""
+
+    if ustg == "open":
+        return {
+            "ok": True,
+            "session_id": sid,
+            "topic_id": topic_id,
+            "title": entry["title"],
+            "source": entry["source"],
+            "resolved_from": entry["resolved_from"],
+            "visibility": entry["visibility"],
+            "unlock_stage": "open",
+            "has_more": False,
+            "status": entry["status"],
+            "tags": entry["tags"],
+            "content": raw_content,
+        }
+
+    if director_secret:
+        resp: dict[str, Any] = {
+            "ok": True,
+            "session_id": sid,
+            "topic_id": topic_id,
+            "title": entry["title"],
+            "source": entry["source"],
+            "resolved_from": entry["resolved_from"],
+            "visibility": entry["visibility"],
+            "unlock_stage": ustg,
+            "player_knowledge_stage": ustg,
+            "director_secret_access": True,
+            "director_access_reason": str(reason or "").strip(),
+            "has_more": ustg != "revealed",
+            "status": entry["status"],
+            "tags": entry["tags"],
+            "content": raw_content,
+        }
+        if ustg != "revealed":
+            resp["spoiler_guard"] = (
+                f"【导演暗面查阅 · 防剧透红线】玩家对本词条的当前认知阶段为 `{ustg}`。"
+                "以下内容仅供裁决幕后机制、埋伏笔与核对事实真伪，**严禁在旁白或不知情角色台词中提前泄露未揭示专有名词与核心真相**！"
+                "仅当剧情中已合理目睹征兆或查明真相时，方可在 commit_turn.events[] 中附带 "
+                f"`{{\"type\": \"unlock_worldbook\", \"topic_id\": \"{topic_id}\", \"stage\": \"hint\" 或 \"revealed\", \"reason\": \"...\"}}` 解锁给玩家用语辞典。"
+            )
+        return resp
+
+    if ustg == "locked":
         return {
             "ok": False,
             "error": "WORLDBOOK_FOG_LOCKED",
             "topic_id": topic_id,
-            "message": "该词条超出当前信息迷雾权限，严禁提前揭示。",
+            "unlock_stage": "locked",
+            "director_trigger": entry.get("director_trigger") or "",
+            "message": "该机密词条尚未向玩家解锁；若为裁决幕后机制请显式传入 director_secret=True 并严守防剧透红线。",
         }
 
-    md_path: Path = entry["_md_path"]
-    content = md_path.read_text(encoding="utf-8") if md_path.is_file() else ""
+    sliced_content, has_more = _extract_worldbook_stage_content(raw_content, ustg)
     return {
         "ok": True,
         "session_id": sid,
@@ -992,9 +1481,11 @@ def get_world_lore(
         "source": entry["source"],
         "resolved_from": entry["resolved_from"],
         "visibility": entry["visibility"],
+        "unlock_stage": ustg,
+        "has_more": has_more,
         "status": entry["status"],
         "tags": entry["tags"],
-        "content": content,
+        "content": sliced_content,
     }
 
 
@@ -1003,18 +1494,25 @@ def get_must_read_world_lore(
     session_id: str | None = None,
 ) -> dict[str, Any]:
     """
-    一次性返回当前权限内全部 must_read=True 的蓝灯公理正文 + 绿灯按需目录，
-    供开局与 resume_session 换窗第 1 拍静默注入（严格遵守三级优先级与信息迷雾）。
+    一次性返回当前权限内全部 must_read=True 的蓝灯公理正文 + 玩家可见目录 + 导演机密轻索引（无正文），
+    供开局与 resume_session 换窗第 1 拍静默注入（严格遵守三级优先级与方案 A 信息迷雾）。
     """
     sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
-    max_rank = _visibility_rank(state.get("worldbook_visibility", "mage_common"))
     must_read_items: list[dict[str, Any]] = []
     optional_catalog: list[dict[str, Any]] = []
+    director_secret_index: list[dict[str, Any]] = []
 
     for e in _resolve_worldbook_entries(state, session_id=sid):
-        if _visibility_rank(e.get("visibility")) > max_rank:
+        ustg = get_worldbook_unlock_stage(e, state)
+        if ustg == "locked":
+            director_secret_index.append({
+                "id": e["id"],
+                "title": e["title"],
+                "unlock_stage": "locked",
+                "director_trigger": e.get("director_trigger") or "",
+            })
             continue
-        if e["must_read"]:
+        if e["must_read"] and ustg == "open":
             md_path: Path = e["_md_path"]
             must_read_items.append({
                 "id": e["id"],
@@ -1028,11 +1526,13 @@ def get_must_read_world_lore(
                 "title": e["title"],
                 "tags": e["tags"],
                 "visibility": e["visibility"],
+                "unlock_stage": ustg,
             })
 
     return {
         "must_read": must_read_items,
         "catalog": optional_catalog,
+        "director_secret_index": director_secret_index,
     }
 
 

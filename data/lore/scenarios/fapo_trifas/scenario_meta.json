@@ -1,0 +1,97 @@
+{
+  "scenario_id": "fapo_trifas",
+  "title": "圣杯大战 · 图利法斯",
+  "subtitle": "Fate/Apocrypha · 2004",
+  "timeline_year": 2004,
+  "branch": "fate",
+  "supports_servants": true,
+  "description": "罗马尼亚图利法斯。叛出时钟塔的千界树（黑方）与协会讨伐军（红方）展开七对七的「圣杯大战」，裁定者贞德降临监督，而幕后黑手正悄然筹备第三魔法。",
+  "default_location": "trifas_town",
+  "default_time": "深夜",
+  "bg_hint": "misty gothic Romanian town Trifas beneath a towering hillside castle at night",
+  "default_cast": {
+    "local_characters": [
+      "sieg",
+      "shishigou_kairi",
+      "darnic",
+      "fiore",
+      "caules"
+    ],
+    "servants": [
+      {
+        "slot": "saber",
+        "char_id": "siegfried",
+        "facet_id": "fapo_siegfried",
+        "master_id": "darnic",
+        "source": "local"
+      },
+      {
+        "slot": "archer",
+        "char_id": "chiron",
+        "facet_id": "fapo_chiron",
+        "master_id": "fiore",
+        "source": "local"
+      },
+      {
+        "slot": "lancer",
+        "char_id": "vlad_iii",
+        "facet_id": "fapo_vlad_iii",
+        "master_id": "darnic",
+        "source": "local"
+      },
+      {
+        "slot": "rider",
+        "char_id": "astolfo",
+        "facet_id": "fapo_astolfo",
+        "master_id": "sieg",
+        "source": "local"
+      },
+      {
+        "slot": "caster",
+        "char_id": "avicebron",
+        "facet_id": "fapo_avicebron",
+        "master_id": "darnic",
+        "source": "local"
+      },
+      {
+        "slot": "assassin",
+        "char_id": "jack_the_ripper",
+        "facet_id": "fapo_jack_the_ripper",
+        "master_id": null,
+        "source": "local"
+      },
+      {
+        "slot": "berserker",
+        "char_id": "frankenstein",
+        "facet_id": "fapo_frankenstein",
+        "master_id": "caules",
+        "source": "local"
+      },
+      {
+        "slot": "ruler",
+        "char_id": "jeanne_darc",
+        "facet_id": "fapo_jeanne_darc",
+        "master_id": null,
+        "source": "local"
+      }
+    ]
+  },
+  "summon_policy": {
+    "mode": "great_holy_grail_war",
+    "allow_extra_classes_default": true
+  },
+  "plot_anchors": {
+    "sieg": {
+      "tier": "core",
+      "hooks": [
+        "胸口龙之心脏突然灼热搏动，强行撑住濒死伤势"
+      ]
+    },
+    "jeanne_darc": {
+      "tier": "core",
+      "hooks": [
+        "圣旗展开淡金微光偏转了致命突袭"
+      ]
+    }
+  }
+}

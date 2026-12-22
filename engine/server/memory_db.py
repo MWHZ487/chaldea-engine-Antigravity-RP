@@ -357,12 +357,23 @@ def init_memory_db(
     if reset and db_path.exists():
         os.remove(db_path)
 
+    start_mode = str(state.get("start_mode") or "master").strip().lower()
+    is_servant_start = start_mode in ("servant", "inherit_servant")
+    player_sv = str(state.get("player_servant") or "").strip() or None
+    contract = dict((state.get("opening_context") or {}).get("servant_contract") or {})
+    summon_route = str(contract.get("summon_route") or "").strip().lower()
+
     known_set = {str(x).strip() for x in (known_true_name_ids or []) if str(x).strip()}
-    if master_id:
+    if is_servant_start:
+        if player_sv:
+            known_set.add(player_sv)
+        if master_id and summon_route == "canon_master":
+            known_set.add(str(master_id).strip())
+    elif master_id:
         known_set.add(str(master_id).strip())
 
     present_list = [str(x).strip() for x in (state.get("present_entities") or []) if str(x).strip()]
-    seed_ids = _dedup_str_list(([master_id] if master_id else []) + list(known_set) + present_list)
+    seed_ids = _dedup_str_list(([player_sv] if player_sv else []) + ([master_id] if master_id else []) + list(known_set) + present_list)
     active_facets = state.get("active_facets") or {}
     cur_day = int(state.get("glo_day", 1))
     cur_loc = str(state.get("glo_location") or "")
@@ -373,6 +384,7 @@ def init_memory_db(
         _set_meta(conn, "session_id", sid)
         _set_meta(conn, "worldline", str(state.get("worldline") or ""))
         _set_meta(conn, "master_id", str(master_id or ""))
+        _set_meta(conn, "player_servant", str(player_sv or ""))
         _set_meta(conn, "last_rollover_turn", int(state.get("glo_turn", 0)))
         _set_meta(conn, "turns_since_rollover", 0)
         _set_meta(conn, "chars_since_rollover", 0)
@@ -389,13 +401,22 @@ def init_memory_db(
             true_name = str(prof.get("true_name") or cid).strip()
             cls = str(prof.get("class_name") or "").strip()
             is_known = 1 if cid in known_set else 0
-            if master_id and cid == master_id:
+            known_contract_str = ""
+            if is_servant_start and player_sv and cid == player_sv:
                 intel = "LV4"
+            elif (not is_servant_start) and master_id and cid == master_id:
+                intel = "LV4"
+            elif is_servant_start and master_id and cid == master_id and summon_route != "canon_master":
+                intel = "LV1"
+                known_contract_str = "刚以召唤阵与你缔结契约的御主（尚未互通姓名）"
             elif is_known:
                 intel = "LV2"
             else:
                 intel = "LV1"
-            alias = true_name if is_known else _default_fog_alias(prof, role_type)
+            if is_servant_start and master_id and cid == master_id and not is_known:
+                alias = "契约御主"
+            else:
+                alias = true_name if is_known else _default_fog_alias(prof, role_type)
 
             conn.execute(
                 """
@@ -404,7 +425,7 @@ def init_memory_db(
                     true_name_known, intel_level, known_class, known_contract,
                     known_abilities_json, impression_note, exposed_secrets_json,
                     last_seen_day, last_seen_location, status_note, updated_turn
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', '[]', '', '[]', ?, ?, ?, ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, '[]', '', '[]', ?, ?, ?, ?)
                 """,
                 (
                     cid,
@@ -415,6 +436,7 @@ def init_memory_db(
                     is_known,
                     intel,
                     cls,
+                    known_contract_str,
                     cur_day,
                     cur_loc,
                     "开局在场" if cid in present_list else "已建档",
@@ -1527,7 +1549,7 @@ def _load_player_characters(state: dict[str, Any], session_id: str) -> list[dict
     if not chars_dir.is_dir():
         return []
     candidate_ids: list[str] = []
-    for raw_cid in [state.get("master_id"), "player_master", "player_servant"]:
+    for raw_cid in [state.get("player_servant"), state.get("master_id"), "player_master", "player_servant"]:
         cid = str(raw_cid or "").strip()
         if cid and cid not in candidate_ids and (chars_dir / cid / "profile.json").is_file():
             candidate_ids.append(cid)
@@ -1565,6 +1587,7 @@ def _load_player_characters(state: dict[str, Any], session_id: str) -> list[dict
             "alignment": prof.get("alignment"),
             "attribute": prof.get("attribute"),
             "stats": prof.get("stats") or {},
+            "traits": list(prof.get("traits") or []),
             "personal_skills": prof.get("personal_skills") or {},
             "noble_phantasms": prof.get("noble_phantasms") or [],
             "base_body": prof.get("base_body") or {},
@@ -1572,8 +1595,44 @@ def _load_player_characters(state: dict[str, Any], session_id: str) -> list[dict
             "master_meta": prof.get("master_meta"),
             "talent_completion": prof.get("talent_completion"),
             "lore_excerpt": lore_excerpt,
+            "npc_visibility_boundary": (
+                "【视角隔离铁律】本档案中的身世过往、师门秘辛、黑历史与内心盘算仅用于描写玩家角色自身视角与心声（thought）。"
+                "刚召唤现界的从者与初遇 NPC 对玩家过往一律处于完全未知态——初见只能看见外貌衣着、魔力/回路体感与当下言行；"
+                "从者知晓御主过去（或御主窥见从者生平），必须随羁绊提升经由「梦境同步（睡眠时零散梦境片段）」逐步浮现，或由本人亲口坦白，严禁初见直接读心点破！"
+            ),
         })
     return out
+
+
+def _load_inherited_legacy_memory(state: dict[str, Any]) -> dict[str, Any] | None:
+    """若本局通过 inherited_from 继承了前代档案，打包为仅主角自身知晓的记忆包喂给导演 AI。"""
+    inherited_from = str(state.get("inherited_from") or "").strip()
+    if not inherited_from or not re.match(r"^[A-Za-z0-9_-]{1,80}$", inherited_from):
+        return None
+    from state_store import DATA_DIR
+
+    fp = Path(DATA_DIR) / "legacy_archives" / f"{inherited_from}.json"
+    if not fp.is_file():
+        return None
+    try:
+        rec = json.loads(fp.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if not isinstance(rec, dict):
+        return None
+    return {
+        "archive_id": inherited_from,
+        "master_name": rec.get("master_name"),
+        "completed_worldlines": list(rec.get("completed_worldlines") or []),
+        "latest_worldline": rec.get("latest_worldline"),
+        "ending_type": rec.get("ending_type"),
+        "ending_title": rec.get("ending_title"),
+        "final_summary": rec.get("final_summary"),
+        "fgo_tags": list(rec.get("fgo_tags") or []),
+        "custom_epitaph": rec.get("custom_epitaph"),
+        "keepsake_assets": list(rec.get("keepsake_assets") or [])[:8],
+        "fog_rule": "以上为玩家主角上一周目的亲身经历与遗留物品，仅主角自身知晓；本世界线初遇 NPC 与新召唤从者一律不知情，严禁开局读心说破。",
+    }
 
 
 def build_resume_packet(
@@ -1639,25 +1698,77 @@ def build_resume_packet(
             else ""
         )
 
-        opening_directive = {
-            "needs_opening_scene": True,
-            "start_mode": state.get("start_mode", "master"),
-            "start_location_mode": loc_mode,
-            "time_anchor_id": time_anchor_id,
-            "time_anchor_label": time_anchor_label,
-            "player_opening_hook": player_hook,
-            "elapsed_timeline_notes": elapsed_notes,
-            "instruction": (
-                "当前为第 1 幕开场前（turn_no=0），请**不要反问玩家你在哪或报出内部状态字段**；"
-                + loc_clause
-                + time_clause
-                + hook_clause
-                + "严禁在玩家并非顶替卫宫士郎时惯性套用卫宫邸土蔵召唤 Saber 的原作桥段！"
-                "直接依据 player_characters 的外貌、性格、背景、技能与宝具，主动写出有画面感与冲突钩子的第 1 幕并提交 commit_turn，推到玩家需要开口或决策的一刻停笔。"
-                "若第 1 幕需要让未在场的存活 NPC 或从者登场发言，请在 commit_turn.events[] 附带 {\"type\": \"entity_enter\", \"entity_id\": \"...\"}。"
-                "speaker 字段必须填写合法的在场 char_id（如 player_servant / player_master / master），由前端自动翻译成显示名；正文描写禁止露出英文 ID，禁止照抄「战斗武装」「日常便服」「由首幕结合背景自然描写」等占位词。"
-            ),
-        }
+        start_mode_val = str(state.get("start_mode") or "master").strip().lower()
+        is_sv_start = start_mode_val in ("servant", "inherit_servant")
+        sv_contract = dict(opening_ctx.get("servant_contract") or {})
+        p_sv_id = str(state.get("player_servant") or "").strip()
+        c_mid = str(sv_contract.get("matched_master_id") or state.get("master_id") or "").strip()
+
+        if is_sv_start:
+            contract_clause = (
+                f"本局为从者第一视角（player_servant={p_sv_id}）。"
+                + (
+                    f"契约御主为 {c_mid}（受召途径：{sv_contract.get('summon_route', '')}；{sv_contract.get('match_reason', '')}），请先静默调用 get_lore('{c_mid}') 贴合其原著人格扮演该御主；"
+                    "令咒握在 NPC 御主手中而非玩家手中；"
+                    + (
+                        "本局为新受召开局，在御主自报家门前请仅以外貌描写称呼对方，待对方报出姓名后再通过 memory_patch 解锁 true_name_known！"
+                        if sv_contract.get("summon_route") != "canon_master"
+                        else ""
+                    )
+                    if c_mid
+                    else "本局为无主独立现界从者（无契约御主、无令咒约束）。"
+                )
+                + (
+                    f"注意：原配从者 {sv_contract.get('replaced_servant_id')} 在本局已被你替代而从未现界，严禁在正文中提及或暗示其存在。"
+                    if sv_contract.get("replaced_servant_id")
+                    else ""
+                )
+            )
+            opening_directive = {
+                "needs_opening_scene": True,
+                "start_mode": start_mode_val,
+                "player_servant": p_sv_id,
+                "contracted_master_id": c_mid or None,
+                "servant_contract": sv_contract,
+                "start_location_mode": loc_mode,
+                "time_anchor_id": time_anchor_id,
+                "time_anchor_label": time_anchor_label,
+                "player_opening_hook": player_hook,
+                "elapsed_timeline_notes": elapsed_notes,
+                "instruction": (
+                    "当前为第 1 幕开场前（turn_no=0），请**不要反问玩家你在哪或报出内部状态字段**；"
+                    + contract_clause
+                    + loc_clause
+                    + time_clause
+                    + hook_clause
+                    + "直接以从者第一视角写出有画面感与召唤余韵/冲突钩子的第 1 幕并提交 commit_turn，推到玩家需要开口或回应御主的那一刻停笔。"
+                    + "【主从初见记忆隔离铁律】刚召唤现界时主从双方对彼此的身世过往、师门秘辛与内心盘算一律完全未知！初见只能描写外貌衣着、魔力/回路体感与当下言行；彼此过去只能随羁绊提升经由「梦境同步」或亲口坦白逐步浮现，严禁开局读心说破。"
+                    + f"speaker 字段必须填写合法的在场 char_id（玩家自身填 '{p_sv_id}'"
+                    + (f"，御主填 '{c_mid}'" if c_mid else "")
+                    + "）；正文描写禁止露出英文 ID。"
+                ),
+            }
+        else:
+            opening_directive = {
+                "needs_opening_scene": True,
+                "start_mode": start_mode_val,
+                "start_location_mode": loc_mode,
+                "time_anchor_id": time_anchor_id,
+                "time_anchor_label": time_anchor_label,
+                "player_opening_hook": player_hook,
+                "elapsed_timeline_notes": elapsed_notes,
+                "instruction": (
+                    "当前为第 1 幕开场前（turn_no=0），请**不要反问玩家你在哪或报出内部状态字段**；"
+                    + loc_clause
+                    + time_clause
+                    + hook_clause
+                    + "严禁在玩家并非顶替卫宫士郎时惯性套用卫宫邸土蔵召唤 Saber 的原作桥段！"
+                    "【主从初见记忆隔离铁律】player_characters 中的身世过往、师门秘辛与 thought 心声仅限玩家自身视角使用；刚召唤现界的从者与初遇 NPC 对玩家过往一律完全未知！初见只能看见外貌衣着、魔力/回路体感与当下言行；彼此过去只能随羁绊提升经由「梦境同步」或本人亲口坦白逐步揭晓，严禁开局直接读心说破！"
+                    "直接依据 player_characters 的外貌、性格、背景、技能与宝具，主动写出有画面感与冲突钩子的第 1 幕并提交 commit_turn，推到玩家需要开口或决策的一刻停笔。"
+                    "若第 1 幕需要让未在场的存活 NPC 或从者登场发言，请在 commit_turn.events[] 附带 {\"type\": \"entity_enter\", \"entity_id\": \"...\"}。"
+                    "speaker 字段必须填写合法的在场 char_id（如 player_servant / player_master / master），由前端自动翻译成显示名；正文描写禁止露出英文 ID，禁止照抄「战斗武装」「日常便服」「由首幕结合背景自然描写」等占位词。"
+                ),
+            }
         if (loc_mode == "ai_decided" or not loc_id) and locations:
             opening_directive["available_locations"] = [
                 {
@@ -1668,13 +1779,23 @@ def build_resume_packet(
                 for lid, lv in locations.items()
             ]
 
+    try:
+        from achievements import load_gameplay_config
+        gameplay_cfg = load_gameplay_config()
+    except Exception:
+        gameplay_cfg = {"canon_event_scale": 100, "shadow_activity_scale": 100, "cg_enabled": True}
+
     state_snapshot = {
         "phase": state.get("phase", "GENESIS"),
         "worldline": state.get("worldline", ""),
         "difficulty": state.get("difficulty", "STANDARD"),
         "worldline_mode": state.get("worldline_mode", "LOOSE"),
+        "worldbook_visibility": state.get("worldbook_visibility", "mage_common"),
+        "unlocked_worldbook": dict(state.get("unlocked_worldbook") or {}),
+        "gameplay_config": gameplay_cfg,
         "start_mode": state.get("start_mode", "master"),
         "master_id": state.get("master_id"),
+        "player_servant": state.get("player_servant"),
         "day": cur_day,
         "day_label": format_day_label(cur_day),
         "hour": cur_hour,
@@ -1695,9 +1816,17 @@ def build_resume_packet(
         "body_status": state.get("body_status") or {},
         "slot_locks": state.get("slot_locks") or {},
         "war_roster": state.get("war_roster") or {},
+        "inherited_from": state.get("inherited_from"),
+        "completed_worldlines": list(state.get("completed_worldlines") or []),
     }
 
     wb_pack = get_must_read_world_lore(state, session_id=sid)
+    inherited_legacy_mem = _load_inherited_legacy_memory(state)
+
+    memory_isolation_rule = (
+        "【主从初见记忆隔离与梦境同步铁律】信息迷雾双向生效：刚召唤现界的从者与初遇 NPC 一律不知晓玩家档案中的身世过往、师门秘辛与 thought 心声。"
+        "初见只描写可见的外貌、衣着、气度与魔力/回路体感；从者知晓御主过去（或御主窥见从者生平），必须随羁绊升级借由「梦境同步（睡眠时的零散梦境片段）」或本人主动坦白逐步揭晓。"
+    )
 
     if not has_memory_db(sid):
         return {
@@ -1706,8 +1835,10 @@ def build_resume_packet(
             "state_snapshot": state_snapshot,
             "player_characters": player_chars,
             "opening_directive": opening_directive,
+            "memory_isolation_rule": memory_isolation_rule,
             "worldbook_must_read": wb_pack["must_read"],
             "worldbook_catalog": wb_pack["catalog"],
+            "worldbook_secret_index": wb_pack.get("director_secret_index") or [],
             "big_summaries": [],
             "visible_chronicle_index": [],
             "entity_dossiers": [],
@@ -1715,6 +1846,7 @@ def build_resume_packet(
             "active_mystic_assets": [],
             "recent_turns_raw": [],
             "memory_tasks": {},
+            **({"inherited_legacy_memory": inherited_legacy_mem} if inherited_legacy_mem else {}),
         }
 
     with _connect(sid) as conn:
@@ -1812,12 +1944,31 @@ def build_resume_packet(
 
         tasks = _compute_memory_tasks(conn)
 
+    relay_notes: dict[str, Any] = {}
+    try:
+        sh_path = get_session_dir(sid) / "world_shadow.json"
+        if sh_path.is_file():
+            sh_data = json.loads(sh_path.read_text(encoding="utf-8"))
+            pj_count = len(sh_data.get("pending_shadow_jobs") or [])
+            if pj_count > 0:
+                relay_notes["pending_shadow_jobs_count"] = pj_count
+                relay_notes["shadow_jobs_hint"] = f"当前有 {pj_count} 条待推演的幕后 NPC 工单，下一幕落笔前请先调用 get_scene_brief() 并通过 commit_shadow_act 落盘。"
+    except Exception:
+        pass
+    es = state.get("ending_state") if isinstance(state.get("ending_state"), dict) else {}
+    if str(state.get("phase") or "") == "INTERLUDE":
+        relay_notes["interlude_notice"] = "当前局已进入幕间结算阶段（INTERLUDE）。"
+    elif es.get("end_signals"):
+        sig_desc = "、".join(str(s.get("code") or "") for s in es["end_signals"] if isinstance(s, dict))
+        relay_notes["ending_signal_hint"] = f"【终局信号提醒】本局已触及终局条件（{sig_desc}），可收束后日谈并调用 propose_ending(...) 交由玩家决定是否结团。"
+
     return {
         "ok": True,
         "has_memory_db": True,
         "state_snapshot": state_snapshot,
         "player_characters": player_chars,
         "opening_directive": opening_directive,
+        "memory_isolation_rule": memory_isolation_rule,
         "worldbook_must_read": wb_pack["must_read"],
         "worldbook_catalog": wb_pack["catalog"],
         "big_summaries": arcs,
@@ -1827,6 +1978,8 @@ def build_resume_packet(
         "active_mystic_assets": active_assets,
         "recent_turns_raw": recent_raw,
         "memory_tasks": tasks,
+        **({"inherited_legacy_memory": inherited_legacy_mem} if inherited_legacy_mem else {}),
+        **relay_notes,
     }
 
 

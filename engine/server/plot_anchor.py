@@ -69,7 +69,11 @@ def _ensure_shields(state: dict[str, Any]) -> dict[str, int]:
     if isinstance(shields, dict):
         return shields
     mode = _normalize_mode(state.get("worldline_mode"))
-    table = SHIELD_LAYERS.get(mode, SHIELD_LAYERS["LOOSE"])
+    diff = str(state.get("difficulty") or "STANDARD").strip().upper()
+    table = dict(SHIELD_LAYERS.get(mode, SHIELD_LAYERS["LOOSE"]))
+    # 绝望模式下因果庇护整体削薄 1 层（LOOSE/SANDBOX 全清零，STRICT 仅 core 留 1 层）
+    if diff == "DESPAIR":
+        table = {k: max(0, int(v) - 1) for k, v in table.items()}
     shields = {}
     for cid, cfg in _anchors(state).items():
         tier = str((cfg or {}).get("tier") or "").lower()
@@ -108,10 +112,34 @@ def try_survival_intervention(
     }
 
 
-def is_lethal_verdict(state: dict[str, Any], defender: str, band: str, tactic: str) -> bool:
-    if band not in DEATH_BANDS or str(tactic or "").lower() not in LETHAL_TACTICS:
+def is_lethal_verdict(
+    state: dict[str, Any],
+    defender: str,
+    band: str,
+    tactic: str,
+    rng: random.Random | None = None,
+) -> bool:
+    """
+    按难度分档的致命裁决黑盒（须在目标因果庇护耗尽后才可判死）：
+    - STANDARD：仅 OVERWHELMING + 致命战术（ambush/assault/np_release）判死；
+    - HARDCORE：OVERWHELMING 必死；DOMINANCE 配合 ambush/np_release 有 45% 概率直接判死；
+    - DESPAIR：OVERWHELMING 或 DOMINANCE 配合任意致命战术直接判死。
+    """
+    tac = str(tactic or "").lower()
+    if tac not in LETHAL_TACTICS:
         return False
-    return int(_ensure_shields(state).get(defender, 0)) <= 0
+    if int(_ensure_shields(state).get(defender, 0)) > 0:
+        return False
+    diff = str(state.get("difficulty") or "STANDARD").strip().upper()
+    if band in DEATH_BANDS:
+        return True
+    if band == "DOMINANCE":
+        if diff == "DESPAIR":
+            return True
+        if diff == "HARDCORE" and tac in ("ambush", "np_release"):
+            roller = rng or random
+            return roller.random() < 0.45
+    return False
 
 
 def apply_death(state: dict[str, Any], char_id: str) -> dict[str, Any]:
@@ -130,4 +158,4 @@ def apply_death(state: dict[str, Any], char_id: str) -> dict[str, Any]:
     if char_id in present:
         present.remove(char_id)
         state["present_entities"] = present
-    return {"char_id": char_id, "tier": tier, "divergence_delta": {"core": 30, "major": 20}.get(tier, 8)}
+    return {"char_id": char_id, "tier": tier, "divergence_delta": {"core": 15, "major": 10}.get(tier, 4)}

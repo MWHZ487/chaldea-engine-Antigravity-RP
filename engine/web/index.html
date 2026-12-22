@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chaldea Engine · Stage</title>
-  <link rel="stylesheet" href="./style.css?v=20261221v7" />
+  <link rel="stylesheet" href="./style.css?v=20261222v18" />
 </head>
 <body data-mode="vn">
 
@@ -64,6 +64,30 @@
       <span id="stage-pending-text">已传达行动 · 等待导演编织下一幕……</span>
     </div>
 
+    <!-- 3.6 终局结团提案浮层（仅在 AI 调用 propose_ending 后显现；选择继续扮演即关闭并持久开放菜单手动结团） -->
+    <aside id="ending-proposal-banner" class="ending-proposal-banner" role="dialog" aria-modal="false" aria-live="polite" hidden>
+      <div class="ep-kicker">FINALE // 终局提案</div>
+      <h3 id="ending-proposal-title" class="ep-title">世界线即将收束</h3>
+      <p id="ending-proposal-preview" class="ep-preview">导演认为当前篇章已抵达适合落幕的节点。是否立即结团并进入幕间结算？</p>
+      <div class="ep-actions">
+        <button type="button" id="ending-accept-btn" class="ep-btn-primary">结团 · 进入幕间</button>
+        <button type="button" id="ending-continue-btn" class="ep-btn-ghost">不结团 · 继续扮演</button>
+      </div>
+    </aside>
+
+    <!-- 3.7 幕间摘要审计过场（等待导演 AI 审计摘要与成就时显示，含离线兜底） -->
+    <div id="interlude-auditing-overlay" class="interlude-auditing-overlay" hidden>
+      <div class="ia-card">
+        <div class="ia-crest" aria-hidden="true">❖</div>
+        <h3 class="ia-title">正在收束本局因果</h3>
+        <p id="interlude-audit-status" class="ia-status">正在唤起导演汇总阶段纪要并核对因果记录……</p>
+        <div class="ia-actions">
+          <button type="button" id="interlude-audit-retry-btn" class="ep-btn-ghost" hidden>重试 AI 审计</button>
+          <button type="button" id="interlude-audit-offline-btn" class="ep-btn-primary" hidden>跳过 AI 审计 · 直接基础结案</button>
+        </div>
+      </div>
+    </div>
+
     <!-- 4. 统一极简 3 角标（无圆形边框、无背景底盘、无数字） -->
     <nav class="hud-top-left" aria-label="系统与档案菜单">
       <button type="button" id="hud-gear-btn" class="corner-icon-btn" title="菜单与设置" aria-label="菜单与设置">
@@ -98,6 +122,10 @@
         </svg>
       </button>
       <div class="corner-sl-row">
+        <button type="button" id="hud-log-btn" class="corner-text-btn" title="回看历史记录（LOG）">LOG</button>
+        <span class="corner-sl-sep" aria-hidden="true">/</span>
+        <button type="button" id="hud-auto-btn" class="corner-text-btn" title="自动阅读开关（AUTO）" aria-pressed="false">AUTO</button>
+        <span class="corner-sl-sep" aria-hidden="true">/</span>
         <button type="button" id="hud-save-btn" class="corner-text-btn" title="存档">SAVE</button>
         <span class="corner-sl-sep" aria-hidden="true">/</span>
         <button type="button" id="hud-load-btn" class="corner-text-btn" title="读档">LOAD</button>
@@ -221,15 +249,15 @@
       </g>
       <g id="magic-circle-layer" filter="url(#magic-glow)" opacity="0.72">
         <g class="magic-ring-cw">
-          <circle id="mc-outer" cx="800" cy="330" r="268" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="14 8 4 8" />
-          <circle id="mc-mid" cx="800" cy="330" r="236" fill="none" stroke="#e2d1a0" stroke-width="1" stroke-dasharray="3 11" />
-          <polygon id="mc-tri1" points="800,82 1015,454 585,454" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.65" />
-          <polygon id="mc-tri2" points="800,578 585,206 1015,206" fill="none" stroke="#e2d1a0" stroke-width="1" opacity="0.55" />
+          <circle id="mc-outer" cx="800" cy="330" r="268" fill="none" stroke="#4cc9fa" stroke-width="1.6" stroke-dasharray="14 8 4 8" />
+          <circle id="mc-mid" cx="800" cy="330" r="236" fill="none" stroke="#bae6fd" stroke-width="1" stroke-dasharray="3 11" />
+          <polygon id="mc-tri1" points="800,82 1015,454 585,454" fill="none" stroke="#4cc9fa" stroke-width="1.2" opacity="0.65" />
+          <polygon id="mc-tri2" points="800,578 585,206 1015,206" fill="none" stroke="#bae6fd" stroke-width="1" opacity="0.55" />
         </g>
         <g class="magic-ring-ccw">
           <circle id="mc-inner" cx="800" cy="330" r="188" fill="none" stroke="#7dd3fc" stroke-width="1.3" stroke-dasharray="48 16 12 16" />
-          <rect id="mc-sq1" x="668" y="198" width="264" height="264" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.45" />
-          <rect id="mc-sq2" x="668" y="198" width="264" height="264" fill="none" stroke="#e2d1a0" stroke-width="0.9" opacity="0.45" transform="rotate(45 800 330)" />
+          <rect id="mc-sq1" x="668" y="198" width="264" height="264" fill="none" stroke="#4cc9fa" stroke-width="0.9" opacity="0.45" />
+          <rect id="mc-sq2" x="668" y="198" width="264" height="264" fill="none" stroke="#bae6fd" stroke-width="0.9" opacity="0.45" transform="rotate(45 800 330)" />
         </g>
       </g>
       <polygon id="completion-pillar" points="800,0 845,760 755,760" fill="#ffffff" opacity="0" filter="url(#magic-glow)" />
@@ -306,6 +334,7 @@
       <button type="button" id="menu-btn-save" class="vn-menu-row">存档</button>
       <button type="button" id="menu-btn-load" class="vn-menu-row">读档</button>
       <button type="button" id="menu-btn-config" class="vn-menu-row">环境设置</button>
+      <button type="button" id="menu-btn-conclude" class="vn-menu-row vn-menu-accent" hidden>结束本世界 · 进入幕间</button>
       <button type="button" id="menu-btn-title" class="vn-menu-row">返回标题</button>
       <button type="button" id="menu-btn-reset" class="vn-menu-row vn-menu-danger">重置初始</button>
       <div id="menu-feedback" class="menu-feedback" aria-live="polite"></div>
@@ -317,7 +346,10 @@
     <div class="config-canvas">
       <header class="config-header">
         <span class="config-kicker">ENVIRONMENT CONFIG</span>
-        <button type="button" class="config-close-btn" data-close="modal-settings" aria-label="关闭环境设置">×</button>
+        <div class="config-header-actions">
+          <button type="button" id="cfg-reset-defaults-btn" class="cfg-preset-btn cfg-reset-btn">恢复默认</button>
+          <button type="button" class="config-close-btn" data-close="modal-settings" aria-label="关闭环境设置">×</button>
+        </div>
       </header>
 
       <!-- 分组 1：音量（图 1 风格） -->
@@ -420,6 +452,66 @@
           <div class="cfg-value-group">
             <input id="auto-read-num" class="cfg-num-box" type="number" min="0.5" max="8" step="0.1" value="1.5" aria-label="自动阅读秒数" />
             <span class="cfg-unit">秒</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分组 3：跑团自由度与生图 -->
+      <section class="cfg-section">
+        <h2 class="cfg-section-title">跑团自由度与生图</h2>
+
+        <div class="cfg-row cfg-row-buttons">
+          <div class="cfg-label">
+            <strong>自由度预设</strong>
+            <span>FREEDOM PRESET</span>
+          </div>
+          <div class="cfg-preset-group" id="freedom-preset-group">
+            <button type="button" class="cfg-preset-btn" data-canon="100" data-shadow="100">标准默认</button>
+            <button type="button" class="cfg-preset-btn" data-canon="75" data-shadow="120">轻度发散</button>
+            <button type="button" class="cfg-preset-btn" data-canon="45" data-shadow="150">高自由度</button>
+            <button type="button" class="cfg-preset-btn" data-canon="0" data-shadow="180">完全放飞</button>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div class="cfg-label">
+            <strong>原作事件概率</strong>
+            <span>仅缩放非 fixed 节点 · 0% 为完全原创发散</span>
+          </div>
+          <div class="cfg-slider-wrap">
+            <button type="button" class="cfg-step-btn" data-step-target="canonEvent" data-step="-5" aria-label="降低原作事件概率">−</button>
+            <input id="canon-event-slider" class="diamond-slider" type="range" min="0" max="100" step="5" value="100" />
+            <button type="button" class="cfg-step-btn" data-step-target="canonEvent" data-step="5" aria-label="提高原作事件概率">+</button>
+          </div>
+          <div class="cfg-value-group">
+            <input id="canon-event-num" class="cfg-num-box" type="number" min="0" max="100" step="5" value="100" aria-label="原作事件概率百分比" />
+            <span class="cfg-unit">%</span>
+          </div>
+        </div>
+
+        <div class="cfg-row">
+          <div class="cfg-label">
+            <strong>幕后 NPC 活跃度</strong>
+            <span>放大暗箱自由涌现权重 · ≥150% 提升并发抽检</span>
+          </div>
+          <div class="cfg-slider-wrap">
+            <button type="button" class="cfg-step-btn" data-step-target="shadowActivity" data-step="-10" aria-label="降低幕后NPC活跃度">−</button>
+            <input id="shadow-activity-slider" class="diamond-slider" type="range" min="50" max="200" step="10" value="100" />
+            <button type="button" class="cfg-step-btn" data-step-target="shadowActivity" data-step="10" aria-label="提高幕后NPC活跃度">+</button>
+          </div>
+          <div class="cfg-value-group">
+            <input id="shadow-activity-num" class="cfg-num-box" type="number" min="50" max="200" step="10" value="100" aria-label="幕后NPC活跃度百分比" />
+            <span class="cfg-unit">%</span>
+          </div>
+        </div>
+
+        <div class="cfg-row cfg-row-buttons">
+          <div class="cfg-label">
+            <strong>名场面实时 CG</strong>
+            <span>无生图能力或纯文字模型可关闭此开关</span>
+          </div>
+          <div class="cfg-preset-group">
+            <button type="button" id="act-cg-toggle" class="cfg-preset-btn active" aria-pressed="true">实时 CG：开（宿主原生生图）</button>
           </div>
         </div>
       </section>
@@ -703,6 +795,9 @@
     </div>
   </div>
 
+  <!-- 三段式仪式幕间结算界面（仅 phase === INTERLUDE 时挂载） -->
+  <div id="interlude-overlay" class="interlude-overlay" hidden></div>
+
   <!-- CG 大图回看灯箱 -->
   <div id="cg-lightbox" class="cg-lightbox" hidden>
     <button type="button" id="cg-lightbox-close" class="cg-lightbox-close" aria-label="关闭大图">×</button>
@@ -710,6 +805,6 @@
     <div id="cg-lightbox-caption" class="cg-lightbox-caption"></div>
   </div>
 
-  <script type="module" src="./app.js?v=20261221v8"></script>
+  <script type="module" src="./app.js?v=20261222v18"></script>
 </body>
 </html>

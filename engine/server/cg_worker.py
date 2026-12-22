@@ -17,6 +17,7 @@ import logging
 import os
 import re
 import tempfile
+import uuid
 from pathlib import Path
 from typing import Any, Awaitable, Callable
 
@@ -58,19 +59,23 @@ def build_cg_prompt(
 ) -> str:
     """4 层防穿帮提示词拼装（由 Python 独占完成，避免 AI 漏写战损或画错发色/礼装）。"""
     sid = state.get("session_id") or DEFAULT_SESSION_ID
-    characters = cg_request.get("characters") or []
+    characters = list(cg_request.get("characters") or [])
+    if not characters:
+        characters = [str(c) for c in (state.get("present_entities") or []) if c][:4]
     body_map = state.get("body_status") or {}
 
     parts: list[str] = []
 
-    # 1 & 2. 外貌原貌 + 实时战损覆写
+    # 1 & 2. 外貌原貌（兼容预设 base_body 与自建角色 appearance / master_meta.appearance）+ 实时战损覆写
     for cid in characters:
         prof = _load_profile_for_cg(cid, sid)
         name = prof.get("true_name") or cid
         base_body = prof.get("base_body") or {}
-        physique = base_body.get("physique", "")
-        attire = base_body.get("default_attire", "")
-        feats = ", ".join(base_body.get("body_features") or [])
+        m_meta = prof.get("master_meta") if isinstance(prof.get("master_meta"), dict) else {}
+        physique = str(base_body.get("physique") or "").strip()
+        attire = str(base_body.get("default_attire") or "").strip()
+        feats = ", ".join(str(x) for x in (base_body.get("body_features") or []) if x)
+        custom_app = str(prof.get("appearance") or m_meta.get("appearance") or "").strip()
 
         char_desc = f"[Character: {name}]"
         if physique:
@@ -79,6 +84,8 @@ def build_cg_prompt(
             char_desc += f" Default attire: {attire}."
         if feats:
             char_desc += f" Key features: {feats}."
+        if custom_app:
+            char_desc += f" Appearance details: {custom_app[:240]}."
 
         # 实时 7 部位战损覆写
         bs = body_map.get(cid) or {}
@@ -87,17 +94,23 @@ def build_cg_prompt(
             char_desc += f" Current battle damage/condition override: {'; '.join(damaged)}."
         parts.append(char_desc)
 
-    # 3. 场景、光线、构图与氛围
-    loc_id = cg_request.get("location_id") or ""
+    # 3. 场景、光线、构图、动作与氛围
+    loc_id = str(cg_request.get("location_id") or state.get("glo_location") or "").strip()
     loc_hint = ((locations or {}).get(loc_id) or {}).get("visual_hint") or loc_id
-    time_slot = cg_request.get("time_slot") or state.get("glo_time") or ""
-    comp = cg_request.get("composition") or ""
-    mood = cg_request.get("mood") or ""
+    time_slot = str(cg_request.get("time_slot") or state.get("glo_time") or "").strip()
+    comp = str(cg_request.get("composition") or cg_request.get("camera") or "").strip()
+    action = str(cg_request.get("action") or cg_request.get("scene_beat") or "").strip()
+    mood = str(cg_request.get("mood") or "").strip()
+    extra = str(cg_request.get("prompt_extra") or "").strip()
     parts.append(f"[Scene] Location: {loc_hint}. Time/Lighting: {time_slot}.")
+    if action:
+        parts.append(f"[Action] {action}.")
     if comp:
         parts.append(f"[Composition] {comp}.")
     if mood:
         parts.append(f"[Mood] {mood}.")
+    if extra:
+        parts.append(f"[Extra] {extra}.")
 
     # 4. 画风锚定（禁文字水印/UI 边框）
     parts.append(f"[Style] {STYLE_ANCHOR}")
@@ -157,6 +170,7 @@ async def run_cg_job(
     broadcast_fn: BroadcastFn | None = None,
     locations: dict[str, dict[str, Any]] | None = None,
     generator_fn: GeneratorFn | None = None,
+    worldline: str = "",
 ) -> dict[str, Any] | None:
     """执行单次异步生图任务；失败时仅记日志不抛异常。"""
     cg_id = str(cg_request.get("cg_id") or f"turn_{turn_no:03d}_cg").strip()
@@ -164,6 +178,7 @@ async def run_cg_job(
     out_path = CG_DIR / f"{cg_id}.png"
     prompt = build_cg_prompt(cg_request, state, locations=locations)
     gen = generator_fn or default_nano_generate
+    wl = str(worldline or state.get("worldline") or "").strip()
 
     try:
         await gen(prompt, out_path)
@@ -172,6 +187,7 @@ async def run_cg_job(
             "turn_no": turn_no,
             "title": cg_request.get("title") or cg_request.get("mood") or cg_id,
             "characters": list(cg_request.get("characters") or []),
+            "worldline": wl,
             "url": f"/asset/cg/{cg_id}.png",
         }
         append_cg_index(entry)
@@ -207,13 +223,13 @@ def resolve_cg_mode(
     """
     if has_custom_generator:
         return "server"
-    env_mode = (os.getenv("CHALDEA_CG_MODE") or "auto").strip().lower()
+    env_mode = (os.getenv("CHALDEA_CG_MODE") or "external").strip().lower()
     req_mode = (requested_mode or "").strip().lower()
     if req_mode in ("external", "server"):
         return req_mode
-    if env_mode in ("external", "server"):
-        return env_mode
-    return "server" if has_server_cg_backend() else "external"
+    if env_mode == "server":
+        return "server"
+    return "external"
 
 
 def build_external_cg_job(
@@ -222,17 +238,29 @@ def build_external_cg_job(
     state: dict[str, Any],
     locations: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    cg_id = sanitize_cg_id(cg_request.get("cg_id") or f"turn_{turn_no:03d}_cg")
+    raw_id = str(cg_request.get("cg_id") or "").strip()
+    cg_id = sanitize_cg_id(raw_id) if raw_id else f"turn_{int(turn_no):03d}_{uuid.uuid4().hex[:6]}"
+    chars = list(cg_request.get("characters") or [])
+    if not chars:
+        chars = [str(c) for c in (state.get("present_entities") or []) if c][:4]
     return {
         "mode": "external",
         "cg_id": cg_id,
-        "turn_no": turn_no,
+        "turn_no": int(turn_no),
         "title": cg_request.get("title") or cg_request.get("mood") or cg_id,
-        "characters": list(cg_request.get("characters") or []),
+        "characters": chars,
+        "worldline": str(state.get("worldline") or ""),
         "aspect_ratio": str(cg_request.get("aspect_ratio") or "16:9"),
         "target_path": f"asset/cg/{cg_id}.png",
         "publish_endpoint": "/api/mcp/publish_cg",
         "prompt": build_cg_prompt(cg_request, state, locations=locations),
+        "host_instructions": (
+            "【宿主原生生图指令】正文已先行推给舞台。请立即调用当前模型宿主自带的原生生图能力"
+            "（如 Antigravity 的 image-generator 子代理 / Nano Banana、GPT Image 或其他宿主内置生图工具），"
+            "严格按 prompt 与 aspect_ratio 异步出图，严禁改走本地 ComfyUI/Krea2 工作流；"
+            f"出图后立即调用 publish_cg(cg_id='{cg_id}', turn_no={int(turn_no)}, title=..., characters=..., source_path=...) 落盘并推送舞台。"
+            "若当前宿主或模型不具备生图能力、无额度或生图失败，请直接静默跳过 publish_cg，绝不报错、不输出伪造图片链接、不中断跑团叙事。"
+        ),
     }
 
 
@@ -271,6 +299,7 @@ async def publish_cg_asset(
     broadcast_fn: BroadcastFn | None = None,
     source_path: str | None = None,
     image_base64: str | None = None,
+    worldline: str = "",
 ) -> dict[str, Any]:
     """
     通用外部出图落盘与广播接口（适配 Antigravity / GPT / Qwen 等任意多模态宿主）。
@@ -312,6 +341,7 @@ async def publish_cg_asset(
         "turn_no": int(turn_no),
         "title": title or clean_id,
         "characters": list(characters or []),
+        "worldline": str(worldline or "").strip(),
         "url": f"/asset/cg/{clean_id}.png",
     }
     append_cg_index(entry)

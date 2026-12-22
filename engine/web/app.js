@@ -6,13 +6,25 @@
  * - 裸浮放大无框无数字令咒 + 回合内阻塞确认弹窗
  */
 
-import { createGenesisLoader } from "./vfx/genesis_loader.js?v=20261220v6";
-import { createGenesisEntry } from "./genesis_entry.js?v=20261221v8";
-import { COMMAND_SEAL_STYLES, playCommandSealVfx } from "./vfx/command_seal.js";
-import { createAudioPlayer } from "./audio_player.js";
+import { createGenesisLoader } from "./vfx/genesis_loader.js?v=20261222v18";
+import { createGenesisEntry } from "./genesis_entry.js?v=20261222v18";
+import { createInterludeController } from "./interlude.js?v=20261222v18";
+import { COMMAND_SEAL_STYLES, playCommandSealVfx } from "./vfx/command_seal.js?v=20261222v18";
+import { createAudioPlayer } from "./audio_player.js?v=20261222v18";
 
+const CLIENT_UI_VERSION = "20261222v18";
 const STORAGE_KEY = "chaldea_stage_prefs_v3";
 const SLOTS_KEY = "chaldea_reader_slots_v1";
+
+const DEFAULT_PREFS = Object.freeze({
+  mode: "vn",
+  charDelayMs: 25,
+  textFadeMs: 160,
+  autoReadSec: 1.5,
+  speedPreset: "default",
+  sealStyle: "fujimaru",
+  lockAspect16x9: false
+});
 
 const BODY_PART_LABELS = {
   head: "头部",
@@ -120,10 +132,39 @@ const FUYUKI_EDGES = [
   ["ryuudou_temple", "emiya_residence"]
 ];
 
+const OPENING_PROMPT_STORAGE_KEY = "chaldea_last_opening_prompt_v1";
+const AUTO_PROMPT_ACK_TIMEOUT_MS = 3000;
 let awaitingOpeningReveal = false;
 let openingFallbackTimer = null;
 let pendingOpeningVnRender = false;
 let lastOpeningPromptText = "";
+let pendingAutoPrompt = null;
+
+try {
+  lastOpeningPromptText = String(sessionStorage.getItem(OPENING_PROMPT_STORAGE_KEY) || "");
+} catch { /* ignore */ }
+
+function setLastOpeningPromptText(text) {
+  const clean = String(text || "").trim();
+  if (!clean) return;
+  lastOpeningPromptText = clean;
+  try {
+    sessionStorage.setItem(OPENING_PROMPT_STORAGE_KEY, clean);
+  } catch { /* ignore */ }
+}
+
+function getFallbackOpeningPrompt() {
+  if (lastOpeningPromptText) return lastOpeningPromptText;
+  const wl = stageState.worldline ? `当前世界线「${stageState.worldline}」` : "当前世界线";
+  return `继续跑团：${wl}已完成创世落盘但尚未生成第 1 幕序章。请静默加载 run-trpg 技能并调用 resume_session() 核对当前状态，然后立即调用 commit_turn 落盘并推回第 1 幕开场。`;
+}
+
+function clearPendingAutoPrompt() {
+  if (pendingAutoPrompt && pendingAutoPrompt.timer) {
+    clearTimeout(pendingAutoPrompt.timer);
+  }
+  pendingAutoPrompt = null;
+}
 
 function formatDayLabel(day) {
   const d = Number.isFinite(Number(day)) ? Math.trunc(Number(day)) : 1;
@@ -151,18 +192,53 @@ const GenesisLoader = createGenesisLoader({
     }
   },
   onRetry: () => {
-    if (!lastOpeningPromptText) return;
+    const promptText = getFallbackOpeningPrompt();
     GenesisLoader.setWaitingHint({
       phase: "正在重新向导演发送开场指令……",
-      log: "[HOST] 重新触发开团指令，等待 AI 落盘第 1 幕...",
+      log: lastOpeningPromptText
+        ? "[HOST] 重新触发开团指令，等待 AI 落盘第 1 幕..."
+        : "[HOST] 本地未缓存原指令，已按当前世界线重建开团指令并重新投递...",
       showSkip: true,
       showRetry: false
     });
-    notifyParentAutoPrompt("genesis_complete", lastOpeningPromptText);
+    notifyParentAutoPrompt("genesis_complete", promptText);
   }
 });
 const AudioPlayer = createAudioPlayer();
 let GenesisEntry = null;
+const InterludeUI = createInterludeController({
+  onJumpNextWorldline: archiveId => {
+    InterludeUI.close();
+    if (GenesisEntry) {
+      GenesisEntry.open({
+        allowResume: false,
+        startStep: "inherit",
+        currentDifficulty: stageState.difficulty,
+        preselectArchiveId: archiveId || null
+      });
+    }
+  },
+  onReturnTitle: () => {
+    InterludeUI.close();
+    if (GenesisEntry) {
+      GenesisEntry.open({
+        allowResume: false,
+        startStep: "title",
+        currentDifficulty: stageState.difficulty
+      });
+    }
+  },
+  onOpenLoadModal: () => {
+    if (typeof openSlotsModal === "function") openSlotsModal("load");
+  }
+});
+let interludeAuditTimer = null;
+const CONCLUDE_AUDIT_PROMPT =
+  "【幕间结团审计】玩家已确认结束当前世界线并进入幕间结算。" +
+  "请立即静默调用 get_interlude_audit_pack() 读取本局阶段大总结、单幕摘要、客观统计及按剧本过滤的未解锁成就清单，" +
+  "严格依据摘要勾选真正达成的成就 ID（每条附一句结合本局经历的评语 unlock_note），" +
+  "并创作 1 枚本局专属灵基铭牌 custom_epitaph（title/desc），" +
+  "最后调用 archive_campaign(ending_type, ending_title, final_summary, fgo_tags, matched_achievements, custom_epitaph, ending_badge, ending_subtitle) 完成结案并推入幕间结算界面（原创/特异收尾可用 SPECIAL_END 并自定义 ending_badge 与 ending_subtitle）。";
 const prefs = loadPrefs();
 
 const DIVERGENCE_BAND_LABELS = {
@@ -175,9 +251,11 @@ const DIVERGENCE_BAND_LABELS = {
 const stageState = {
   phase: "GENESIS",
   worldline: "fsn_fuyuki",
+  supportsServants: true,
   difficulty: "STANDARD",
   startMode: "master",
   masterId: null,
+  playerServant: null,
   day: 1,
   turnNo: 0,
   location: "",
@@ -210,7 +288,9 @@ const stageState = {
   fogEnforced: false,
   audioLibrary: { tags_enum: [], bgm: [] },
   activeMusicTag: "",
-  musicSearch: ""
+  musicSearch: "",
+  worldlineMode: "LOOSE",
+  endingState: { can_conclude: false, unlock_reasons: [], proposal: null, last_archive_id: null }
 };
 
 const vnCursor = {
@@ -236,6 +316,176 @@ let pendingAdvanceAfterVfx = false;
 // DOM 引用
 const bgImgEl = document.getElementById("stage-bg-image");
 const cgImgEl = document.getElementById("stage-cg-image");
+const portraitImgEl = document.getElementById("portrait-img");
+const hudLogBtn = document.getElementById("hud-log-btn");
+const hudAutoBtn = document.getElementById("hud-auto-btn");
+
+// 本地立绘库（来自 /api/portraits，零硬编码即插即用）
+const portraitState = {
+  loaded: false,
+  portraits: {},
+  avatars: {},
+  folders: {},
+  aliases: {},
+  meta: {},
+  currentCharId: "",
+  currentUrl: "",
+};
+
+const EXPRESSION_ALIASES = {
+  "普通": "normal", "默认": "normal", "平静": "normal", "default": "normal", "neutral": "normal",
+  "微笑": "smile", "笑": "smile", "开心": "happy", "大笑": "happy", "喜悦": "happy",
+  "愤怒": "angry", "生气": "angry", "恼怒": "angry", "怒": "angry", "吼": "angry",
+  "悲伤": "sad", "伤心": "sad", "哭": "sad", "哀伤": "sad", "低落": "sad",
+  "惊讶": "surprised", "震惊": "surprised", "惊": "surprised", "意外": "surprised",
+  "严肃": "serious", "冷峻": "serious", "认真": "serious", "冷漠": "serious",
+  "战斗": "battle", "战意": "battle", "警惕": "battle", "攻击": "battle",
+  "害羞": "blush", "脸红": "blush", "羞涩": "blush",
+  "得意": "smug", "冷笑": "smug", "嘲讽": "smug", "坏笑": "smug",
+  "疲惫": "tired", "虚弱": "tired", "受伤": "tired",
+};
+
+async function loadPortraitLibrary() {
+  try {
+    const res = await fetch("/api/portraits");
+    if (!res.ok) return;
+    const data = await res.json();
+    portraitState.portraits = data.portraits || {};
+    portraitState.avatars = data.avatars || {};
+    portraitState.folders = data.folders || {};
+    portraitState.aliases = data.aliases || {};
+    portraitState.meta = data.meta || {};
+    portraitState.loaded = true;
+    if (Array.isArray(stageState.archiveEntities) && stageState.archiveEntities.length > 0) {
+      renderStatusSheet();
+    }
+  } catch { /* ignore */ }
+}
+
+function resolveEntityAvatarUrl(ent) {
+  if (!ent) return "";
+  // 玩家自己的从者/角色及已揭露角色始终展示头像；未看破且无档案的敌方 NPC 保持剪影/职阶徽章
+  const canReveal = Boolean(ent.is_player_servant || ent.is_self || ent.true_name_known !== false || ent.sheet);
+  if (!canReveal) return "";
+  const candidates = [ent.char_id, ent.true_name, ent.display_name];
+  for (const raw of candidates) {
+    const s = String(raw || "").trim();
+    if (!s) continue;
+    const low = s.toLowerCase();
+    if (portraitState.avatars[s]) return portraitState.avatars[s];
+    if (portraitState.avatars[low]) return portraitState.avatars[low];
+    const ali = portraitState.aliases[s] || portraitState.aliases[low];
+    if (ali && portraitState.avatars[ali]) return portraitState.avatars[ali];
+    if (portraitState.portraits[s]?.normal) return portraitState.portraits[s].normal;
+    if (portraitState.portraits[low]?.normal) return portraitState.portraits[low].normal;
+    if (ali && portraitState.portraits[ali]?.normal) return portraitState.portraits[ali].normal;
+  }
+  return "";
+}
+
+function normalizeExpressionKey(raw) {
+  const s = String(raw || "").trim().toLowerCase();
+  if (!s) return "normal";
+  if (EXPRESSION_ALIASES[s]) return EXPRESSION_ALIASES[s];
+  for (const [k, v] of Object.entries(EXPRESSION_ALIASES)) {
+    if (s.includes(k)) return v;
+  }
+  return s;
+}
+
+function extractPortraitHint(rawPortrait) {
+  if (!rawPortrait) return "";
+  if (typeof rawPortrait === "string") return rawPortrait.trim();
+  if (typeof rawPortrait === "object") {
+    return String(rawPortrait.entity || rawPortrait.char_id || rawPortrait.id || "").trim();
+  }
+  return "";
+}
+
+function resolvePortraitCharId(seg) {
+  const portraitHint = extractPortraitHint(seg.portrait);
+  const rawCandidates = [portraitHint, seg.char_id, seg.speaker_id, seg.speaker];
+  const candidates = [];
+  for (const item of rawCandidates) {
+    const s = String(item || "").trim();
+    if (!s) continue;
+    if (s === "player_servant" && stageState.playerServant) {
+      candidates.push(String(stageState.playerServant).trim());
+    } else if ((s === "player_master" || s === "master") && stageState.masterId) {
+      candidates.push(String(stageState.masterId).trim());
+    }
+    candidates.push(s);
+  }
+  for (const s of candidates) {
+    // 尊重真名迷雾：未明身份且无显式 char_id/portrait 时不强行匹配真名
+    if (portraitState.portraits[s]) return s;
+    const low = s.toLowerCase();
+    if (portraitState.portraits[low]) return low;
+    if (portraitState.aliases[s] && portraitState.portraits[portraitState.aliases[s]]) {
+      return portraitState.aliases[s];
+    }
+    if (portraitState.aliases[low] && portraitState.portraits[portraitState.aliases[low]]) {
+      return portraitState.aliases[low];
+    }
+  }
+  return "";
+}
+
+function hidePortrait() {
+  if (!portraitImgEl) return;
+  portraitImgEl.classList.remove("is-visible", "is-dimmed");
+  portraitState.currentCharId = "";
+  portraitState.currentUrl = "";
+}
+
+function updatePortraitForSegment(seg) {
+  if (!portraitImgEl) return;
+  if (!seg || seg.hide_portrait || stageState.activeCgId || prefs.mode !== "vn") {
+    hidePortrait();
+    return;
+  }
+  const hasExplicitPortrait = Boolean(extractPortraitHint(seg.portrait));
+  const isSpeaking = (seg.type === "dialogue" || seg.type === "thought") && Boolean(seg.speaker || seg.char_id || hasExplicitPortrait);
+  if (!isSpeaking && !hasExplicitPortrait) {
+    // 旁白时保留当前场上立绘并轻微压暗，避免画面频闪
+    if (portraitState.currentUrl) {
+      portraitImgEl.classList.remove("is-visible");
+      portraitImgEl.classList.add("is-dimmed");
+    }
+    return;
+  }
+  if (isPlayerSpeaker(seg.speaker) && !hasExplicitPortrait) {
+    if (portraitState.currentUrl) {
+      portraitImgEl.classList.remove("is-visible");
+      portraitImgEl.classList.add("is-dimmed");
+    }
+    return;
+  }
+  const cid = resolvePortraitCharId(seg);
+  if (!cid) {
+    if (portraitState.currentUrl) {
+      portraitImgEl.classList.remove("is-visible");
+      portraitImgEl.classList.add("is-dimmed");
+    }
+    return;
+  }
+  const exprMap = portraitState.portraits[cid] || {};
+  const exprKey = normalizeExpressionKey(seg.expression || seg.emotion || seg.mood);
+  const url = exprMap[exprKey] || exprMap.normal || Object.values(exprMap)[0] || "";
+  if (!url) {
+    hidePortrait();
+    return;
+  }
+  const shouldDim = seg.type === "thought";
+  if (portraitState.currentUrl !== url) {
+    portraitImgEl.src = url;
+    portraitImgEl.alt = cid;
+    portraitState.currentCharId = cid;
+    portraitState.currentUrl = url;
+  }
+  portraitImgEl.classList.toggle("is-visible", !shouldDim);
+  portraitImgEl.classList.toggle("is-dimmed", shouldDim);
+}
 const novelStreamEl = document.getElementById("novel-stream");
 const novelContainerEl = document.getElementById("novel-container");
 const novelPageMetaEl = document.getElementById("novel-page-meta");
@@ -337,20 +587,68 @@ const autoReadNum = document.getElementById("auto-read-num");
 const actAutoBtn = document.getElementById("act-auto");
 const actMuteBtn = document.getElementById("act-mute");
 const actRatioBtn = document.getElementById("act-ratio-16-9");
+const canonEventSlider = document.getElementById("canon-event-slider");
+const canonEventNum = document.getElementById("canon-event-num");
+const shadowActivitySlider = document.getElementById("shadow-activity-slider");
+const shadowActivityNum = document.getElementById("shadow-activity-num");
+const actCgToggleBtn = document.getElementById("act-cg-toggle");
+const cfgResetDefaultsBtn = document.getElementById("cfg-reset-defaults-btn");
+
+const DEFAULT_GAMEPLAY_CFG = Object.freeze({
+  canon_event_scale: 100,
+  shadow_activity_scale: 100,
+  cg_enabled: true
+});
+
+let gameplayCfg = { ...DEFAULT_GAMEPLAY_CFG };
+let gameplaySaveTimer = null;
+
+function normalizeGameplayCfg(raw) {
+  const src = raw && typeof raw === "object" ? raw : {};
+  const canon = Number(src.canon_event_scale ?? DEFAULT_GAMEPLAY_CFG.canon_event_scale);
+  const shadow = Number(src.shadow_activity_scale ?? DEFAULT_GAMEPLAY_CFG.shadow_activity_scale);
+  return {
+    canon_event_scale: Number.isFinite(canon) ? Math.max(0, Math.min(100, Math.round(canon))) : 100,
+    shadow_activity_scale: Number.isFinite(shadow) ? Math.max(50, Math.min(200, Math.round(shadow))) : 100,
+    cg_enabled: src.cg_enabled !== undefined ? Boolean(src.cg_enabled) : true
+  };
+}
+
+async function fetchGameplayConfig() {
+  try {
+    const res = await fetch("/api/config/gameplay");
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.config) {
+        gameplayCfg = normalizeGameplayCfg(data.config);
+        syncConfigControls();
+      }
+    }
+  } catch { /* ignore */ }
+}
+
+function scheduleSaveGameplayConfig() {
+  clearTimeout(gameplaySaveTimer);
+  gameplaySaveTimer = setTimeout(async () => {
+    try {
+      const res = await fetch("/api/config/gameplay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(gameplayCfg)
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.config) gameplayCfg = normalizeGameplayCfg(data.config);
+      }
+    } catch { /* ignore */ }
+  }, 150);
+}
 
 /* =====================================================================
    偏好设置与菱形滑块同步
    ===================================================================== */
 function loadPrefs() {
-  const defaults = {
-    mode: "vn",
-    charDelayMs: 25,
-    textFadeMs: 160,
-    autoReadSec: 1.5,
-    speedPreset: "default",
-    sealStyle: "fujimaru",
-    lockAspect16x9: false
-  };
+  const defaults = { ...DEFAULT_PREFS };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -409,11 +707,37 @@ function syncConfigControls() {
 
   actAutoBtn.setAttribute("aria-pressed", String(vnCursor.autoPlay));
   actAutoBtn.textContent = `自动阅读：${vnCursor.autoPlay ? "开" : "关"}`;
+  if (hudAutoBtn) {
+    hudAutoBtn.setAttribute("aria-pressed", String(Boolean(vnCursor.autoPlay)));
+    hudAutoBtn.classList.toggle("is-active", Boolean(vnCursor.autoPlay));
+  }
   actMuteBtn.setAttribute("aria-pressed", String(audioState.muted));
   actMuteBtn.textContent = `静音：${audioState.muted ? "开" : "关"}`;
   actRatioBtn.setAttribute("aria-pressed", String(Boolean(prefs.lockAspect16x9)));
   actRatioBtn.textContent = `16:9 适配：${prefs.lockAspect16x9 ? "开" : "关"}`;
   document.body.classList.toggle("lock-aspect-16-9", Boolean(prefs.lockAspect16x9));
+
+  if (canonEventSlider && canonEventNum) {
+    canonEventSlider.value = String(gameplayCfg.canon_event_scale);
+    canonEventNum.value = String(gameplayCfg.canon_event_scale);
+    paintSliderFill(canonEventSlider);
+  }
+  if (shadowActivitySlider && shadowActivityNum) {
+    shadowActivitySlider.value = String(gameplayCfg.shadow_activity_scale);
+    shadowActivityNum.value = String(gameplayCfg.shadow_activity_scale);
+    paintSliderFill(shadowActivitySlider);
+  }
+  document.querySelectorAll("#freedom-preset-group .cfg-preset-btn").forEach(btn => {
+    const c = Number(btn.dataset.canon);
+    const s = Number(btn.dataset.shadow);
+    btn.classList.toggle("active", c === gameplayCfg.canon_event_scale && s === gameplayCfg.shadow_activity_scale);
+  });
+  if (actCgToggleBtn) {
+    const on = Boolean(gameplayCfg.cg_enabled);
+    actCgToggleBtn.setAttribute("aria-pressed", String(on));
+    actCgToggleBtn.classList.toggle("active", on);
+    actCgToggleBtn.textContent = on ? "实时 CG：开（宿主原生生图）" : "实时 CG：关（纯文字模型模式）";
+  }
 
   updateViewportHint();
 }
@@ -431,7 +755,48 @@ function applyMode(mode) {
   const valid = mode === "novel" ? "novel" : "vn";
   prefs.mode = valid;
   document.body.dataset.mode = valid;
-  document.querySelectorAll("#mode-switch .cfg-preset-btn").forEach(btn => {
+  document.querySelectorAll("#freedom-preset-group .cfg-preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    gameplayCfg.canon_event_scale = Number(btn.dataset.canon ?? 100);
+    gameplayCfg.shadow_activity_scale = Number(btn.dataset.shadow ?? 100);
+    syncConfigControls();
+    scheduleSaveGameplayConfig();
+  });
+});
+
+if (actCgToggleBtn) {
+  actCgToggleBtn.addEventListener("click", () => {
+    gameplayCfg.cg_enabled = !gameplayCfg.cg_enabled;
+    syncConfigControls();
+    scheduleSaveGameplayConfig();
+  });
+}
+
+if (cfgResetDefaultsBtn) {
+  cfgResetDefaultsBtn.addEventListener("click", async () => {
+    clearTimeout(gameplaySaveTimer);
+    Object.assign(prefs, DEFAULT_PREFS);
+    savePrefs();
+    AudioPlayer.setBgmVolume(0.70);
+    AudioPlayer.setSfxVolume(0.85);
+    AudioPlayer.setMuted(false);
+    vnCursor.autoPlay = false;
+    clearTimeout(vnCursor.autoTimer);
+    applyMode("vn");
+    gameplayCfg = { ...DEFAULT_GAMEPLAY_CFG };
+    try {
+      const res = await fetch("/api/config/gameplay/reset", { method: "POST" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.config) gameplayCfg = normalizeGameplayCfg(data.config);
+      }
+    } catch { /* ignore */ }
+    syncConfigControls();
+    showInterceptToast({ message: "已恢复全部默认环境与自由度设置" });
+  });
+}
+
+document.querySelectorAll("#mode-switch .cfg-preset-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.mode === valid);
   });
   savePrefs();
@@ -479,8 +844,9 @@ function archiveCgItem(item) {
   const normalized = {
     cg_id: item.cg_id,
     turn_no: item.turn_no ?? null,
-    url: item.url || `/asset/cg/${item.cg_id}.png`,
+    url: item.url || (item.file ? `/asset/cg/${item.file}` : `/asset/cg/${item.cg_id}.png`),
     title: item.title || item.cg_id,
+    worldline: String(item.worldline || item.scenario_id || "").trim(),
     characters: Array.isArray(item.characters) ? item.characters : []
   };
   const idx = stageState.cgArchive.findIndex(x => x.cg_id === normalized.cg_id);
@@ -494,8 +860,10 @@ function handleCgReadyEvent(payload) {
   const url = payload.url || `/asset/cg/${payload.cg_id}.png`;
   archiveCgItem({ ...payload, url });
   if (prefs.mode !== "vn") return;
+  const itemWl = String(payload.worldline || payload.scenario_id || "").trim();
+  if (itemWl && stageState.worldline && itemWl !== stageState.worldline) return;
   const eventTurn = payload.turn_no != null ? Number(payload.turn_no) : null;
-  if (eventTurn === null || eventTurn === Number(stageState.turnNo)) {
+  if (eventTurn === null || eventTurn === 0 || eventTurn === Number(stageState.turnNo)) {
     showStageCg(url, payload.cg_id);
   }
 }
@@ -510,7 +878,8 @@ function openCgLightbox(item) {
 }
 
 function renderCgArchive() {
-  const cgList = Array.isArray(stageState.cgArchive) ? stageState.cgArchive : [];
+  const rawCgList = Array.isArray(stageState.cgArchive) ? stageState.cgArchive : [];
+  const cgList = rawCgList.filter(item => !item.worldline || !stageState.worldline || item.worldline === stageState.worldline);
   const bgList = Array.isArray(stageState.visitedBgs) ? stageState.visitedBgs : [];
   const filter = stageState.galleryFilter || "all";
   if (archiveCountBadgeEl) archiveCountBadgeEl.textContent = String(cgList.length + bgList.length);
@@ -588,7 +957,7 @@ function isPlayerSpeaker(rawSpeaker) {
   const s = String(rawSpeaker || "").trim();
   if (!s) return false;
   if (stageState.startMode === "servant" || stageState.startMode === "inherit_servant") {
-    return s === "player_servant";
+    return s === "player_servant" || (stageState.playerServant && s === stageState.playerServant);
   }
   return s === "master" || s === "player_master" || (stageState.masterId && s === stageState.masterId);
 }
@@ -608,7 +977,7 @@ function resolveSpeakerDisplayName(rawSpeaker) {
   return s;
 }
 
-async function dispatchBackendDirectorFallback(eventName, text) {
+async function dispatchBackendDirectorFallback(eventName, text, reasonPrefix = "") {
   try {
     const res = await fetch("/api/director/auto_prompt", {
       method: "POST",
@@ -621,13 +990,28 @@ async function dispatchBackendDirectorFallback(eventName, text) {
     });
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
+      const cidNote = data.conversation_id ? `（会话 ${String(data.conversation_id).slice(0, 8)}）` : "";
+      const prefix = reasonPrefix ? `${reasonPrefix}；` : "";
       if (eventName === "genesis_complete" && GenesisLoader.isRunning()) {
-        GenesisLoader.setProgress(66, "已在后台新建导演会话 · 等待编织第 1 幕序章……", "[BACKEND] 已通过后台常驻会话自动开团");
+        GenesisLoader.setProgress(
+          66,
+          `已转交后端 agy 后台会话${cidNote} · 等待编织第 1 幕……`,
+          `[BACKEND] ${prefix}已通过 agy stream-json 自动开团${cidNote}`
+        );
       } else if (eventName === "player_action") {
-        setStagePendingState(true, "后台导演会话已接单 · 正在推演下一幕……");
+        setStagePendingState(true, `后端 agy 导演会话已接单${cidNote} · 正在推演下一幕……`);
+      } else if (eventName === "conclude_campaign") {
+        const stEl = document.getElementById("interlude-audit-status");
+        if (stEl) {
+          stEl.textContent = `已转交后端 agy 后台会话${cidNote}执行摘要与成就审计，完成后将自动揭晓幕间……`;
+        }
       } else {
-        showInterceptToast({ message: "已在后台自动拉起导演会话接续当前局面。" });
+        showInterceptToast({ message: `${prefix}已在后台拉起 agy 导演会话${cidNote}接续当前局面。` });
       }
+      return true;
+    }
+    if (data && data.message) {
+      handleAutoPromptFailure(eventName, text, data.error || data.message);
       return true;
     }
   } catch { /* fallback below */ }
@@ -640,10 +1024,10 @@ function handleAutoPromptFailure(eventName, text, reason = "") {
     GenesisLoader.setWaitingHint({
       phase: isNoSurface
         ? "请从项目窗口内的右侧副窗格（+ > Chaldea Stage）打开，或配置 agy CLI"
-        : "世界线已就绪 · 后台会话唤醒未成功",
+        : `世界线已就绪 · 后台会话唤醒未成功（${reason}）`,
       log: isNoSurface
         ? "最左侧全局栏脱离当前项目工作区；在项目内右侧栏 + 打开即可无对话自动在后台建新会话"
-        : `后台触发未成功（${reason}），可点击重试`,
+        : `触发失败：${reason}（已复制指令到剪贴板，可重试）`,
       showSkip: true,
       showRetry: true
     });
@@ -653,16 +1037,27 @@ function handleAutoPromptFailure(eventName, text, reason = "") {
     showInterceptToast({
       message: isNoSurface
         ? "最左侧全局栏脱离项目工作区；请从项目内右侧栏（+ > Chaldea Stage）进入以启用无对话后台自动开新会话。"
-        : `自动唤醒后台会话未成功（${reason}），请重试。`
+        : `自动唤醒后台会话未成功（${reason}），已复制指令到剪贴板。`
     });
   }
 }
 
 async function notifyParentAutoPrompt(eventName, text) {
   if (!text) return;
-  if (eventName === "genesis_complete") lastOpeningPromptText = text;
+  if (eventName === "genesis_complete") setLastOpeningPromptText(text);
+  clearPendingAutoPrompt();
   try {
     if (window.parent && window.parent !== window) {
+      const ackToken = `${eventName}:${Date.now()}`;
+      const timer = setTimeout(async () => {
+        if (!pendingAutoPrompt || pendingAutoPrompt.token !== ackToken) return;
+        const staleText = pendingAutoPrompt.text;
+        const staleEvent = pendingAutoPrompt.event;
+        pendingAutoPrompt = null;
+        const backendOk = await dispatchBackendDirectorFallback(staleEvent, staleText, "宿主壳页 3s 无回执");
+        if (!backendOk) handleAutoPromptFailure(staleEvent, staleText, "host_ack_timeout");
+      }, AUTO_PROMPT_ACK_TIMEOUT_MS);
+      pendingAutoPrompt = { token: ackToken, event: eventName, text, timer };
       window.parent.postMessage({ type: "chaldea:auto_prompt", event: eventName, text }, "*");
       return;
     }
@@ -674,24 +1069,43 @@ async function notifyParentAutoPrompt(eventName, text) {
 window.addEventListener("message", async ev => {
   const d = ev.data;
   if (!d || d.type !== "chaldea:auto_prompt_result") return;
+  const fallbackFromPending = pendingAutoPrompt && pendingAutoPrompt.event === (d.event || pendingAutoPrompt.event)
+    ? pendingAutoPrompt.text
+    : "";
+  clearPendingAutoPrompt();
   if (d.ok) {
     const isBgNew = d.mode === "antigravity_bg_new";
+    const cidNote = d.conversationId ? `（${String(d.conversationId).slice(0, 8)}）` : "";
     if (d.event === "genesis_complete" && GenesisLoader.isRunning()) {
       GenesisLoader.setProgress(
         66,
-        isBgNew ? "已在后台新建专属跑团对话 · 正在编织第 1 幕……" : "已唤醒导演 · 等待编织第 1 幕序章……",
-        isBgNew ? "[HOST] 已自动在项目后台新建对话并原地绑定舞台" : "[HOST] 已自动向当前绑定对话发送开团指令"
+        isBgNew ? `已在项目后台新建跑团对话${cidNote} · 正在编织第 1 幕……` : "已发送至当前绑定对话 · 等待编织第 1 幕序章……",
+        isBgNew ? `[HOST] 已在项目后台新建对话${cidNote}并原地绑定舞台` : "[HOST] 已自动向当前绑定对话发送开团指令"
       );
     } else if (d.event === "player_action") {
-      setStagePendingState(true, isBgNew ? "已在后台唤醒新对话接续抉择 · 等待下一幕……" : "已传达抉择 · 等待导演编织下一幕……");
+      setStagePendingState(
+        true,
+        isBgNew ? `已在后台新建对话${cidNote}接续抉择 · 等待下一幕……` : "已发送至当前绑定对话 · 等待导演编织下一幕……"
+      );
+    } else if (d.event === "conclude_campaign") {
+      const stEl = document.getElementById("interlude-audit-status");
+      if (stEl) {
+        stEl.textContent = isBgNew
+          ? `已在项目后台新建对话${cidNote}执行摘要与成就审计，完成后将自动揭晓幕间……`
+          : "已向当前绑定对话发送结案审计指令，完成后将自动揭晓幕间……";
+      }
     } else {
-      showInterceptToast({ message: isBgNew ? "已在后台自动新建对话并接续当前存档。" : "已自动向当前对话发送开场/续团指令。" });
+      showInterceptToast({
+        message: isBgNew ? `已在后台新建对话${cidNote}并接续当前存档。` : "已自动向当前绑定对话发送开场/续团指令。"
+      });
     }
     return;
   }
   // 若宿主 iframe 无法走 ui/message（如处在脱离项目工作区的最左侧全局栏），自动降级尝试后端常驻 agy 后台会话
-  const fallbackText = d.text || (d.event === "genesis_complete" ? lastOpeningPromptText : "");
-  const backendOk = fallbackText ? await dispatchBackendDirectorFallback(d.event || "player_action", fallbackText) : false;
+  const fallbackText = d.text || fallbackFromPending || (d.event === "genesis_complete" ? getFallbackOpeningPrompt() : "");
+  const backendOk = fallbackText
+    ? await dispatchBackendDirectorFallback(d.event || "player_action", fallbackText, d.reason || "宿主拒绝投递")
+    : false;
   if (!backendOk) {
     handleAutoPromptFailure(d.event || "player_action", fallbackText, d.reason || "send_failed");
   }
@@ -910,9 +1324,9 @@ function rebuildNovelStream() {
 }
 
 function syncMenuHistoryState() {
-  if (!menuBtnLogEl) return;
   const hasHistory = stageState.turns.length > 0;
-  menuBtnLogEl.disabled = !hasHistory;
+  if (menuBtnLogEl) menuBtnLogEl.disabled = !hasHistory;
+  if (hudLogBtn) hudLogBtn.disabled = !hasHistory;
 }
 
 /* =====================================================================
@@ -1114,6 +1528,7 @@ function renderVnSegment(idx, animate = true) {
 
   // 仅显式标 timing="before" 的突发特效在入句前播放；常规真名解放默认 timing="after"（读完该句再点击爆发）
   fireSegmentVfxCues(seg, "before");
+  updatePortraitForSegment(seg);
 
   if ((seg.type === "dialogue" || seg.type === "thought") && seg.speaker) {
     const label = resolveSpeakerDisplayName(seg.speaker);
@@ -1244,11 +1659,17 @@ function renderSealIconSvg() {
 }
 
 function renderSealHud() {
+  const isServantMode = stageState.startMode === "servant" || stageState.startMode === "inherit_servant";
   const isEmpty = stageState.commandSeals <= 0;
-  const isArmed = !isEmpty && stageState.sealArmed;
-  hudSealBtn.disabled = isEmpty;
+  const isArmed = !isServantMode && !isEmpty && stageState.sealArmed;
+  const hideSeal = (stageState.supportsServants === false && isEmpty) || (isServantMode && !stageState.masterId && isEmpty);
+  hudSealBtn.hidden = hideSeal;
+  hudSealBtn.disabled = isServantMode || isEmpty || hideSeal;
   hudSealBtn.classList.toggle("is-empty", isEmpty);
   hudSealBtn.classList.toggle("is-armed", isArmed);
+  hudSealBtn.title = isServantMode
+    ? (stageState.masterId ? "御主剩余令咒（从者视角仅观览）" : "无主独立现界")
+    : "点击行使令咒";
   renderSealIconSvg();
 }
 
@@ -1260,13 +1681,18 @@ function applyStatePatch(data) {
       GenesisEntry.setAllowResume(stageState.phase === "ACTIVE");
     }
   }
-  if (data.worldline) stageState.worldline = data.worldline;
+  if (data.worldline && data.worldline !== stageState.worldline) {
+    stageState.worldline = data.worldline;
+    renderCgArchive();
+  }
+  if (typeof data.supports_servants === "boolean") stageState.supportsServants = data.supports_servants;
   if (data.difficulty) {
     stageState.difficulty = String(data.difficulty).toUpperCase();
     document.body.dataset.difficulty = stageState.difficulty;
   }
   if (data.start_mode) stageState.startMode = data.start_mode;
   if ("master_id" in data) stageState.masterId = data.master_id || null;
+  if ("player_servant" in data) stageState.playerServant = data.player_servant || null;
   if (data.glo_day != null && Number.isFinite(Number(data.glo_day))) stageState.day = Math.trunc(Number(data.glo_day));
   if (data.glo_turn != null) stageState.turnNo = data.glo_turn;
   if (data.turn_no != null) stageState.turnNo = data.turn_no;
@@ -1292,8 +1718,110 @@ function applyStatePatch(data) {
     savePrefs();
   }
   if (data.body_status && typeof data.body_status === "object") stageState.bodyStatus = data.body_status;
+  if (data.worldline_mode) stageState.worldlineMode = String(data.worldline_mode).toUpperCase();
+  if (data.ending_state && typeof data.ending_state === "object") {
+    stageState.endingState = {
+      can_conclude: Boolean(data.ending_state.can_conclude),
+      unlock_reasons: Array.isArray(data.ending_state.unlock_reasons) ? data.ending_state.unlock_reasons : [],
+      proposal: data.ending_state.proposal || null,
+      last_archive_id: data.ending_state.last_archive_id || null
+    };
+  }
+  syncEndingControls();
+  if (data.phase === "INTERLUDE" && !InterludeUI.isOpen()) {
+    fetchAndOpenInterlude();
+  } else if (data.phase === "ACTIVE" && InterludeUI.isOpen()) {
+    InterludeUI.close();
+  }
   renderSealHud();
   renderSessionArchive();
+}
+
+function syncEndingControls() {
+  const es = stageState.endingState || {};
+  const canConclude = Boolean(es.can_conclude || stageState.worldlineMode === "SANDBOX" || stageState.worldlineMode === "FREE_SANDBOX");
+  const menuConcludeBtn = document.getElementById("menu-btn-conclude");
+  if (menuConcludeBtn) {
+    menuConcludeBtn.hidden = !(stageState.phase === "ACTIVE" && canConclude);
+  }
+  const banner = document.getElementById("ending-proposal-banner");
+  const proposal = es.proposal;
+  if (banner) {
+    const showBanner = Boolean(stageState.phase === "ACTIVE" && proposal && !proposal.dismissed_by_player);
+    banner.hidden = !showBanner;
+    if (showBanner) {
+      const tEl = document.getElementById("ending-proposal-title");
+      const pEl = document.getElementById("ending-proposal-preview");
+      if (tEl) tEl.textContent = proposal.ending_title || "世界线即将收束";
+      if (pEl) pEl.textContent = proposal.summary_preview || "导演认为当前篇章已抵达适合落幕的节点。是否立即结团并进入幕间结算？";
+    }
+  }
+}
+
+async function fetchAndOpenInterlude() {
+  try {
+    const res = await fetch("/api/interlude/current");
+    if (!res.ok) return;
+    const payload = await res.json();
+    if (payload && payload.ok) {
+      hideInterludeAuditing();
+      if (GenesisEntry && GenesisEntry.isOpen()) GenesisEntry.close();
+      InterludeUI.open(payload);
+    }
+  } catch { /* ignore */ }
+}
+
+function hideInterludeAuditing() {
+  if (interludeAuditTimer) {
+    clearTimeout(interludeAuditTimer);
+    interludeAuditTimer = null;
+  }
+  const ov = document.getElementById("interlude-auditing-overlay");
+  if (ov) ov.hidden = true;
+}
+
+function triggerCampaignConclusion() {
+  closeEl("modal-menu");
+  const banner = document.getElementById("ending-proposal-banner");
+  if (banner) banner.hidden = true;
+  const ov = document.getElementById("interlude-auditing-overlay");
+  const stEl = document.getElementById("interlude-audit-status");
+  const retryBtn = document.getElementById("interlude-audit-retry-btn");
+  const offlineBtn = document.getElementById("interlude-audit-offline-btn");
+  if (ov) ov.hidden = false;
+  if (stEl) stEl.textContent = "正在唤起导演汇总阶段纪要并核对因果记录……";
+  if (retryBtn) retryBtn.hidden = true;
+  if (offlineBtn) offlineBtn.hidden = true;
+  if (interludeAuditTimer) clearTimeout(interludeAuditTimer);
+  interludeAuditTimer = setTimeout(() => {
+    if (stEl) stEl.textContent = "若当前未连接在线导演或响应较慢，可重试或直接跳过 AI 审计进入基础幕间。";
+    if (retryBtn) retryBtn.hidden = false;
+    if (offlineBtn) offlineBtn.hidden = false;
+  }, 8000);
+  notifyParentAutoPrompt("conclude_campaign", CONCLUDE_AUDIT_PROMPT);
+}
+
+async function concludeOfflineFallback() {
+  const stEl = document.getElementById("interlude-audit-status");
+  const offlineBtn = document.getElementById("interlude-audit-offline-btn");
+  if (offlineBtn) offlineBtn.disabled = true;
+  if (stEl) stEl.textContent = "正在生成离线基础幕间档案……";
+  try {
+    const res = await fetch("/api/interlude/conclude_offline", { method: "POST" });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data && data.ok) {
+      hideInterludeAuditing();
+      if (GenesisEntry && GenesisEntry.isOpen()) GenesisEntry.close();
+      stageState.phase = "INTERLUDE";
+      InterludeUI.open(data);
+    } else if (stEl) {
+      stEl.textContent = "离线结案失败，请检查本地舞台服务是否运行。";
+    }
+  } catch {
+    if (stEl) stEl.textContent = "离线结案请求失败，请检查本地舞台服务。";
+  } finally {
+    if (offlineBtn) offlineBtn.disabled = false;
+  }
 }
 
 /* =====================================================================
@@ -1588,13 +2116,21 @@ function buildStatusSheetHtml(ent) {
     </div>
   </section>` : "";
 
-  return `<article class="servant-sheet${sheet ? "" : " is-fogged"}">
-    <header class="sheet-hero">
-      <div class="sheet-crest" aria-hidden="true">
+  const avatarUrl = resolveEntityAvatarUrl(ent);
+  const crestHtml = avatarUrl
+    ? `<div class="sheet-crest has-avatar">
+        <img class="sheet-crest-avatar" src="${escHtml(avatarUrl)}" alt="${displayName}" />
+        <span class="sheet-crest-badge">${escHtml(classLabel)}</span>
+      </div>`
+    : `<div class="sheet-crest" aria-hidden="true">
         <span class="sheet-crest-cap">CLASS</span>
         <span class="sheet-crest-class">${escHtml(classLabel)}</span>
         <span class="sheet-crest-rule"></span>
-      </div>
+      </div>`;
+
+  return `<article class="servant-sheet${sheet ? "" : " is-fogged"}">
+    <header class="sheet-hero">
+      ${crestHtml}
       <div class="sheet-ident">
         <div class="sheet-kicker"><span>${roleLabel} STATUS</span><i></i><span>灵基档案</span></div>
         <h2 class="sheet-name">${displayName}</h2>
@@ -1630,6 +2166,10 @@ function renderStatusRibbon() {
   const scenario = stageState.scenarioTitle || stageState.worldline || "未命名世界线";
   const place = stageState.location || stageState.locationId || "待首幕锚定";
   const tile = stageState.timeSlot || "未知时段";
+  const isServantMode = stageState.startMode === "servant" || stageState.startMode === "inherit_servant";
+  const sealChipText = isServantMode
+    ? (stageState.masterId ? `御主令咒 ${escHtml(stageState.commandSeals)}/3` : "无主独立")
+    : `令咒 ${escHtml(stageState.commandSeals)}/3${stageState.sealArmed ? " · 待命" : ""}`;
   statusMetaEl.innerHTML = `
     <div class="status-ribbon-main">
       <span class="status-ribbon-scenario">${escHtml(scenario)}</span>
@@ -1640,7 +2180,7 @@ function renderStatusRibbon() {
       <span class="status-ribbon-item status-ribbon-place">${escHtml(place)}</span>
     </div>
     <div class="status-ribbon-tags">
-      <span class="status-ribbon-chip"><i class="status-seal-pip" aria-hidden="true"></i>令咒 ${escHtml(stageState.commandSeals)}/3${stageState.sealArmed ? " · 待命" : ""}</span>
+      <span class="status-ribbon-chip"><i class="status-seal-pip" aria-hidden="true"></i>${sealChipText}</span>
       <span class="status-ribbon-chip${isDespairAlert ? " is-alert" : ""}">世界线 · ${escHtml(divLabel)}</span>
       <span class="status-ribbon-chip">${escHtml(stageState.difficulty || "STANDARD")}</span>
     </div>`;
@@ -1721,11 +2261,41 @@ function renderStatusEntityTabs() {
 function renderStatusSheet() {
   if (!statusSheetEl) return;
   const { master, servants } = getPlayerPartyEntities();
+  const isServantMode = stageState.startMode === "servant" || stageState.startMode === "inherit_servant";
   if (!master && servants.length === 0) {
     statusSheetEl.innerHTML = `<div class="status-empty"><p>暂无档案</p></div>`;
     return;
   }
   const blocks = [];
+  if (isServantMode) {
+    servants.forEach((sv, idx) => {
+      const tag = idx === 0 ? "SERVANT · SELF" : `SERVANT ${idx + 1}`;
+      const label = sv.class_name ? `从者本人 · ${sv.class_name}` : "从者本人";
+      blocks.push(`<article class="status-party-section" id="status-card-${escHtml(sv.char_id)}">
+        <div class="status-party-divider"><span>${escHtml(tag)}</span><em>${escHtml(label)}</em></div>
+        ${buildStatusSheetHtml(sv)}
+      </article>`);
+    });
+    if (master) {
+      blocks.push(`<article class="status-party-section" id="status-card-${escHtml(master.char_id)}">
+        <div class="status-party-divider"><span>MASTER</span><em>契约御主</em></div>
+        ${buildStatusSheetHtml(master)}
+      </article>`);
+    } else {
+      blocks.push(`<article class="status-party-section is-placeholder">
+        <div class="status-party-divider"><span>MASTER</span><em>无主独立现界</em></div>
+        <div class="sheet-fog sheet-fog--compact">
+          <div class="sheet-fog-mark" aria-hidden="true">ROGUE</div>
+          <div class="sheet-fog-copy">
+            <h3>当前无契约御主</h3>
+            <p>你当前以无主从者之身独立滞留现世，不受令咒束缚，但需自行维系魔力补给。</p>
+          </div>
+        </div>
+      </article>`);
+    }
+    statusSheetEl.innerHTML = blocks.join("");
+    return;
+  }
   if (master) {
     blocks.push(`<article class="status-party-section" id="status-card-${escHtml(master.char_id)}">
       <div class="status-party-divider"><span>MASTER</span><em>御主本人</em></div>
@@ -2030,8 +2600,14 @@ function renderWorldbook() {
     const summary = document.createElement("summary");
     summary.className = "worldbook-summary";
     const tags = Array.isArray(en.tags) ? en.tags : [];
+    const stageBadge = en.unlock_stage === "hint"
+      ? `<span class="wb-stage-badge is-hint">征兆 · 未明</span>`
+      : en.unlock_stage === "revealed"
+        ? `<span class="wb-stage-badge is-revealed">真相 · 已解</span>`
+        : "";
     summary.innerHTML = `<span class="wb-index">${String(index + 1).padStart(2, "0")}</span>
       <span class="wb-title">${escHtml(en.title || en.id || "未名词条")}</span>
+      ${stageBadge}
       <span class="wb-tags">${tags.slice(0, 4).map(t => `<em>${escHtml(t)}</em>`).join("")}</span>
       <span class="wb-open-hint" aria-hidden="true">＋</span>`;
     const body = document.createElement("div");
@@ -2374,7 +2950,7 @@ function renderMusicRoom() {
     row.querySelector(".music-track-tags").textContent = (track.tags || []).join(" / ");
     row.addEventListener("click", () => {
       AudioPlayer.unlock();
-      AudioPlayer.crossfadeBgm({ bgm_id: track.bgm_id, url: track.url, volume: track.volume, loop: track.loop, fade_ms: 800 });
+      AudioPlayer.crossfadeBgm({ bgm_id: track.bgm_id, url: track.url, volume: track.volume, loop: track.loop, fade_ms: 800, pool: null });
       renderMusicRoom();
     });
     musicTrackListEl.appendChild(row);
@@ -2396,12 +2972,26 @@ function showInterceptToast(payload) {
 function beginPerf() { perfCount += 1; document.body.classList.add("is-performing"); }
 function endPerf() { perfCount = Math.max(0, perfCount - 1); if (perfCount === 0) document.body.classList.remove("is-performing"); }
 
+const vfxOwnerMap = new Map();
 async function fetchVfxRegistry() {
   try {
     const res = await fetch("/asset/vfx/registry.json");
     if (res.ok) {
       const list = await res.json();
-      if (Array.isArray(list)) list.forEach(item => { if (item?.vfx_id && item?.module) vfxRegistryMap.set(item.vfx_id, item); });
+      if (Array.isArray(list)) {
+        vfxRegistryMap.clear();
+        vfxOwnerMap.clear();
+        list.forEach(item => {
+          if (item?.vfx_id && item?.module) {
+            vfxRegistryMap.set(item.vfx_id, item);
+            if (Array.isArray(item.owners)) {
+              item.owners.forEach(o => {
+                if (o && !vfxOwnerMap.has(String(o))) vfxOwnerMap.set(String(o), item);
+              });
+            }
+          }
+        });
+      }
     }
   } catch { /* ignore */ }
 }
@@ -2455,7 +3045,8 @@ async function drainVfxQueue() {
     return;
   }
 
-  const entry = vfxRegistryMap.get(vfxId);
+  const ownerHint = params.owner_id || params.char_id || next.owner_id || "";
+  const entry = vfxRegistryMap.get(vfxId) || (ownerHint ? vfxOwnerMap.get(String(ownerHint)) : null) || vfxRegistryMap.get("beam");
   if (!entry || !vfxLayerEl) {
     isVfxRunning = false;
     if (vfxQueue.length > 0) drainVfxQueue();
@@ -2475,7 +3066,11 @@ async function drainVfxQueue() {
       activeVfxCleanup = mod.play(vfxLayerEl, {
         ...(entry.default_colors || {}),
         durationMs: entry.duration_ms,
-        chant: typeof params.chant === "string" ? params.chant : "",
+        title: entry.title || "",
+        ruby: entry.ruby || "",
+        chant: typeof params.chant === "string" && params.chant.trim()
+          ? params.chant.trim()
+          : (entry.default_chant || entry.title || ""),
         ...params,
         onDone: safeFinish
       });
@@ -2494,9 +3089,35 @@ async function drainVfxQueue() {
    ===================================================================== */
 function parseEventData(e) { try { return JSON.parse(e.data); } catch { return { raw: e.data }; } }
 
+let activeEventSource = null;
+
+function disconnectSSE() {
+  if (activeEventSource) {
+    try { activeEventSource.close(); } catch { /* ignore */ }
+    activeEventSource = null;
+  }
+}
+
 function connectSSE() {
   if (typeof EventSource === "undefined") return;
+  disconnectSSE();
   const es = new EventSource("/events");
+  activeEventSource = es;
+  es.addEventListener("connected", e => {
+    const d = parseEventData(e);
+    const serverVer = String(d?.ui_version || "").trim();
+    if (serverVer && serverVer !== CLIENT_UI_VERSION) {
+      const guardKey = "chaldea_ui_reloaded_v";
+      try {
+        if (sessionStorage.getItem(guardKey) !== serverVer) {
+          sessionStorage.setItem(guardKey, serverVer);
+          window.location.reload();
+        }
+      } catch {
+        window.location.reload();
+      }
+    }
+  });
   es.addEventListener("genesis_start", e => {
     const d = parseEventData(e);
     clearOpeningWaitTimers();
@@ -2594,9 +3215,24 @@ function connectSSE() {
   es.addEventListener("vfx", e => handleVfxEvent(parseEventData(e)));
   es.addEventListener("intercept", e => showInterceptToast(parseEventData(e)));
   es.addEventListener("cg_ready", e => handleCgReadyEvent(parseEventData(e)));
+  es.addEventListener("worldbook_update", e => {
+    const d = parseEventData(e);
+    refreshWorldbook();
+    const list = Array.isArray(d?.unlocked) ? d.unlocked : [];
+    if (list.length > 0) {
+      const hasReveal = list.some(x => x && x.to_stage === "revealed");
+      const titles = list.map(x => x?.title || x?.topic_id).filter(Boolean).join("、");
+      showInterceptToast({
+        message: hasReveal
+          ? `「用语辞典已揭晓真相：${titles}」`
+          : `「用语辞典已收录异常征兆：${titles}」`
+      });
+    }
+  });
   es.addEventListener("audio", e => {
     const d = parseEventData(e);
     if (d?.action === "crossfade_bgm") AudioPlayer.crossfadeBgm(d);
+    else if (d?.action === "update_bgm_pool") AudioPlayer.updatePool(d.pool);
     else if (d?.action === "play_sfx") AudioPlayer.playSfx(d);
   });
   es.addEventListener("seal_confirm_prompt", e => showSealConfirmPrompt(parseEventData(e)));
@@ -2604,23 +3240,47 @@ function connectSSE() {
     const d = parseEventData(e);
     if (d.request_id && d.request_id === sealConfirmState.requestId) hideSealConfirmCard();
   });
+  es.addEventListener("ending_proposal", e => {
+    const d = parseEventData(e);
+    if (d && typeof d === "object") {
+      stageState.endingState = {
+        ...(stageState.endingState || {}),
+        can_conclude: true,
+        proposal: d
+      };
+      syncEndingControls();
+    }
+  });
+  es.addEventListener("campaign_ended", e => {
+    const d = parseEventData(e);
+    hideInterludeAuditing();
+    const banner = document.getElementById("ending-proposal-banner");
+    if (banner) banner.hidden = true;
+    stageState.phase = "INTERLUDE";
+    syncEndingControls();
+    if (GenesisEntry && GenesisEntry.isOpen()) GenesisEntry.close();
+    if (d && d.archive) InterludeUI.open(d);
+  });
 }
 
 async function fetchInitialData() {
+  loadPortraitLibrary();
   try {
     const res = await fetch("/api/state");
     if (res.ok) applyStatePatch(await res.json());
   } catch { /* ignore */ }
   document.body.dataset.difficulty = stageState.difficulty || "STANDARD";
   const isDemo = new URLSearchParams(window.location.search).get("demo") === "1";
-  if (GenesisEntry && !isDemo) {
+  if (stageState.phase === "INTERLUDE" && !isDemo) {
+    await fetchAndOpenInterlude();
+  } else if (GenesisEntry && !isDemo) {
     GenesisEntry.open({
       allowResume: stageState.phase === "ACTIVE",
       startStep: "boot",
       currentDifficulty: stageState.difficulty
     });
   }
-  await Promise.all([refreshLocations(), refreshSessionArchive(), fetchCgArchive(), fetchAudioLibrary(), fetchVfxRegistry(), refreshLegacyArchives()]);
+  await Promise.all([refreshLocations(), refreshSessionArchive(), fetchCgArchive(), fetchAudioLibrary(), fetchVfxRegistry(), refreshLegacyArchives(), fetchGameplayConfig()]);
 }
 
 async function refreshLocations() {
@@ -3097,6 +3757,32 @@ document.getElementById("menu-btn-title").addEventListener("click", () => {
     });
   }
 });
+const menuBtnConcludeEl = document.getElementById("menu-btn-conclude");
+if (menuBtnConcludeEl) {
+  menuBtnConcludeEl.addEventListener("click", () => {
+    const ok = window.confirm("确定结束当前世界线并进入幕间结算？\n系统将交由导演汇总本局摘要并核对成就，随后生成跨周目继承档案。");
+    if (!ok) return;
+    triggerCampaignConclusion();
+  });
+}
+const endingAcceptBtnEl = document.getElementById("ending-accept-btn");
+if (endingAcceptBtnEl) endingAcceptBtnEl.addEventListener("click", () => triggerCampaignConclusion());
+const endingContinueBtnEl = document.getElementById("ending-continue-btn");
+if (endingContinueBtnEl) {
+  endingContinueBtnEl.addEventListener("click", async () => {
+    const banner = document.getElementById("ending-proposal-banner");
+    if (banner) banner.hidden = true;
+    if (stageState.endingState?.proposal) {
+      stageState.endingState.proposal = { ...stageState.endingState.proposal, dismissed_by_player: true };
+    }
+    try { await fetch("/api/interlude/dismiss_proposal", { method: "POST" }); } catch { /* ignore */ }
+    showInterceptToast({ message: "已选择继续扮演；随时可在左上角菜单中点击「结束本世界 · 进入幕间」。" });
+  });
+}
+const auditRetryBtnEl = document.getElementById("interlude-audit-retry-btn");
+if (auditRetryBtnEl) auditRetryBtnEl.addEventListener("click", () => triggerCampaignConclusion());
+const auditOfflineBtnEl = document.getElementById("interlude-audit-offline-btn");
+if (auditOfflineBtnEl) auditOfflineBtnEl.addEventListener("click", () => concludeOfflineFallback());
 const menuBtnResetEl = document.getElementById("menu-btn-reset");
 if (menuBtnResetEl) {
   menuBtnResetEl.addEventListener("click", async () => {
@@ -3190,6 +3876,14 @@ document.getElementById("hud-personal-btn").addEventListener("click", () => {
   refreshSessionArchive();
   openEl("modal-personal");
 });
+function toggleAutoPlay() {
+  vnCursor.autoPlay = !vnCursor.autoPlay;
+  syncConfigControls();
+  if (vnCursor.autoPlay && !vnCursor.isTyping) scheduleAutoAdvance();
+  else clearTimeout(vnCursor.autoTimer);
+}
+if (hudLogBtn) hudLogBtn.addEventListener("click", () => { if (!hudLogBtn.disabled) openBacklog(); });
+if (hudAutoBtn) hudAutoBtn.addEventListener("click", toggleAutoPlay);
 document.getElementById("hud-save-btn").addEventListener("click", () => openSlotsModal("save"));
 document.getElementById("hud-load-btn").addEventListener("click", () => openSlotsModal("load"));
 
@@ -3229,13 +3923,29 @@ const applyAutoRead = bindNumericPair(autoReadSlider, autoReadNum, 0.5, 8, true,
   prefs.autoReadSec = v;
   savePrefs();
 });
+const applyCanonEvent = (canonEventSlider && canonEventNum)
+  ? bindNumericPair(canonEventSlider, canonEventNum, 0, 100, false, v => {
+      gameplayCfg.canon_event_scale = v;
+      syncConfigControls();
+      scheduleSaveGameplayConfig();
+    })
+  : () => {};
+const applyShadowActivity = (shadowActivitySlider && shadowActivityNum)
+  ? bindNumericPair(shadowActivitySlider, shadowActivityNum, 50, 200, false, v => {
+      gameplayCfg.shadow_activity_scale = v;
+      syncConfigControls();
+      scheduleSaveGameplayConfig();
+    })
+  : () => {};
 
 const stepMap = {
   bgm: () => [Number(bgmSlider.value), applyBgm],
   sfx: () => [Number(sfxSlider.value), applySfx],
   charDelay: () => [Number(charDelaySlider.value), applyCharDelay],
   textFade: () => [Number(textFadeSlider.value), applyTextFade],
-  autoRead: () => [Number(autoReadSlider.value), applyAutoRead]
+  autoRead: () => [Number(autoReadSlider.value), applyAutoRead],
+  canonEvent: () => [Number(canonEventSlider?.value ?? 100), applyCanonEvent],
+  shadowActivity: () => [Number(shadowActivitySlider?.value ?? 100), applyShadowActivity]
 };
 document.querySelectorAll("[data-step-target]").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -3256,15 +3966,51 @@ document.querySelectorAll("#speed-preset-group .cfg-preset-btn").forEach(btn => 
   });
 });
 
+document.querySelectorAll("#freedom-preset-group .cfg-preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    gameplayCfg.canon_event_scale = Number(btn.dataset.canon ?? 100);
+    gameplayCfg.shadow_activity_scale = Number(btn.dataset.shadow ?? 100);
+    syncConfigControls();
+    scheduleSaveGameplayConfig();
+  });
+});
+
+if (actCgToggleBtn) {
+  actCgToggleBtn.addEventListener("click", () => {
+    gameplayCfg.cg_enabled = !gameplayCfg.cg_enabled;
+    syncConfigControls();
+    scheduleSaveGameplayConfig();
+  });
+}
+
+if (cfgResetDefaultsBtn) {
+  cfgResetDefaultsBtn.addEventListener("click", async () => {
+    clearTimeout(gameplaySaveTimer);
+    Object.assign(prefs, DEFAULT_PREFS);
+    savePrefs();
+    AudioPlayer.setBgmVolume(0.70);
+    AudioPlayer.setSfxVolume(0.85);
+    AudioPlayer.setMuted(false);
+    vnCursor.autoPlay = false;
+    clearTimeout(vnCursor.autoTimer);
+    applyMode("vn");
+    gameplayCfg = { ...DEFAULT_GAMEPLAY_CFG };
+    try {
+      const res = await fetch("/api/config/gameplay/reset", { method: "POST" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.config) gameplayCfg = normalizeGameplayCfg(data.config);
+      }
+    } catch { /* ignore */ }
+    syncConfigControls();
+    showInterceptToast({ message: "已恢复全部默认环境与自由度设置" });
+  });
+}
+
 document.querySelectorAll("#mode-switch .cfg-preset-btn").forEach(btn => {
   btn.addEventListener("click", () => applyMode(btn.dataset.mode));
 });
-actAutoBtn.addEventListener("click", () => {
-  vnCursor.autoPlay = !vnCursor.autoPlay;
-  syncConfigControls();
-  if (vnCursor.autoPlay && !vnCursor.isTyping) scheduleAutoAdvance();
-  else clearTimeout(vnCursor.autoTimer);
-});
+actAutoBtn.addEventListener("click", toggleAutoPlay);
 actMuteBtn.addEventListener("click", () => AudioPlayer.setMuted(!AudioPlayer.getState().muted));
 actRatioBtn.addEventListener("click", () => {
   prefs.lockAspect16x9 = !prefs.lockAspect16x9;
@@ -3384,20 +4130,25 @@ GenesisEntry = createGenesisEntry({
     openEl("modal-settings");
   },
   onExitStage: () => {
-    // 关闭音频播放，退出动作由 /api/system/shutdown 接管
+    // 关闭音频播放与 SSE 长连接，防止停服后持续重连报错
+    disconnectSSE();
     try { if (typeof audioPlayer?.stop === "function") audioPlayer.stop(); } catch { /* ignore */ }
   },
   onDifficultyChange: diff => {
     stageState.difficulty = diff;
     document.body.dataset.difficulty = diff;
   },
-  onGenesisComplete: () => {
+  onGenesisComplete: data => {
     refreshLocations();
     refreshSessionArchive();
     refreshLegacyArchives();
+    const sm = String(data?.start_mode || data?.state_summary?.start_mode || stageState.startMode || "master");
+    const isSvStart = sm === "servant" || sm === "inherit_servant";
     notifyParentAutoPrompt(
       "genesis_complete",
-      "开团：创世已完成，请立即静默调用 resume_session() 读取本局玩家完整背景、开场切入情境与时间/地点锚点，严格按玩家设定直接写出第 1 幕（附带 3 项 choices 选项）并调用 commit_turn 揭幕。"
+      isSvStart
+        ? "开团：创世已完成（从者模式），请立即静默调用 resume_session() 读取玩家从者灵基与契约御主信息，严格以从者第一视角写出第 1 幕现界演出（附带 3 项 choices 选项）并调用 commit_turn 揭幕。"
+        : "开团：创世已完成，请立即静默调用 resume_session() 读取本局玩家完整背景、开场切入情境与时间/地点锚点，严格按玩家设定直接写出第 1 幕（附带 3 项 choices 选项）并调用 commit_turn 揭幕。"
     );
   }
 });
@@ -3430,6 +4181,17 @@ window.ChaldeaStage = {
   promptSealConfirm: showSealConfirmPrompt,
   playSeal: (strokeIndex = 1, chant = "") => handleVfxEvent({ vfx_id: "command_seal", stroke_index: strokeIndex, chant }),
   playVfx: (vfxId, params = {}) => handleVfxEvent({ vfx_id: vfxId, ...params }),
+  playNp: (idOrOwner, chant = "") => {
+    const byId = vfxRegistryMap.get(idOrOwner);
+    const byOwner = vfxOwnerMap.get(idOrOwner);
+    const hit = byId || byOwner;
+    handleVfxEvent({
+      vfx_id: hit ? hit.vfx_id : idOrOwner,
+      owner_id: byOwner ? idOrOwner : "",
+      chant: chant || (hit?.title || ""),
+    });
+  },
+  listNps: () => Array.from(vfxRegistryMap.values()).map(x => ({ vfx_id: x.vfx_id, title: x.title || x.vfx_id, owners: x.owners || [] })),
   pushScene: handleSceneEvent,
   pushCgReady: handleCgReadyEvent,
   updateState: applyStatePatch,

@@ -1,0 +1,857 @@
+{
+  "scenario_id": "fsf_snowfield",
+  "status": "ready",
+  "activity_weights": {
+    "richard_i": 0.85,
+    "gilgamesh": 0.85,
+    "enkidu": 0.85,
+    "alcides": 0.85,
+    "pale_rider": 0.85,
+    "ayaka_sajyou_fsf": 0.85,
+    "sigma": 0.85,
+    "tine_chelc": 0.5,
+    "orlando_reeve": 0.85,
+    "tsubaki_kuruoka": 0.5,
+    "flat_escardos": 0.5,
+    "jester_karture": 0.5,
+    "hansa_cervantes": 0.5,
+    "dumas": 0.75,
+    "zealot": 0.75,
+    "jack_the_ripper_berserker": 0.85,
+    "watcher": 0.65,
+    "hippolyta": 0.75,
+    "francesca_prelati": 0.85,
+    "true_assassin_fsf": 0.75,
+    "humbaba": 0.7,
+    "faldeus_dioland": 0.75,
+    "bazdilot_cordelion": 0.7,
+    "doris_lusendra": 0.55,
+    "haruri_borzak": 0.55,
+    "filia_ishtar": 0.75,
+    "silver_wolf": 0.5
+  },
+  "actor_anchors": {
+    "ayaka_sajyou_fsf": {
+      "home_base": "snowfield_central",
+      "patrol_zone": [
+        "snowfield_central",
+        "snowfield_opera",
+        "snowfield_police"
+      ],
+      "roam_mode": "roamer"
+    },
+    "richard_i": {
+      "home_base": "snowfield_central",
+      "patrol_zone": [
+        "snowfield_central",
+        "snowfield_opera",
+        "snowfield_canyon"
+      ],
+      "roam_mode": "roamer"
+    },
+    "gilgamesh": {
+      "home_base": "crystal_tower",
+      "patrol_zone": [
+        "crystal_tower",
+        "snowfield_canyon",
+        "desert_outskirts"
+      ],
+      "roam_mode": "tethered"
+    },
+    "enkidu": {
+      "home_base": "desert_outskirts",
+      "patrol_zone": [
+        "desert_outskirts",
+        "snowfield_canyon",
+        "ishtar_temple"
+      ],
+      "roam_mode": "tethered"
+    },
+    "sigma": {
+      "home_base": "swamp_cabin",
+      "patrol_zone": [
+        "swamp_cabin",
+        "central_hospital",
+        "snowfield_central"
+      ],
+      "roam_mode": "roamer"
+    },
+    "dumas": {
+      "home_base": "snowfield_police",
+      "patrol_zone": [
+        "snowfield_police",
+        "snowfield_central"
+      ],
+      "roam_mode": "tethered"
+    },
+    "orlando_reeve": {
+      "home_base": "snowfield_police",
+      "patrol_zone": [
+        "snowfield_police",
+        "snowfield_opera",
+        "snowfield_central"
+      ],
+      "roam_mode": "roamer"
+    },
+    "zealot": {
+      "home_base": "snowfield_central",
+      "patrol_zone": [
+        "snowfield_central",
+        "desert_outskirts",
+        "snowfield_opera"
+      ],
+      "roam_mode": "roamer"
+    },
+    "jack_the_ripper_berserker": {
+      "home_base": "snowfield_central",
+      "patrol_zone": [
+        "snowfield_central",
+        "snowfield_opera",
+        "crystal_tower"
+      ],
+      "roam_mode": "roamer"
+    },
+    "flat_escardos": {
+      "home_base": "snowfield_central",
+      "patrol_zone": [
+        "snowfield_central",
+        "crystal_tower",
+        "snowfield_opera"
+      ],
+      "roam_mode": "roamer"
+    },
+    "watcher": {
+      "home_base": "swamp_cabin",
+      "patrol_zone": [
+        "swamp_cabin",
+        "central_hospital",
+        "desert_outskirts"
+      ],
+      "roam_mode": "tethered"
+    },
+    "alcides": {
+      "home_base": "snowfield_canyon",
+      "patrol_zone": [
+        "snowfield_canyon",
+        "desert_outskirts",
+        "snowfield_central"
+      ],
+      "roam_mode": "roamer"
+    },
+    "bazdilot_cordelion": {
+      "home_base": "crystal_tower",
+      "patrol_zone": [
+        "crystal_tower",
+        "snowfield_canyon"
+      ],
+      "roam_mode": "tethered"
+    },
+    "hippolyta": {
+      "home_base": "desert_outskirts",
+      "patrol_zone": [
+        "desert_outskirts",
+        "snowfield_canyon",
+        "ishtar_temple"
+      ],
+      "roam_mode": "roamer"
+    },
+    "doris_lusendra": {
+      "home_base": "desert_outskirts",
+      "patrol_zone": [
+        "desert_outskirts",
+        "swamp_cabin"
+      ],
+      "roam_mode": "tethered"
+    },
+    "francesca_prelati": {
+      "home_base": "snowfield_opera",
+      "patrol_zone": [
+        "snowfield_opera",
+        "snowfield_central",
+        "ishtar_temple"
+      ],
+      "roam_mode": "roamer"
+    },
+    "true_assassin_fsf": {
+      "home_base": "snowfield_police",
+      "patrol_zone": [
+        "snowfield_police",
+        "snowfield_central",
+        "desert_outskirts"
+      ],
+      "roam_mode": "roamer"
+    },
+    "faldeus_dioland": {
+      "home_base": "snowfield_police",
+      "patrol_zone": [
+        "snowfield_police",
+        "crystal_tower"
+      ],
+      "roam_mode": "tethered"
+    },
+    "humbaba": {
+      "home_base": "ishtar_temple",
+      "patrol_zone": [
+        "ishtar_temple",
+        "desert_outskirts"
+      ],
+      "roam_mode": "tethered"
+    },
+    "haruri_borzak": {
+      "home_base": "ishtar_temple",
+      "patrol_zone": [
+        "ishtar_temple",
+        "desert_outskirts"
+      ],
+      "roam_mode": "tethered"
+    },
+    "filia_ishtar": {
+      "home_base": "ishtar_temple",
+      "patrol_zone": [
+        "ishtar_temple",
+        "snowfield_canyon"
+      ],
+      "roam_mode": "tethered"
+    },
+    "silver_wolf": {
+      "home_base": "desert_outskirts",
+      "patrol_zone": [
+        "desert_outskirts",
+        "snowfield_canyon"
+      ],
+      "roam_mode": "tethered"
+    }
+  },
+  "events": [
+    {
+      "id": "ev_fsf_01_ayaka_arrival",
+      "title": "绫香抵达与第一夜混乱",
+      "brief": "伪圣杯战争首夜爆发令咒抢夺与暗杀，理查一世与绫香缔结了因果不明的魔力联系。",
+      "window": {
+        "day": 1,
+        "time_slot": "黄昏"
+      },
+      "location_id": "snowfield_central",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "ayaka_sajyou_fsf"
+        ],
+        "optional": [
+          "richard_i"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "ev_fsf_01_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "街区传来急促警笛与莫名魔力涟漪，一名戴眼镜的金发女子正神色慌张地逃离暗巷。",
+        "deep": "伪圣杯战争首夜爆发令咒抢夺与暗杀。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_01_done"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_fsf_02_hero_greeting",
+      "title": "英雄王的打招呼",
+      "brief": "吉尔伽美什与恩奇都在溪谷全力交锋重逢，轰出巨大陨石坑震撼全城。",
+      "window": {
+        "day": 2,
+        "time_slot": "清晨"
+      },
+      "location_id": "snowfield_canyon",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "gilgamesh",
+          "enkidu"
+        ],
+        "optional": [
+          "tine_chelc",
+          "silver_wolf"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "ev_fsf_02_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "城市远郊的荒漠升起震耳欲聋的冲击波与漫天沙柱，地面宛如陨石坠落般剧烈震颤。",
+        "deep": "两位神话挚友正以足以重写地形的宝具彼此致意。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_02_done"
+        ],
+        "divergence_delta": 6
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_fsf_03_opera_riot",
+      "title": "歌剧院骚乱与审讯",
+      "brief": "理查一世因轰破歌剧院屋顶成为史上首个被铐上手铐的从者，警局卷入风暴中心。",
+      "window": {
+        "day": 2,
+        "time_slot": "黄昏"
+      },
+      "location_id": "snowfield_opera",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "richard_i",
+          "ayaka_sajyou_fsf",
+          "orlando_reeve"
+        ],
+        "optional": [
+          "dumas"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "ev_fsf_03_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "歌剧院屋顶被金光轰碎，警方迅速封锁街区并带走一名红发青年与眼镜女子。",
+        "deep": "雪原市警局正以拟似宝具武装面对真正的英灵。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_03_done"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_fsf_04_church_vs_dead",
+      "title": "监督官神父与死徒",
+      "brief": "七成机械改造的代行者汉萨与多心脏死徒捷斯塔展开激战。",
+      "window": {
+        "day": 3,
+        "time_slot": "深夜"
+      },
+      "location_id": "snowfield_central",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "hansa_cervantes",
+          "jester_karture"
+        ],
+        "optional": [
+          "zealot"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "ev_fsf_04_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "深夜闹市区响起金属碰撞与沉重爆裂声，柏油路面裂开诡异血痕。",
+        "deep": "圣堂教会代行者正在街心追猎潜入雪原的死徒。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_04_done"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_fsf_05_pale_rider_ward",
+      "title": "缲丘家的苍白骑士",
+      "brief": "小椿以令咒维持「永远孤独一人」的梦境结界，西格玛立誓守护小椿并毁掉系统。",
+      "window": {
+        "day": 5,
+        "time_slot": "深夜"
+      },
+      "location_id": "central_hospital",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "tsubaki_kuruoka",
+          "sigma"
+        ],
+        "optional": [
+          "pale_rider",
+          "watcher"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "ev_fsf_05_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "整座城市的通讯信号与出城公路骤然陷入死寂白雾，仿佛与外界彻底隔绝。",
+        "deep": "苍白骑士的梦境病疫正在吞没整座雪原市。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_05_done",
+          "fsf_watcher_whisper"
+        ],
+        "divergence_delta": 7
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_fsf_05b_true_war_unveiled",
+      "title": "真圣杯战争揭幕与幻象狂潮",
+      "brief": "法兰契丝卡·普勒拉蒂以螺湮城大幻象强行撕开伪装，真圣杯战争六骑浮出水面。",
+      "window": {
+        "day": 6,
+        "time_slot": "黄昏"
+      },
+      "location_id": "snowfield_opera",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "francesca_prelati",
+          "faldeus_dioland"
+        ],
+        "optional": [
+          "true_assassin_fsf",
+          "hippolyta"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "fsf_true_war_unveiled"
+        ]
+      },
+      "prep_clue": {
+        "surface": "黄昏天际浮现出倒悬于云层的虚假古堡倒影，全城广播一度被诡异的笑声截断。",
+        "deep": "重叠在伪圣杯之下的另一场真正仪式已然彻底揭幕。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "fsf_true_war_unveiled",
+          "fsf_prelati_mirage_seen"
+        ],
+        "divergence_delta": 8
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_fsf_06_canyon_clash",
+      "title": "溪谷激战",
+      "brief": "黑泥强化的阿尔喀德斯与英雄王展开震撼灵脉的对决。",
+      "window": {
+        "day": 7,
+        "time_slot": "黄昏"
+      },
+      "location_id": "snowfield_canyon",
+      "tendency": 0.92,
+      "participants": {
+        "required": [
+          "gilgamesh",
+          "alcides"
+        ],
+        "optional": [
+          "bazdilot_cordelion",
+          "hippolyta"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "ev_fsf_06_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "二十公里外的荒漠深处传来破空尖啸，金色宝光与赤黑雾气撕裂暮色。",
+        "deep": "被黑泥污染的大英雄正在荒漠正面对决英雄王。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_06_done",
+          "fsf_alcides_mud_seen"
+        ],
+        "divergence_delta": 8
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 4
+      }
+    },
+    {
+      "id": "ev_fsf_07_flat_fall",
+      "title": "弗拉特之死与提亚觉醒",
+      "brief": "狙击枪声后费拉特陨落，其体内的魔力炉幻想种「提亚」睁开双眼。",
+      "window": {
+        "day": 10,
+        "time_slot": "深夜"
+      },
+      "location_id": "crystal_tower",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "flat_escardos"
+        ],
+        "optional": [
+          "jack_the_ripper_berserker",
+          "faldeus_dioland"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "fsf_thia_awakened"
+        ]
+      },
+      "prep_clue": {
+        "surface": "水晶塔附近所有电子监控瞬间漆黑，一道无法理解的非人气息横扫全城。",
+        "deep": "暗杀者的枪弹击碎了最后的理性容器，深眠的灾厄正在苏醒。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "fsf_thia_awakened",
+          "fsf_flat_anomaly"
+        ],
+        "divergence_delta": 10
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 5
+      }
+    },
+    {
+      "id": "ev_fsf_07b_ishtar_gugalanna",
+      "title": "伊斯塔神殿与天之公牛降临",
+      "brief": "菲莉亚体内的神灵伊斯塔唤醒天之公牛古伽兰那，芬巴巴在森林神殿发出震天咆哮迎战旧日仇敌。",
+      "window": {
+        "day": 11,
+        "time_slot": "黄昏"
+      },
+      "location_id": "ishtar_temple",
+      "tendency": 0.95,
+      "participants": {
+        "required": [
+          "filia_ishtar",
+          "humbaba"
+        ],
+        "optional": [
+          "haruri_borzak",
+          "gilgamesh",
+          "enkidu"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "fsf_gugalanna_awakened"
+        ]
+      },
+      "prep_clue": {
+        "surface": "城外森林上空乌云骤然化作金紫雷涡，地平线传来宛如群山崩踏的巨响。",
+        "deep": "神代天灾级兽影正在青金石神殿之上苏醒。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "fsf_gugalanna_awakened",
+          "fsf_ishtar_storm_omen"
+        ],
+        "divergence_delta": 10
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 5
+      }
+    },
+    {
+      "id": "ev_fsf_08_aurora_fall",
+      "title": "极光坠落 · 48小时倒计时",
+      "brief": "外部高层下达彻底抹消雪原市的轰炸计划，终局之战迫在眉睫。",
+      "window": {
+        "day": 13,
+        "time_slot": "黄昏"
+      },
+      "location_id": "snowfield_police",
+      "tendency": 1.0,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "orlando_reeve"
+        ],
+        "optional": [
+          "dumas",
+          "faldeus_dioland",
+          "ayaka_sajyou_fsf"
+        ]
+      },
+      "preconditions": {
+        "forbidden_flags": [
+          "ev_fsf_08_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "高空浮现异常反光，城市防空与地下广播悄然进入异常戒备态。",
+        "deep": "国家机器已将雪原市列为必须彻底抹除的隔离失控区。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_08_done"
+        ],
+        "divergence_delta": 12
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 5
+      }
+    },
+    {
+      "id": "ev_fsf_dyn_01_faldeus_snipe_net",
+      "title": "真暗杀网与战略狙击",
+      "brief": "法迪乌斯判定战局偏离预期，启动真暗杀者与国家特勤狙击班定点清除高威胁目标。",
+      "window": {
+        "day_range": [
+          2,
+          12
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "snowfield_police",
+      "tendency": 0.85,
+      "participants": {
+        "required": [
+          "faldeus_dioland",
+          "true_assassin_fsf"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "min_divergence": 10,
+        "forbidden_flags": [
+          "ev_fsf_dyn_01_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "多处高楼天台出现反光镜面闪瞬，城市交通信号被静默接管。",
+        "deep": "无声狙击与深渊暗杀网已锁定街区要道。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_dyn_01_done",
+          "fsf_true_assassin_spotted"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_fsf_dyn_02_prelati_mirage",
+      "title": "螺湮城大幻象蔓延",
+      "brief": "普勒拉蒂趁乱扩大幻象规模，试图混淆伪/真双方阵营情报并引发误杀混战。",
+      "window": {
+        "day_range": [
+          3,
+          12
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "snowfield_central",
+      "tendency": 0.88,
+      "participants": {
+        "required": [
+          "francesca_prelati"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "min_divergence": 14,
+        "forbidden_flags": [
+          "ev_fsf_dyn_02_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "繁华街区的霓虹与建筑轮廓忽然扭曲重叠，行人的记忆出现短暂空白。",
+        "deep": "大规模高位幻术正在侵蚀中心街区的空间感知。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_dyn_02_done",
+          "fsf_prelati_mirage_seen"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    },
+    {
+      "id": "ev_fsf_dyn_03_alcides_hunt",
+      "title": "黑泥复仇者猎杀令",
+      "brief": "巴兹迪洛特以令咒驱使阿尔喀德斯主动猎杀具备神性的高危从者以夺取宝具。",
+      "window": {
+        "day_range": [
+          4,
+          13
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "snowfield_canyon",
+      "tendency": 0.9,
+      "participants": {
+        "required": [
+          "bazdilot_cordelion",
+          "alcides"
+        ],
+        "optional": [
+          "hippolyta"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 16,
+        "forbidden_flags": [
+          "ev_fsf_dyn_03_done"
+        ]
+      },
+      "prep_clue": {
+        "surface": "荒漠夜空划过数道漆黑泛红的流星般箭光，震碎数公里外的废弃水塔。",
+        "deep": "伴生粘稠黑泥的复仇箭影正沿灵脉搜寻猎物。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "ev_fsf_dyn_03_done",
+          "fsf_alcides_mud_seen"
+        ],
+        "divergence_delta": 5
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_fsf_dyn_04_ishtar_gugalanna_omen",
+      "title": "雷云低垂·神威威压",
+      "brief": "（沙盒终局危机）伊斯塔神殿加速吸取周边地脉，古伽兰那降临前兆开始波及整座雪原市。",
+      "window": {
+        "day_range": [
+          5,
+          14
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "ishtar_temple",
+      "tendency": 0.95,
+      "sandbox_eligible": true,
+      "participants": {
+        "required": [
+          "filia_ishtar"
+        ],
+        "optional": [
+          "humbaba",
+          "gilgamesh"
+        ]
+      },
+      "preconditions": {
+        "min_divergence": 22,
+        "forbidden_flags": [
+          "fsf_gugalanna_awakened"
+        ]
+      },
+      "prep_clue": {
+        "surface": "无风的晴空突然聚起青金石色雷云，城郊鸟兽尽数逃离森林。",
+        "deep": "神代雷霆正于森林神殿上空急速收束。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "fsf_ishtar_storm_omen"
+        ],
+        "divergence_delta": 7
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 3
+      }
+    },
+    {
+      "id": "ev_fsf_dyn_05_dumas_brigade",
+      "title": "警局拟似宝具武装推进",
+      "brief": "大仲马连夜完成二十八套拟似宝具武装，奥兰德率队正式强力介入从者战场。",
+      "window": {
+        "day_range": [
+          3,
+          12
+        ]
+      },
+      "prep_hours": 6,
+      "location_id": "snowfield_police",
+      "tendency": 0.82,
+      "participants": {
+        "required": [
+          "dumas",
+          "orlando_reeve"
+        ],
+        "optional": []
+      },
+      "preconditions": {
+        "min_divergence": 12,
+        "forbidden_flags": [
+          "fsf_dumas_brigade_deployed"
+        ]
+      },
+      "prep_clue": {
+        "surface": "数十名全副武装的特警封锁中心街区，配枪与护甲泛起极不自然的微弱金光。",
+        "deep": "普通人组成的枪士团正携带作家铸造的拟似宝具踏入神秘战场。"
+      },
+      "on_trigger": {
+        "set_flags": [
+          "fsf_dumas_brigade_deployed"
+        ],
+        "divergence_delta": 4
+      },
+      "on_missing": {
+        "required": "SKIP",
+        "optional": "DROP_OPTIONAL",
+        "divergence_delta": 2
+      }
+    }
+  ]
+}

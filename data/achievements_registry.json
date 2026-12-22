@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "achievements": [
+    {
+      "id": "serious_first_chronicle",
+      "title": "首个观测记录",
+      "category": "serious",
+      "rarity": "bronze",
+      "hidden": false,
+      "worldlines": ["*"],
+      "condition_hint": "首次完整走完一个世界线并进入幕间归档（非 BE）。",
+      "audit_criteria": "ending_type 不属于 BAD_END / PRUNED_END，且本局已完成正常或特殊终局结案归档。"
+    },
+    {
+      "id": "serious_grail_victor",
+      "title": "圣杯的抵达者",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": false,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki", "fapo_trifas", "fsf_snowfield", "fproto_1999", "fproto_fragments", "fsr_edo", "custom_sandbox"],
+      "condition_hint": "在圣杯战争/盈月之仪中笑到最后，成为最终胜者或正式触及圣杯。",
+      "audit_criteria": "摘要明确记录玩家阵营在圣杯战争/盈月之仪中胜出、击败/淘汰主要竞争者或正式触及圣杯本体。"
+    },
+    {
+      "id": "serious_break_the_grail",
+      "title": "否定万能之釜",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": false,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki", "fapo_trifas", "fsf_snowfield", "fproto_1999", "fproto_fragments", "fsr_edo", "custom_sandbox"],
+      "condition_hint": "拒绝许愿，以武力、魔术或决意主动破坏或终止圣杯降临。",
+      "audit_criteria": "摘要记录玩家拒绝向圣杯许愿，并采取破坏、封印、解体或令仪式中止的方式终结了大圣杯/盈月。"
+    },
+    {
+      "id": "serious_no_seals_used",
+      "title": "无需束缚的信赖",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": false,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki", "fapo_trifas", "fsf_snowfield", "fproto_1999", "fproto_fragments", "fsr_edo", "custom_sandbox"],
+      "condition_hint": "全程未消耗任何一画令咒完成整局战役（非 BE）。",
+      "audit_criteria": "campaign_stats.command_seals_used == 0 且 ending_type 不属于 BAD_END / PRUNED_END，且 total_turns >= 3。"
+    },
+    {
+      "id": "serious_all_seals_spent",
+      "title": "燃尽三画的觉悟",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki", "fapo_trifas", "fsf_snowfield", "fproto_1999", "fproto_fragments", "fsr_edo", "custom_sandbox"],
+      "condition_hint": "在关键战局中耗尽全部三画令咒，仍坚持走完故事。",
+      "audit_criteria": "campaign_stats.command_seals_used >= 3 或 command_seals_remaining == 0 且完整走完至结案。"
+    },
+    {
+      "id": "serious_true_bond",
+      "title": "波长完全同调",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": false,
+      "worldlines": ["*"],
+      "condition_hint": "与搭档从者或核心同伴缔结至深羁绊，在绝境中彼此托付性命与过往。",
+      "audit_criteria": "摘要展现玩家与搭档从者或核心同伴之间深厚的双向信赖、过往坦白、生死托付或梦境共鸣的高潮羁绊描写。"
+    },
+    {
+      "id": "serious_despair_survivor",
+      "title": "钢丝上的生还者",
+      "category": "serious",
+      "rarity": "prismatic",
+      "hidden": false,
+      "worldlines": ["*"],
+      "condition_hint": "在「绝望难度」下活着走完世界线且未触发人理剪定。",
+      "audit_criteria": "campaign_stats.difficulty == 'DESPAIR' 且 ending_type 不属于 BAD_END / PRUNED_END。"
+    },
+    {
+      "id": "serious_pruning_brink",
+      "title": "剪定边缘的奇迹",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "世界线一度逼近剪定警戒或抑止力介入，最终强行挽回并迎来终局。",
+      "audit_criteria": "campaign_stats.divergence_band 为 SINGULARITY/PRUNING_ALERT 或摘要记录世界线濒临剪定、抑止力介入警告后仍成功收束非剪定结局。"
+    },
+    {
+      "id": "serious_mortal_defiance",
+      "title": "凡人之躯，比肩神明",
+      "category": "serious",
+      "rarity": "prismatic",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "在重伤、无从者或极大灵格劣势下，凭借谋略或觉悟正面逆转并击败超规格强敌。",
+      "audit_criteria": "摘要明确记录玩家在严重伤势、失去从者或实力差距悬殊的情况下，靠战术、觉悟、底牌或地形配合完成以弱胜强的逆转。"
+    },
+    {
+      "id": "serious_peaceful_accord",
+      "title": "越过宿命的握手",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["*"],
+      "condition_hint": "未将宿敌赶尽杀绝，而是通过交涉、和解或结盟改写了原著既定的惨烈悲剧。",
+      "audit_criteria": "摘要显示玩家通过谈判、说服、宽恕或结盟避免了宿敌之间的死斗或拯救了本该惨死的原著角色。"
+    },
+    {
+      "id": "serious_lone_master",
+      "title": "孤身入局者",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki", "fapo_trifas", "fsf_snowfield", "fproto_1999", "fproto_fragments", "fsr_edo", "custom_sandbox"],
+      "condition_hint": "经历失去从者或开局无从者的困境后，凭自身手腕在战局中站稳脚跟。",
+      "audit_criteria": "摘要或状态显示玩家在无从者状态或从者离场/阵亡后，依靠自身魔术、盟约或智谋继续周旋推进战局。"
+    },
+    {
+      "id": "serious_world_hopper",
+      "title": "跨越人理的旅人",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": false,
+      "worldlines": ["*"],
+      "condition_hint": "使用跨周目继承档案在新的世界线完成整局战役。",
+      "audit_criteria": "campaign_stats.inherited_from 非空且已完成本局结案归档。"
+    },
+    {
+      "id": "serious_fsn_dawn",
+      "title": "冬木之冬的破晓",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["fsn_fuyuki"],
+      "condition_hint": "走完第五次圣杯战争主线，令冬木市迎来摆脱圣杯诅咒的黎明。",
+      "audit_criteria": "worldline 为 fsn_fuyuki 且达成非 BE/PRUNED_END 终局，冬木危机告一段落。"
+    },
+    {
+      "id": "serious_fz_no_fire",
+      "title": "熄灭十年前的业火",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["fz_fuyuki"],
+      "condition_hint": "在第四次圣杯战争中阻止冬木大火惨剧，改写十年前的绝望终局。",
+      "audit_criteria": "worldline 为 fz_fuyuki 且摘要明确表示成功阻止大圣杯黑泥倾泻或冬木大火惨剧未曾发生。"
+    },
+    {
+      "id": "serious_tsuki_moonfall",
+      "title": "满月之下的回答",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["tsukihime_misaki", "tsukihime_remake"],
+      "condition_hint": "在三咲/总耶的死徒夜话中直面死与血的宿命，抵达月下终局。",
+      "audit_criteria": "worldline 为 tsukihime_misaki 或 tsukihime_remake 且完成非 BE 终局。"
+    },
+    {
+      "id": "serious_tsuki_true_ancestor",
+      "title": "与真祖的约定",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["tsukihime_misaki", "tsukihime_remake"],
+      "condition_hint": "守护住爱尔奎特的人性或与远野家血脉达成真正意义上的和解。",
+      "audit_criteria": "摘要记录与爱尔奎特缔结长久约定/抑止吸血冲动，或与远野秋叶等家主核心成员化解血脉宿怨。"
+    },
+    {
+      "id": "serious_knk_boundary",
+      "title": "俯瞰生死之境",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["knk_mifune"],
+      "condition_hint": "查明并终结观布子市的异常事件，直面根源与「杀意」的边界。",
+      "audit_criteria": "worldline 为 knk_mifune 且完成非 BE 终局，观布子市核心怪异收束。"
+    },
+    {
+      "id": "serious_mahoyo_fifth",
+      "title": "第五法的见证者",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["mahoyo_misaki"],
+      "condition_hint": "在三咲町见证青子、有珠与草十郎的碰撞，走完魔法使之夜。",
+      "audit_criteria": "worldline 为 mahoyo_misaki 且摘要体现见证第五魔法/游乐园决战或核心羁绊收束并达成非 BE 终局。"
+    },
+    {
+      "id": "serious_fsr_waxing_moon",
+      "title": "盈月残照 · 江户终章",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["fsr_edo"],
+      "condition_hint": "在庆安四年的江户尘埃落定盈月之仪，写下自己的终局。",
+      "audit_criteria": "worldline 为 fsr_edo 且完成非 BE 终局。"
+    },
+    {
+      "id": "serious_fapo_hanging_gardens",
+      "title": "空中庭园的审判",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["fapo_trifas"],
+      "condition_hint": "在红黑十四骑圣杯大战中平息图利法斯与大圣杯的纷争。",
+      "audit_criteria": "worldline 为 fapo_trifas 且完成非 BE 终局。"
+    },
+    {
+      "id": "serious_fsf_proto_echo",
+      "title": "伪典与原典的终响",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["fsf_snowfield", "fproto_1999", "fproto_fragments"],
+      "condition_hint": "终结雪原或东京的异常圣杯仪式，见证原典/伪典世界线落幕。",
+      "audit_criteria": "worldline 为 fsf_snowfield / fproto_1999 / fproto_fragments 之一且完成非 BE 终局。"
+    },
+    {
+      "id": "serious_world_enemy",
+      "title": "众矢之的，犹自前行",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "因展露破格战力引来多方敌对势力停战合围或连环算计，仍在四面楚歌中走到终局。",
+      "audit_criteria": "摘要或 coalitions 统计显示玩家展露过压倒性/异常战力，促使多方敌对势力联合围堵或算计，且玩家仍推进至终局。"
+    },
+    {
+      "id": "meme_early_dojo",
+      "title": "道场速通学员",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "开局前 3 日内即惨遭 BE 退场，光速打卡死亡结局。",
+      "audit_criteria": "ending_type 为 BAD_END / PRUNED_END 且 campaign_stats.total_days <= 3。"
+    },
+    {
+      "id": "meme_give_up_seals",
+      "title": "理性蒸发 · 放弃治疗",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki", "fapo_trifas", "fsf_snowfield", "fproto_1999", "fproto_fragments", "fsr_edo", "custom_sandbox"],
+      "condition_hint": "主动交出/放弃令咒或中途宣称弃权退出战争。",
+      "audit_criteria": "摘要记录玩家曾主动放弃令咒、解除契约退赛或向监督者申请弃权退出圣杯战争。"
+    },
+    {
+      "id": "meme_lancer_ga_shinda",
+      "title": "自古枪兵幸运 E",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki", "fapo_trifas", "fsf_snowfield", "fproto_1999", "fproto_fragments", "fsr_edo", "custom_sandbox"],
+      "condition_hint": "本局中 Lancer 职阶从者率先退场，或遭遇极其倒霉/离奇的退场方式。",
+      "audit_criteria": "摘要或死亡名单显示 Lancer 职阶从者最早阵亡、遭自害令咒处决，或以极其憋屈倒霉的方式退场。"
+    },
+    {
+      "id": "meme_suicide_command",
+      "title": "自害吧，从者！",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki", "fapo_trifas", "fsf_snowfield", "fproto_1999", "fproto_fragments", "fsr_edo", "custom_sandbox"],
+      "condition_hint": "令咒被用于强迫从者自害，或下达极度离谱的反人类/社死命令。",
+      "audit_criteria": "摘要明确记录本局中任意御主用令咒命令从者自杀/自害，或发出荒诞绝伦的强制命令。"
+    },
+    {
+      "id": "meme_mapo_tofu",
+      "title": "愉悦的麻婆豆腐",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "剧情中出现吃特辣麻婆豆腐，或在教会/食堂被神父系角色「愉悦」坑害或共餐。",
+      "audit_criteria": "摘要明确提及麻婆豆腐、教会餐桌对饮/被神父以愉悦姿态调侃或款待的情节。"
+    },
+    {
+      "id": "meme_emiya_kitchen",
+      "title": "卫宫家今天的饭",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": false,
+      "worldlines": ["*"],
+      "condition_hint": "在紧绷局势的间隙，依然执着于认真做饭、开灶聚餐或招待敌方蹭饭。",
+      "audit_criteria": "摘要中出现玩家或主要角色认真下厨、准备丰盛饭桌、甚至与敌对阵营一起坐下吃饭的桥段。"
+    },
+    {
+      "id": "meme_tohsaka_tech",
+      "title": "魔术师与现代家电的死斗",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": false,
+      "worldlines": ["*"],
+      "condition_hint": "魔术师角色被手机、电脑、录像机等现代电子产品难住或搞坏设备。",
+      "audit_criteria": "摘要记录魔术师或古代英灵因不会操作手机/电脑/现代电器而吃瘪、困惑或直接把设备弄坏。"
+    },
+    {
+      "id": "meme_gas_leak",
+      "title": "煤气泄漏，勿传谣",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["*"],
+      "condition_hint": "闹出惊天动地的魔术/宝具动静，却被对外粉饰成「煤气管道泄漏」或日常事故。",
+      "audit_criteria": "campaign_stats.gas_leak_count >= 1 或摘要明确出现将战斗/爆炸掩盖为煤气泄漏、燃气事故的剧情。"
+    },
+    {
+      "id": "meme_animal_park",
+      "title": "心惊胆战之动物乐园",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "遭遇异变时试图临阵脱逃、回家装死或锁门静观其变，结果反被使魔/敌方堵门暴打。",
+      "audit_criteria": "摘要记录主角试图避战逃回家、窝在房间装没事，结果反而遭到敌人或使魔伏击/堵门。"
+    },
+    {
+      "id": "meme_pruned_speedrun",
+      "title": "抑止力：你小子别太离谱",
+      "category": "meme",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "把世界线彻底玩崩，直接触发人理剪定终局或惹来抑止力重拳清场。",
+      "audit_criteria": "ending_type == 'PRUNED_END' 或摘要记录因过度偏离世界线而招致抑止力直接清场介入。"
+    },
+    {
+      "id": "meme_carnival_chaos",
+      "title": "幻想嘉年华片场",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "把原本压抑严肃的型月剧情，硬生生演成了全员跨阵营喝茶、吐槽、打牌或修罗场喜剧。",
+      "audit_criteria": "摘要整体氛围明显走向欢脱群像喜剧、跨阵营喝茶打牌/逛街修罗场或全员画风崩坏。"
+    },
+    {
+      "id": "meme_no_magic_bakumatsu",
+      "title": "幕末哪有什么魔力啦！",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki", "fapo_trifas", "fsf_snowfield", "fproto_1999", "fproto_fragments", "fsr_edo", "custom_sandbox"],
+      "condition_hint": "靠极度贫弱的魔力、偏门弱势手段或纯粹的凡人智慧，硬生生啃下了纸面实力悬殊的强敌。",
+      "audit_criteria": "摘要记录在魔力枯竭/素质贫弱/缺乏正统魔术体系的情况下，以剑技、体术、机关或阴招反杀高规格对手。"
+    },
+    {
+      "id": "meme_fsn_ryuudou_rush",
+      "title": "不听远坂言，吃亏在柳洞",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["fsn_fuyuki"],
+      "condition_hint": "不做准备直接头铁夜袭柳洞寺，踩进主场阵地吃大瘪或险些团灭。",
+      "audit_criteria": "worldline 为 fsn_fuyuki 且摘要记录在缺乏侦察/准备时硬闯柳洞寺并遭到阵地/埋伏迎头痛击。"
+    },
+    {
+      "id": "meme_fsn_cant_stand",
+      "title": "站不起来了（物理）",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["fsn_fuyuki"],
+      "condition_hint": "在绝境压迫下直接放弃挣扎摆烂，达成无言结局。",
+      "audit_criteria": "worldline 为 fsn_fuyuki 且摘要记录主角在压倒性绝境下放弃起身/停止反抗而草率落幕。"
+    },
+    {
+      "id": "meme_fz_drama_he",
+      "title": "欢迎收听四战温馨广播剧",
+      "category": "meme",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["fz_fuyuki"],
+      "condition_hint": "在公认全员悲剧的四战里，硬生生给雁夜/肯尼斯/爱丽丝菲尔等悲剧角色打出逆天大团圆。",
+      "audit_criteria": "worldline 为 fz_fuyuki 且摘要记录多名原著注定惨死的悲剧角色（如雁夜、肯尼斯、爱丽丝菲尔等）奇迹般存活或获得温暖结局。"
+    },
+    {
+      "id": "meme_fuyuki_backstab",
+      "title": "冬木传统艺能：背后一刀",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["fsn_fuyuki", "fz_fuyuki"],
+      "condition_hint": "本局上演了盟友背刺、弟子捅师父或强抢他人从者契约的名场面。",
+      "audit_criteria": "摘要明确记录同盟反目背刺、暗算恩师/前辈或半路截胡夺取他人从者契约的剧情。"
+    },
+    {
+      "id": "meme_tsuki_say_no",
+      "title": "请发扬无法说 NO 的精神",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["tsukihime_misaki", "tsukihime_remake"],
+      "condition_hint": "面对爱尔奎特或夜话卷入事件坚决拒绝帮忙、只想安稳睡大觉，结果立刻引火烧身。",
+      "audit_criteria": "worldline 为 tsukihime_misaki/remake 且摘要记录主角明确拒绝卷入/拒绝帮忙试图回家睡觉却立即招来灾难或强行入局。"
+    },
+    {
+      "id": "meme_tsuki_hostile_chair",
+      "title": "这把椅子一定有问题",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["tsukihime_misaki", "tsukihime_remake"],
+      "condition_hint": "在洋馆或街巷因精神冲击、魔眼过载或暴走情绪迁怒于无辜家具/路边杂物。",
+      "audit_criteria": "摘要记录在洋馆或房间中因精神崩溃/魔眼异常/情绪失控而破坏椅子、家具或无辜摆设的桥段。"
+    },
+    {
+      "id": "meme_knk_ice_cream",
+      "title": "草莓味冰淇淋保卫战",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": false,
+      "worldlines": ["knk_mifune"],
+      "condition_hint": "在观布子市连环怪异的夹缝中，依然执着于草莓冰淇淋、矿泉水或干也式的日常投喂。",
+      "audit_criteria": "worldline 为 knk_mifune 且摘要提及草莓冰淇淋、甜品、矿泉水投喂或类似的温馨日常片段。"
+    },
+    {
+      "id": "meme_mahoyo_not_miss_blue",
+      "title": "此时青子还不叫 Miss Blue",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["mahoyo_misaki"],
+      "condition_hint": "在 1980 年代三咲町卷入久远寺宅邸鸡飞狗跳的同居生活，顺带蹭吃蹭喝差点被魔法轰飞。",
+      "audit_criteria": "worldline 为 mahoyo_misaki 且摘要体现久远寺宅邸同居日常、蹭饭斗嘴或差点挨青子魔弹/有珠童话轰炸的欢乐桥段。"
+    },
+    {
+      "id": "meme_fsr_edo_tourism",
+      "title": "江户美食与撸狗指南",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": false,
+      "worldlines": ["fsr_edo"],
+      "condition_hint": "把盈月之仪跑成了江户观光团，逛吃各町路边摊、撸猫撸狗比打圣杯战还积极。",
+      "audit_criteria": "worldline 为 fsr_edo 且摘要突出展现逛街吃路边摊、摸猫摸狗或日常观光互动。"
+    },
+    {
+      "id": "meme_gilles_raid_boss",
+      "title": "海魔体验卡 · 全城公敌",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "实力或动静离谱到把原本互相死磕的敌人们逼成临时统一战线，活生生打成了副本大 Boss。",
+      "audit_criteria": "摘要或 coalitions 显示本该互斗的多组敌对势力为了应对玩家方的破格战力或大动静被迫临时联手围攻。"
+    },
+    {
+      "id": "serious_rz_truth_unveiled",
+      "title": "列车终点：真相揭晓",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["el_melloi_rail_zeppelin"],
+      "condition_hint": "在魔眼搜集列车上侦破连环密室与失窃案，揪出隐藏车厢背后的真凶。",
+      "audit_criteria": "worldline 为 el_melloi_rail_zeppelin 且完成非 BE 终局，摘要记录已查明或挫败哈特雷斯博士与隐藏车厢的伪圣杯阴谋。"
+    },
+    {
+      "id": "serious_rz_rhongomyniad_echo",
+      "title": "圣枪之影，破晓同行",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["el_melloi_rail_zeppelin"],
+      "condition_hint": "见证亚德解除拘束、格蕾挥出闪耀于终焉之枪的决定性一击，或守护住格蕾与二世之间的师徒羁绊。",
+      "audit_criteria": "worldline 为 el_melloi_rail_zeppelin 且摘要明确记录格蕾解放圣枪 Rhongomyniad / 与二世携手破局或化解奥尔加玛丽危机并安全收束。"
+    },
+    {
+      "id": "serious_fsf_double_war_end",
+      "title": "双圣杯的终末黎明",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": false,
+      "worldlines": ["fsf_snowfield"],
+      "condition_hint": "在「伪」与「真」双重圣杯战争重叠的雪原市存活至最后，化解城市级毁灭危机。",
+      "audit_criteria": "worldline 为 fsf_snowfield 且完成非 BE/PRUNED_END 终局，雪原市极光坠落或古伽兰那/提亚危机得到收束。"
+    },
+    {
+      "id": "serious_fsf_watcher_trial",
+      "title": "凡人的枪尖，试炼的回答",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["fsf_snowfield"],
+      "condition_hint": "在雪原市直面 Watcher 的试炼，守护缲丘椿并见证凡人佣兵挥出属于自己的一枪。",
+      "audit_criteria": "worldline 为 fsf_snowfield 且摘要体现西格玛完成 Watcher 试炼觉醒、或成功拯救/守护缲丘椿打破孤独梦境结界。"
+    },
+    {
+      "id": "serious_fapo_save_homunculus",
+      "title": "超越器皿的自由意志",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["fapo_trifas"],
+      "condition_hint": "庇护并唤醒人造人的自我意志，见证他（或他们）挣脱「供魔电池」的宿命。",
+      "audit_criteria": "worldline 为 fapo_trifas 且摘要明确记录拯救齐格或解放千界树人造人们、改写其作为消耗品的悲惨命运。"
+    },
+    {
+      "id": "serious_fapo_hero_duel",
+      "title": "赤与黑的骑士誓言",
+      "category": "serious",
+      "rarity": "silver",
+      "hidden": false,
+      "worldlines": ["fapo_trifas"],
+      "condition_hint": "在红黑十四骑混战中见证或亲历震撼灵魂的英雄正面对决与信念传承。",
+      "audit_criteria": "worldline 为 fapo_trifas 且摘要记录齐格飞托付心脏、迦尔纳与齐格/阿喀琉斯与喀戎等英雄级正面决斗与荣耀传承。"
+    },
+    {
+      "id": "serious_proto_thirteen_seals",
+      "title": "圆桌十三拘束 · 拯救世界之战",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["fproto_fragments", "fproto_1999"],
+      "condition_hint": "在东京圣杯战争中解除过半乃至全部圆桌拘束，直面真正的世界级灾厄。",
+      "audit_criteria": "worldline 为 fproto_fragments 或 fproto_1999 且摘要记录亚瑟·潘德拉贡解放多项圆桌拘束挥出誓约胜利之剑，阻止兽/黑化大灾难。"
+    },
+    {
+      "id": "serious_proto_break_manaka",
+      "title": "坠星之夜，斩断根源执念",
+      "category": "serious",
+      "rarity": "gold",
+      "hidden": true,
+      "worldlines": ["fproto_fragments", "fproto_1999"],
+      "condition_hint": "直面直连根源的少女「沙条爱歌」，在爱与疯狂交织的终局中守护东京与沙条绫香。",
+      "audit_criteria": "worldline 为 fproto_fragments 或 fproto_1999 且摘要记录直面并阻止沙条爱歌的献祭仪式，守护沙条绫香或斩断其对根源的失控执念。"
+    },
+    {
+      "id": "meme_rz_waver_overwork",
+      "title": "孔明老师今天也没睡醒",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": false,
+      "worldlines": ["el_melloi_rail_zeppelin"],
+      "condition_hint": "在魔眼搜集列车上见证埃尔梅罗二世一边抽雪茄叹气一边替全车问题学生收拾烂摊子。",
+      "audit_criteria": "worldline 为 el_melloi_rail_zeppelin 且摘要出现埃尔梅罗二世过劳胃痛、被迫连轴推理擦屁股或被学生/蕾妮丝折腾的桥段。"
+    },
+    {
+      "id": "meme_rz_auction_bankrupt",
+      "title": "魔眼拍卖会 · 荷包大破",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["el_melloi_rail_zeppelin"],
+      "condition_hint": "在拍卖会沙龙里疯狂竞价、砸穿预算，或把列车搞成大型追债与推销现场。",
+      "audit_criteria": "worldline 为 el_melloi_rail_zeppelin 且摘要记录在魔眼拍卖会上天价竞拍、负债累累、敲竹杠或借钱竞价的欢乐桥段。"
+    },
+    {
+      "id": "meme_fsf_handcuffed_king",
+      "title": "史上首个戴手铐的从者",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": false,
+      "worldlines": ["fsf_snowfield"],
+      "condition_hint": "见证英灵因为搞出离谱大动静被雪原市警察局当场拷走审讯，甚至在警局里聊起人生理想。",
+      "audit_criteria": "worldline 为 fsf_snowfield 且摘要出现理查一世或其他从者被警察戴上手铐带进雪原市警局审讯或大仲马警官队搞事的名场面。"
+    },
+    {
+      "id": "meme_fsf_flat_chaos",
+      "title": "二世教室的头号问题儿",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["fsf_snowfield"],
+      "condition_hint": "见证费拉特把神圣庄严的圣杯战争当成欢乐实地考察，顺便让远在伦敦的二世遥控血压飙升。",
+      "audit_criteria": "worldline 为 fsf_snowfield 且摘要记录费拉特以荒唐天才操作捣乱战局、把从者当银怀表玩具或引发远端老师吐槽/胃痛的桥段。"
+    },
+    {
+      "id": "meme_fapo_astolfo_evaporation",
+      "title": "理性蒸发 D 的破坏力",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": false,
+      "worldlines": ["fapo_trifas"],
+      "condition_hint": "遭遇或放任阿斯托尔福完全不按常理出牌，靠离谱操作与逆天运气打乱所有人的严密计划。",
+      "audit_criteria": "worldline 为 fapo_trifas 且摘要出现阿斯托尔福脱线行动、忘记计划、直球拆台或无心之举反而破局的欢乐剧情。"
+    },
+    {
+      "id": "meme_fapo_spartacus_oppressor",
+      "title": "你也是压迫者吗？！",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["fapo_trifas"],
+      "condition_hint": "见证斯巴达克斯露出慈祥而恐怖的微笑高喊「反叛！」，甚至把己方御主或路边大门都判定成了压迫者。",
+      "audit_criteria": "worldline 为 fapo_trifas 且摘要明确记录斯巴达克斯无差别暴走喊出反抗压迫者、令敌我双方一起头疼的桥段。"
+    },
+    {
+      "id": "meme_proto_stella_encore",
+      "title": "敬请明鉴 · 流星一条！",
+      "category": "meme",
+      "rarity": "silver",
+      "hidden": true,
+      "worldlines": ["fproto_fragments", "fproto_1999"],
+      "condition_hint": "见证大英雄阿拉什豪爽地拉满弓弦，用惊天动地的一击连同自己一起把场面轰成烟花。",
+      "audit_criteria": "worldline 为 fproto_fragments 或 fproto_1999 且摘要明确记录阿拉什释放「流星一条（Stella）」完成舍身壮举或夸张轰爆的名场面。"
+    },
+    {
+      "id": "meme_proto_otome_harem",
+      "title": "乙女向原典片场",
+      "category": "meme",
+      "rarity": "bronze",
+      "hidden": true,
+      "worldlines": ["fproto_fragments", "fproto_1999"],
+      "condition_hint": "把原本残酷沉重的东京圣杯战争，硬生生演成了旧剑、旧闪、旧狗、珀尔修斯轮流登场的少女漫修罗场。",
+      "audit_criteria": "worldline 为 fproto_fragments 或 fproto_1999 且摘要突出呈现多名帅气男从者围绕主角/绫香斗嘴争锋、氛围偏校园乙女喜剧的桥段。"
+    },
+    {
+      "id": "meme_always_you",
+      "title": "怎么每一次都有你",
+      "category": "meme",
+      "rarity": "prismatic",
+      "hidden": true,
+      "worldlines": ["*"],
+      "condition_hint": "同一个继承档案内跨周目走遍全部可游玩世界线——型月全宇宙的每一次大事件现场竟然都有你。",
+      "audit_criteria": "campaign_stats.all_worldlines_completed == True（同一个继承档案的 completed_worldlines 已覆盖全部已实装可游玩世界线）。"
+    }
+  ]
+}

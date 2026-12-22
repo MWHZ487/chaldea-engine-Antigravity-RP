@@ -1,0 +1,101 @@
+[
+  {
+    "id": "snowfield_central",
+    "name": "雪原市中心街区",
+    "concealment": "low",
+    "tags": [
+      "urban",
+      "desert",
+      "starting"
+    ],
+    "visual_hint": "sun-baked modern American desert city street with neon signs at dusk"
+  },
+  {
+    "id": "snowfield_canyon",
+    "name": "雪原市外溪谷",
+    "concealment": "low",
+    "tags": [
+      "canyon",
+      "desert",
+      "battlefield"
+    ],
+    "visual_hint": "massive smoking meteor crater carved into red Nevada desert canyon"
+  },
+  {
+    "id": "snowfield_police",
+    "name": "雪原市警察局",
+    "concealment": "high",
+    "tags": [
+      "urban",
+      "stronghold",
+      "magus"
+    ],
+    "visual_hint": "imposing modern US police headquarters surrounded by subtle magecraft wards"
+  },
+  {
+    "id": "snowfield_opera",
+    "name": "雪原市歌剧院",
+    "concealment": "medium",
+    "tags": [
+      "urban",
+      "landmark",
+      "battlefield"
+    ],
+    "visual_hint": "grand gilded American opera house with shattered skylight"
+  },
+  {
+    "id": "central_hospital",
+    "name": "中央医院",
+    "concealment": "medium",
+    "tags": [
+      "urban",
+      "hospital",
+      "mystery"
+    ],
+    "visual_hint": "sterile late-night hospital corridor bathed in eerie pale light"
+  },
+  {
+    "id": "swamp_cabin",
+    "name": "荒漠沼泽小屋",
+    "concealment": "high",
+    "tags": [
+      "wilderness",
+      "workshop",
+      "isolated"
+    ],
+    "visual_hint": "weathered wooden cabin beside dark desert marsh under stars"
+  },
+  {
+    "id": "crystal_tower",
+    "name": "水晶塔",
+    "concealment": "low",
+    "tags": [
+      "urban",
+      "landmark",
+      "leyline"
+    ],
+    "visual_hint": "sleek towering glass skyscraper reflecting desert moonlight"
+  },
+  {
+    "id": "ishtar_temple",
+    "name": "森林·伊斯塔神殿",
+    "concealment": "high",
+    "tags": [
+      "forest",
+      "temple",
+      "divine"
+    ],
+    "visual_hint": "ancient Mesopotamian lapis lazuli ziggurat erected inside dark woods"
+  },
+  {
+    "id": "desert_outskirts",
+    "name": "内华达荒漠外围",
+    "concealment": "low",
+    "tags": [
+      "desert",
+      "open",
+      "sniping"
+    ],
+    "visual_hint": "vast silent Nevada desert dunes stretching beneath cold night sky"
+  }
+]

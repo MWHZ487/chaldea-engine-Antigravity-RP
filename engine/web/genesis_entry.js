@@ -8,7 +8,7 @@
  * - 清爽左标右控单页工坊排版：彻底消除输入框与按钮糊成一团的拥挤感
  */
 
-import { COMMAND_SEAL_STYLES } from "./vfx/command_seal.js";
+import { COMMAND_SEAL_STYLES } from "./vfx/command_seal.js?v=20261222v18";
 
 const STAT_KEYS = ["STR", "END", "AGI", "MANA", "LCK", "NP"];
 const STAT_LABELS = { STR: "筋力", END: "耐久", AGI: "敏捷", MANA: "魔力", LCK: "幸运", NP: "宝具" };
@@ -169,6 +169,139 @@ const FSN_MODE_ANCHORS = {
 
 const ASSET_BASE = "/asset/background/genesis";
 const DEFAULT_CHAMBER_BG = `${ASSET_BASE}/bg_opening_chamber.jpg`;
+const MASTER_ARCHETYPES_FSR = [
+  {
+    id: "fsr_ronin",
+    label: "浪人剑客",
+    sub: "庆安江户无主武士",
+    background_id: "freelance",
+    lineage: "游历江户的剑客 · 无藩属浪人",
+    element: "风",
+    origin: "剑",
+    alignment: "中立·善",
+    mystic_codes: "无铭打刀, 护身竹符",
+    note: "庆安四年的江户太平之下暗流涌动。提刀行过浅草夜街时，手背忽有灼热圣痕浮现。"
+  },
+  {
+    id: "fsr_onmyoji",
+    label: "阴阳道弟子",
+    sub: "傍流符咒修验者",
+    background_id: "local_family",
+    lineage: "关东阴阳道傍流 · 灵脉守望者",
+    element: "水",
+    origin: "探求",
+    alignment: "秩序·中庸",
+    mystic_codes: "式神纸符, 镇魂木牌",
+    note: "察觉江户地脉与盈月仪轨的异常共振，奉师门残卷悄然踏入浅草与上野间的暗战。"
+  },
+  {
+    id: "fsr_foreign_magus",
+    label: "渡来魔术师",
+    sub: "南蛮航路外来客",
+    background_id: "clock_tower",
+    lineage: "欧洲魔术协会 · 跨海调查客",
+    element: "火",
+    origin: "切断",
+    alignment: "秩序·中庸",
+    mystic_codes: "星盘罗盘, 炼金短铳",
+    note: "乘商船自品川外港潜入锁国边缘的江户，只为亲眼见证远东地脉铸成的「盈月之仪」。"
+  },
+  {
+    id: "fsr_townsman",
+    label: "江户町人",
+    sub: "误入怪异的市井客",
+    background_id: "ordinary",
+    lineage: "浅草长屋市井 · 未知潜能者",
+    element: "地",
+    origin: "结合",
+    alignment: "混沌·善",
+    mystic_codes: "祖传漆盒护符",
+    note: "原只是在浅草与日本桥间讨生活的普通人，却在满月将盈的夜半被迫卷入非人之争。"
+  },
+  {
+    id: "blank_custom",
+    label: "空白自建",
+    sub: "自由铭刻来历",
+    background_id: "freelance",
+    lineage: "",
+    element: "火",
+    origin: "剑",
+    alignment: "中立·中庸",
+    mystic_codes: "",
+    note: ""
+  }
+];
+
+const MASTER_ARCHETYPES_MYSTERY = [
+  {
+    id: "mys_demon_hunter",
+    label: "退魔旧家",
+    sub: "异端血脉遗孤",
+    background_id: "local_family",
+    lineage: "地方退魔旧家 · 末裔继承人",
+    element: "空",
+    origin: "切断",
+    alignment: "中立·中庸",
+    mystic_codes: "家传短刃, 镇魂护符",
+    note: "体内流淌着早已与表侧日常格格不入的退魔血脉。今夜月色微冷，沉寂许久的异能再度躁动。"
+  },
+  {
+    id: "mys_church_agent",
+    label: "教会代行者",
+    sub: "圣堂外派调查员",
+    background_id: "church",
+    lineage: "圣堂教会 · 地方派遣代行者",
+    element: "空",
+    origin: "守护",
+    alignment: "秩序·善",
+    mystic_codes: "黑键三枚, 圣骸布残片",
+    note: "奉教会密令悄然进驻此城，核查接连发生的异常失踪与死徒/魔术事件。"
+  },
+  {
+    id: "mys_clock_tower",
+    label: "协会外来客",
+    sub: "时钟塔调查魔术师",
+    background_id: "clock_tower",
+    lineage: "时钟塔系谱 · 秘仪观察员",
+    element: "风",
+    origin: "探求",
+    alignment: "秩序·中庸",
+    mystic_codes: "灵脉罗盘, 蓄魔宝石",
+    note: "为勘测此地罕见的灵脉歪曲与神秘事件而来，习惯以冷静旁观者的尺度衡量夜色里的怪物。"
+  },
+  {
+    id: "mys_ordinary",
+    label: "夜色局外人",
+    sub: "误入表里夹缝者",
+    background_id: "ordinary",
+    lineage: "一般市民 · 未知异能觉醒者",
+    element: "地",
+    origin: "静止",
+    alignment: "中立·善",
+    mystic_codes: "日常随身小物",
+    note: "原本过着寻常的校园与都市生活，却在某个雨夜无意撞破了不该被常人看见的血色一幕。"
+  },
+  {
+    id: "blank_custom",
+    label: "空白自建",
+    sub: "自由铭刻来历",
+    background_id: "freelance",
+    lineage: "",
+    element: "火",
+    origin: "剑",
+    alignment: "中立·中庸",
+    mystic_codes: "",
+    note: ""
+  }
+];
+
+function getMasterArchetypesForScenario(sc) {
+  if (!sc) return MASTER_ARCHETYPES;
+  if (sc.scenario_id === "fsr_edo") return MASTER_ARCHETYPES_FSR;
+  if (!sc.supports_servants) return MASTER_ARCHETYPES_MYSTERY;
+  return MASTER_ARCHETYPES;
+}
+
 const KNOWN_WORLD_BACKDROPS = new Set([
   "fsn_fuyuki",
   "fz_fuyuki",
@@ -176,7 +309,14 @@ const KNOWN_WORLD_BACKDROPS = new Set([
   "mahoyo_misaki",
   "knk_mifune",
   "tsukihime_misaki",
-  "fgo_chaldea"
+  "tsukihime_remake",
+  "fgo_chaldea",
+  "el_melloi_rail_zeppelin",
+  "fproto_fragments",
+  "fproto_1999",
+  "fapo_trifas",
+  "fsf_snowfield",
+  "custom_sandbox"
 ]);
 
 function getWorldBackdropUrl(scenarioId) {
@@ -554,6 +694,16 @@ export function createGenesisEntry({
     },
 
     servantPool: null,
+    servantEntryMode: "canon", // "canon" | "custom"
+    canonServantId: "",
+    canonServantFacet: "",
+    canonServantRoute: "canon_master", // "canon_master" | "no_relic_random" | "trait_affinity"
+    canonServantHook: "",
+    customServantRoute: "no_relic_random", // "no_relic_random" | "trait_affinity"
+    servantSelectedTraits: [],
+    servantCustomTraits: "",
+    servantMatchPreview: null,
+    inheritServantRoute: "trait_affinity",
     servantForm: {
       true_name: "",
       class_name: "Saber",
@@ -732,10 +882,10 @@ export function createGenesisEntry({
     return role === "servant" ? state.talentRolls.servant : state.talentRolls.master;
   }
 
-  async function rollTalents(role = activeTalentRole(), isReroll = false) {
+  async function rollTalents(role = activeTalentRole(), isReroll = false, _allowRetry = true, { clearError = true } = {}) {
     const cleanRole = role === "servant" ? "servant" : "master";
     const slot = getTalentSlot(cleanRole);
-    setError("");
+    if (clearError) setError("");
     try {
       const res = await fetch("/api/genesis/roll_talents", {
         method: "POST",
@@ -743,11 +893,16 @@ export function createGenesisEntry({
         body: JSON.stringify({ role: cleanRole, draft_id: state.draftId, is_reroll: Boolean(isReroll) })
       });
       if (!res.ok) {
-        setError("天赋抽签失败，请确认本地后端已启动。");
+        setError(`天赋抽签失败（HTTP ${res.status}），请确认本地后端已启动。`);
         return false;
       }
       const data = await res.json();
       if (!data.ok) {
+        if (data.error === "DRAFT_ALREADY_FINALIZED" && _allowRetry && !isReroll) {
+          state.draftId = null;
+          try { sessionStorage.removeItem(DRAFT_STORAGE_KEY); } catch { /* ignore */ }
+          return rollTalents(cleanRole, false, false, { clearError: false });
+        }
         if (data.error === "TALENT_REROLL_EXHAUSTED") slot.rerolls_remaining = 0;
         setError(data.message || `天赋抽签失败：${data.error || "未知错误"}`);
         return false;
@@ -764,14 +919,14 @@ export function createGenesisEntry({
       slot.max_rerolls = Number(data.max_rerolls ?? 1);
       if (!data.already_rolled || !slot.selectedIds.length) slot.selectedIds = [];
       return true;
-    } catch {
-      setError("无法连接本地后端进行天赋抽签。");
+    } catch (err) {
+      setError(`无法连接本地后端进行天赋抽签（${err?.message || "网络异常"}）。`);
       return false;
     }
   }
 
-  async function rollMasterBody(isReroll = false) {
-    setError("");
+  async function rollMasterBody(isReroll = false, _allowRetry = true, { clearError = true } = {}) {
+    if (clearError) setError("");
     try {
       const res = await fetch("/api/genesis/roll_master_body", {
         method: "POST",
@@ -779,11 +934,16 @@ export function createGenesisEntry({
         body: JSON.stringify({ draft_id: state.draftId, is_reroll: Boolean(isReroll) })
       });
       if (!res.ok) {
-        setError("身体级别抽签失败，请确认本地后端已启动。");
+        setError(`身体级别抽签失败（HTTP ${res.status}），请确认本地后端已启动。`);
         return false;
       }
       const data = await res.json();
       if (!data.ok) {
+        if (data.error === "DRAFT_ALREADY_FINALIZED" && _allowRetry && !isReroll) {
+          state.draftId = null;
+          try { sessionStorage.removeItem(DRAFT_STORAGE_KEY); } catch { /* ignore */ }
+          return rollMasterBody(false, false, { clearError: false });
+        }
         if (data.error === "BODY_REROLL_EXHAUSTED" && state.bodyRoll) state.bodyRoll.rerolls_remaining = 0;
         setError(data.message || `身体级别抽签失败：${data.error || "未知错误"}`);
         return false;
@@ -800,27 +960,49 @@ export function createGenesisEntry({
         state.masterForm.circuit_quality = data.default_quality || (data.allowed_qualities || [])[0] || "";
       }
       return true;
-    } catch {
-      setError("无法连接本地后端进行体质抽签。");
+    } catch (err) {
+      setError(`无法连接本地后端进行体质抽签（${err?.message || "网络异常"}）。`);
       return false;
     }
   }
 
-  async function rollServantPoints() {
-    setError("");
+  async function rollServantPoints({ clearError = true } = {}) {
+    if (clearError) setError("");
     try {
       const res = await fetch("/api/genesis/roll_servant_points", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({})
       });
-      if (!res.ok) return;
+      if (!res.ok) return false;
       const data = await res.json();
       if (data.ok) {
         state.servantPool = data;
         state.servantForm.stats = { STR: "C", END: "C", AGI: "C", MANA: "C", LCK: "D", NP: "C" };
+        return true;
       }
     } catch { /* ignore */ }
+    return false;
+  }
+
+  async function ensureMasterRolls() {
+    setError("");
+    if (!state.bodyRoll?.body_roll_id) {
+      await rollMasterBody(false, true, { clearError: false });
+    }
+    if (!state.talentRolls.master.options.length) {
+      await rollTalents("master", false, true, { clearError: false });
+    }
+  }
+
+  async function ensureServantRolls() {
+    setError("");
+    if (!state.servantPool) {
+      await rollServantPoints({ clearError: false });
+    }
+    if (!state.talentRolls.servant.options.length) {
+      await rollTalents("servant", false, true, { clearError: false });
+    }
   }
 
   function computeServantSpent() {
@@ -1025,10 +1207,10 @@ export function createGenesisEntry({
       <div class="ge-boot-screen">
         <div class="ge-moon-fan" aria-label="月相周期展开加载中">
           <svg class="ge-fan-arcs" viewBox="0 0 560 320" fill="none" aria-hidden="true">
-            <path d="M 66 258 A 226 226 0 0 1 494 258" stroke="rgba(197, 179, 138, 0.34)" stroke-width="1" />
-            <path d="M 114 258 A 174 174 0 0 1 446 258" stroke="rgba(232, 237, 245, 0.16)" stroke-width="0.85" stroke-dasharray="3 6" />
-            <circle cx="280" cy="264" r="5" fill="rgba(197, 179, 138, 0.8)" />
-            <circle cx="280" cy="264" r="14" stroke="rgba(197, 179, 138, 0.38)" stroke-width="0.9" />
+            <path d="M 66 258 A 226 226 0 0 1 494 258" stroke="rgba(76, 201, 250, 0.4)" stroke-width="1" />
+            <path d="M 114 258 A 174 174 0 0 1 446 258" stroke="rgba(224, 247, 255, 0.18)" stroke-width="0.85" stroke-dasharray="3 6" />
+            <circle cx="280" cy="264" r="5" fill="rgba(125, 211, 252, 0.88)" />
+            <circle cx="280" cy="264" r="14" stroke="rgba(76, 201, 250, 0.45)" stroke-width="0.9" />
           </svg>
           <div class="ge-fan-blades">
             ${angles.map((deg, idx) => `
@@ -1130,7 +1312,6 @@ export function createGenesisEntry({
         noteEl.textContent = "正在退出插件并停止后台服务…";
         noteEl.hidden = false;
       }
-      if (typeof onExitStage === "function") onExitStage();
       let shutdownOk = false;
       let errStatus = 0;
       try {
@@ -1153,8 +1334,9 @@ export function createGenesisEntry({
         }
         return;
       }
+      if (typeof onExitStage === "function") onExitStage();
       if (noteEl) {
-        noteEl.textContent = "插件已退出，后台服务已停止；如浏览器未自动关闭此页，请直接关闭标签页。";
+        noteEl.textContent = "后台服务已停止；当前宿主侧栏/标签页请手动关闭。";
       }
       try { window.close(); } catch { /* ignore */ }
     });
@@ -1283,7 +1465,15 @@ export function createGenesisEntry({
       activeIdx = next;
       const sc = allScenarios[activeIdx];
       state.selectedScenarioId = sc.scenario_id;
+      state.summonResult = null;
+      state.selectedSummonFacet = "";
+      state.summonClass = "";
+      state.retroReplaceEnabled = false;
+      state.canonServantId = "";
+      state.canonServantFacet = "";
+      state.servantMatchPreview = null;
       syncModeAndAnchorDefaults(sc);
+    applyDifficultyTheme(state.difficulty, false);
       applyPortalDepthTransforms(cards, activeIdx);
       cards.forEach((c, i) => c.setAttribute("aria-selected", i === activeIdx ? "true" : "false"));
       if (tickBarEl) tickBarEl.style.setProperty("--seg-idx", String(activeIdx));
@@ -1296,6 +1486,7 @@ export function createGenesisEntry({
       const sc = allScenarios[activeIdx];
       const activeCard = cards[activeIdx];
       syncModeAndAnchorDefaults(sc);
+    applyDifficultyTheme(state.difficulty, false);
       cleanupPortalKeyHandler();
       triggerWorldPortalDive(activeCard, sc, () => {
         state.step = "tarot";
@@ -1356,6 +1547,7 @@ export function createGenesisEntry({
       setBackdropImage(getWorldBackdropUrl(sc.scenario_id));
     }
     syncModeAndAnchorDefaults(sc);
+    applyDifficultyTheme(state.difficulty, false);
 
     const diffs = state.options?.difficulties || [
       { id: "STANDARD", name: "普通" },
@@ -1470,11 +1662,7 @@ export function createGenesisEntry({
     contentEl.querySelectorAll("[data-diff]").forEach(btn => {
       btn.addEventListener("click", () => {
         applyDifficultyTheme(btn.dataset.diff, true);
-        const bar = btn.closest(".tm-seg-bar");
-        if (bar) {
-          bar.style.setProperty("--seg-idx", btn.dataset.segIdx);
-          bar.querySelectorAll(".tm-seg-item").forEach(b => b.classList.toggle("active", b === btn));
-        }
+        activateSegButton(btn);
       });
     });
 
@@ -1482,6 +1670,7 @@ export function createGenesisEntry({
       btn.addEventListener("click", () => {
         state.worldlineMode = btn.dataset.wlMode;
         syncModeAndAnchorDefaults(sc);
+    applyDifficultyTheme(state.difficulty, false);
         render();
       });
     });
@@ -1490,7 +1679,23 @@ export function createGenesisEntry({
       btn.addEventListener("click", () => {
         state.selectedTimeAnchorId = btn.dataset.anchorId;
         syncModeAndAnchorDefaults(sc);
-        render();
+    applyDifficultyTheme(state.difficulty, false);
+        activateSegButton(btn);
+        const nextAnchor = anchors.find(a => a.id === state.selectedTimeAnchorId) || anchors[0];
+        const row = btn.closest(".ge-law-timeline-row");
+        if (row) {
+          let noteEl = row.querySelector(".ge-law-note");
+          if (nextAnchor?.note) {
+            if (!noteEl) {
+              noteEl = document.createElement("p");
+              noteEl.className = "ge-law-note";
+              row.appendChild(noteEl);
+            }
+            noteEl.textContent = `◆ ${nextAnchor.note}`;
+          } else if (noteEl) {
+            noteEl.remove();
+          }
+        }
       });
     });
 
@@ -1504,17 +1709,25 @@ export function createGenesisEntry({
             if (m === "master") {
               state.startMode = "master";
               state.masterFolio = 0;
-              await Promise.all([
-                !state.bodyRoll ? rollMasterBody(false) : Promise.resolve(),
-                !state.talentRolls.master.options.length ? rollTalents("master", false) : Promise.resolve()
-              ]);
+              const archList = getMasterArchetypesForScenario(sc);
+              if (!archList.some(a => a.id === state.activeArchetypeId) && archList[0]) {
+                const arc = archList[0];
+                state.activeArchetypeId = arc.id;
+                state.masterForm.background_id = arc.background_id;
+                if (!state.masterForm.true_name.trim()) {
+                  state.masterForm.lineage = arc.lineage;
+                  state.masterForm.element = arc.element;
+                  state.masterForm.origin = arc.origin;
+                  state.masterForm.alignment = arc.alignment;
+                  state.masterForm.mystic_codes = arc.mystic_codes;
+                  state.masterForm.unified_note = arc.note || "";
+                }
+              }
+              await ensureMasterRolls();
             } else if (m === "servant") {
               state.startMode = "servant";
               state.servantFolio = 0;
-              await Promise.all([
-                !state.servantPool ? rollServantPoints() : Promise.resolve(),
-                !state.talentRolls.servant.options.length ? rollTalents("servant", false) : Promise.resolve()
-              ]);
+              await ensureServantRolls();
             } else {
               await ensureOptionsLoaded(true);
               state.startMode = "inherit_master";
@@ -1529,12 +1742,31 @@ export function createGenesisEntry({
     });
   }
 
-  /* ==================== 公共：天赋牌抽选区 ==================== */
+  /* ==================== 公共：零闪烁就地滑块辅助 & 天赋牌抽选区 ==================== */
+
+  function activateSegButton(btn) {
+    const bar = btn?.closest(".tm-seg-bar");
+    if (!bar || !btn) return;
+    bar.style.setProperty("--seg-idx", btn.dataset.segIdx || "0");
+    bar.querySelectorAll(".tm-seg-item").forEach(b => {
+      const isAct = b === btn;
+      b.classList.toggle("active", isAct);
+      b.setAttribute("aria-checked", String(isAct));
+    });
+  }
+
+  function setSegBarByValue(scopeEl, dataAttr, value) {
+    if (!scopeEl) return;
+    const items = Array.from(scopeEl.querySelectorAll(`.tm-seg-item[${dataAttr}]`));
+    const target = items.find(b => b.getAttribute(dataAttr) === String(value));
+    if (target) activateSegButton(target);
+  }
 
   function renderTalentPickerHtml(role = activeTalentRole()) {
     const slot = getTalentSlot(role);
     const picked = new Set(slot.selectedIds);
     const isServant = role === "servant";
+    const hasOptions = Array.isArray(slot.options) && slot.options.length > 0;
     const rerollLeft = Number(slot.rerolls_remaining ?? 0);
     const aiFill = isServant ? Math.max(0, slot.max_pick - picked.size) : 0;
 
@@ -1543,14 +1775,14 @@ export function createGenesisEntry({
         <div class="tm-sec-header">
           <div>
             <span class="ge-law-label">${isServant ? "PERSONAL SKILLS // 固有技能（可留空交由导演补全）" : "INNATE TALENTS // 固有天赋牌组"}</span>
-            <p class="ge-muted-hint">${isServant ? `已选 ${picked.size} / ${slot.max_pick}（其余 ${aiFill} 项将结合传说自动补全）` : `请从牌组中点选 ${slot.max_pick} 项刻印（已选 ${picked.size} / ${slot.max_pick}）`}</p>
+            <p class="ge-muted-hint" data-talent-hint="${role}">${isServant ? `已选 ${picked.size} / ${slot.max_pick}（其余 ${aiFill} 项将结合传说自动补全）` : `请从牌组中点选 ${slot.max_pick} 项刻印（已选 ${picked.size} / ${slot.max_pick}）`}</p>
           </div>
-          <button type="button" id="ge-reroll-talents" class="ge-nav-btn"${rerollLeft <= 0 ? " disabled" : ""}>
-            ${rerollLeft > 0 ? `◇ 重新洗牌 (${rerollLeft})` : "牌组已锁定"}
-          </button>
+          ${hasOptions
+            ? `<button type="button" id="ge-reroll-talents" class="ge-nav-btn"${rerollLeft <= 0 ? " disabled" : ""}>${rerollLeft > 0 ? `◇ 重新洗牌 (${rerollLeft})` : "牌组已锁定"}</button>`
+            : `<button type="button" id="ge-reroll-talents" class="ge-nav-btn" data-talent-retry="1">↻ 重新抽签</button>`}
         </div>
         <div class="ge-talent-grid">
-          ${slot.options.map(opt => {
+          ${hasOptions ? slot.options.map(opt => {
             const isOn = picked.has(opt.skill_id);
             const rankTxt = opt.rank || TALENT_CAT_SHORT[opt.category] || "◆";
             const catTxt = opt.category_label || opt.source_char_name || TALENT_CAT_SHORT[opt.category] || "";
@@ -1566,21 +1798,32 @@ export function createGenesisEntry({
                 </div>
               </button>
             `;
-          }).join("")}
+          }).join("") : `
+            <div class="ge-talent-empty" style="grid-column:1 / -1;padding:18px 16px;text-align:center;border:1px dashed rgba(244,63,94,0.35);border-radius:10px;background:rgba(44,8,18,0.22);">
+              <p class="ge-muted-hint" style="margin:0 0 10px;">未能从本地后端拉取天赋牌组，请确认服务在线后重试。</p>
+              <button type="button" class="ge-nav-btn" data-retry-talents="1">↻ 重试拉取天赋</button>
+            </div>
+          `}
         </div>
       </div>
     `;
   }
 
-  function bindTalentEvents(role = activeTalentRole()) {
+  function bindTalentEvents(role = activeTalentRole(), onSelectionChange = null) {
     const slot = getTalentSlot(role);
-    contentEl.querySelectorAll(".ge-talent-card").forEach(btn => {
+    const isServant = role === "servant";
+    const sectionEl = contentEl.querySelector(`.tm-sheet-section[data-talent-role="${role}"]`);
+    if (!sectionEl) return;
+
+    sectionEl.querySelectorAll(".ge-talent-card").forEach(btn => {
       btn.addEventListener("click", () => {
         const sid = btn.dataset.skillId;
         const idx = slot.selectedIds.indexOf(sid);
+        let isNowOn = false;
         if (idx >= 0) {
           slot.selectedIds.splice(idx, 1);
           setError("");
+          isNowOn = false;
         } else {
           if (slot.selectedIds.length >= slot.max_pick) {
             setError(`最多刻印 ${slot.max_pick} 项固有天赋。`);
@@ -1588,18 +1831,44 @@ export function createGenesisEntry({
           }
           setError("");
           slot.selectedIds.push(sid);
+          isNowOn = true;
         }
-        render();
+        btn.classList.toggle("selected", isNowOn);
+        btn.setAttribute("aria-pressed", String(isNowOn));
+        const hintEl = sectionEl.querySelector(`[data-talent-hint="${role}"]`);
+        if (hintEl) {
+          const pickedCount = slot.selectedIds.length;
+          const aiFill = isServant ? Math.max(0, slot.max_pick - pickedCount) : 0;
+          hintEl.textContent = isServant
+            ? `已选 ${pickedCount} / ${slot.max_pick}（其余 ${aiFill} 项将结合传说自动补全）`
+            : `请从牌组中点选 ${slot.max_pick} 项刻印（已选 ${pickedCount} / ${slot.max_pick}）`;
+        }
+        if (typeof onSelectionChange === "function") onSelectionChange();
       });
     });
-    const rerollBtn = document.getElementById("ge-reroll-talents");
+
+    const doTalentFetch = async (btn, forceInitial) => {
+      if (!forceInitial && Number(slot.rerolls_remaining ?? 0) <= 0) return;
+      if (btn) btn.disabled = true;
+      await rollTalents(role, !forceInitial);
+      const curSec = contentEl.querySelector(`.tm-sheet-section[data-talent-role="${role}"]`);
+      if (curSec) {
+        curSec.outerHTML = renderTalentPickerHtml(role);
+        bindTalentEvents(role, onSelectionChange);
+        if (typeof onSelectionChange === "function") onSelectionChange();
+      }
+    };
+
+    const rerollBtn = sectionEl.querySelector("#ge-reroll-talents");
     if (rerollBtn) {
-      rerollBtn.addEventListener("click", async () => {
-        if (Number(slot.rerolls_remaining ?? 0) <= 0) return;
-        rerollBtn.disabled = true;
-        await rollTalents(role, true);
-        render();
+      rerollBtn.addEventListener("click", () => {
+        const isRetry = rerollBtn.dataset.talentRetry === "1" || !slot.options.length;
+        doTalentFetch(rerollBtn, isRetry);
       });
+    }
+    const emptyRetryBtn = sectionEl.querySelector("[data-retry-talents]");
+    if (emptyRetryBtn) {
+      emptyRetryBtn.addEventListener("click", () => doTalentFetch(emptyRetryBtn, true));
     }
   }
 
@@ -1633,6 +1902,9 @@ export function createGenesisEntry({
       ? [...STANDARD_CLASSES, ...EXTRA_CLASSES]
       : STANDARD_CLASSES;
     const canRetro = Boolean(curAnchor?.allow_retro_replace);
+    const openClsLabel = Array.isArray(curAnchor?.open_classes) && curAnchor.open_classes.length
+      ? curAnchor.open_classes.join(" / ")
+      : STANDARD_CLASSES.filter(c => !lockedSet.has(c)).join(" / ") || "空缺席位";
 
     return `
       <div class="tm-sheet-section">
@@ -1653,8 +1925,8 @@ export function createGenesisEntry({
             <div class="tm-row-ctrl">
               ${renderSegmentedBar({
                 items: [
-                  { value: "off", label: "仅召空缺第七席 Saber" },
-                  { value: "on", label: "允许顶替已归位六骑" }
+                  { value: "off", label: `仅召空缺席位（${openClsLabel}）` },
+                  { value: "on", label: "允许顶替已归位席位" }
                 ],
                 activeValue: state.retroReplaceEnabled ? "on" : "off",
                 dataAttr: "data-retro-mode",
@@ -1739,163 +2011,160 @@ export function createGenesisEntry({
     const sc = getSelectedScenario();
     if (sc) setBackdropImage(getWorldBackdropUrl(sc.scenario_id));
     const f = state.masterForm;
-    const br = state.bodyRoll;
-    const seals = state.options?.seal_styles || [];
     const masterSlot = getTalentSlot("master");
-    const folio = state.masterFolio;
     const supportsServants = Boolean(sc?.supports_servants);
     const locs = Array.isArray(sc?.locations) ? sc.locations : [];
 
-    const isPresetElem = ELEMENT_SEGMENTS.slice(0, -1).includes(f.element) && !state.customElemMode;
-    const activeElemSeg = isPresetElem ? f.element : "自定义";
+    const buildFolioHtml = (folio) => {
+      const br = state.bodyRoll;
+      const seals = state.options?.seal_styles || [];
+      const isPresetElem = ELEMENT_SEGMENTS.slice(0, -1).includes(f.element) && !state.customElemMode;
+      const activeElemSeg = isPresetElem ? f.element : "自定义";
+      const isPresetOrigin = ORIGIN_SEGMENTS.slice(0, -1).includes(f.origin) && !state.customOriginMode;
+      const activeOriginSeg = isPresetOrigin ? f.origin : "自定义";
+      const { law: curLaw, moral: curMoral } = parseAlignmentParts(f.alignment);
 
-    const isPresetOrigin = ORIGIN_SEGMENTS.slice(0, -1).includes(f.origin) && !state.customOriginMode;
-    const activeOriginSeg = isPresetOrigin ? f.origin : "自定义";
-
-    const { law: curLaw, moral: curMoral } = parseAlignmentParts(f.alignment);
-
-    let folioBodyHtml = "";
-    if (folio === 0) {
-      folioBodyHtml = `
-        <!-- 顶部悬浮伸缩原型手风琴条 -->
-        <div class="tm-archetype-strip" role="list" aria-label="经典出身原型">
-          ${MASTER_ARCHETYPES.map(a => `
-            <button type="button" class="tm-archetype-card${state.activeArchetypeId === a.id ? " active" : ""}" data-archetype="${a.id}">
-              <strong>${esc(a.label)}</strong>
-              <span>${esc(a.sub)}</span>
-            </button>
-          `).join("")}
-        </div>
-
-        <!-- 清爽对齐的左标右控属性表单 -->
-        <div class="tm-sheet-section">
-          <div class="tm-form-row">
-            <div class="tm-row-label"><strong>真名与门派</strong><span>IDENTITY *</span></div>
-            <div class="tm-row-ctrl tm-dual-inputs">
-              <input id="ge-m-name" class="tm-clean-input is-name" type="text" maxlength="32" value="${esc(f.true_name)}" placeholder="铭刻角色真名（必填）……" />
-              <input id="ge-m-lineage" class="tm-clean-input" type="text" maxlength="48" value="${esc(f.lineage)}" placeholder="所属家系或组织（例：时钟塔天体科）" />
-            </div>
+      if (folio === 0) {
+        const archetypes = getMasterArchetypesForScenario(sc);
+        return `
+          <!-- 顶部悬浮伸缩原型手风琴条 -->
+          <div class="tm-archetype-strip" role="list" aria-label="经典出身原型">
+            ${archetypes.map(a => `
+              <button type="button" class="tm-archetype-card${state.activeArchetypeId === a.id ? " active" : ""}" data-archetype="${a.id}">
+                <strong>${esc(a.label)}</strong>
+                <span>${esc(a.sub)}</span>
+              </button>
+            `).join("")}
           </div>
 
-          <div class="tm-form-row">
-            <div class="tm-row-label"><strong>魔术属性</strong><span>ELEMENT</span></div>
-            <div class="tm-row-ctrl">
-              ${renderSegmentedBar({
-                items: ELEMENT_SEGMENTS.map(e => ({ value: e, label: e })),
-                activeValue: activeElemSeg,
-                dataAttr: "data-pick-elem",
-                compact: true
-              })}
-              ${activeElemSeg === "自定义" ? `
-                <input id="ge-m-element" class="tm-clean-input tm-sub-input" type="text" maxlength="24" value="${esc(ELEMENT_SEGMENTS.slice(0, -1).includes(f.element) ? "" : f.element)}" placeholder="输入自定义架空属性（如：剑 / 水银 / 星）……" />
-              ` : ""}
-            </div>
-          </div>
-
-          <div class="tm-form-row">
-            <div class="tm-row-label"><strong>根源之起源</strong><span>ORIGIN</span></div>
-            <div class="tm-row-ctrl">
-              ${renderSegmentedBar({
-                items: ORIGIN_SEGMENTS.map(o => ({ value: o, label: o })),
-                activeValue: activeOriginSeg,
-                dataAttr: "data-pick-origin",
-                compact: true
-              })}
-              ${activeOriginSeg === "自定义" ? `
-                <input id="ge-m-origin" class="tm-clean-input tm-sub-input" type="text" maxlength="24" value="${esc(ORIGIN_SEGMENTS.slice(0, -1).includes(f.origin) ? "" : f.origin)}" placeholder="输入自定义起源……" />
-              ` : ""}
-            </div>
-          </div>
-
-          <div class="tm-form-row">
-            <div class="tm-row-label"><strong>性格阵营</strong><span>${esc(f.alignment)}</span></div>
-            <div class="tm-row-ctrl tm-dual-seg">
-              ${renderSegmentedBar({
-                items: ALIGN_LAWS.map(l => ({ value: l, label: l })),
-                activeValue: curLaw,
-                dataAttr: "data-align-law",
-                compact: true
-              })}
-              ${renderSegmentedBar({
-                items: ALIGN_MORALS.map(m => ({ value: m, label: m })),
-                activeValue: curMoral,
-                dataAttr: "data-align-moral",
-                compact: true
-              })}
-            </div>
-          </div>
-
-          <div class="tm-form-row">
-            <div class="tm-row-label"><strong>随身礼装</strong><span>MYSTIC CODES</span></div>
-            <div class="tm-row-ctrl">
-              <input id="ge-m-codes" class="tm-clean-input" type="text" maxlength="100" value="${esc(f.mystic_codes)}" placeholder="逗号分隔随身礼装或信物（选填，例：蓄魔宝石, 银怀表）" />
-            </div>
-          </div>
-        </div>
-      `;
-    } else if (folio === 1) {
-      const bodyRerollLeft = Number(br?.rerolls_remaining ?? 0);
-      const counts = br?.allowed_counts || [f.circuit_count || "普通"];
-      const quals = br?.allowed_qualities || [f.circuit_quality || "普通"];
-
-      folioBodyHtml = `
-        <div class="tm-sheet-section">
-          <div class="tm-sec-header">
-            <div>
-              <span class="ge-law-label">MAGIC CIRCUITS // 先天魔术回路测定</span>
-              <strong class="ge-circuit-title">${esc(br?.tier_label || "回路测定完毕")}</strong>
-              <p class="ge-muted-hint">${esc(br?.tier_note || "")}</p>
-            </div>
-            <button type="button" id="ge-reroll-body" class="ge-nav-btn"${bodyRerollLeft <= 0 ? " disabled" : ""}>
-              ${bodyRerollLeft > 0 ? `◇ 重测资质 (${bodyRerollLeft})` : "资质已锁定"}
-            </button>
-          </div>
-
-          <div class="tm-form-row">
-            <div class="tm-row-label"><strong>回路数量</strong><span>QUANTITY</span></div>
-            <div class="tm-row-ctrl">
-              ${renderSegmentedBar({
-                items: counts.map(c => ({ value: c, label: c })),
-                activeValue: f.circuit_count,
-                dataAttr: "data-c-count",
-                compact: true
-              })}
-            </div>
-          </div>
-
-          <div class="tm-form-row">
-            <div class="tm-row-label"><strong>回路质量</strong><span>QUALITY</span></div>
-            <div class="tm-row-ctrl">
-              ${renderSegmentedBar({
-                items: quals.map(q => ({ value: q, label: q })),
-                activeValue: f.circuit_quality,
-                dataAttr: "data-c-qual",
-                compact: true
-              })}
-            </div>
-          </div>
-
-          ${supportsServants ? `
+          <!-- 清爽对齐的左标右控属性表单 -->
+          <div class="tm-sheet-section">
             <div class="tm-form-row">
-              <div class="tm-row-label"><strong>令咒圣痕</strong><span>COMMAND SEAL</span></div>
-              <div class="tm-row-ctrl">
-                <div class="tm-seal-strip">
-                  ${seals.map(s => `
-                    <button type="button" class="tm-seal-item${state.sealStyle === s.id ? " selected" : ""}" data-seal-style="${esc(s.id)}">
-                      <div class="ge-seal-thumb">${renderMiniSealSvg(s.id, 40)}</div>
-                      <small>${esc(s.name)}</small>
-                    </button>
-                  `).join("")}
-                </div>
+              <div class="tm-row-label"><strong>真名与门派</strong><span>IDENTITY *</span></div>
+              <div class="tm-row-ctrl tm-dual-inputs">
+                <input id="ge-m-name" class="tm-clean-input is-name" type="text" maxlength="32" value="${esc(f.true_name)}" placeholder="铭刻角色真名（必填）……" />
+                <input id="ge-m-lineage" class="tm-clean-input" type="text" maxlength="48" value="${esc(f.lineage)}" placeholder="所属家系或组织（例：时钟塔天体科）" />
               </div>
             </div>
-          ` : ""}
-        </div>
 
-        ${renderTalentPickerHtml("master")}
-      `;
-    } else {
-      folioBodyHtml = `
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>魔术属性</strong><span>ELEMENT</span></div>
+              <div class="tm-row-ctrl">
+                ${renderSegmentedBar({
+                  items: ELEMENT_SEGMENTS.map(e => ({ value: e, label: e })),
+                  activeValue: activeElemSeg,
+                  dataAttr: "data-pick-elem",
+                  compact: true
+                })}
+                <input id="ge-m-element" class="tm-clean-input tm-sub-input" type="text" maxlength="24" value="${esc(ELEMENT_SEGMENTS.slice(0, -1).includes(f.element) ? "" : f.element)}" placeholder="输入自定义架空属性（如：剑 / 水银 / 星）……"${activeElemSeg === "自定义" ? "" : " hidden"} />
+              </div>
+            </div>
+
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>根源之起源</strong><span>ORIGIN</span></div>
+              <div class="tm-row-ctrl">
+                ${renderSegmentedBar({
+                  items: ORIGIN_SEGMENTS.map(o => ({ value: o, label: o })),
+                  activeValue: activeOriginSeg,
+                  dataAttr: "data-pick-origin",
+                  compact: true
+                })}
+                <input id="ge-m-origin" class="tm-clean-input tm-sub-input" type="text" maxlength="24" value="${esc(ORIGIN_SEGMENTS.slice(0, -1).includes(f.origin) ? "" : f.origin)}" placeholder="输入自定义起源……"${activeOriginSeg === "自定义" ? "" : " hidden"} />
+              </div>
+            </div>
+
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>性格阵营</strong><span data-master-align-label>${esc(f.alignment)}</span></div>
+              <div class="tm-row-ctrl tm-dual-seg">
+                ${renderSegmentedBar({
+                  items: ALIGN_LAWS.map(l => ({ value: l, label: l })),
+                  activeValue: curLaw,
+                  dataAttr: "data-align-law",
+                  compact: true
+                })}
+                ${renderSegmentedBar({
+                  items: ALIGN_MORALS.map(m => ({ value: m, label: m })),
+                  activeValue: curMoral,
+                  dataAttr: "data-align-moral",
+                  compact: true
+                })}
+              </div>
+            </div>
+
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>随身礼装</strong><span>MYSTIC CODES</span></div>
+              <div class="tm-row-ctrl">
+                <input id="ge-m-codes" class="tm-clean-input" type="text" maxlength="100" value="${esc(f.mystic_codes)}" placeholder="逗号分隔随身礼装或信物（选填，例：蓄魔宝石, 银怀表）" />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (folio === 1) {
+        const hasBody = Boolean(br && br.body_roll_id);
+        const bodyRerollLeft = Number(br?.rerolls_remaining ?? 0);
+        const counts = br?.allowed_counts || [f.circuit_count || "普通"];
+        const quals = br?.allowed_qualities || [f.circuit_quality || "普通"];
+        return `
+          <div class="tm-sheet-section" data-circuit-section>
+            <div class="tm-sec-header">
+              <div>
+                <span class="ge-law-label">MAGIC CIRCUITS // 先天魔术回路测定</span>
+                <strong class="ge-circuit-title">${esc(hasBody ? (br.tier_label || "回路测定完毕") : "先天魔术回路尚未测定")}</strong>
+                <p class="ge-muted-hint">${esc(hasBody ? (br.tier_note || "") : "点击右侧按钮连接本地后端重新测定魔术回路。")}</p>
+              </div>
+              ${hasBody
+                ? `<button type="button" id="ge-reroll-body" class="ge-nav-btn"${bodyRerollLeft <= 0 ? " disabled" : ""}>${bodyRerollLeft > 0 ? `◇ 重测资质 (${bodyRerollLeft})` : "资质已锁定"}</button>`
+                : `<button type="button" id="ge-reroll-body" class="ge-nav-btn" data-body-retry="1">↻ 重新测定资质</button>`}
+            </div>
+
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>回路数量</strong><span>QUANTITY</span></div>
+              <div class="tm-row-ctrl">
+                ${renderSegmentedBar({
+                  items: counts.map(c => ({ value: c, label: c })),
+                  activeValue: f.circuit_count,
+                  dataAttr: "data-c-count",
+                  compact: true
+                })}
+              </div>
+            </div>
+
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>回路质量</strong><span>QUALITY</span></div>
+              <div class="tm-row-ctrl">
+                ${renderSegmentedBar({
+                  items: quals.map(q => ({ value: q, label: q })),
+                  activeValue: f.circuit_quality,
+                  dataAttr: "data-c-qual",
+                  compact: true
+                })}
+              </div>
+            </div>
+
+            ${supportsServants ? `
+              <div class="tm-form-row">
+                <div class="tm-row-label"><strong>令咒圣痕</strong><span>COMMAND SEAL</span></div>
+                <div class="tm-row-ctrl">
+                  <div class="tm-seal-strip">
+                    ${seals.map(s => `
+                      <button type="button" class="tm-seal-item${state.sealStyle === s.id ? " selected" : ""}" data-seal-style="${esc(s.id)}">
+                        <div class="ge-seal-thumb">${renderMiniSealSvg(s.id, 40)}</div>
+                        <small>${esc(s.name)}</small>
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+
+          ${renderTalentPickerHtml("master")}
+        `;
+      }
+
+      return `
         <div class="tm-sheet-section">
           <div class="tm-sec-header">
             <div>
@@ -1931,542 +2200,1094 @@ export function createGenesisEntry({
             </div>
           ` : ""}
 
-          <textarea id="ge-m-unified-note" class="ge-letter-textarea" rows="4" maxlength="2000" placeholder="例：乘末班列车抵达冬木新都，大衣口袋里揣着祖父留下的残破剑鞘残片。雨刚停，手背忽然传来灼烧般的刺痛……">${esc(f.unified_note)}</textarea>
+          <textarea id="ge-m-unified-note" class="ge-letter-textarea" rows="4" maxlength="2000" placeholder="${sc?.scenario_id === "fsr_edo"
+            ? "例：庆安四年的雨夜，提刀穿过浅草长屋的昏黄灯影，手背忽然浮现灼热三痕……"
+            : (!supportsServants
+              ? "例：放学后穿过微凉的坂道，昏暗巷口传来的异样寒意让呼吸猛地一滞……"
+              : "例：乘末班列车抵达冬木新都，大衣口袋里揣着祖父留下的残破剑鞘残片。雨刚停，手背忽然传来灼烧般的刺痛……")}">${esc(f.unified_note)}</textarea>
 
           <button type="button" id="ge-toggle-fine" class="ge-text-link">
             ${state.showMasterFineDetails ? "▾ 收起外貌衣着与性格细项" : "▸ 单独补充外貌衣着与口癖细节（选填）"}
           </button>
 
-          ${state.showMasterFineDetails ? `
-            <div class="tm-dual-inputs" style="margin-top:8px">
-              <input id="ge-m-app" class="tm-clean-input" type="text" maxlength="300" value="${esc(f.appearance)}" placeholder="外貌与常服特征（如黑风衣、银框眼镜）…" />
-              <input id="ge-m-pers" class="tm-clean-input" type="text" maxlength="300" value="${esc(f.personality)}" placeholder="性格底色与口癖（如冷静克制、嘴硬心软）…" />
-            </div>
-          ` : ""}
+          <div class="tm-dual-inputs" data-master-fine-box style="margin-top:8px"${state.showMasterFineDetails ? "" : " hidden"}>
+            <input id="ge-m-app" class="tm-clean-input" type="text" maxlength="300" value="${esc(f.appearance)}" placeholder="外貌与常服特征（如黑风衣、银框眼镜）…" />
+            <input id="ge-m-pers" class="tm-clean-input" type="text" maxlength="300" value="${esc(f.personality)}" placeholder="性格底色与口癖（如冷静克制、嘴硬心软）…" />
+          </div>
         </div>
 
-        ${renderMasterSummonAltarHtml(sc)}
+        <div data-master-summon-wrap>${renderMasterSummonAltarHtml(sc)}</div>
+      `;
+    };
+
+    const existingShell = contentEl.querySelector('.ge-dossier-shell[data-builder="master"]');
+    const isFreshMount = !existingShell;
+    if (isFreshMount) {
+      contentEl.innerHTML = `
+        <div class="ge-dossier-shell is-step-enter" data-builder="master">
+          <div class="ge-dossier-top-nav">
+            ${renderSegmentedBar({
+              items: [
+                { value: "0", label: "01 · 灵基铭名" },
+                { value: "1", label: `02 · 回路与天赋 (${masterSlot.selectedIds.length}/${masterSlot.max_pick})` },
+                { value: "2", label: supportsServants ? "03 · 手记与召唤" : "03 · 执念手记" }
+              ],
+              activeValue: String(state.masterFolio),
+              dataAttr: "data-folio"
+            })}
+          </div>
+          <div class="ge-folio-stage"></div>
+          <footer class="ge-dossier-footer">
+            <div class="ge-action-status" data-master-status></div>
+            <div class="ge-dossier-btns" data-master-btns></div>
+          </footer>
+        </div>
       `;
     }
 
-    contentEl.innerHTML = `
-      <div class="ge-dossier-shell">
-        <!-- 顶部 AI 思考档位式三折页滑块导航 -->
-        <div class="ge-dossier-top-nav">
-          ${renderSegmentedBar({
-            items: [
-              { value: "0", label: "01 · 灵基铭名" },
-              { value: "1", label: `02 · 回路与天赋 (${masterSlot.selectedIds.length}/${masterSlot.max_pick})` },
-              { value: "2", label: supportsServants ? "03 · 手记与召唤" : "03 · 执念手记" }
-            ],
-            activeValue: String(folio),
-            dataAttr: "data-folio"
-          })}
-        </div>
+    const shellEl = contentEl.querySelector('.ge-dossier-shell[data-builder="master"]');
+    const stageEl = shellEl.querySelector(".ge-folio-stage");
+    const statusEl = shellEl.querySelector("[data-master-status]");
+    const btnsEl = shellEl.querySelector("[data-master-btns]");
 
-        <div class="ge-folio-stage">
-          ${folioBodyHtml}
-        </div>
-
-        <footer class="ge-dossier-footer">
-          <div class="ge-action-status">
-            ${esc(f.true_name || "未铭名")} · ${esc(f.alignment)} · 天赋 ${masterSlot.selectedIds.length}/${masterSlot.max_pick}
-          </div>
-          <div class="ge-dossier-btns">
-            ${folio > 0 ? `<button type="button" id="ge-folio-prev" class="ge-nav-btn">◁ 上一折</button>` : ""}
-            ${folio < 2
-              ? `<button type="button" id="ge-folio-next" class="ge-btn-primary">下一折 ▷</button>`
-              : `<button type="button" id="ge-master-launch" class="ge-btn-primary"${state.starting ? " disabled" : ""}>${state.starting ? "刻印建立中…" : "❖ 契约成立 · 步入此界"}</button>`}
-          </div>
-        </footer>
-      </div>
-    `;
-
-    contentEl.querySelectorAll("[data-folio]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.masterFolio = Number(btn.dataset.folio);
-        render();
-      });
-    });
-    const prevBtn = document.getElementById("ge-folio-prev");
-    if (prevBtn) prevBtn.addEventListener("click", () => { state.masterFolio -= 1; render(); });
-    const nextBtn = document.getElementById("ge-folio-next");
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        if (folio === 0 && !f.true_name.trim()) {
-          setError("请先填写角色真名。");
-          return;
-        }
-        setError("");
-        state.masterFolio += 1;
-        render();
-      });
-    }
-
-    contentEl.querySelectorAll("[data-archetype]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const arc = MASTER_ARCHETYPES.find(a => a.id === btn.dataset.archetype);
-        if (!arc) return;
-        state.activeArchetypeId = arc.id;
-        state.customElemMode = false;
-        state.customOriginMode = false;
-        f.background_id = arc.background_id;
-        f.lineage = arc.lineage;
-        f.element = arc.element;
-        f.origin = arc.origin;
-        f.alignment = arc.alignment;
-        f.mystic_codes = arc.mystic_codes;
-        if (arc.note) f.unified_note = arc.note;
-        render();
-      });
-    });
-
-    const bindText = (id, key) => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener("input", () => { f[key] = el.value; });
+    const syncMasterChrome = () => {
+      const slotNow = getTalentSlot("master");
+      if (statusEl) {
+        statusEl.textContent = `${f.true_name || "未铭名"} · ${f.alignment} · 天赋 ${slotNow.selectedIds.length}/${slotNow.max_pick}`;
+      }
+      const tab1Lbl = shellEl.querySelector('[data-folio="1"] .tm-seg-label');
+      if (tab1Lbl) {
+        tab1Lbl.textContent = `02 · 回路与天赋 (${slotNow.selectedIds.length}/${slotNow.max_pick})`;
+      }
+      const alignLbl = stageEl.querySelector("[data-master-align-label]");
+      if (alignLbl) alignLbl.textContent = f.alignment;
     };
-    bindText("ge-m-name", "true_name");
-    bindText("ge-m-lineage", "lineage");
-    bindText("ge-m-element", "element");
-    bindText("ge-m-origin", "origin");
-    bindText("ge-m-codes", "mystic_codes");
-    bindText("ge-m-unified-note", "unified_note");
-    bindText("ge-m-app", "appearance");
-    bindText("ge-m-pers", "personality");
 
-    contentEl.querySelectorAll("[data-pick-elem]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const val = btn.dataset.pickElem;
-        if (val === "自定义") {
-          state.customElemMode = true;
-        } else {
-          state.customElemMode = false;
-          f.element = val;
-        }
-        render();
-      });
-    });
-
-    contentEl.querySelectorAll("[data-pick-origin]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const val = btn.dataset.pickOrigin;
-        if (val === "自定义") {
-          state.customOriginMode = true;
-        } else {
-          state.customOriginMode = false;
-          f.origin = val;
-        }
-        render();
-      });
-    });
-
-    contentEl.querySelectorAll("[data-align-law]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const { moral } = parseAlignmentParts(f.alignment);
-        f.alignment = `${btn.dataset.alignLaw}·${moral}`;
-        render();
-      });
-    });
-    contentEl.querySelectorAll("[data-align-moral]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const { law } = parseAlignmentParts(f.alignment);
-        f.alignment = `${law}·${btn.dataset.alignMoral}`;
-        render();
-      });
-    });
-
-    contentEl.querySelectorAll("[data-c-count]").forEach(btn => {
-      btn.addEventListener("click", () => { f.circuit_count = btn.dataset.cCount; render(); });
-    });
-    contentEl.querySelectorAll("[data-c-qual]").forEach(btn => {
-      btn.addEventListener("click", () => { f.circuit_quality = btn.dataset.cQual; render(); });
-    });
-    const rerollBodyBtn = document.getElementById("ge-reroll-body");
-    if (rerollBodyBtn) {
-      rerollBodyBtn.addEventListener("click", async () => {
-        rerollBodyBtn.disabled = true;
-        await rollMasterBody(true);
-        render();
-      });
-    }
-    contentEl.querySelectorAll("[data-seal-style]").forEach(btn => {
-      btn.addEventListener("click", () => { state.sealStyle = btn.dataset.sealStyle; render(); });
-    });
-    if (folio === 1) bindTalentEvents("master");
-
-    const toggleFineBtn = document.getElementById("ge-toggle-fine");
-    if (toggleFineBtn) {
-      toggleFineBtn.addEventListener("click", () => {
-        state.showMasterFineDetails = !state.showMasterFineDetails;
-        render();
-      });
-    }
-    const locSel = document.getElementById("ge-start-location");
-    if (locSel) locSel.addEventListener("change", () => { state.selectedStartLocation = locSel.value || "auto"; });
-    const cDayEl = document.getElementById("ge-custom-day");
-    if (cDayEl) cDayEl.addEventListener("input", () => {
-      const v = parseInt(cDayEl.value, 10);
-      if (!Number.isNaN(v)) state.customStartDay = Math.max(-30, Math.min(99, v));
-    });
-    contentEl.querySelectorAll("[data-custom-slot]").forEach(btn => {
-      btn.addEventListener("click", () => { state.customStartTime = btn.dataset.customSlot; render(); });
-    });
-
-    contentEl.querySelectorAll("[data-retro-mode]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.retroReplaceEnabled = btn.dataset.retroMode === "on";
-        render();
-      });
-    });
-    contentEl.querySelectorAll("[data-sb-toggle]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const k = btn.dataset.sbToggle;
-        if (k === "extra") state.sandboxAllowExtra = !state.sandboxAllowExtra;
-        else if (k === "fgo") state.sandboxAllowFgo = !state.sandboxAllowFgo;
-        else if (k === "dup") state.sandboxAllowDupClass = !state.sandboxAllowDupClass;
-        render();
-      });
-    });
-    contentEl.querySelectorAll("[data-pick-class]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.summonClass = btn.dataset.pickClass || "";
-        render();
-      });
-    });
-    const catInput = document.getElementById("ge-summon-catalyst");
-    if (catInput) catInput.addEventListener("input", () => { state.summonCatalyst = catInput.value; });
-
-    const clearSumBtn = document.getElementById("ge-clear-summon");
-    if (clearSumBtn) {
-      clearSumBtn.addEventListener("click", () => {
-        state.summonResult = null;
-        state.selectedSummonFacet = "";
-        render();
-      });
-    }
-    const doSumBtn = document.getElementById("ge-do-summon");
-    if (doSumBtn) {
-      doSumBtn.addEventListener("click", async () => {
-        if (!sc) return;
-        setError("");
-        doSumBtn.disabled = true;
-        try {
-          const lockedSet = getLockedClassesForCurrentState(sc);
-          const excludeIds = new Set(sc.default_servant_ids || []);
-          const excludeRoots = new Set(sc.default_servant_hero_roots || []);
-          const excludeClasses = state.sandboxAllowDupClass ? [] : Array.from(lockedSet);
-
-          const res = await fetch("/api/genesis/summon", {
+    const renderMasterFooterBtns = () => {
+      const folio = state.masterFolio;
+      btnsEl.innerHTML = `
+        ${folio > 0 ? `<button type="button" id="ge-folio-prev" class="ge-nav-btn">◁ 上一折</button>` : ""}
+        ${folio < 2
+          ? `<button type="button" id="ge-folio-next" class="ge-btn-primary">下一折 ▷</button>`
+          : `<button type="button" id="ge-master-launch" class="ge-btn-primary"${state.starting ? " disabled" : ""}>${state.starting ? "刻印建立中…" : (supportsServants ? "❖ 契约成立 · 步入此界" : "❖ 档案锁定 · 步入此界")}</button>`}
+      `;
+      const prevBtn = btnsEl.querySelector("#ge-folio-prev");
+      if (prevBtn) prevBtn.addEventListener("click", () => switchMasterFolio(state.masterFolio - 1));
+      const nextBtn = btnsEl.querySelector("#ge-folio-next");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          if (state.masterFolio === 0 && !f.true_name.trim()) {
+            setError("请先填写角色真名。");
+            return;
+          }
+          setError("");
+          switchMasterFolio(state.masterFolio + 1);
+        });
+      }
+      const launchBtn = btnsEl.querySelector("#ge-master-launch");
+      if (launchBtn) {
+        launchBtn.addEventListener("click", async () => {
+          const slotNow = getTalentSlot("master");
+          if (!f.true_name.trim()) {
+            setError("请先在第一折铭刻角色真名。");
+            switchMasterFolio(0);
+            return;
+          }
+          if (slotNow.selectedIds.length !== slotNow.max_pick) {
+            setError(`请在第二折选满 ${slotNow.max_pick} 项固有天赋。`);
+            switchMasterFolio(1);
+            return;
+          }
+          setError("");
+          const vRes = await fetch("/api/genesis/validate_build", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              scenario_id: sc.scenario_id,
-              class_name: state.summonClass || null,
-              catalyst: state.summonCatalyst.trim(),
-              master_alignment: f.alignment || "",
-              exclude_char_ids: Array.from(excludeIds),
-              exclude_hero_roots: Array.from(excludeRoots),
-              exclude_classes: excludeClasses,
-              allow_fgo: state.worldlineMode === "SANDBOX" ? state.sandboxAllowFgo : false,
-              allow_extra_classes: state.worldlineMode === "SANDBOX" ? state.sandboxAllowExtra : false
+              role: "master",
+              draft_id: state.draftId,
+              background_id: f.background_id,
+              body_roll_id: state.bodyRoll?.body_roll_id || null,
+              circuit_count: f.circuit_count,
+              circuit_quality: f.circuit_quality,
+              roll_id: slotNow.roll_id,
+              selected_skill_ids: slotNow.selectedIds
             })
           });
-          const data = await res.json();
-          if (!data.ok) {
-            setError(`召唤未响应：${data.message || data.error || "无符合当前席位约束的英灵"}`);
-          } else {
-            state.summonResult = data;
-            state.selectedSummonFacet = data.active_facet || data.facet_options?.[0]?.facet_id || "";
-            const sumCls = String(data.servant?.class_name || "").toLowerCase();
-            const hitRoster = (sc.replaceable_roster || []).find(r => r.kind === "servant" && r.slot === sumCls);
-            if (hitRoster && !(state.worldlineMode === "SANDBOX" && state.sandboxAllowDupClass)) {
-              state.seatMode = "replace";
-              state.replaceTargetId = hitRoster.char_id;
-            } else {
-              state.seatMode = "irregular";
-              state.replaceTargetId = "";
-            }
+          const vData = await vRes.json();
+          if (!vData.ok) {
+            setError(`灵基校验未通过：${(vData.errors || []).join("；")}`);
+            return;
           }
-        } catch {
-          setError("召唤请求失败，请确认本地后端服务在线。");
-        } finally {
-          render();
-        }
-      });
-    }
-    contentEl.querySelectorAll("input[name='ge-facet-pick']").forEach(radio => {
-      radio.addEventListener("change", () => {
-        state.selectedSummonFacet = radio.value;
-        render();
-      });
-    });
-
-    const launchBtn = document.getElementById("ge-master-launch");
-    if (launchBtn) {
-      launchBtn.addEventListener("click", async () => {
-        if (!f.true_name.trim()) {
-          setError("请先在第一折铭刻角色真名。");
-          state.masterFolio = 0;
-          render();
-          return;
-        }
-        if (masterSlot.selectedIds.length !== masterSlot.max_pick) {
-          setError(`请在第二折选满 ${masterSlot.max_pick} 项固有天赋。`);
-          state.masterFolio = 1;
-          render();
-          return;
-        }
-        setError("");
-        const vRes = await fetch("/api/genesis/validate_build", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            role: "master",
-            draft_id: state.draftId,
-            background_id: f.background_id,
-            body_roll_id: state.bodyRoll?.body_roll_id || null,
-            circuit_count: f.circuit_count,
-            circuit_quality: f.circuit_quality,
-            roll_id: masterSlot.roll_id,
-            selected_skill_ids: masterSlot.selectedIds
-          })
+          await launchGenesis(sc);
         });
-        const vData = await vRes.json();
-        if (!vData.ok) {
-          setError(`灵基校验未通过：${(vData.errors || []).join("；")}`);
-          return;
-        }
-        await launchGenesis(sc);
+      }
+    };
+
+    const bindSummonAltarEvents = () => {
+      const wrap = stageEl.querySelector("[data-master-summon-wrap]");
+      if (!wrap) return;
+      const refreshSummonAltarOnly = () => {
+        wrap.innerHTML = renderMasterSummonAltarHtml(sc);
+        bindSummonAltarEvents();
+      };
+      wrap.querySelectorAll("[data-retro-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.retroReplaceEnabled = btn.dataset.retroMode === "on";
+          activateSegButton(btn);
+          refreshSummonAltarOnly();
+        });
       });
+      wrap.querySelectorAll("[data-sb-toggle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.sbToggle;
+          if (k === "extra") state.sandboxAllowExtra = !state.sandboxAllowExtra;
+          else if (k === "fgo") state.sandboxAllowFgo = !state.sandboxAllowFgo;
+          else if (k === "dup") state.sandboxAllowDupClass = !state.sandboxAllowDupClass;
+          refreshSummonAltarOnly();
+        });
+      });
+      wrap.querySelectorAll("[data-pick-class]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.summonClass = btn.dataset.pickClass || "";
+          wrap.querySelectorAll("[data-pick-class]").forEach(b => b.classList.toggle("active", b === btn));
+        });
+      });
+      const catInput = wrap.querySelector("#ge-summon-catalyst");
+      if (catInput) catInput.addEventListener("input", () => { state.summonCatalyst = catInput.value; });
+
+      const clearSumBtn = wrap.querySelector("#ge-clear-summon");
+      if (clearSumBtn) {
+        clearSumBtn.addEventListener("click", () => {
+          state.summonResult = null;
+          state.selectedSummonFacet = "";
+          refreshSummonAltarOnly();
+        });
+      }
+      const doSumBtn = wrap.querySelector("#ge-do-summon");
+      if (doSumBtn) {
+        doSumBtn.addEventListener("click", async () => {
+          if (!sc) return;
+          setError("");
+          doSumBtn.disabled = true;
+          try {
+            const lockedSet = getLockedClassesForCurrentState(sc);
+            const lockedLower = new Set(Array.from(lockedSet).map(c => String(c || "").toLowerCase()));
+            const stdLower = new Set(STANDARD_CLASSES.map(c => c.toLowerCase()));
+            // 仅排除「已锁定槽位」与「非标准七席常驻位（如 Ruler / 无主从者 / 第八骑）」，开放席位原作从者允许凭圣遗物触发截胡/占席
+            const excludeIds = new Set();
+            const excludeRoots = new Set();
+            for (const r of (sc.replaceable_roster || [])) {
+              if (r.kind !== "servant") continue;
+              const slotLow = String(r.slot || "").toLowerCase();
+              const isNonStdSeat = slotLow && !stdLower.has(slotLow);
+              const isLockedSeat = slotLow && lockedLower.has(slotLow);
+              if (isNonStdSeat || isLockedSeat) {
+                excludeIds.add(r.char_id);
+                if (r.hero_root) excludeRoots.add(r.hero_root);
+              }
+            }
+            const excludeClasses = state.sandboxAllowDupClass ? [] : Array.from(lockedSet);
+
+            const res = await fetch("/api/genesis/summon", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                scenario_id: sc.scenario_id,
+                class_name: state.summonClass || null,
+                catalyst: state.summonCatalyst.trim(),
+                master_alignment: f.alignment || "",
+                exclude_char_ids: Array.from(excludeIds),
+                exclude_hero_roots: Array.from(excludeRoots),
+                exclude_classes: excludeClasses,
+                allow_fgo: state.worldlineMode === "SANDBOX" ? state.sandboxAllowFgo : false,
+                allow_extra_classes: state.worldlineMode === "SANDBOX" ? state.sandboxAllowExtra : false
+              })
+            });
+            const data = await res.json();
+            if (!data.ok) {
+              setError(`召唤未响应：${data.message || data.error || "无符合当前席位约束的英灵"}`);
+            } else {
+              state.summonResult = data;
+              state.selectedSummonFacet = data.active_facet || data.facet_options?.[0]?.facet_id || "";
+              const sumCls = String(data.servant?.class_name || "").toLowerCase();
+              const hitRoster = (sc.replaceable_roster || []).find(r => r.kind === "servant" && r.slot === sumCls);
+              if (hitRoster && !(state.worldlineMode === "SANDBOX" && state.sandboxAllowDupClass)) {
+                state.seatMode = "replace";
+                state.replaceTargetId = hitRoster.char_id;
+              } else {
+                state.seatMode = "irregular";
+                state.replaceTargetId = "";
+              }
+            }
+          } catch {
+            setError("召唤请求失败，请确认本地后端服务在线。");
+          } finally {
+            refreshSummonAltarOnly();
+          }
+        });
+      }
+      wrap.querySelectorAll("input[name='ge-facet-pick']").forEach(radio => {
+        radio.addEventListener("change", () => {
+          state.selectedSummonFacet = radio.value;
+          wrap.querySelectorAll(".ge-facet-item").forEach(lbl => {
+            const inp = lbl.querySelector("input[name='ge-facet-pick']");
+            lbl.classList.toggle("selected", Boolean(inp && inp.checked));
+          });
+        });
+      });
+    };
+
+    const bindMasterFolioEvents = (folio) => {
+      const bindText = (id, key, syncFooter = false) => {
+        const el = stageEl.querySelector(`#${id}`);
+        if (el) el.addEventListener("input", () => { f[key] = el.value; if (syncFooter) syncMasterChrome(); });
+      };
+
+      if (folio === 0) {
+        bindText("ge-m-name", "true_name", true);
+        bindText("ge-m-lineage", "lineage");
+        bindText("ge-m-element", "element");
+        bindText("ge-m-origin", "origin");
+        bindText("ge-m-codes", "mystic_codes");
+
+        stageEl.querySelectorAll("[data-archetype]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const arc = getMasterArchetypesForScenario(sc).find(a => a.id === btn.dataset.archetype);
+            if (!arc) return;
+            state.activeArchetypeId = arc.id;
+            state.customElemMode = false;
+            state.customOriginMode = false;
+            f.background_id = arc.background_id;
+            f.lineage = arc.lineage;
+            f.element = arc.element;
+            f.origin = arc.origin;
+            f.alignment = arc.alignment;
+            f.mystic_codes = arc.mystic_codes;
+            if (arc.note) f.unified_note = arc.note;
+
+            stageEl.querySelectorAll("[data-archetype]").forEach(b => b.classList.toggle("active", b === btn));
+            const linEl = stageEl.querySelector("#ge-m-lineage");
+            if (linEl) linEl.value = f.lineage;
+            const codEl = stageEl.querySelector("#ge-m-codes");
+            if (codEl) codEl.value = f.mystic_codes;
+            const elemInp = stageEl.querySelector("#ge-m-element");
+            if (elemInp) { elemInp.hidden = true; elemInp.value = ""; }
+            const origInp = stageEl.querySelector("#ge-m-origin");
+            if (origInp) { origInp.hidden = true; origInp.value = ""; }
+            setSegBarByValue(stageEl, "data-pick-elem", ELEMENT_SEGMENTS.slice(0, -1).includes(f.element) ? f.element : "自定义");
+            setSegBarByValue(stageEl, "data-pick-origin", ORIGIN_SEGMENTS.slice(0, -1).includes(f.origin) ? f.origin : "自定义");
+            const { law, moral } = parseAlignmentParts(f.alignment);
+            setSegBarByValue(stageEl, "data-align-law", law);
+            setSegBarByValue(stageEl, "data-align-moral", moral);
+            syncMasterChrome();
+          });
+        });
+
+        stageEl.querySelectorAll("[data-pick-elem]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.dataset.pickElem;
+            const customInp = stageEl.querySelector("#ge-m-element");
+            if (val === "自定义") {
+              state.customElemMode = true;
+              if (customInp) { customInp.hidden = false; customInp.focus(); }
+            } else {
+              state.customElemMode = false;
+              f.element = val;
+              if (customInp) customInp.hidden = true;
+            }
+            activateSegButton(btn);
+          });
+        });
+
+        stageEl.querySelectorAll("[data-pick-origin]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.dataset.pickOrigin;
+            const customInp = stageEl.querySelector("#ge-m-origin");
+            if (val === "自定义") {
+              state.customOriginMode = true;
+              if (customInp) { customInp.hidden = false; customInp.focus(); }
+            } else {
+              state.customOriginMode = false;
+              f.origin = val;
+              if (customInp) customInp.hidden = true;
+            }
+            activateSegButton(btn);
+          });
+        });
+
+        stageEl.querySelectorAll("[data-align-law]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const { moral } = parseAlignmentParts(f.alignment);
+            f.alignment = `${btn.dataset.alignLaw}·${moral}`;
+            activateSegButton(btn);
+            syncMasterChrome();
+          });
+        });
+        stageEl.querySelectorAll("[data-align-moral]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const { law } = parseAlignmentParts(f.alignment);
+            f.alignment = `${law}·${btn.dataset.alignMoral}`;
+            activateSegButton(btn);
+            syncMasterChrome();
+          });
+        });
+      } else if (folio === 1) {
+        stageEl.querySelectorAll("[data-c-count]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            f.circuit_count = btn.dataset.cCount;
+            activateSegButton(btn);
+          });
+        });
+        stageEl.querySelectorAll("[data-c-qual]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            f.circuit_quality = btn.dataset.cQual;
+            activateSegButton(btn);
+          });
+        });
+        const rerollBodyBtn = stageEl.querySelector("#ge-reroll-body");
+        if (rerollBodyBtn) {
+          rerollBodyBtn.addEventListener("click", async () => {
+            const isRetry = rerollBodyBtn.dataset.bodyRetry === "1" || !state.bodyRoll?.body_roll_id;
+            rerollBodyBtn.disabled = true;
+            await rollMasterBody(!isRetry);
+            mountMasterFolio(1, false);
+          });
+        }
+        stageEl.querySelectorAll("[data-seal-style]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.sealStyle = btn.dataset.sealStyle;
+            stageEl.querySelectorAll("[data-seal-style]").forEach(b => b.classList.toggle("selected", b === btn));
+          });
+        });
+        bindTalentEvents("master", syncMasterChrome);
+      } else {
+        bindText("ge-m-unified-note", "unified_note");
+        bindText("ge-m-app", "appearance");
+        bindText("ge-m-pers", "personality");
+        const toggleFineBtn = stageEl.querySelector("#ge-toggle-fine");
+        const fineBox = stageEl.querySelector("[data-master-fine-box]");
+        if (toggleFineBtn) {
+          toggleFineBtn.addEventListener("click", () => {
+            state.showMasterFineDetails = !state.showMasterFineDetails;
+            toggleFineBtn.textContent = state.showMasterFineDetails
+              ? "▾ 收起外貌衣着与性格细项"
+              : "▸ 单独补充外貌衣着与口癖细节（选填）";
+            if (fineBox) fineBox.hidden = !state.showMasterFineDetails;
+          });
+        }
+        const locSel = stageEl.querySelector("#ge-start-location");
+        if (locSel) locSel.addEventListener("change", () => { state.selectedStartLocation = locSel.value || "auto"; });
+        const cDayEl = stageEl.querySelector("#ge-custom-day");
+        if (cDayEl) cDayEl.addEventListener("input", () => {
+          const v = parseInt(cDayEl.value, 10);
+          if (!Number.isNaN(v)) state.customStartDay = Math.max(-30, Math.min(99, v));
+        });
+        stageEl.querySelectorAll("[data-custom-slot]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.customStartTime = btn.dataset.customSlot;
+            activateSegButton(btn);
+          });
+        });
+        bindSummonAltarEvents();
+      }
+    };
+
+    let autoRetriedFolio1 = false;
+    const mountMasterFolio = (folio, animateSwap = true) => {
+      stageEl.classList.remove("is-folio-swap");
+      stageEl.innerHTML = buildFolioHtml(folio);
+      if (animateSwap) {
+        void stageEl.offsetWidth;
+        stageEl.classList.add("is-folio-swap");
+        if (contentEl) contentEl.scrollTop = 0;
+      }
+      bindMasterFolioEvents(folio);
+      renderMasterFooterBtns();
+      syncMasterChrome();
+      if (folio === 1 && !autoRetriedFolio1 && (!state.bodyRoll?.body_roll_id || !getTalentSlot("master").options.length)) {
+        autoRetriedFolio1 = true;
+        ensureMasterRolls().then(() => {
+          if (state.step === "master" && state.masterFolio === 1 && stageEl.isConnected) {
+            mountMasterFolio(1, false);
+          }
+        });
+      }
+    };
+
+    const switchMasterFolio = (nextFolio) => {
+      const clamped = Math.max(0, Math.min(2, Number(nextFolio)));
+      if (clamped === state.masterFolio && stageEl.children.length) return;
+      state.masterFolio = clamped;
+      setSegBarByValue(shellEl.querySelector(".ge-dossier-top-nav"), "data-folio", String(clamped));
+      mountMasterFolio(clamped, true);
+    };
+
+    if (isFreshMount) {
+      shellEl.querySelectorAll("[data-folio]").forEach(btn => {
+        btn.addEventListener("click", () => switchMasterFolio(Number(btn.dataset.folio)));
+      });
+    } else {
+      setSegBarByValue(shellEl.querySelector(".ge-dossier-top-nav"), "data-folio", String(state.masterFolio));
+    }
+    mountMasterFolio(state.masterFolio, false);
+  }
+
+  /* ==================== Step 4B: 从者模式双形态构筑（扮演剧本从者 / 自建英灵现界） ==================== */
+
+  let servantPreviewSeq = 0;
+
+  function getCombinedServantTraits() {
+    const customList = String(state.servantCustomTraits || "")
+      .split(/[,，、/|\s]+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    return Array.from(new Set([...(state.servantSelectedTraits || []), ...customList]));
+  }
+
+  function getScenarioServantRoster(sc) {
+    return (sc?.replaceable_roster || []).filter(r => r.kind === "servant" && r.source !== "missing");
+  }
+
+  function renderMatchPreviewHtml(preview, route) {
+    if (!preview) {
+      return `<div class="ge-match-preview"><p class="ge-muted-hint">正在测算圣杯召唤相性……</p></div>`;
+    }
+    const pool = Array.isArray(preview.candidate_pool) ? preview.candidate_pool : [];
+    const resonanceSet = new Set(preview.resonance_ids || []);
+    const isTrait = route === "trait_affinity";
+    const summaryText = preview.summary || "已就绪。";
+    return `
+      <div class="ge-match-preview">
+        <div class="ge-match-preview-head">
+          <span class="ge-law-label">RESONANCE PREVIEW // 响应候补预览</span>
+          ${route === "canon_master" ? `<span class="ge-rank-badge">${preview.is_masterless ? "无主独立" : "原配绑定"}</span>` : `<span class="ge-rank-badge">${pool.length} 位候选</span>`}
+        </div>
+        <p class="ge-match-summary">${esc(summaryText)}</p>
+        ${pool.length ? `
+          <div class="ge-match-cand-list">
+            ${pool.map(c => {
+              const isHot = isTrait && Boolean(preview.has_tag_hit) && resonanceSet.has(c.master_id);
+              const tags = Array.isArray(c.matched_tags) ? c.matched_tags.slice(0, 3) : [];
+              return `
+                <div class="ge-match-cand-chip${isHot ? " is-hot" : ""}">
+                  <strong>${esc(c.display_name)}</strong>
+                  <span class="ge-match-cand-cls">${esc(c.canon_class || "")}</span>
+                  ${isTrait && c.score > 0 ? `<em class="ge-match-cand-score">${esc(Number(c.score).toFixed(1))}</em>` : ""}
+                  ${tags.length ? `<small class="ge-match-cand-tags">${esc(tags.join(" · "))}</small>` : (!c.has_relic && route === "no_relic_random" ? `<small class="ge-match-cand-tags">无实体触媒</small>` : "")}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  async function refreshServantMatchPreview(sc, targetEl) {
+    if (!sc || !targetEl) return;
+    const seq = ++servantPreviewSeq;
+    const isCanon = state.servantEntryMode === "canon";
+    const route = isCanon ? state.canonServantRoute : state.customServantRoute;
+    const sf = state.servantForm;
+    const anchors = getEffectiveAnchors(sc, state.worldlineMode);
+    const curAnchor = anchors.find(a => a.id === state.selectedTimeAnchorId) || anchors[0];
+    const body = {
+      scenario_id: sc.scenario_id,
+      summon_route: route,
+      worldline_mode: state.worldlineMode,
+      time_anchor_id: state.selectedTimeAnchorId || "",
+      glo_day: curAnchor?.day != null ? Number(curAnchor.day) : 1
+    };
+    if (isCanon) {
+      body.player_servant_id = state.canonServantId;
+    } else {
+      body.class_name = sf.class_name;
+      body.alignment = sf.alignment;
+      body.attribute = sf.attribute;
+      body.traits = getCombinedServantTraits();
+    }
+    try {
+      const res = await fetch("/api/genesis/preview_servant_match", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (seq !== servantPreviewSeq) return;
+      if (res.ok) {
+        const data = await res.json();
+        state.servantMatchPreview = data;
+        if (targetEl.isConnected) targetEl.innerHTML = renderMatchPreviewHtml(data, route);
+      }
+    } catch {
+      if (seq === servantPreviewSeq && targetEl.isConnected) {
+        targetEl.innerHTML = `<div class="ge-match-preview"><p class="ge-muted-hint">暂无法连接后端测算召唤相性。</p></div>`;
+      }
     }
   }
 
-  /* ==================== Step 4B: 英灵双折页滑轨构筑 ==================== */
+  function renderServantTraitPickerHtml() {
+    const groups = state.options?.servant_trait_catalog || [];
+    const pickedSet = new Set(state.servantSelectedTraits || []);
+    return `
+      <div class="tm-sheet-section">
+        <div class="tm-sec-header">
+          <div>
+            <span class="ge-law-label">TRAITS &amp; RESONANCE // 灵基词条与召唤相性（选填）</span>
+            <p class="ge-muted-hint" data-s-traits-hint>已选 ${pickedSet.size} 项预设词条 · 在「按词条属性匹配御主」时决定响应对象</p>
+          </div>
+        </div>
+        <div class="ge-trait-groups">
+          ${groups.map(g => `
+            <div class="ge-trait-group">
+              <span class="ge-trait-group-label">${esc(g.group_label)}</span>
+              <div class="tm-toggle-pills">
+                ${(g.tags || []).map(tag => `
+                  <button type="button" class="tm-elastic-chip${pickedSet.has(tag) ? " active" : ""}" data-s-trait="${esc(tag)}">
+                    <span>${esc(tag)}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="tm-form-row" style="margin-top:12px;">
+          <div class="tm-row-label"><strong>自定义词条</strong><span>CUSTOM TAGS</span></div>
+          <div class="tm-row-ctrl">
+            <input id="ge-s-custom-traits" class="tm-clean-input" type="text" maxlength="160" value="${esc(state.servantCustomTraits)}" placeholder="逗号分隔（如：最古的蛇蜕, 亚历山大披风, 剑豪, 魔枪）……" />
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   function renderServantBuilder() {
     const sc = getSelectedScenario();
     if (sc) setBackdropImage(getWorldBackdropUrl(sc.scenario_id));
     const sf = state.servantForm;
-    const budget = state.servantPool?.total_points || 21;
-    const spent = computeServantSpent();
-    const remain = budget - spent;
     const classList = state.worldlineMode === "SANDBOX" ? [...STANDARD_CLASSES, ...EXTRA_CLASSES] : STANDARD_CLASSES;
-    const folio = state.servantFolio;
-    const sSlot = getTalentSlot("servant");
-    const { law: curLaw, moral: curMoral } = parseAlignmentParts(sf.alignment);
+    const canonRoster = getScenarioServantRoster(sc);
+    if (canonRoster.length && !canonRoster.some(r => r.char_id === state.canonServantId)) {
+      state.canonServantId = canonRoster[0].char_id;
+      state.canonServantFacet = canonRoster[0].default_facet_id || "";
+    }
+    const activeCanonSv = canonRoster.find(r => r.char_id === state.canonServantId) || canonRoster[0] || null;
 
-    const folioHtml = folio === 0 ? `
-      <div class="tm-sheet-section">
-        <div class="tm-form-row">
-          <div class="tm-row-label"><strong>英灵真名</strong><span>TRUE NAME *</span></div>
-          <div class="tm-row-ctrl">
-            <input id="ge-s-name" class="tm-clean-input is-name" type="text" maxlength="36" value="${esc(sf.true_name)}" placeholder="铭刻英灵真名……" />
-          </div>
-        </div>
-
-        <div class="tm-form-row">
-          <div class="tm-row-label"><strong>现界职阶</strong><span>CLASS VESSEL</span></div>
-          <div class="tm-row-ctrl">
-            <div class="tm-class-strip">
-              ${classList.map(c => `
-                <button type="button" class="tm-class-item${sf.class_name === c ? " active" : ""}" data-s-class="${c}">
-                  ${renderClassCrestSvg(c, 25)}
-                  <small>${c}</small>
-                </button>
-              `).join("")}
-            </div>
-          </div>
-        </div>
-
-        <div class="tm-form-row">
-          <div class="tm-row-label"><strong>隐藏属性</strong><span>ATTRIBUTE</span></div>
-          <div class="tm-row-ctrl">
-            ${renderSegmentedBar({
-              items: ["天", "地", "人", "星", "兽"].map(a => ({ value: a, label: a })),
-              activeValue: sf.attribute,
-              dataAttr: "data-s-attr",
-              compact: true
-            })}
-          </div>
-        </div>
-
-        <div class="tm-form-row">
-          <div class="tm-row-label"><strong>性格阵营</strong><span>${esc(sf.alignment)}</span></div>
-          <div class="tm-row-ctrl tm-dual-seg">
-            ${renderSegmentedBar({
-              items: ALIGN_LAWS.map(l => ({ value: l, label: l })),
-              activeValue: curLaw,
-              dataAttr: "data-s-law",
-              compact: true
-            })}
-            ${renderSegmentedBar({
-              items: ALIGN_MORALS.map(m => ({ value: m, label: m })),
-              activeValue: curMoral,
-              dataAttr: "data-s-moral",
-              compact: true
-            })}
-          </div>
-        </div>
-      </div>
-
+    const buildCanonHtml = () => `
       <div class="tm-sheet-section">
         <div class="tm-sec-header">
           <div>
-            <span class="ge-law-label">PARAMETERS // 六维灵基参数滑轨</span>
-            <p class="ge-muted-hint">魔力预算已消耗 ${spent} / ${budget} PT${remain < 0 ? `（超出 ${Math.abs(remain)} PT）` : ""}</p>
+            <span class="ge-law-label">SCENARIO SERVANTS // 选择本剧本内已建档从者</span>
+            <p class="ge-muted-hint">以既有英灵身份切入战局，保留其原作灵基、宝具与特性词条。</p>
           </div>
-          <button type="button" id="ge-reroll-points" class="ge-nav-btn">◇ 重抽预算</button>
+          <span class="ge-rank-badge">${canonRoster.length} 骑可选</span>
         </div>
+        <div class="ge-canon-sv-grid">
+          ${canonRoster.map(sv => {
+            const isSel = activeCanonSv && sv.char_id === activeCanonSv.char_id;
+            const cls = sv.class_name || "Saber";
+            const masterTag = sv.master_name ? `原配：${sv.master_name}` : (sv.is_non_slot ? "无主 / 裁定者" : "独立现界");
+            const miniTraits = (sv.traits || []).slice(0, 3);
+            return `
+              <button type="button" class="ge-canon-sv-card${isSel ? " selected" : ""}" data-canon-sv-id="${esc(sv.char_id)}">
+                <div class="ge-canon-sv-crest">${renderClassCrestSvg(cls, 32)}</div>
+                <div class="ge-canon-sv-meta">
+                  <div class="ge-canon-sv-head">
+                    <strong>${esc(sv.name)}</strong>
+                    <span class="ge-rank-badge">${esc(cls)}</span>
+                  </div>
+                  <div class="ge-canon-sv-master">${esc(masterTag)}</div>
+                  ${miniTraits.length ? `<div class="ge-canon-sv-traits">${miniTraits.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${activeCanonSv && (activeCanonSv.facet_options || []).length > 1 ? `
+          <div class="tm-form-row" style="margin-top:14px;">
+            <div class="tm-row-label"><strong>现界侧面</strong><span>FACET</span></div>
+            <div class="tm-row-ctrl">
+              ${renderSegmentedBar({
+                items: activeCanonSv.facet_options.map(fo => ({ value: fo.facet_id, label: fo.facet_id })),
+                activeValue: state.canonServantFacet || activeCanonSv.default_facet_id || activeCanonSv.facet_options[0].facet_id,
+                dataAttr: "data-canon-facet",
+                compact: true
+              })}
+            </div>
+          </div>
+        ` : ""}
+      </div>
 
-        ${STAT_KEYS.map(k => {
-          const rk = sf.stats[k] || "C";
-          return `
-            <div class="tm-form-row tm-stat-row">
-              <div class="tm-row-label"><strong>${STAT_LABELS[k]} · ${rk}</strong><span>${k} (${STAT_COSTS[rk]} PT)</span></div>
+      <div class="tm-sheet-section">
+        <div class="tm-form-row">
+          <div class="tm-row-label"><strong>现界途径</strong><span>SUMMON ROUTE</span></div>
+          <div class="tm-row-ctrl">
+            ${renderSegmentedBar({
+              items: [
+                { value: "canon_master", label: "原配御主 / 既定现界" },
+                { value: "no_relic_random", label: "无触媒御主随机召唤" },
+                { value: "trait_affinity", label: "词条属性匹配御主" }
+              ],
+              activeValue: state.canonServantRoute,
+              dataAttr: "data-canon-route",
+              compact: true
+            })}
+          </div>
+        </div>
+        <div data-servant-preview-host></div>
+      </div>
+
+      <div class="tm-sheet-section">
+        <span class="ge-law-label">MANIFESTATION NOTE // 现界自述与开场情境（选填）</span>
+        <textarea id="ge-canon-hook" class="ge-letter-textarea" rows="2" maxlength="800" placeholder="可选补充你希望如何展开第 1 幕现界或改变心境……">${esc(state.canonServantHook)}</textarea>
+      </div>
+    `;
+
+    const buildServantFolioHtml = (folio) => {
+      const budget = state.servantPool?.total_points || 21;
+      const spent = computeServantSpent();
+      const remain = budget - spent;
+      const { law: curLaw, moral: curMoral } = parseAlignmentParts(sf.alignment);
+
+      if (folio === 0) {
+        return `
+          <div class="tm-sheet-section">
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>英灵真名</strong><span>TRUE NAME *</span></div>
+              <div class="tm-row-ctrl">
+                <input id="ge-s-name" class="tm-clean-input is-name" type="text" maxlength="36" value="${esc(sf.true_name)}" placeholder="铭刻英灵真名……" />
+              </div>
+            </div>
+
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>现界职阶</strong><span>CLASS VESSEL</span></div>
+              <div class="tm-row-ctrl">
+                <div class="tm-class-strip">
+                  ${classList.map(c => `
+                    <button type="button" class="tm-class-item${sf.class_name === c ? " active" : ""}" data-s-class="${c}">
+                      ${renderClassCrestSvg(c, 25)}
+                      <small>${c}</small>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>隐藏属性</strong><span>ATTRIBUTE</span></div>
               <div class="tm-row-ctrl">
                 ${renderSegmentedBar({
-                  items: STAT_RANKS.map(r => ({ value: `${k}:${r}`, label: r })),
-                  activeValue: `${k}:${rk}`,
-                  dataAttr: "data-stat-pair",
+                  items: ["天", "地", "人", "星", "兽"].map(a => ({ value: a, label: a })),
+                  activeValue: sf.attribute,
+                  dataAttr: "data-s-attr",
                   compact: true
                 })}
               </div>
             </div>
-          `;
-        }).join("")}
-      </div>
-    ` : `
-      <div class="tm-sheet-section">
-        <div class="tm-form-row">
-          <div class="tm-row-label"><strong>宝具真名</strong><span>NOBLE PHANTASM *</span></div>
-          <div class="tm-row-ctrl tm-dual-inputs">
-            <input id="ge-s-np-name" class="tm-clean-input is-name" type="text" maxlength="40" value="${esc(sf.np_name)}" placeholder="宝具真名（例：誓约胜利之剑）" />
-            <input id="ge-s-np-ruby" class="tm-clean-input" type="text" maxlength="48" value="${esc(sf.np_ruby)}" placeholder="外文真名读音（例：EXCALIBUR）" />
+
+            <div class="tm-form-row">
+              <div class="tm-row-label"><strong>性格阵营</strong><span data-s-align-label>${esc(sf.alignment)}</span></div>
+              <div class="tm-row-ctrl tm-dual-seg">
+                ${renderSegmentedBar({
+                  items: ALIGN_LAWS.map(l => ({ value: l, label: l })),
+                  activeValue: curLaw,
+                  dataAttr: "data-s-law",
+                  compact: true
+                })}
+                ${renderSegmentedBar({
+                  items: ALIGN_MORALS.map(m => ({ value: m, label: m })),
+                  activeValue: curMoral,
+                  dataAttr: "data-s-moral",
+                  compact: true
+                })}
+              </div>
+            </div>
           </div>
+
+          <div class="tm-sheet-section">
+            <div class="tm-sec-header">
+              <div>
+                <span class="ge-law-label">PARAMETERS // 六维灵基参数滑轨</span>
+                <p class="ge-muted-hint" data-s-budget-hint>魔力预算已消耗 ${spent} / ${budget} PT${remain < 0 ? `（超出 ${Math.abs(remain)} PT）` : ""}</p>
+              </div>
+              <button type="button" id="ge-reroll-points" class="ge-nav-btn">◇ 重抽预算</button>
+            </div>
+
+            ${STAT_KEYS.map(k => {
+              const rk = sf.stats[k] || "C";
+              return `
+                <div class="tm-form-row tm-stat-row" data-stat-row="${k}">
+                  <div class="tm-row-label"><strong data-stat-lbl="${k}">${STAT_LABELS[k]} · ${rk}</strong><span data-stat-pt="${k}">${k} (${STAT_COSTS[rk]} PT)</span></div>
+                  <div class="tm-row-ctrl">
+                    ${renderSegmentedBar({
+                      items: STAT_RANKS.map(r => ({ value: `${k}:${r}`, label: r })),
+                      activeValue: `${k}:${rk}`,
+                      dataAttr: "data-stat-pair",
+                      compact: true
+                    })}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          ${renderServantTraitPickerHtml()}
+        `;
+      }
+
+      return `
+        <div class="tm-sheet-section">
+          <div class="tm-form-row">
+            <div class="tm-row-label"><strong>宝具真名</strong><span>NOBLE PHANTASM *</span></div>
+            <div class="tm-row-ctrl tm-dual-inputs">
+              <input id="ge-s-np-name" class="tm-clean-input is-name" type="text" maxlength="40" value="${esc(sf.np_name)}" placeholder="宝具真名（例：誓约胜利之剑）" />
+              <input id="ge-s-np-ruby" class="tm-clean-input" type="text" maxlength="48" value="${esc(sf.np_ruby)}" placeholder="外文真名读音（例：EXCALIBUR）" />
+            </div>
+          </div>
+
+          <div class="tm-form-row">
+            <div class="tm-row-label"><strong>宝具位阶</strong><span>RANK &amp; KIND</span></div>
+            <div class="tm-row-ctrl tm-dual-seg">
+              ${renderSegmentedBar({
+                items: STAT_RANKS.map(r => ({ value: r, label: r })),
+                activeValue: sf.np_rank,
+                dataAttr: "data-np-r",
+                compact: true
+              })}
+              <input id="ge-s-np-kind" class="tm-clean-input" type="text" maxlength="20" value="${esc(sf.np_kind)}" placeholder="对人宝具 / 对城宝具 / 结界宝具" />
+            </div>
+          </div>
+
+          <textarea id="ge-s-np-concept" class="ge-letter-textarea" rows="2" maxlength="800" placeholder="简述宝具解放时的概念效果与魔力代价……">${esc(sf.np_concept)}</textarea>
         </div>
 
-        <div class="tm-form-row">
-          <div class="tm-row-label"><strong>宝具位阶</strong><span>RANK &amp; KIND</span></div>
-          <div class="tm-row-ctrl tm-dual-seg">
+        <div class="tm-sheet-section">
+          <div class="tm-form-row">
+            <div class="tm-row-label"><strong>受召途径</strong><span>SUMMON BINDING</span></div>
+            <div class="tm-row-ctrl">
+              ${renderSegmentedBar({
+                items: [
+                  { value: "no_relic_random", label: "无触媒御主随机召唤（替换原从者）" },
+                  { value: "trait_affinity", label: "词条属性匹配御主（替换原从者）" }
+                ],
+                activeValue: state.customServantRoute,
+                dataAttr: "data-custom-route",
+                compact: true
+              })}
+            </div>
+          </div>
+          <div data-servant-preview-host></div>
+        </div>
+
+        ${renderTalentPickerHtml("servant")}
+
+        <div class="tm-sheet-section">
+          <span class="ge-law-label">LEGEND &amp; MANIFESTATION // 传说出处与现界情境（选填）</span>
+          <textarea id="ge-s-origin" class="ge-letter-textarea" rows="3" maxlength="2000" placeholder="简述英灵生平传说、气度装束，以及在何种呼唤下现界……">${esc(sf.historical_origin)}</textarea>
+        </div>
+      `;
+    };
+
+    const existingShell = contentEl.querySelector('.ge-dossier-shell[data-builder="servant"]');
+    const isFreshMount = !existingShell;
+    if (isFreshMount) {
+      const initBudget = state.servantPool?.total_points || 21;
+      const initSpent = computeServantSpent();
+      contentEl.innerHTML = `
+        <div class="ge-dossier-shell is-step-enter" data-builder="servant">
+          <div class="ge-dossier-top-nav ge-servant-mode-switch">
             ${renderSegmentedBar({
-              items: STAT_RANKS.map(r => ({ value: r, label: r })),
-              activeValue: sf.np_rank,
-              dataAttr: "data-np-r",
+              items: [
+                { value: "canon", label: "扮演剧本从者" },
+                { value: "custom", label: "自建英灵现界" }
+              ],
+              activeValue: state.servantEntryMode,
+              dataAttr: "data-s-entry-mode"
+            })}
+          </div>
+          <div class="ge-dossier-top-nav ge-servant-sub-nav"${state.servantEntryMode === "custom" ? "" : " hidden"}>
+            ${renderSegmentedBar({
+              items: [
+                { value: "0", label: `01 · 灵基与词条 (${initSpent}/${initBudget} PT)` },
+                { value: "1", label: "02 · 宝具与受召" }
+              ],
+              activeValue: String(state.servantFolio),
+              dataAttr: "data-s-folio",
               compact: true
             })}
-            <input id="ge-s-np-kind" class="tm-clean-input" type="text" maxlength="20" value="${esc(sf.np_kind)}" placeholder="对人宝具 / 对城宝具 / 结界宝具" />
           </div>
+          <div class="ge-folio-stage"></div>
+          <footer class="ge-dossier-footer">
+            <div class="ge-action-status" data-servant-status></div>
+            <div class="ge-dossier-btns" data-servant-btns></div>
+          </footer>
         </div>
-
-        <textarea id="ge-s-np-concept" class="ge-letter-textarea" rows="2" maxlength="800" placeholder="简述宝具解放时的概念效果与魔力代价……">${esc(sf.np_concept)}</textarea>
-      </div>
-
-      ${renderTalentPickerHtml("servant")}
-
-      <div class="tm-sheet-section">
-        <span class="ge-law-label">LEGEND &amp; MANIFESTATION // 传说出处与现界情境（选填）</span>
-        <textarea id="ge-s-origin" class="ge-letter-textarea" rows="3" maxlength="2000" placeholder="简述英灵生平传说、气度装束，以及在何种呼唤下现界……">${esc(sf.historical_origin)}</textarea>
-      </div>
-    `;
-
-    contentEl.innerHTML = `
-      <div class="ge-dossier-shell">
-        <div class="ge-dossier-top-nav">
-          ${renderSegmentedBar({
-            items: [
-              { value: "0", label: `01 · 灵基与六维 (${spent}/${budget} PT)` },
-              { value: "1", label: "02 · 宝具与传说" }
-            ],
-            activeValue: String(folio),
-            dataAttr: "data-s-folio"
-          })}
-        </div>
-        <div class="ge-folio-stage">${folioHtml}</div>
-        <footer class="ge-dossier-footer">
-          <div class="ge-action-status${remain < 0 ? " is-over" : ""}">${esc(sf.true_name || "无名英灵")} · ${esc(sf.class_name)} · 参数 ${spent}/${budget} PT</div>
-          <div class="ge-dossier-btns">
-            ${folio > 0 ? `<button type="button" id="ge-s-prev" class="ge-nav-btn">◁ 上一折</button>` : ""}
-            ${folio === 0
-              ? `<button type="button" id="ge-s-next" class="ge-btn-primary">下一折 ▷</button>`
-              : `<button type="button" id="ge-s-launch" class="ge-btn-primary"${state.starting ? " disabled" : ""}>${state.starting ? "灵基现界中…" : "❖ 响应召唤 · 现界启动"}</button>`}
-          </div>
-        </footer>
-      </div>
-    `;
-
-    contentEl.querySelectorAll("[data-s-folio]").forEach(b => b.addEventListener("click", () => { state.servantFolio = Number(b.dataset.sFolio); render(); }));
-    const prevEl = document.getElementById("ge-s-prev");
-    if (prevEl) prevEl.addEventListener("click", () => { state.servantFolio = 0; render(); });
-    const nextEl = document.getElementById("ge-s-next");
-    if (nextEl) nextEl.addEventListener("click", () => {
-      if (!sf.true_name.trim()) { setError("请先填写英灵真名。"); return; }
-      setError("");
-      state.servantFolio = 1;
-      render();
-    });
-
-    const bindS = (id, key) => { const el = document.getElementById(id); if (el) el.addEventListener("input", () => { sf[key] = el.value; }); };
-    bindS("ge-s-name", "true_name");
-    bindS("ge-s-np-name", "np_name");
-    bindS("ge-s-np-ruby", "np_ruby");
-    bindS("ge-s-np-kind", "np_kind");
-    bindS("ge-s-np-concept", "np_concept");
-    bindS("ge-s-origin", "historical_origin");
-
-    contentEl.querySelectorAll("[data-s-class]").forEach(b => b.addEventListener("click", () => { sf.class_name = b.dataset.sClass; sf.allow_extra = EXTRA_CLASSES.includes(sf.class_name); render(); }));
-    contentEl.querySelectorAll("[data-s-attr]").forEach(b => b.addEventListener("click", () => { sf.attribute = b.dataset.sAttr; render(); }));
-    contentEl.querySelectorAll("[data-s-law]").forEach(b => b.addEventListener("click", () => {
-      const { moral } = parseAlignmentParts(sf.alignment);
-      sf.alignment = `${b.dataset.sLaw}·${moral}`;
-      render();
-    }));
-    contentEl.querySelectorAll("[data-s-moral]").forEach(b => b.addEventListener("click", () => {
-      const { law } = parseAlignmentParts(sf.alignment);
-      sf.alignment = `${law}·${b.dataset.sMoral}`;
-      render();
-    }));
-    contentEl.querySelectorAll("[data-stat-pair]").forEach(b => b.addEventListener("click", () => {
-      const [k, r] = String(b.dataset.statPair || "").split(":");
-      if (k && r) { sf.stats[k] = r; render(); }
-    }));
-    contentEl.querySelectorAll("[data-np-r]").forEach(b => b.addEventListener("click", () => { sf.np_rank = b.dataset.npR; render(); }));
-
-    const rerollPts = document.getElementById("ge-reroll-points");
-    if (rerollPts) rerollPts.addEventListener("click", async () => { await rollServantPoints(); render(); });
-    if (folio === 1) bindTalentEvents("servant");
-
-    const launchBtn = document.getElementById("ge-s-launch");
-    if (launchBtn) {
-      launchBtn.addEventListener("click", async () => {
-        if (!sf.true_name.trim() || !sf.np_name.trim()) {
-          setError("请补全英灵真名与宝具真名。");
-          return;
-        }
-        setError("");
-        const vRes = await fetch("/api/genesis/validate_build", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            role: "servant",
-            draft_id: state.draftId,
-            pool_id: state.servantPool?.pool_id || null,
-            class_name: sf.class_name,
-            stats: sf.stats,
-            noble_phantasms: [{ name: sf.np_name, ruby: sf.np_ruby, rank: sf.np_rank, kind: sf.np_kind, concept: sf.np_concept }],
-            roll_id: sSlot.roll_id,
-            selected_skill_ids: sSlot.selectedIds,
-            max_skills: sSlot.max_pick,
-            allow_extra_classes: sf.allow_extra || state.worldlineMode === "SANDBOX"
-          })
-        });
-        const vData = await vRes.json();
-        if (!vData.ok) {
-          setError(`灵基校验未通过：${(vData.errors || []).join("；")}`);
-          return;
-        }
-        await launchGenesis(sc);
-      });
+      `;
     }
+
+    const shellEl = contentEl.querySelector('.ge-dossier-shell[data-builder="servant"]');
+    const subNavEl = shellEl.querySelector(".ge-servant-sub-nav");
+    const stageEl = shellEl.querySelector(".ge-folio-stage");
+    const statusEl = shellEl.querySelector("[data-servant-status]");
+    const btnsEl = shellEl.querySelector("[data-servant-btns]");
+
+    const syncServantChrome = () => {
+      const budget = state.servantPool?.total_points || 21;
+      const spent = computeServantSpent();
+      const remain = budget - spent;
+      if (subNavEl) subNavEl.hidden = state.servantEntryMode !== "custom";
+      if (state.servantEntryMode === "canon") {
+        const svNow = canonRoster.find(r => r.char_id === state.canonServantId);
+        if (statusEl) {
+          statusEl.textContent = svNow ? `${svNow.name} · ${svNow.class_name} · ${state.canonServantRoute === "canon_master" ? "原配契约" : (state.canonServantRoute === "no_relic_random" ? "无触媒随机" : "词条匹配")}` : "请选择一名从者";
+          statusEl.classList.remove("is-over");
+        }
+      } else {
+        const tCount = getCombinedServantTraits().length;
+        if (statusEl) {
+          statusEl.textContent = `${sf.true_name || "无名英灵"} · ${sf.class_name} · 参数 ${spent}/${budget} PT · 词条 ${tCount}`;
+          statusEl.classList.toggle("is-over", remain < 0);
+        }
+        const tab0Lbl = shellEl.querySelector('[data-s-folio="0"] .tm-seg-label');
+        if (tab0Lbl) tab0Lbl.textContent = `01 · 灵基与词条 (${spent}/${budget} PT)`;
+        const budgetHint = stageEl.querySelector("[data-s-budget-hint]");
+        if (budgetHint) {
+          budgetHint.textContent = `魔力预算已消耗 ${spent} / ${budget} PT${remain < 0 ? `（超出 ${Math.abs(remain)} PT）` : ""}`;
+        }
+        const alignLbl = stageEl.querySelector("[data-s-align-label]");
+        if (alignLbl) alignLbl.textContent = sf.alignment;
+        const traitsHint = stageEl.querySelector("[data-s-traits-hint]");
+        if (traitsHint) {
+          traitsHint.textContent = `已选 ${state.servantSelectedTraits.length} 项预设词条 · 在「按词条属性匹配御主」时决定响应对象`;
+        }
+      }
+    };
+
+    const renderServantFooterBtns = () => {
+      if (state.servantEntryMode === "canon") {
+        btnsEl.innerHTML = `
+          <button type="button" id="ge-s-launch-canon" class="ge-btn-primary"${state.starting || !state.canonServantId ? " disabled" : ""}>${state.starting ? "灵基现界中…" : "❖ 响应召唤 · 现界启动"}</button>
+        `;
+        const launchCanonBtn = btnsEl.querySelector("#ge-s-launch-canon");
+        if (launchCanonBtn) {
+          launchCanonBtn.addEventListener("click", async () => {
+            if (!state.canonServantId) { setError("请先选择一名剧本从者。"); return; }
+            setError("");
+            await launchGenesis(sc);
+          });
+        }
+        return;
+      }
+
+      const folio = state.servantFolio;
+      btnsEl.innerHTML = `
+        ${folio > 0 ? `<button type="button" id="ge-s-prev" class="ge-nav-btn">◁ 上一折</button>` : ""}
+        ${folio === 0
+          ? `<button type="button" id="ge-s-next" class="ge-btn-primary">下一折 ▷</button>`
+          : `<button type="button" id="ge-s-launch" class="ge-btn-primary"${state.starting ? " disabled" : ""}>${state.starting ? "灵基现界中…" : "❖ 响应召唤 · 现界启动"}</button>`}
+      `;
+      const prevEl = btnsEl.querySelector("#ge-s-prev");
+      if (prevEl) prevEl.addEventListener("click", () => switchServantFolio(0));
+      const nextEl = btnsEl.querySelector("#ge-s-next");
+      if (nextEl) nextEl.addEventListener("click", () => {
+        if (!sf.true_name.trim()) { setError("请先填写英灵真名。"); return; }
+        setError("");
+        switchServantFolio(1);
+      });
+      const launchBtn = btnsEl.querySelector("#ge-s-launch");
+      if (launchBtn) {
+        launchBtn.addEventListener("click", async () => {
+          const sSlot = getTalentSlot("servant");
+          if (!sf.true_name.trim() || !sf.np_name.trim()) {
+            setError("请补全英灵真名与宝具真名。");
+            return;
+          }
+          setError("");
+          const vRes = await fetch("/api/genesis/validate_build", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              role: "servant",
+              draft_id: state.draftId,
+              pool_id: state.servantPool?.pool_id || null,
+              class_name: sf.class_name,
+              stats: sf.stats,
+              noble_phantasms: [{ name: sf.np_name, ruby: sf.np_ruby, rank: sf.np_rank, kind: sf.np_kind, concept: sf.np_concept }],
+              roll_id: sSlot.roll_id,
+              selected_skill_ids: sSlot.selectedIds,
+              max_skills: sSlot.max_pick,
+              allow_extra_classes: sf.allow_extra || state.worldlineMode === "SANDBOX"
+            })
+          });
+          const vData = await vRes.json();
+          if (!vData.ok) {
+            setError(`灵基校验未通过：${(vData.errors || []).join("；")}`);
+            return;
+          }
+          await launchGenesis(sc);
+        });
+      }
+    };
+
+    const bindCanonEvents = () => {
+      const previewHost = stageEl.querySelector("[data-servant-preview-host]");
+      stageEl.querySelectorAll("[data-canon-sv-id]").forEach(card => {
+        card.addEventListener("click", () => {
+          const nextId = card.dataset.canonSvId;
+          if (nextId === state.canonServantId) return;
+          state.canonServantId = nextId;
+          const nextSv = canonRoster.find(r => r.char_id === nextId);
+          state.canonServantFacet = nextSv?.default_facet_id || "";
+          mountServantStage(false);
+        });
+      });
+      stageEl.querySelectorAll("[data-canon-facet]").forEach(b => b.addEventListener("click", () => {
+        state.canonServantFacet = b.dataset.canonFacet;
+        activateSegButton(b);
+      }));
+      stageEl.querySelectorAll("[data-canon-route]").forEach(b => b.addEventListener("click", () => {
+        state.canonServantRoute = b.dataset.canonRoute;
+        activateSegButton(b);
+        syncServantChrome();
+        refreshServantMatchPreview(sc, previewHost);
+      }));
+      const hookEl = stageEl.querySelector("#ge-canon-hook");
+      if (hookEl) hookEl.addEventListener("input", () => { state.canonServantHook = hookEl.value; });
+      if (previewHost) refreshServantMatchPreview(sc, previewHost);
+    };
+
+    const bindServantFolioEvents = (folio) => {
+      const bindS = (id, key, sync = false) => {
+        const el = stageEl.querySelector(`#${id}`);
+        if (el) el.addEventListener("input", () => { sf[key] = el.value; if (sync) syncServantChrome(); });
+      };
+      if (folio === 0) {
+        bindS("ge-s-name", "true_name", true);
+        stageEl.querySelectorAll("[data-s-class]").forEach(b => b.addEventListener("click", () => {
+          sf.class_name = b.dataset.sClass;
+          sf.allow_extra = EXTRA_CLASSES.includes(sf.class_name);
+          stageEl.querySelectorAll("[data-s-class]").forEach(x => x.classList.toggle("active", x === b));
+          syncServantChrome();
+        }));
+        stageEl.querySelectorAll("[data-s-attr]").forEach(b => b.addEventListener("click", () => {
+          sf.attribute = b.dataset.sAttr;
+          activateSegButton(b);
+        }));
+        stageEl.querySelectorAll("[data-s-law]").forEach(b => b.addEventListener("click", () => {
+          const { moral } = parseAlignmentParts(sf.alignment);
+          sf.alignment = `${b.dataset.sLaw}·${moral}`;
+          activateSegButton(b);
+          syncServantChrome();
+        }));
+        stageEl.querySelectorAll("[data-s-moral]").forEach(b => b.addEventListener("click", () => {
+          const { law } = parseAlignmentParts(sf.alignment);
+          sf.alignment = `${law}·${b.dataset.sMoral}`;
+          activateSegButton(b);
+          syncServantChrome();
+        }));
+        stageEl.querySelectorAll("[data-stat-pair]").forEach(b => b.addEventListener("click", () => {
+          const [k, r] = String(b.dataset.statPair || "").split(":");
+          if (k && r) {
+            sf.stats[k] = r;
+            activateSegButton(b);
+            const lbl = stageEl.querySelector(`[data-stat-lbl="${k}"]`);
+            if (lbl) lbl.textContent = `${STAT_LABELS[k]} · ${r}`;
+            const pt = stageEl.querySelector(`[data-stat-pt="${k}"]`);
+            if (pt) pt.textContent = `${k} (${STAT_COSTS[r]} PT)`;
+            syncServantChrome();
+          }
+        }));
+        stageEl.querySelectorAll("[data-s-trait]").forEach(b => b.addEventListener("click", () => {
+          const t = b.dataset.sTrait;
+          const idx = state.servantSelectedTraits.indexOf(t);
+          if (idx >= 0) {
+            state.servantSelectedTraits.splice(idx, 1);
+            b.classList.remove("active");
+          } else {
+            state.servantSelectedTraits.push(t);
+            b.classList.add("active");
+          }
+          syncServantChrome();
+        }));
+        const customTraitsEl = stageEl.querySelector("#ge-s-custom-traits");
+        if (customTraitsEl) customTraitsEl.addEventListener("input", () => {
+          state.servantCustomTraits = customTraitsEl.value;
+          syncServantChrome();
+        });
+        const rerollPts = stageEl.querySelector("#ge-reroll-points");
+        if (rerollPts) rerollPts.addEventListener("click", async () => {
+          rerollPts.disabled = true;
+          await rollServantPoints();
+          rerollPts.disabled = false;
+          syncServantChrome();
+        });
+      } else {
+        bindS("ge-s-np-name", "np_name");
+        bindS("ge-s-np-ruby", "np_ruby");
+        bindS("ge-s-np-kind", "np_kind");
+        bindS("ge-s-np-concept", "np_concept");
+        bindS("ge-s-origin", "historical_origin");
+        stageEl.querySelectorAll("[data-np-r]").forEach(b => b.addEventListener("click", () => {
+          sf.np_rank = b.dataset.npR;
+          activateSegButton(b);
+        }));
+        const previewHost = stageEl.querySelector("[data-servant-preview-host]");
+        stageEl.querySelectorAll("[data-custom-route]").forEach(b => b.addEventListener("click", () => {
+          state.customServantRoute = b.dataset.customRoute;
+          activateSegButton(b);
+          refreshServantMatchPreview(sc, previewHost);
+        }));
+        if (previewHost) refreshServantMatchPreview(sc, previewHost);
+        bindTalentEvents("servant", syncServantChrome);
+      }
+    };
+
+    const mountServantStage = (animateSwap = true) => {
+      stageEl.classList.remove("is-folio-swap");
+      if (state.servantEntryMode === "canon") {
+        stageEl.innerHTML = buildCanonHtml();
+        bindCanonEvents();
+      } else {
+        stageEl.innerHTML = buildServantFolioHtml(state.servantFolio);
+        bindServantFolioEvents(state.servantFolio);
+      }
+      if (animateSwap) {
+        void stageEl.offsetWidth;
+        stageEl.classList.add("is-folio-swap");
+        if (contentEl) contentEl.scrollTop = 0;
+      }
+      renderServantFooterBtns();
+      syncServantChrome();
+    };
+
+    const switchServantFolio = (nextFolio) => {
+      const clamped = nextFolio ? 1 : 0;
+      if (clamped === state.servantFolio && stageEl.children.length) return;
+      state.servantFolio = clamped;
+      setSegBarByValue(subNavEl, "data-s-folio", String(clamped));
+      mountServantStage(true);
+    };
+
+    if (isFreshMount) {
+      shellEl.querySelectorAll("[data-s-entry-mode]").forEach(b => {
+        b.addEventListener("click", async () => {
+          const nextMode = b.dataset.sEntryMode;
+          if (nextMode === state.servantEntryMode) return;
+          state.servantEntryMode = nextMode;
+          setSegBarByValue(shellEl.querySelector(".ge-servant-mode-switch"), "data-s-entry-mode", nextMode);
+          if (nextMode === "custom") {
+            await ensureServantRolls();
+          }
+          mountServantStage(true);
+        });
+      });
+      shellEl.querySelectorAll("[data-s-folio]").forEach(b => {
+        b.addEventListener("click", () => switchServantFolio(Number(b.dataset.sFolio)));
+      });
+    } else {
+      setSegBarByValue(shellEl.querySelector(".ge-servant-mode-switch"), "data-s-entry-mode", state.servantEntryMode);
+      setSegBarByValue(subNavEl, "data-s-folio", String(state.servantFolio));
+    }
+    mountServantStage(false);
   }
 
   /* ==================== Step 4C: 历代档案继承 ==================== */
@@ -2505,8 +3326,7 @@ export function createGenesisEntry({
       `;
       document.getElementById("ge-inh-fallback").addEventListener("click", async () => {
         state.startMode = "master";
-        if (!state.bodyRoll) await rollMasterBody(false);
-        if (!state.talentRolls.master.options.length) await rollTalents("master", false);
+        await ensureMasterRolls();
         state.step = "master";
         render();
       });
@@ -2574,6 +3394,26 @@ export function createGenesisEntry({
             </div>
           ` : ""}
 
+          ${elig && state.inheritSubMode === "servant" ? `
+            <div class="tm-sheet-section">
+              <div class="tm-form-row">
+                <div class="tm-row-label"><strong>受召途径</strong><span>SUMMON ROUTE</span></div>
+                <div class="tm-row-ctrl">
+                  ${renderSegmentedBar({
+                    items: [
+                      { value: "trait_affinity", label: "词条属性匹配御主（替换原从者）" },
+                      { value: "no_relic_random", label: "无触媒御主随机召唤（替换原从者）" }
+                    ],
+                    activeValue: state.inheritServantRoute,
+                    dataAttr: "data-inh-route",
+                    compact: true
+                  })}
+                </div>
+              </div>
+              <p class="ge-muted-hint" style="margin-top:8px;">继承词条：${esc((elig.servant_draft?.traits || activeArc.fgo_tags || ["人型"]).join(" · "))}</p>
+            </div>
+          ` : ""}
+
           <div class="tm-sheet-section">
             <span class="ge-law-label">ENTRY NOTE // 本世界切入情境（选填）</span>
             <textarea id="ge-inh-hook" class="ge-letter-textarea" rows="2" maxlength="600" placeholder="描述这位历战者如何踏入《${esc(sc?.title || "")}》……">${esc(state.inheritOpeningHook)}</textarea>
@@ -2589,6 +3429,10 @@ export function createGenesisEntry({
 
     contentEl.querySelectorAll("[data-arc-id]").forEach(b => b.addEventListener("click", async () => { await loadInheritEligibility(b.dataset.arcId, state.inheritSubMode); render(); }));
     contentEl.querySelectorAll("[data-inh-mode]").forEach(b => b.addEventListener("click", async () => { await loadInheritEligibility(activeArc.archive_id, b.dataset.inhMode); render(); }));
+    contentEl.querySelectorAll("[data-inh-route]").forEach(b => b.addEventListener("click", () => {
+      state.inheritServantRoute = b.dataset.inhRoute;
+      activateSegButton(b);
+    }));
     contentEl.querySelectorAll("[data-coc-id]").forEach(b => b.addEventListener("click", () => {
       const cid = b.dataset.cocId;
       const d = Number(b.dataset.cocD);
@@ -2629,6 +3473,8 @@ export function createGenesisEntry({
       const customCharacters = [];
       const initialAssets = [];
       let masterId = null;
+      let playerServantId = null;
+      let servantSummonRoute = "";
       let activeOpeningHook = "";
 
       if (state.startMode === "master") {
@@ -2669,33 +3515,57 @@ export function createGenesisEntry({
           });
         });
       } else if (state.startMode === "servant") {
-        const sf = state.servantForm;
-        const sSlot = getTalentSlot("servant");
-        activeOpeningHook = (sf.opening_hook || sf.historical_origin).trim();
-        customCharacters.push({
-          role: "servant",
-          char_id: "player_servant",
-          true_name: sf.true_name.trim() || "玩家英灵",
-          class_name: sf.class_name,
-          alignment: sf.alignment,
-          attribute: sf.attribute,
-          pool_id: state.servantPool?.pool_id || null,
-          stats: { ...sf.stats },
-          noble_phantasms: [{
-            name: sf.np_name.trim(),
-            ruby: sf.np_ruby.trim(),
-            rank: sf.np_rank,
-            kind: sf.np_kind.trim(),
-            concept: sf.np_concept.trim()
-          }],
-          appearance: sf.appearance.trim(),
-          personality: sf.personality.trim(),
-          historical_origin: sf.historical_origin.trim(),
-          opening_hook: activeOpeningHook,
-          roll_id: sSlot.roll_id,
-          selected_skill_ids: [...sSlot.selectedIds],
-          max_skills: sSlot.max_pick
-        });
+        if (state.servantEntryMode === "canon") {
+          playerServantId = state.canonServantId;
+          servantSummonRoute = state.canonServantRoute || "canon_master";
+          activeOpeningHook = (state.canonServantHook || "").trim();
+          if (playerServantId && !baseCastIds.includes(playerServantId)) {
+            baseCastIds.push(playerServantId);
+          }
+          if (selected.scenario_id === "fsn_fuyuki" && !state.sandboxAllowDupClass) {
+            if (playerServantId === "hassan_of_the_cursed_arm") {
+              const idx = baseCastIds.indexOf("sasaki_kojirou");
+              if (idx >= 0) baseCastIds.splice(idx, 1);
+            } else if (playerServantId === "sasaki_kojirou") {
+              const idx = baseCastIds.indexOf("hassan_of_the_cursed_arm");
+              if (idx >= 0) baseCastIds.splice(idx, 1);
+            }
+          }
+          if (playerServantId && state.canonServantFacet) {
+            selectedFacets[playerServantId] = state.canonServantFacet;
+          }
+        } else {
+          const sf = state.servantForm;
+          const sSlot = getTalentSlot("servant");
+          const mergedTraits = getCombinedServantTraits();
+          servantSummonRoute = state.customServantRoute || "no_relic_random";
+          activeOpeningHook = (sf.opening_hook || sf.historical_origin).trim();
+          customCharacters.push({
+            role: "servant",
+            char_id: "player_servant",
+            true_name: sf.true_name.trim() || "玩家英灵",
+            class_name: sf.class_name,
+            alignment: sf.alignment,
+            attribute: sf.attribute,
+            traits: mergedTraits.length ? mergedTraits : ["人型"],
+            pool_id: state.servantPool?.pool_id || null,
+            stats: { ...sf.stats },
+            noble_phantasms: [{
+              name: sf.np_name.trim(),
+              ruby: sf.np_ruby.trim(),
+              rank: sf.np_rank,
+              kind: sf.np_kind.trim(),
+              concept: sf.np_concept.trim()
+            }],
+            appearance: sf.appearance.trim(),
+            personality: sf.personality.trim(),
+            historical_origin: sf.historical_origin.trim(),
+            opening_hook: activeOpeningHook,
+            roll_id: sSlot.roll_id,
+            selected_skill_ids: [...sSlot.selectedIds],
+            max_skills: sSlot.max_pick
+          });
+        }
       } else if (state.startMode === "inherit_master") {
         const arc = (state.options?.legacy_archives || []).find(a => a.archive_id === state.selectedArchiveId);
         masterId = arc?.master_id || "player_master";
@@ -2715,20 +3585,23 @@ export function createGenesisEntry({
         });
       } else if (state.startMode === "inherit_servant" && state.inheritEligibility?.servant_draft) {
         activeOpeningHook = state.inheritOpeningHook.trim();
+        servantSummonRoute = state.inheritServantRoute || "trait_affinity";
         customCharacters.push({
           ...state.inheritEligibility.servant_draft,
           opening_hook: activeOpeningHook
         });
       }
 
-      if (state.seatMode === "replace" && state.replaceTargetId && state.summonResult?.ok) {
-        const summonedCid = state.summonResult.servant.char_id;
-        replacedSlots[state.replaceTargetId] = summonedCid;
-        if (state.selectedSummonFacet) selectedFacets[summonedCid] = state.selectedSummonFacet;
-      } else if (state.seatMode !== "canon" && state.summonResult?.ok) {
-        const summonedCid = state.summonResult.servant.char_id;
-        if (!baseCastIds.includes(summonedCid)) extraSummons.push(summonedCid);
-        if (state.selectedSummonFacet) selectedFacets[summonedCid] = state.selectedSummonFacet;
+      if (state.startMode === "master" || state.startMode === "inherit_master") {
+        if (state.seatMode === "replace" && state.replaceTargetId && state.summonResult?.ok) {
+          const summonedCid = state.summonResult.servant.char_id;
+          replacedSlots[state.replaceTargetId] = summonedCid;
+          if (state.selectedSummonFacet) selectedFacets[summonedCid] = state.selectedSummonFacet;
+        } else if (state.seatMode !== "canon" && state.summonResult?.ok) {
+          const summonedCid = state.summonResult.servant.char_id;
+          if (!baseCastIds.includes(summonedCid)) extraSummons.push(summonedCid);
+          if (state.selectedSummonFacet) selectedFacets[summonedCid] = state.selectedSummonFacet;
+        }
       }
 
       const anchors = getEffectiveAnchors(selected, state.worldlineMode);
@@ -2770,11 +3643,15 @@ export function createGenesisEntry({
         base_cast_ids: baseCastIds,
         replaced_slots: replacedSlots,
         extra_summons: extraSummons,
+        summon_catalyst: state.summonCatalyst.trim(),
+        summon_mode: state.summonResult?.summon_mode || "",
         custom_characters: customCharacters,
         selected_facets: selectedFacets,
         initial_assets: initialAssets,
         allow_global_fallback: true,
         master_id: masterId,
+        ...(playerServantId ? { player_servant_id: playerServantId } : {}),
+        ...(servantSummonRoute ? { servant_summon_route: servantSummonRoute } : {}),
         command_seals: initCommandSeals,
         seal_style: state.sealStyle,
         start_location: isAutoLocation ? "" : locChoice,
@@ -2838,7 +3715,7 @@ export function createGenesisEntry({
     else if (state.step === "inherit") renderInheritBuilder();
   }
 
-  async function open({ allowResume = false, startStep = "boot", currentDifficulty = null } = {}) {
+  async function open({ allowResume = false, startStep = "boot", currentDifficulty = null, preselectArchiveId = null } = {}) {
     state.allowResume = Boolean(allowResume);
     let resolvedStep = startStep === "opening" ? (bootDoneOnce ? "title" : "boot") : startStep;
     if (resolvedStep === "boot" && bootDoneOnce) resolvedStep = "title";
@@ -2852,7 +3729,14 @@ export function createGenesisEntry({
     if (state.step === "boot") {
       render();
     } else {
-      await ensureOptionsLoaded(false);
+      await ensureOptionsLoaded(Boolean(preselectArchiveId));
+      if (preselectArchiveId) {
+        state.startMode = "inherit_master";
+        state.inheritSubMode = "master";
+        state.selectedArchiveId = preselectArchiveId;
+        state.inheritEligibility = null;
+        await loadInheritEligibility(preselectArchiveId, "master");
+      }
       render();
     }
   }

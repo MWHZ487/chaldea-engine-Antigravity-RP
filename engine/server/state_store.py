@@ -100,6 +100,8 @@ def load_state(state_path: str | Path | None = None) -> dict[str, Any]:
         "difficulty": "STANDARD",
         "worldline_mode": "LOOSE",
         "start_mode": "master",
+        "master_id": None,
+        "player_servant": None,
         "inherited_from": None,
         "completed_worldlines": [],
         "glo_day": 1,
@@ -121,6 +123,7 @@ def load_state(state_path: str | Path | None = None) -> dict[str, Any]:
         "alive_masters": [],
         "dead_servants": [],
         "dead_masters": [],
+        "departed_masters": [],
         "present_entities": [],
         "active_facets": {},
         "bonds": {},
@@ -130,6 +133,14 @@ def load_state(state_path: str | Path | None = None) -> dict[str, Any]:
         "slot_locks": {},
         "plot_anchors_override": {},
         "sandbox_switches": {},
+        "unlocked_worldbook": {},
+        "ending_state": {
+            "can_conclude": False,
+            "unlock_reasons": [],
+            "end_signals": [],
+            "proposal": None,
+            "last_archive_id": None,
+        },
     }
     target = Path(state_path) if state_path else Path(STATE_FILE)
     if target.exists():
@@ -407,6 +418,26 @@ def _append_command_log(state: dict[str, Any], record: dict[str, Any]) -> None:
 
 
 # ==================== 流水账（仅 scene 回合） ====================
+
+def apply_withdrawal(state: dict[str, Any], entity_id: str) -> bool:
+    """将存活御主标记为离开战场/弃权/失能（写入 departed_masters，不动 dead_masters）。"""
+    eid = str(entity_id or "").strip()
+    if not eid:
+        return False
+    changed = False
+    for key in ("alive_masters", "present_entities"):
+        arr = list(state.get(key) or [])
+        if eid in arr:
+            arr.remove(eid)
+            state[key] = arr
+            changed = True
+    dep = list(state.get("departed_masters") or [])
+    if eid not in dep:
+        dep.append(eid)
+        state["departed_masters"] = dep
+        changed = True
+    return changed
+
 
 def append_run_log(entry: dict[str, Any], log_path: str | Path | None = None) -> None:
     target = Path(log_path) if log_path else Path(RUN_LOG_FILE)

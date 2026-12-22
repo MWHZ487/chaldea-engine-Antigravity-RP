@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "scope": "fproto_1999",
+  "status": "ready",
+  "entries": [
+    {
+      "id": "fproto99_opening",
+      "title": "1999第二次东京圣杯战争开局",
+      "file": "fproto99_opening.md",
+      "visibility": "mage_common",
+      "tags": [
+        "opening",
+        "tokyo_1999"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "fproto99_rules",
+      "title": "第二次东京圣杯战争规则",
+      "file": "fproto99_rules.md",
+      "visibility": "mage_common",
+      "tags": [
+        "rules",
+        "tokyo_1999"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "tokyo_1999_overview",
+      "title": "1999年东京舞台与表侧地理",
+      "file": "tokyo_1999_overview.md",
+      "visibility": "public",
+      "tags": [
+        "geography",
+        "tokyo_1999"
+      ],
+      "must_read": true,
+      "status": "ready"
+    },
+    {
+      "id": "holy_grail_general",
+      "title": "污染重启的东京圣杯规则",
+      "file": "holy_grail_general.md",
+      "visibility": "mage_common",
+      "tags": [
+        "override",
+        "holy_grail"
+      ],
+      "must_read": false,
+      "status": "ready"
+    },
+    {
+      "id": "fproto99_manaka_truth",
+      "title": "大圣杯深处的黑化爱歌与六骑残骸",
+      "file": "fproto99_manaka_truth.md",
+      "visibility": "restricted",
+      "tags": [
+        "secret",
+        "manaka",
+        "corruption"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "当绫香触及八年前记忆、探查大圣杯深渊或接近终局阶段时暗面查阅。",
+      "hint_on_inspect_locations": [
+        "grail_abyss_1999",
+        "sajyou_home_1999"
+      ],
+      "trigger_tags": [
+        "grail_abyss_1999",
+        "sajyou_manaka_dark",
+        "sajyou_home_1999"
+      ]
+    },
+    {
+      "id": "fproto99_timeline",
+      "title": "1999原世界线脉络",
+      "file": "fproto99_timeline.md",
+      "visibility": "restricted",
+      "tags": [
+        "timeline",
+        "canon"
+      ],
+      "must_read": false,
+      "status": "ready",
+      "director_trigger": "仅在低偏离度下导演核对阶段推进时暗面查阅，严禁剧透或强拉剧情。",
+      "hint_on_inspect_locations": [
+        "reikan_ruin"
+      ],
+      "trigger_tags": [
+        "reikan_ruin",
+        "tokyo_bay_1999"
+      ]
+    }
+  ]
+}

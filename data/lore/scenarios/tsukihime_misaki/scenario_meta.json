@@ -27,6 +27,7 @@
     "servants": []
   },
   "summon_policy": {
+    "mode": "no_summon_mystery",
     "allow_extra_classes_default": false,
     "enforce_eastern_exclusion": false,
     "eastern_exclusion_note": "本世界无圣杯战争与从者召唤，战力核心为直死之魔眼、真祖空想具现化、死徒二十七祖原理血戒、埋葬机关圣器与退魔血统。"
@@ -41,6 +42,40 @@
         "akiha_route_active",
         "hisui_route_active",
         "kohaku_route_active"
+      ]
+    }
+  },
+  "plot_anchors": {
+    "tohno_shiki": {
+      "tier": "core",
+      "hooks": [
+        "七夜退魔血脉本能在濒死一瞬爆发强行偏转杀招，仅留重创",
+        "魔眼杀眼镜滑落带来的瞬间死线洞察使其险之又险错开要害"
+      ]
+    },
+    "arcueid": {
+      "tier": "core",
+      "hooks": [
+        "真祖的超高速再生在致命创伤瞬间强行重塑肉体，代价是实力剧烈损耗",
+        "月夜下的空想具现化瞬时震退袭击者"
+      ]
+    },
+    "ciel": {
+      "tier": "major",
+      "hooks": [
+        "不死诅咒与教会黑键防御在绝境中硬生生承受致命伤并强行脱身"
+      ]
+    },
+    "tohno_akiha": {
+      "tier": "major",
+      "hooks": [
+        "红赤朱之血脉自发反噬绽放灼热火浪，逼退近身偷袭者"
+      ]
+    },
+    "kohaku": {
+      "tier": "major",
+      "hooks": [
+        "预先备好的毒药烟雾与宅邸暗道助其勉强避开致命一击"
       ]
     }
   }

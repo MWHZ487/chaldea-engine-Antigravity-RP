@@ -251,51 +251,148 @@ def get_summon_rules(ctx: dict[str, Any]) -> dict[str, Any]:
 
 # ==================== 钩子 2：冬木大圣杯英灵座候选池法则 ====================
 
-def _is_hassan_lineage(cand: dict[str, Any]) -> bool:
-    cid = str(cand.get("id") or "").lower()
-    hroot = str(cand.get("hero_root") or "").lower()
-    tname = str(cand.get("true_name") or "")
-    return ("hassan" in cid) or ("hassan" in hroot) or ("哈桑" in tname)
-
-
 def filter_candidates(candidates: list[dict[str, Any]], ctx: dict[str, Any]) -> list[dict[str, Any]]:
     """
-    1. 伪 Assassin 佐佐木小次郎属美狄亚以柳洞寺山门为触媒违规架设的亡灵，永不进入常规圣杯随机召唤池；
-    2. 非 FGO 自由池下，冬木圣杯系统的 Assassin 席位受词源触媒约束，仅响应「山中老人」哈桑·萨巴赫系灵基。
+    复用冬木大圣杯通用过滤法则（scenario_sdk.filter_fuyuki_candidates）：
+    1. 常规随机池剔除柳洞寺违规亡灵佐佐木小次郎；
+    2. 不硬禁日本/东亚英灵（有圣遗物 100% 放行，无触媒非 FGO 随机池中仅作 0.35x 软降权）；
+    3. Assassin 哈桑铁律仅作用于无触媒召唤（catalyst 为空）；玩家提供明确刺客圣遗物时直接放行全刺客池。
     """
-    if not candidates:
-        return candidates
-
-    # 剔除违规架设亡灵佐佐木小次郎
-    pool = [c for c in candidates if str(c.get("id") or "").strip() != "sasaki_kojirou"]
-    if not pool:
-        return candidates
-
-    allow_fgo = bool(ctx.get("allow_fgo", False))
-    if allow_fgo or bool(ctx.get("allow_non_hassan_assassin", False)):
-        return pool
-
-    req_cls = sdk.normalize_class_name(ctx.get("class_name"))
-    if req_cls == "Assassin":
-        hassans = [c for c in pool if _is_hassan_lineage(c)]
-        return hassans if hassans else pool
-
-    # 未指定单一职阶的全池随机抽取：将其中 Assassin 候补收束为哈桑系，其余六骑保持不变
-    non_assassins = [c for c in pool if sdk.normalize_class_name(c.get("class_name")) != "Assassin"]
-    hassans = [c for c in pool if sdk.normalize_class_name(c.get("class_name")) == "Assassin" and _is_hassan_lineage(c)]
-    if non_assassins or hassans:
-        return non_assassins + hassans
-    return pool
+    return sdk.filter_fuyuki_candidates(candidates, ctx, eastern_no_catalyst_weight=0.35)
 
 
-# ==================== 钩子 3：创世主从编制与蝴蝶效应结算 ====================
+# ==================== 御主召唤相性表（供从者模式与英灵化受召匹配） ====================
+
+def get_master_summon_profiles(ctx: dict[str, Any]) -> list[dict[str, Any]]:
+    anchor_id = str(ctx.get("time_anchor_id") or "").strip()
+    glo_day = int(ctx.get("glo_day", 1))
+    is_pre_bazett_ambush = anchor_id in ("semi_s1_month_prior", "semi_s2_pre_bazett") or glo_day <= -10
+
+    lancer_master = (
+        {
+            "master_id": "bazett",
+            "display_name": "巴泽特·弗拉加·麦克雷米兹",
+            "canon_class": "Lancer",
+            "canon_servant_id": "cu_chulainn",
+            "has_relic": True,
+            "relic_name": "凯尔特卢恩耳环",
+            "summon_location": "shinto_central",
+            "alignment": "秩序·中庸",
+            "affinity_tags": ["凯尔特·赤枝", "凯尔特", "爱尔兰", "卢恩", "魔枪", "欧洲魔术·时钟塔", "骑士", "暗杀·隐秘", "战士"],
+            "no_relic_weight": 1.0,
+            "eligible_note": "1月23日前尚存活于冬木，持有凯尔特卢恩耳环。",
+        }
+        if is_pre_bazett_ambush
+        else {
+            "master_id": "kirei",
+            "display_name": "言峰绮礼",
+            "canon_class": "Lancer",
+            "canon_servant_id": "cu_chulainn",
+            "has_relic": True,
+            "relic_name": "凯尔特卢恩耳环（夺自巴泽特）",
+            "summon_location": "kotomine_church",
+            "alignment": "秩序·恶",
+            "affinity_tags": ["凯尔特·赤枝", "教会", "圣堂", "恶魔", "混沌", "复仇·怨念", "暗杀·隐秘", "秩序·恶", "反英雄"],
+            "no_relic_weight": 1.0,
+            "eligible_note": "圣堂教会监督者，手握夺自巴泽特的卢恩耳环与令咒。",
+        }
+    )
+
+    return [
+        {
+            "master_id": "shirou",
+            "display_name": "卫宫士郎",
+            "canon_class": "Saber",
+            "canon_servant_id": "artoria_pendragon",
+            "has_relic": True,
+            "relic_name": "阿瓦隆",
+            "summon_location": "emiya_residence",
+            "alignment": "中立·善",
+            "affinity_tags": ["阿瓦隆·圣剑", "不列颠·圆桌", "亚瑟王", "剑鞘", "剑", "骑士", "王", "正义·守护", "慈悲·救赎", "投影"],
+            "no_relic_weight": 1.0,
+            "eligible_note": "体内沉睡着剑鞘阿瓦隆，与不列颠骑士王与守护信念强烈共鸣。",
+        },
+        {
+            "master_id": "rin",
+            "display_name": "远坂凛",
+            "canon_class": "Archer",
+            "canon_servant_id": "emiya",
+            "has_relic": False,
+            "relic_name": "",
+            "summon_location": "tohsaka_residence",
+            "alignment": "秩序·善",
+            "affinity_tags": ["宝石魔术", "远坂", "吊坠", "魔术名门", "欧洲魔术·时钟塔", "正义·守护", "探索·求知", "弓", "剑", "守护者", "反英雄", "秩序·善"],
+            "no_relic_weight": 1.0,
+            "eligible_note": "原著未在阵上准备圣遗物，凭自身魔术相性与羁绊因果召出英灵。",
+        },
+        lancer_master,
+        {
+            "master_id": "sakura",
+            "display_name": "间桐樱",
+            "canon_class": "Rider",
+            "canon_servant_id": "medusa",
+            "has_relic": True,
+            "relic_name": "戈耳工神殿古镜",
+            "summon_location": "matou_residence",
+            "alignment": "中立·善",
+            "extra_alignment": "混沌·恶",
+            "affinity_tags": ["希腊神话", "戈耳工", "蛇", "魔眼", "反英雄", "魔性", "复仇·怨念", "诅咒", "慈悲·救赎", "猛兽", "影"],
+            "no_relic_weight": 1.0,
+            "eligible_note": "持有戈耳工古镜，内心阴影亦与反英雄及魔性英灵深度共鸣。",
+        },
+        {
+            "master_id": "illya",
+            "display_name": "伊莉雅斯菲尔",
+            "canon_class": "Berserker",
+            "canon_servant_id": "heracles",
+            "has_relic": True,
+            "relic_name": "神殿巨石",
+            "summon_location": "einzbern_forest",
+            "alignment": "中立·恶",
+            "affinity_tags": ["希腊神话", "赫拉克勒斯", "神性", "狂气·毁灭", "复仇·怨念", "巨人", "超巨大", "猛兽", "欧洲魔术·时钟塔", "炼金"],
+            "no_relic_weight": 1.0,
+            "eligible_note": "爱因兹贝伦小圣杯容器，以神殿巨石强行召出高阶狂战灵基。",
+        },
+        {
+            "master_id": "kuzuki",
+            "display_name": "葛木宗一郎／科尔喀斯阵营",
+            "canon_class": "Caster",
+            "canon_servant_id": "medea",
+            "has_relic": True,
+            "relic_name": "金羊毛/科尔喀斯触媒",
+            "summon_location": "ryuudou_temple",
+            "alignment": "秩序·中庸",
+            "affinity_tags": ["希腊神话", "金羊毛", "魔术师", "魔女", "龙", "暗杀·隐秘", "探索·求知", "复仇·怨念"],
+            "no_relic_weight": 1.0,
+            "eligible_note": "驻守圆藏山柳洞寺灵脉的术阶阵营。",
+        },
+        {
+            "master_id": "zouken",
+            "display_name": "间桐脏砚",
+            "canon_class": "Assassin",
+            "canon_servant_id": "hassan_of_the_cursed_arm",
+            "has_relic": False,
+            "relic_name": "",
+            "summon_location": "matou_residence",
+            "alignment": "混沌·恶",
+            "affinity_tags": ["中东·暗杀者", "暗杀·隐秘", "死灵", "恶魔", "魔性", "反英雄", "疯狂·杀戮", "混沌", "蛇"],
+            "no_relic_weight": 0.45,
+            "no_relic_boost_tags": ["暗杀·隐秘", "死灵", "恶魔", "魔性", "反英雄", "恶", "Assassin"],
+            "no_relic_boost_weight": 1.15,
+            "eligible_note": "无实体圣遗物，借 Assassin 词源与魔虫污浊相性回应阴暗英灵。",
+        },
+    ]
+
+
+# ==================== 钩子 3：创世主从编制与三路径多米诺结算 ====================
 
 def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
     session_chars = set((ctx.manifest.get("characters") or {}).keys())
     alive_servants = set(ctx.state.get("alive_servants") or [])
     alive_masters = set(ctx.state.get("alive_masters") or [])
+    bound_mid = str((ctx.player_servant_binding or {}).get("matched_master_id") or "").strip()
+    is_servant_start = ctx.start_mode in ("servant", "inherit_servant")
 
-    # 识别玩家侧占据的职阶集合与从者 ID 集合
     player_classes: set[str] = set()
     for ps_id in ctx.player_servants:
         pmeta = (ctx.manifest.get("characters") or {}).get(ps_id) or {}
@@ -309,20 +406,19 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
         or ctx.glo_day <= -10
     )
     allow_reassign = (
-        is_pre_bazett_ambush
+        (is_pre_bazett_ambush or ctx.time_anchor_id == "semi_s3_caster_betrayal" or ctx.glo_day <= -6)
         and ctx.worldline_mode in ("LOOSE", "SANDBOX")
         and bool(ctx.payload.get("reassign_displaced_masters", True))
     )
-
     is_pre_ryuudou_wraith = (
         ctx.time_anchor_id in ("semi_s1_month_prior", "semi_s2_pre_bazett", "semi_s3_caster_betrayal", "canon_rainy_caster")
         or ctx.glo_day <= -8
     )
 
     # 0) 柳洞寺伪 Assassin 与咒腕哈桑的战前时序与互斥清理：
-    #    - 1月25日（Day -8）之前，美狄亚尚未入驻柳洞寺架设违规山门仪式，伪 Assassin 佐佐木小次郎与咒腕哈桑均未现界，
-    #      此时大圣杯的第七席 Assassin 容器处于真实的未占用开放态（可供玩家或被抢槽的远坂凛暗箱补位召唤真哈桑）；
-    #    - 1月26日及开战后（Day > -8），小次郎已驻守山门，仅移除尚未破膛现界的咒腕哈桑。
+    #    - 1月25日（Day -8）之前，美狄亚尚未入驻柳洞寺架设违规山门仪式，伪 Assassin 小次郎与咒腕哈桑均未现界，
+    #      此时大圣杯第七席 Assassin 容器天然空缺（玩家 + 6 位正规原御主刚好 7 席，绝不无故挤掉卫宫士郎）；
+    #    - 1月26日及开战后（Day > -8），小次郎驻守山门，移除尚未破膛现界的咒腕哈桑。
     if is_pre_ryuudou_wraith and not bool(ctx.payload.get("keep_dual_assassins", False)):
         for pre_as in ("sasaki_kojirou", "hassan_of_the_cursed_arm"):
             if pre_as in alive_servants and pre_as not in ctx.player_servants:
@@ -337,7 +433,7 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
         if "Assassin" not in player_classes:
             ctx.add_flag("assassin_slot_open")
             ctx.add_flag("true_assassin_slot_open")
-        if "zouken" in alive_masters:
+        if "zouken" in alive_masters and bound_mid != "zouken":
             ctx.war_roster.setdefault("masters", {})["zouken"] = {
                 "status": "DORMANT_OBSERVER",
                 "has_servant": False,
@@ -345,8 +441,17 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
                 "class_name": None,
                 "command_seals": 0,
                 "revealed_to_player": False,
-                "note": "战前筹备期，间桐脏砚蛰伏暗中观察各家召唤动向。",
+                "note": "战前筹备期，间桐脏砚蛰伏暗中观察各家召唤动向；一旦真 Assassin 空席暴露或战局高偏离将自动苏醒。",
             }
+            ctx.set_actor_goal(
+                "zouken",
+                long_term_goal="借间桐樱的伪圣杯容器与圣杯战争夺取第三魔法，延续不老不死之命",
+                dynamic_goal="蛰伏间桐邸观察各阵营消耗，紧盯第七席真 Assassin 空缺伺机借壳补唤",
+                goal_stage="observing",
+                wake_flags=["true_assassin_slot_open", "rider_preempted", "sakura_displaced"],
+                wake_weight=0.40,
+                wake_on_high_divergence=True,
+            )
     elif (
         "sasaki_kojirou" in alive_servants
         and "hassan_of_the_cursed_arm" in alive_servants
@@ -361,7 +466,7 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             purge_session_files=False,
         )
         alive_servants.discard("hassan_of_the_cursed_arm")
-        if "zouken" in alive_masters:
+        if "zouken" in alive_masters and bound_mid != "zouken":
             ctx.war_roster.setdefault("masters", {})["zouken"] = {
                 "status": "DORMANT_OBSERVER",
                 "has_servant": False,
@@ -371,209 +476,18 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
                 "revealed_to_player": False,
                 "note": "柳洞寺山门仍由伪 Assassin 佐佐木小次郎占守，间桐脏砚蛰伏观望，等待真 Assassin 空席暴露。",
             }
-
-    # 辅助判断某原著职阶是否被玩家抢占或显式替换
-    def _is_preempted(cls_title: str, canon_servant_id: str) -> bool:
-        if canon_servant_id in ctx.replaced_slots:
-            return True
-        if not allow_dup and cls_title in player_classes:
-            return True
-        return False
-
-    # 1) Saber 席位（原配：卫宫士郎 + 阿尔托莉雅）
-    if _is_preempted("Saber", "artoria_pendragon"):
-        if "shirou" in session_chars and ctx.player_master_id != "shirou":
-            sdk.displace_master(
-                ctx,
-                "shirou",
-                reason="Saber 席位已被先行占据，卫宫士郎未能在土藏召唤阿尔托莉雅，维持半吊子魔术学徒日常，体内仍沉睡着阿瓦隆。",
-                hooks=[
-                    "体内沉睡的阿瓦隆残响在致命重创瞬间微弱激发，勉强维系住心脉未绝，但他本人不明所以",
-                    "附近的远坂凛或巡夜者察觉魔力激荡闯入现场，强行打断了致死追击",
-                ],
-                tier="core",
-                activity_weight=0.25,
-                set_flags=["saber_preempted", "shirou_displaced"],
-                drop_uncontracted_servants=["artoria_pendragon"],
-            )
-        else:
-            if "artoria_pendragon" not in ctx.player_servants:
-                sdk.remove_character_from_active_war(
-                    "artoria_pendragon",
-                    state=ctx.state,
-                    manifest=ctx.manifest,
-                    session_id=ctx.session_id,
-                )
-    elif "shirou" in session_chars and "artoria_pendragon" in ctx.state.get("alive_servants", []):
-        sdk.keep_master_intact(
-            ctx,
-            "shirou",
-            servant_id="artoria_pendragon",
-            class_name="Saber",
-            pre_summoned=(ctx.glo_day >= 1),
-            note="卫宫士郎与阿尔托莉雅维持原著剑阶主从因果。",
-        )
-
-    # 2) Lancer 席位（原配：巴泽特 -> 1月23日遭言峰绮礼偷袭夺取库·丘林令咒）
-    if _is_preempted("Lancer", "cu_chulainn"):
-        if "cu_chulainn" not in ctx.player_servants:
-            sdk.remove_character_from_active_war(
-                "cu_chulainn",
-                state=ctx.state,
-                manifest=ctx.manifest,
-                session_id=ctx.session_id,
-            )
-        if is_pre_bazett_ambush and ("bazett" in session_chars or len(session_chars) >= 6) and ctx.player_master_id != "bazett":
-            # 1月23日前 Lancer 已被占，言峰失去了以 Lancer 令咒为目标暗算巴泽特的契机 -> 巴泽特存活！
-            sdk.activate_surviving_master(
-                ctx,
-                "bazett",
-                status="SURVIVED_ENFORCER",
-                command_seals=0,
-                reason="Lancer 席位在 1月23日前已被他人抢占，巴泽特未能召出库·丘林，亦未落入言峰绮礼夺取令咒的陷阱，以魔术协会封印指定执行者身份存活留驻冬木。",
-                hooks=[
-                    "传家宝具「斩击战神之剑（Fragarach）」与卢恩强化礼装在杀招临体瞬间自发迎击，硬生生逼退偷袭",
-                    "封印指定执行者百战磨砺的体术本能在毫厘之间错开心脏要害",
-                ],
-                tier="major",
-                activity_weight=0.82,
-                set_flags=["lancer_preempted", "bazett_alive", "bazett_enforcer_active"],
-            )
-        if "kirei" in session_chars and ctx.player_master_id != "kirei":
-            ctx.war_roster.setdefault("masters", {})["kirei"] = {
-                "status": "OVERSEER_ONLY",
-                "has_servant": "gilgamesh" in (ctx.state.get("alive_servants") or []),
-                "servant_id": "gilgamesh" if "gilgamesh" in (ctx.state.get("alive_servants") or []) else None,
-                "class_name": "Archer" if "gilgamesh" in (ctx.state.get("alive_servants") or []) else None,
-                "command_seals": 0,
-                "revealed_to_player": False,
-                "reason": "未取得 Lancer 库·丘林的控制权，退守圣堂教会监督役表面职责，暗中仍与受肉留存的吉尔伽美什保持默契。",
-            }
-            ctx.add_flag("lancer_preempted")
-    else:
-        if "kirei" in session_chars and "cu_chulainn" in (ctx.state.get("alive_servants") or []):
-            sdk.keep_master_intact(
-                ctx,
-                "kirei",
-                servant_id="cu_chulainn",
-                class_name="Lancer",
-                pre_summoned=(ctx.glo_day >= -10),
-                note="言峰绮礼掌握 Lancer 库·丘林令咒作为教会侧斥候。",
-            )
-            # 原著时间线 1月23日后巴泽特已被偷袭重伤假死退场，不参与常规大地图巡逻
-            if not is_pre_bazett_ambush and "bazett" in session_chars and ctx.player_master_id != "bazett":
-                sdk.remove_character_from_active_war(
-                    "bazett",
-                    state=ctx.state,
-                    manifest=ctx.manifest,
-                    session_id=ctx.session_id,
-                )
-
-    # 3) Caster 席位（原配：阿特拉姆 -> 美狄亚叛逃 -> 葛木宗一郎 + 柳洞寺伪 Assassin 小次郎）
-    if _is_preempted("Caster", "medea"):
-        for drop_sv in ("medea", "sasaki_kojirou"):
-            if drop_sv not in ctx.player_servants:
-                sdk.remove_character_from_active_war(
-                    drop_sv,
-                    state=ctx.state,
-                    manifest=ctx.manifest,
-                    session_id=ctx.session_id,
-                )
-        if "kuzuki" in session_chars and ctx.player_master_id != "kuzuki":
-            sdk.displace_master(
-                ctx,
-                "kuzuki",
-                reason="Caster 席位已被占据，美狄亚未现界，葛木宗一郎未发生雨夜邂逅，维持穗群原学园普通教师的表侧日常。",
-                hooks=[
-                    "暗杀拳术「蛇」的诡异折线发力在近身遇袭瞬间本能卸开致命一击",
-                ],
-                tier="major",
-                activity_weight=0.0,
-                set_flags=["caster_preempted", "kuzuki_civilian", "assassin_slot_open", "true_assassin_slot_open"],
-                clear_flags=["caster_at_ryuudou"],
-            )
-        else:
-            ctx.add_flag("caster_preempted")
-            ctx.add_flag("assassin_slot_open")
-            ctx.add_flag("true_assassin_slot_open")
-            ctx.remove_flag("caster_at_ryuudou")
-    else:
-        if "kuzuki" in session_chars and "medea" in (ctx.state.get("alive_servants") or []):
-            sdk.keep_master_intact(
-                ctx,
-                "kuzuki",
-                servant_id="medea",
-                class_name="Caster",
-                pre_summoned=(ctx.glo_day >= -9),
-                note="美狄亚据守柳洞寺灵脉（战前雨夜切入时处于叛逃濒死无主窗口）。",
+            ctx.set_actor_goal(
+                "zouken",
+                long_term_goal="借间桐樱的伪圣杯容器与圣杯战争夺取第三魔法，延续不老不死之命",
+                dynamic_goal="暗中监控柳洞寺山门伪 Assassin 与间桐樱体内黑影，静待真 Assassin 空席暴露",
+                goal_stage="observing",
+                wake_flags=["true_assassin_slot_open", "false_assassin_dead", "rider_preempted"],
+                wake_weight=0.40,
+                wake_on_high_divergence=True,
             )
 
-    # 4) Rider 席位（原配：间桐樱召唤美杜莎 -> 伪臣之书交间桐慎二）
-    if _is_preempted("Rider", "medusa"):
-        if "medusa" not in ctx.player_servants:
-            sdk.remove_character_from_active_war(
-                "medusa",
-                state=ctx.state,
-                manifest=ctx.manifest,
-                session_id=ctx.session_id,
-            )
-        if "sakura" in session_chars and ctx.player_master_id != "sakura":
-            sdk.displace_master(
-                ctx,
-                "sakura",
-                reason="Rider 席位已被占据，间桐樱未召唤美杜莎，慎二亦未获得伪臣之书；樱体内的脏砚刻印与黑影隐患仍在暗中潜伏。",
-                hooks=[
-                    "体内的间桐刻印虫与圣杯黑影受致命刺激本能反噬，逼退近身袭击者",
-                ],
-                tier="core",
-                activity_weight=0.12,
-                set_flags=["rider_preempted", "sakura_displaced", "shinji_no_false_attendant_book"],
-            )
-        if "shinji" in session_chars and ctx.player_master_id != "shinji":
-            ctx.activity_weights["shinji"] = 0.05
-    elif "sakura" in session_chars and "medusa" in (ctx.state.get("alive_servants") or []):
-        sdk.keep_master_intact(
-            ctx,
-            "sakura",
-            servant_id="medusa",
-            class_name="Rider",
-            pre_summoned=(ctx.glo_day >= -5),
-            note="间桐樱为 Rider 真御主，原著初期经伪臣之书交由慎二代行。",
-        )
-
-    # 5) Berserker 席位（原配：伊莉雅 + 赫拉克勒斯）
-    if _is_preempted("Berserker", "heracles"):
-        if "heracles" not in ctx.player_servants:
-            sdk.remove_character_from_active_war(
-                "heracles",
-                state=ctx.state,
-                manifest=ctx.manifest,
-                session_id=ctx.session_id,
-            )
-        if "illya" in session_chars and ctx.player_master_id != "illya":
-            sdk.displace_master(
-                ctx,
-                "illya",
-                reason="Berserker 席位已被异常占据，爱因兹贝伦未能以狂阶召唤赫拉克勒斯，退守森林古堡伺机回收圣杯容器。",
-                hooks=[
-                    "全身高密度魔术回路化作针线魔术与爱因兹贝伦护卫人偶联手拦下杀招",
-                ],
-                tier="core",
-                activity_weight=0.30,
-                set_flags=["berserker_preempted", "illya_displaced"],
-            )
-    elif "illya" in session_chars and "heracles" in (ctx.state.get("alive_servants") or []):
-        sdk.keep_master_intact(
-            ctx,
-            "illya",
-            servant_id="heracles",
-            class_name="Berserker",
-            pre_summoned=True,
-            note="爱因兹贝伦早在开战前两个月已完成 Berserker 赫拉克勒斯召唤。",
-        )
-
-    # 6) Assassin 席位（玩家主动抢占 Assassin 时，清理柳洞寺伪 Assassin 与咒腕）
-    if _is_preempted("Assassin", "sasaki_kojirou") or "hassan_of_the_cursed_arm" in ctx.replaced_slots:
+    # 若玩家直接抢占 Assassin 席位，同步清理柳洞寺伪 Assassin 与咒腕
+    if (not allow_dup and "Assassin" in player_classes) or "sasaki_kojirou" in ctx.replaced_slots or "hassan_of_the_cursed_arm" in ctx.replaced_slots:
         for drop_as in ("sasaki_kojirou", "hassan_of_the_cursed_arm"):
             if drop_as not in ctx.player_servants:
                 sdk.remove_character_from_active_war(
@@ -586,89 +500,256 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
         ctx.remove_flag("assassin_slot_open")
         ctx.remove_flag("true_assassin_slot_open")
 
-    # 重新校准当前已被占用的标准七骑槽位与剩余空席（供远坂凛早期锚点暗箱补位使用）
-    alive_sv_now = set(ctx.state.get("alive_servants") or [])
-    occupied_now: set[str] = set()
-    for scid in alive_sv_now:
-        if scid == "gilgamesh":
-            # 第四次圣杯战争受肉留存的第八人，不占第五次圣杯容器的七骑召唤空槽
-            continue
-        prof = sdk.read_session_char_profile(ctx.session_id, scid) or {}
-        c_norm = sdk.normalize_class_name(prof.get("class_name"))
-        if c_norm in sdk.CANONICAL_SEVEN_CLASSES:
-            occupied_now.add(c_norm)
-    ctx.slot_locks["locked_classes"] = sorted(occupied_now)
-    ctx.slot_locks["open_classes"] = [c for c in sdk.CANONICAL_SEVEN_CLASSES if c not in occupied_now]
-
-    # 7) Archer 席位（原配：远坂凛 + 红A EMIYA）
-    if _is_preempted("Archer", "emiya"):
-        if "emiya" not in ctx.player_servants:
-            sdk.remove_character_from_active_war(
-                "emiya",
-                state=ctx.state,
-                manifest=ctx.manifest,
-                session_id=ctx.session_id,
+    # 1) 定义 FSN 6 位正规原御主的召唤时序、圣遗物与多米诺规则（士郎 Saber 设宿命预留 reserved_slot=True）
+    def _on_kirei_lancer_displaced(c: sdk.GenesisSettlementContext, relic_stolen: bool, squeezed: bool) -> None:
+        if is_pre_bazett_ambush and ("bazett" in session_chars or len(session_chars) >= 6) and c.player_master_id != "bazett":
+            sdk.activate_surviving_master(
+                c,
+                "bazett",
+                status="SURVIVED_ENFORCER",
+                command_seals=0,
+                reason="Lancer 席位在 1月23日前已被他人抢占，巴泽特未召出从者亦无令咒可夺，因此逃过言峰绮礼暗算，以魔术协会封印指定执行者身份存活留驻冬木。",
+                hooks=[
+                    "传家宝具「斩击战神之剑（Fragarach）」与卢恩强化礼装在杀招临体瞬间自发迎击，硬生生逼退偷袭",
+                    "封印指定执行者百战磨砺的体术本能在毫厘之间错开心脏要害",
+                ],
+                tier="major",
+                activity_weight=0.85,
+                set_flags=["lancer_preempted", "bazett_alive", "bazett_enforcer_active"],
             )
-            # 移除 emiya 后重新刷新空席列表
-            alive_sv_now = set(ctx.state.get("alive_servants") or [])
-            occupied_now = set()
-            for scid in alive_sv_now:
-                if scid == "gilgamesh":
-                    continue
-                prof = sdk.read_session_char_profile(ctx.session_id, scid) or {}
-                c_norm = sdk.normalize_class_name(prof.get("class_name"))
-                if c_norm in sdk.CANONICAL_SEVEN_CLASSES:
-                    occupied_now.add(c_norm)
-            ctx.slot_locks["locked_classes"] = sorted(occupied_now)
-            ctx.slot_locks["open_classes"] = [c for c in sdk.CANONICAL_SEVEN_CLASSES if c not in occupied_now]
+            c.set_actor_goal(
+                "bazett",
+                long_term_goal="履行魔术协会封印指定执行者职责，正面查明并清算冬木异常参战者",
+                dynamic_goal="以封印指定执行者身份持逆光剑追查抢占 Lancer 席位的异常魔术师，寻机介入战局",
+                goal_stage="executing",
+            )
+        if "kirei" in session_chars and c.player_master_id != "kirei":
+            has_gil = "gilgamesh" in (c.state.get("alive_servants") or [])
+            c.war_roster.setdefault("masters", {})["kirei"] = {
+                "status": "OVERSEER_ONLY",
+                "has_servant": has_gil,
+                "servant_id": "gilgamesh" if has_gil else None,
+                "class_name": "Archer" if has_gil else None,
+                "command_seals": 0,
+                "revealed_to_player": False,
+                "reason": "未取得 Lancer 库·丘林的控制权，仍手握圣堂教会、地下室魔力精炼、备用令咒与受肉吉尔伽美什暗中催化战局。",
+            }
+            c.activity_weights["kirei"] = 0.68
+            c.set_actor_goal(
+                "kirei",
+                long_term_goal="借大圣杯降诞「此世全部之恶」以寻得自身扭曲本性的答案",
+                dynamic_goal="维持教会地下室魔力精炼，借受肉吉尔伽美什试探并招揽破局者，伺机以备用令咒夺契",
+                goal_stage="pivoting",
+            )
 
-        if "rin" in session_chars and ctx.player_master_id != "rin":
-            reassigned_ok = False
-            if allow_reassign and ctx.slot_locks["open_classes"]:
-                # 排除 Saber（士郎阿瓦隆强锁）优先让凛补召其余空缺正统职阶
-                rin_candidates = [c for c in ctx.slot_locks["open_classes"] if c != "Saber"] or list(ctx.slot_locks["open_classes"])
-                r_res = sdk.reassign_master_to_open_class(
-                    ctx,
-                    "rin",
-                    preferred_classes=rin_candidates,
-                    master_alignment="秩序·善",
-                    master_traits=["魔术名门", "宝石魔术", "优等生"],
-                    reason="Archer 席位已被玩家先行占据，远坂凛凭借远坂家仪式阵与宝石触媒改从剩余圣杯空席召唤出新从者（战争迷雾未揭晓）。",
-                    seed=ctx.payload.get("roster_seed"),
-                )
-                reassigned_ok = bool(r_res.get("ok"))
-                if reassigned_ok:
-                    ctx.add_flag("archer_preempted")
-                    ctx.add_flag("rin_reassigned_servant")
-
-            if not reassigned_ok:
-                sdk.displace_master(
-                    ctx,
-                    "rin",
-                    reason="Archer 席位已被占据且无可用补召时机，远坂凛未能召出英灵，凭蓄满魔力的宝石礼装以冬木管理者传人身份独立周旋。",
-                    hooks=[
-                        "随身携带的高纯度宝石礼装连续炸裂展开防御魔术，强行震退致死一击并借烟雾脱身",
-                        "远坂宅邸与灵脉节点的预先警报术式提前半拍触发，使她险之又险地避开要害",
-                    ],
-                    tier="core",
-                    activity_weight=0.60,
-                    set_flags=["archer_preempted", "rin_displaced"],
-                )
-    elif "rin" in session_chars and "emiya" in (ctx.state.get("alive_servants") or []):
-        sdk.keep_master_intact(
-            ctx,
-            "rin",
-            servant_id="emiya",
-            class_name="Archer",
-            pre_summoned=(ctx.glo_day >= 0),
-            note="远坂凛与红衣弓兵 EMIYA 维持原著契约。",
+    def _on_illya_displaced(c: sdk.GenesisSettlementContext, relic_stolen: bool, squeezed: bool) -> None:
+        c.set_actor_goal(
+            "illya",
+            long_term_goal="以爱因兹贝伦小圣杯容器之身完成家族夙愿，并清算对卫宫家的执念",
+            dynamic_goal="坐镇爱因兹贝伦森林古堡加固炼金结界与人偶防线，防备黑泥与教会夺取小圣杯",
+            goal_stage="pivoting",
         )
 
-    # 8) 雨夜魔女切入点（2004-01-24 / Day -9）：将叛逃濒死的美狄亚登记为局内可紧急签约的无主从者
+    def _on_sakura_reassigned(c: sdk.GenesisSettlementContext, res: dict[str, Any], relic_stolen: bool) -> None:
+        new_cls = str(res.get("class_name") or "未知职阶")
+        new_sv = str(res.get("servant_id") or "")
+        if "shinji" in session_chars and c.player_master_id != "shinji":
+            c.war_roster.setdefault("masters", {})["shinji"] = {
+                "status": "PROXY_MASTER",
+                "has_servant": True,
+                "servant_id": new_sv or None,
+                "class_name": new_cls,
+                "command_seals": 0,
+                "revealed_to_player": False,
+                "reason": f"间桐樱以自身阴暗相性改召出反英雄从者（{new_cls}），并依然通过伪臣之书暂交间桐慎二操作。",
+            }
+            c.set_actor_goal(
+                "shinji",
+                long_term_goal="借圣杯战争一举雪耻，证明没有魔术回路的自己也能把远坂凛与所有魔术师踩在脚下",
+                dynamic_goal="仗着伪臣之书驱使樱召出的反英雄从者在冬木暗中扩充魔力，伺机找远坂凛与士郎耀武扬威",
+                goal_stage="executing",
+            )
+        c.set_actor_goal(
+            "sakura",
+            long_term_goal="在扭曲的间桐家牢笼中守住卫宫邸那片仅存的温柔日常",
+            dynamic_goal="将自己召出的反英雄从者以伪臣之书暂交慎二操作并退居表侧日常，拼命压抑体内刻印虫带来的嫉妒与黑影冲动",
+            goal_stage="observing",
+        )
+
+    def _on_sakura_displaced(c: sdk.GenesisSettlementContext, relic_stolen: bool, squeezed: bool) -> None:
+        if "shinji" in session_chars and c.player_master_id != "shinji":
+            c.activity_weights["shinji"] = 0.05
+        c.set_actor_goal(
+            "sakura",
+            long_term_goal="在扭曲的间桐家牢笼中守住仅存的温柔日常与珍视之人",
+            dynamic_goal="强行压制体内日益躁动的刻印虫与圣杯黑影，避免在深夜失控波及冬木",
+            goal_stage="observing",
+        )
+
+    canon_specs: list[dict[str, Any]] = [
+        {
+            "master_id": "illya",
+            "canon_class": "Berserker",
+            "canon_servant_id": "heracles",
+            "pre_summoned": True,
+            "relic_name": "神殿巨石（赫拉克勒斯触媒）",
+            "relic_keywords": ["赫拉克勒斯", "十二试炼", "神殿巨石", "斧剑"],
+            "allow_reassign": False,
+            "intact_note": "爱因兹贝伦早在开战前两个月已完成 Berserker 赫拉克勒斯召唤。",
+            "displaced_reason": "Berserker 席位已被异常占据，爱因兹贝伦未能以狂阶召唤赫拉克勒斯，退守森林古堡伺机回收圣杯容器。",
+            "displaced_hooks": ["全身高密度魔术回路化作针线魔术与爱因兹贝伦护卫人偶联手拦下杀招"],
+            "displaced_tier": "core",
+            "displaced_weight": 0.55,
+            "displaced_flags": ["berserker_preempted", "illya_displaced"],
+            "on_displaced": _on_illya_displaced,
+        },
+        {
+            "master_id": "kuzuki",
+            "canon_class": "Caster",
+            "canon_servant_id": "medea",
+            "pre_summoned": (ctx.glo_day >= -9),
+            "relic_name": "金羊毛/科尔喀斯触媒",
+            "relic_keywords": ["金羊毛", "阿尔戈", "科尔喀斯", "美狄亚"],
+            "allow_reassign": False,
+            "intact_note": "美狄亚据守柳洞寺灵脉（战前雨夜切入时处于叛逃濒死无主窗口）。",
+            "displaced_reason": "Caster 席位已被占据，美狄亚未现界，葛木宗一郎未发生雨夜邂逅，维持穗群原学园普通教师的表侧日常。",
+            "displaced_hooks": ["暗杀拳术「蛇」的诡异折线发力在近身遇袭瞬间本能卸开致命一击"],
+            "displaced_tier": "major",
+            "displaced_weight": 0.0,
+            "displaced_flags": ["caster_preempted", "kuzuki_civilian", "assassin_slot_open", "true_assassin_slot_open"],
+            "clear_flags": ["caster_at_ryuudou"],
+            "extra_drop_servants": ["sasaki_kojirou"],
+        },
+        {
+            "master_id": "kirei",
+            "canon_class": "Lancer",
+            "canon_servant_id": "cu_chulainn",
+            "pre_summoned": (ctx.glo_day >= -10),
+            "relic_name": "巴泽特凯尔特卢恩耳环",
+            "relic_keywords": ["赤枝", "穿刺死棘", "卢恩耳环", "库丘林", "库·丘林", "凯尔特耳环"],
+            "allow_reassign": False,
+            "intact_note": "言峰绮礼掌握 Lancer 库·丘林令咒作为教会侧斥候。",
+            "displaced_reason": "Lancer 席位已被占据，言峰绮礼未能夺取库·丘林控制权。",
+            "displaced_tier": "core",
+            "displaced_flags": ["lancer_preempted"],
+            "on_displaced": _on_kirei_lancer_displaced,
+        },
+        {
+            "master_id": "sakura",
+            "canon_class": "Rider",
+            "canon_servant_id": "medusa",
+            "pre_summoned": (ctx.glo_day >= -5),
+            "relic_name": "戈耳工神殿古镜",
+            "relic_keywords": ["戈耳工", "美杜莎", "古神殿镜", "间桐古镜"],
+            "allow_reassign": True,
+            "allow_reassign_when_stolen": True,
+            "extra_filter_context": {"anti_hero_only": True},
+            "fallback_on_relic_miss": "affinity_fallback",
+            "stolen_fallback": "affinity_fallback",
+            "master_alignment": "混沌·恶",
+            "master_traits": ["反英雄", "魔性", "诅咒", "受迫害"],
+            "intact_note": "间桐樱为 Rider 真御主，原著初期经伪臣之书交由慎二代行。",
+            "keep_relic_reassign_reason": "Rider 席位已被先行占据，间桐樱凭自身阴暗相性从剩余非预留空席强制召出了一骑反英雄从者（仍以伪臣之书暂交慎二操作，真名迷雾未揭晓）。",
+            "stolen_reassign_reason": "原定圣遗物受扰，间桐樱以自身阴暗相性从剩余非预留空席强制召出了一骑反英雄从者（仍以伪臣之书暂交慎二操作，真名迷雾未揭晓）。",
+            "reassigned_flags": ["rider_preempted", "sakura_reassigned_anti_hero"],
+            "on_reassigned": _on_sakura_reassigned,
+            "displaced_reason": "Rider 席位已被占据且七席已无可用空席，间桐樱未能召出反英雄从者，慎二亦未获得伪臣之书；樱体内的脏砚刻印与黑影隐患仍在暗中潜伏。",
+            "displaced_hooks": ["体内的间桐刻印虫与圣杯黑影受致命刺激本能反噬，逼退近身袭击者"],
+            "displaced_tier": "core",
+            "displaced_weight": 0.22,
+            "displaced_flags": ["rider_preempted", "sakura_displaced", "shinji_no_false_attendant_book"],
+            "on_displaced": _on_sakura_displaced,
+        },
+        {
+            "master_id": "rin",
+            "canon_class": "Archer",
+            "canon_servant_id": "emiya",
+            "pre_summoned": (ctx.glo_day >= 1 and ctx.glo_hour >= 2),
+            "relic_name": "远坂宝石吊坠",
+            "relic_keywords": ["宝石吊坠", "远坂吊坠", "红宝石吊坠", "红A", "emiya"],
+            "allow_reassign": True,
+            "allow_reassign_when_stolen": True,
+            "fallback_on_relic_miss": "affinity_fallback",
+            "stolen_fallback": "affinity_fallback",
+            "master_alignment": "秩序·善",
+            "master_traits": ["魔术名门", "宝石魔术", "优等生"],
+            "intact_note": "远坂凛与红衣弓兵 EMIYA 维持原著契约。",
+            "keep_relic_reassign_reason": "Archer 席位已被先行占据，远坂凛凭借远坂家仪式阵与宝石触媒改从剩余非预留空席召唤出新从者（战争迷雾未揭晓）。",
+            "stolen_reassign_reason": "远坂宝石吊坠因果受扰，远坂凛改以远坂家魔术相性从剩余空席召唤出新从者（战争迷雾未揭晓）。",
+            "reassigned_flags": ["archer_preempted", "rin_reassigned_servant"],
+            "displaced_reason": "Archer 席位已被占据且无可用补召时机，远坂凛未能召出英灵，凭蓄满魔力的宝石礼装以冬木管理者传人身份独立周旋。",
+            "displaced_hooks": [
+                "随身携带的高纯度宝石礼装连续炸裂展开防御魔术，强行震退致死一击并借烟雾脱身",
+                "远坂宅邸与灵脉节点的预先警报术式提前半拍触发，使她险之又险地避开要害",
+            ],
+            "displaced_tier": "core",
+            "displaced_weight": 0.60,
+            "displaced_flags": ["archer_preempted", "rin_displaced"],
+        },
+        {
+            "master_id": "shirou",
+            "canon_class": "Saber",
+            "canon_servant_id": "artoria_pendragon",
+            "pre_summoned": (ctx.glo_day >= 1 and ctx.glo_hour >= 1),
+            "reserved_slot": True,
+            "relic_name": "阿瓦隆（遗世独立的理想乡）",
+            "relic_keywords": ["阿瓦隆", "avalon", "剑鞘", "理想乡", "誓约胜利之剑", "石中剑"],
+            "allow_reassign": False,
+            "intact_note": "卫宫士郎与阿尔托莉雅维持原著剑阶主从因果（阿瓦隆宿命预留生效）。",
+            "stolen_displaced_reason": "阿瓦隆圣遗物因果被提前截胡，卫宫士郎未能响应阿尔托莉雅的召唤，维持半吊子魔术学徒日常。",
+            "displaced_reason": "Saber 席位已被先行占据，卫宫士郎未能在土藏召唤阿尔托莉雅，维持半吊子魔术学徒日常，体内仍沉睡着阿瓦隆。",
+            "displaced_hooks": [
+                "体内沉睡的阿瓦隆残响在致命重创瞬间微弱激发，勉强维系住心脉未绝，但他本人不明所以",
+                "附近的远坂凛或巡夜者察觉魔力激荡闯入现场，强行打断了致死追击",
+            ],
+            "displaced_tier": "core",
+            "displaced_weight": 0.25,
+            "displaced_flags": ["saber_preempted", "shirou_displaced"],
+            "stolen_flags": ["avalon_stolen"],
+        },
+    ]
+
+    domino_res = sdk.run_domino_roster_settlement(
+        ctx,
+        canon_specs,
+        allow_reassign=allow_reassign,
+        allow_dup=allow_dup,
+        extra_non_slot_servants={"gilgamesh"},
+        seed=ctx.payload.get("roster_seed"),
+    )
+
+    # 1月23日后若 Lancer 维持原著（绮礼掌权），巴泽特已遇袭退场，不参与常规大地图巡逻
+    if (
+        (domino_res.get("outcomes") or {}).get("kirei", {}).get("status") == "INTACT"
+        and not is_pre_bazett_ambush
+        and "bazett" in session_chars
+        and ctx.player_master_id != "bazett"
+        and bound_mid != "bazett"
+    ):
+        sdk.remove_character_from_active_war(
+            "bazett",
+            state=ctx.state,
+            manifest=ctx.manifest,
+            session_id=ctx.session_id,
+        )
+    elif is_servant_start and bound_mid == "bazett" and ctx.player_servant_id == "cu_chulainn" and "kirei" in session_chars:
+        has_gil = "gilgamesh" in (ctx.state.get("alive_servants") or [])
+        ctx.war_roster.setdefault("masters", {})["kirei"] = {
+            "status": "OVERSEER_ONLY",
+            "has_servant": has_gil,
+            "servant_id": "gilgamesh" if has_gil else None,
+            "class_name": "Archer" if has_gil else None,
+            "command_seals": 0,
+            "revealed_to_player": False,
+            "reason": "巴泽特仍执掌 Lancer 库·丘林契约，言峰绮礼维持圣堂教会监督者身份暗中布局。",
+        }
+
+    # 2) 雨夜魔女切入点（2004-01-24 / Day -9）：将叛逃濒死的美狄亚登记为局内可紧急签约的无主从者
     if (
         (ctx.time_anchor_id in ("canon_rainy_caster", "semi_s3_caster_betrayal") or ctx.glo_day == -9)
         and "medea" in (ctx.state.get("alive_servants") or [])
         and "medea" not in ctx.player_servants
+        and not (is_servant_start and ctx.player_servant_id == "medea" and bound_mid)
     ):
         sdk.register_masterless_servant(
             ctx.state,

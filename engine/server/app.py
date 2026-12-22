@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import time
 import uuid
 from pathlib import Path
@@ -35,6 +36,8 @@ from clash_engine import resolve_clash
 from director_bridge import director_manager
 from lint_engine import validate_commit_turn
 from lore_loader import (
+    _resolve_worldbook_entries,
+    evaluate_auto_worldbook_unlocks,
     get_lore,
     get_world_lore,
     list_facets,
@@ -43,6 +46,7 @@ from lore_loader import (
     load_scenario_meta,
     materialize_session_cast,
     materialize_session_worldbook,
+    promote_worldbook_stage,
 )
 from memory_db import (
     build_diegetic_archive_view,
@@ -63,6 +67,7 @@ from state_store import (
     advance_day_and_slot,
     advance_time_slot,
     append_run_log,
+    apply_withdrawal,
     atomic_write_json,
     consume_clashes,
     consume_command_seal_if_armed,
@@ -111,15 +116,31 @@ from scenario_sdk import (
     invoke_on_turn_event,
     invoke_settle_genesis_roster,
     normalize_worldline_mode,
+    preview_servant_master_matches,
+    resolve_servant_mode_master,
+)
+from achievements import (
+    DEFAULT_GAMEPLAY_CONFIG,
+    build_interlude_audit_pack,
+    build_interlude_codex_view,
+    commit_unlocked_achievements,
+    load_gameplay_config,
+    normalize_ending_type,
+    reset_gameplay_config,
+    save_gameplay_config,
 )
 from world_sim import (
     _bump_divergence,
+    ack_delivered_dream_cues,
     build_scene_brief,
     commit_shadow_act,
+    evaluate_campaign_end_signals,
     get_allowed_fact_ids,
     init_world_shadow,
     inspect_scene_facts,
+    load_session_timeline,
     mark_facts_revealed,
+    record_player_threat_exposure,
     tick_world_shadow,
     update_world_flags,
 )
@@ -127,6 +148,18 @@ from world_sim import (
 WEB_DIR = os.path.join(ENGINE_DIR, "web")
 INDEX_FILE = os.path.join(WEB_DIR, "index.html")
 VFX_REGISTRY_FILE = Path(ASSET_DIR) / "vfx" / "registry.json"
+
+
+def _get_ui_asset_version() -> str:
+    """读取 index.html 中 style.css 的 ?v= 版本戳，用于 SSE 重连自动刷新旧侧边栏页面。"""
+    try:
+        html_text = Path(INDEX_FILE).read_text(encoding="utf-8", errors="ignore")
+        m = re.search(r'style\.css\?v=([A-Za-z0-9._-]+)', html_text)
+        if m:
+            return m.group(1)
+    except Exception:
+        pass
+    return ""
 
 app = FastAPI()
 
@@ -136,7 +169,8 @@ async def disable_static_ui_cache(request, call_next):
     """禁止浏览器与插件内嵌 iframe 缓存 HTML/JS/CSS 与 API；图片/音频等 /asset/ 资源保留缓存。"""
     response = await call_next(request)
     path = request.url.path
-    if not path.startswith("/asset/") and path != "/events":
+    is_vfx_code = path.startswith("/asset/vfx/") and path.endswith((".html", ".js", ".json", ".css"))
+    if (not path.startswith("/asset/") and path != "/events") or is_vfx_code:
         response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
         response.headers["Pragma"] = "no-cache"
         response.headers["Expires"] = "0"
@@ -198,12 +232,23 @@ def _public_state_for_stage(state: dict[str, Any], session_id: str | None = None
     cur_day = int(state["glo_day"]) if state.get("glo_day") is not None else 1
     cur_hour = int(state["glo_hour"]) if state.get("glo_hour") is not None else SLOT_DEFAULT_HOUR.get(str(state.get("glo_time") or "深夜"), 22)
 
+    raw_es = state.get("ending_state") if isinstance(state.get("ending_state"), dict) else {}
+    public_ending_state = {
+        "can_conclude": bool(raw_es.get("can_conclude", str(state.get("worldline_mode") or "").upper() in ("SANDBOX", "FREE_SANDBOX"))),
+        "unlock_reasons": list(raw_es.get("unlock_reasons") or []),
+        "proposal": raw_es.get("proposal"),
+        "last_archive_id": raw_es.get("last_archive_id"),
+    }
+
     return {
         "phase": state.get("phase", "GENESIS"),
         "worldline": state.get("worldline", "fsn_fuyuki"),
+        "supports_servants": bool((load_scenario_meta(str(state.get("worldline") or "")) or {}).get("supports_servants", True)),
         "difficulty": state.get("difficulty", "STANDARD"),
         "start_mode": state.get("start_mode", "master"),
+        "worldline_mode": state.get("worldline_mode", "LOOSE"),
         "master_id": state.get("master_id"),
+        "player_servant": state.get("player_servant"),
         "glo_day": cur_day,
         "day_label": format_day_label(cur_day),
         "glo_turn": state.get("glo_turn", 0),
@@ -220,6 +265,7 @@ def _public_state_for_stage(state: dict[str, Any], session_id: str | None = None
         "seal_intent": state.get("seal_intent"),
         "command_log": list(state.get("command_log") or []),
         "body_status": filtered_body,
+        "ending_state": public_ending_state,
     }
 
 
@@ -246,6 +292,16 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
     start_mode = str(payload.get("start_mode") or "master").strip().lower()
     if start_mode not in ("master", "servant", "inherit_master", "inherit_servant"):
         start_mode = "master"
+    is_servant_start = start_mode in ("servant", "inherit_servant")
+    req_player_servant_id = str(payload.get("player_servant_id") or "").strip()
+    if is_servant_start and req_player_servant_id:
+        if req_player_servant_id not in base_cast_ids:
+            base_cast_ids.append(req_player_servant_id)
+        if scenario_id == "fsn_fuyuki" and not bool(payload.get("allow_duplicate_class", False)):
+            if req_player_servant_id == "hassan_of_the_cursed_arm":
+                base_cast_ids = [x for x in base_cast_ids if x != "sasaki_kojirou"]
+            elif req_player_servant_id == "sasaki_kojirou":
+                base_cast_ids = [x for x in base_cast_ids if x != "hassan_of_the_cursed_arm"]
     inherited_from = str(payload.get("inherited_from") or "").strip() or None
     completed_worldlines: list[str] = []
 
@@ -285,6 +341,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         session_id=session_id,
         reset_existing=True,
         allow_global_fallback=allow_global_fallback,
+        selected_facets=selected_facets,
     )
     if manifest["errors"]:
         return {"ok": False, "errors": manifest["errors"], "manifest": manifest}
@@ -360,6 +417,39 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         "log": f"[FACETS] locked {len(cast_ids)} characters",
     })
 
+    # 确定从者模式下的玩家主控从者 ID（支持扮演剧本内从者、自建英灵与继承英灵态）
+    resolved_player_servant_id: str | None = None
+    if is_servant_start:
+        if req_player_servant_id and req_player_servant_id in manifest["characters"] and (manifest["characters"].get(req_player_servant_id) or {}).get("class_name"):
+            resolved_player_servant_id = req_player_servant_id
+        else:
+            for cid_cand, cmeta_cand in (manifest.get("characters") or {}).items():
+                if (cmeta_cand or {}).get("source") == "custom" and (cmeta_cand or {}).get("class_name"):
+                    resolved_player_servant_id = cid_cand
+                    break
+        if not resolved_player_servant_id:
+            return {"ok": False, "errors": ["PLAYER_SERVANT_NOT_FOUND"], "manifest": manifest}
+
+    sc_meta = load_scenario_meta(scenario_id) or {}
+    supports_servants = bool(sc_meta.get("supports_servants", True))
+    difficulty = str(payload.get("difficulty") or "STANDARD").upper()
+    if difficulty not in ("STANDARD", "HARDCORE", "DESPAIR"):
+        difficulty = "STANDARD"
+    worldline_mode = normalize_worldline_mode(payload.get("worldline_mode"))
+    wb_vis = str(payload.get("worldbook_visibility") or ("public" if difficulty == "DESPAIR" else "mage_common"))
+    has_player_servant_init = bool(is_servant_start or replaced_slots or extra_summons or any(
+        (m or {}).get("source") == "custom" and bool((m or {}).get("class_name"))
+        for m in (manifest.get("characters") or {}).values()
+    ))
+    if not supports_servants:
+        init_seals = 0
+    elif payload.get("command_seals") is not None:
+        init_seals = max(0, min(3, int(payload["command_seals"])))
+    elif worldline_mode == "STRICT" and not has_player_servant_init:
+        init_seals = 0
+    else:
+        init_seals = 3
+
     active_facets: dict[str, str] = {}
     bonds: dict[str, dict[str, Any]] = {}
     body_status: dict[str, dict[str, str]] = {}
@@ -399,7 +489,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
             body_status[cid] = default_body_status(with_command_seal_mark=False)
         else:
             alive_masters.append(cid)
-            body_status[cid] = default_body_status(with_command_seal_mark=(cid == resolved_master_id))
+            body_status[cid] = default_body_status(with_command_seal_mark=(cid == resolved_master_id and init_seals > 0))
 
     wb_manifest = materialize_session_worldbook(
         scenario_id=scenario_id,
@@ -416,14 +506,6 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         slot_bindings.setdefault("player_master", str(resolved_master_id))
     for k, v in (payload.get("slot_bindings") or {}).items():
         slot_bindings[str(k).strip().lower()] = str(v)
-
-    difficulty = str(payload.get("difficulty") or "STANDARD").upper()
-    if difficulty not in ("STANDARD", "HARDCORE", "DESPAIR"):
-        difficulty = "STANDARD"
-    worldline_mode = normalize_worldline_mode(payload.get("worldline_mode"))
-    wb_vis = str(payload.get("worldbook_visibility") or ("public" if difficulty == "DESPAIR" else "mage_common"))
-    init_seals = int(payload["command_seals"]) if payload.get("command_seals") is not None else 3
-    init_seals = max(0, min(3, init_seals))
 
     locations = load_locations(scenario_id)
 
@@ -458,9 +540,77 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
                 player_opening_hook = str(spec["opening_hook"]).strip()[:1000]
                 break
 
-    # Turn 0 默认在场角色：仅含玩家主控角色与创世已召唤搭档，避免把全图 20+ 名角色一股脑塞进起点
+    # 从者模式（servant / inherit_servant）：按原配 / 无触媒随机 / 词条属性相性解析契约御主并干净替换原配从者
+    servant_binding: dict[str, Any] | None = None
+    if is_servant_start and resolved_player_servant_id:
+        p_sv_prof = json.loads((session_chars_dir / resolved_player_servant_id / "profile.json").read_text(encoding="utf-8"))
+        default_route = "canon_master" if req_player_servant_id else "no_relic_random"
+        servant_summon_route = str(payload.get("servant_summon_route") or default_route).strip().lower()
+        servant_binding = resolve_servant_mode_master(
+            scenario_id,
+            player_servant_id=resolved_player_servant_id,
+            summon_route=servant_summon_route,
+            class_name=str(p_sv_prof.get("class_name") or ""),
+            alignment=str(p_sv_prof.get("alignment") or ""),
+            attribute=str(p_sv_prof.get("attribute") or ""),
+            traits=[str(t).strip() for t in (p_sv_prof.get("traits") or []) if str(t).strip()],
+            worldline_mode=worldline_mode,
+            time_anchor_id=time_anchor_id,
+            glo_day=resolved_day,
+            session_chars=set(manifest["characters"].keys()),
+            seed=payload.get("roster_seed"),
+        )
+        resolved_master_id = servant_binding.get("matched_master_id") or None
+        replaced_sv_id = str(servant_binding.get("replaced_servant_id") or "").strip()
+        drop_ids: list[str] = []
+        if replaced_sv_id and replaced_sv_id != resolved_player_servant_id:
+            drop_ids.append(replaced_sv_id)
+            if scenario_id == "fsn_fuyuki" and replaced_sv_id == "medea" and "sasaki_kojirou" != resolved_player_servant_id:
+                drop_ids.append("sasaki_kojirou")
+        dropped_list = list(manifest.get("dropped_originals") or [])
+        for did in drop_ids:
+            if did in alive_servants:
+                alive_servants.remove(did)
+            active_facets.pop(did, None)
+            bonds.pop(did, None)
+            body_status.pop(did, None)
+            manifest.get("characters", {}).pop(did, None)
+            if did not in dropped_list:
+                dropped_list.append(did)
+        if drop_ids:
+            manifest["dropped_originals"] = dropped_list
+            atomic_write_json(get_session_dir(session_id) / "manifest.json", manifest)
+            for sk, sv in list(slot_bindings.items()):
+                if sv in drop_ids:
+                    slot_bindings.pop(sk, None)
+        p_sv_cls = str(p_sv_prof.get("class_name") or "").strip().lower()
+        if p_sv_cls:
+            slot_bindings[p_sv_cls] = resolved_player_servant_id
+        slot_bindings["player_servant"] = resolved_player_servant_id
+        if resolved_master_id:
+            slot_bindings["player_master"] = str(resolved_master_id)
+        else:
+            slot_bindings.pop("player_master", None)
+
+        # 令咒属契约 NPC 御主所有；无主独立现界为 0
+        init_seals = 3 if resolved_master_id else 0
+        for mid_key in list(alive_masters):
+            body_status[mid_key] = default_body_status(
+                with_command_seal_mark=(bool(resolved_master_id) and mid_key == resolved_master_id and init_seals > 0)
+            )
+
+        bind_loc = str(servant_binding.get("summon_location") or "").strip()
+        if start_location_mode == "ai_decided" and bind_loc and (not locations or bind_loc in locations):
+            resolved_start_loc = bind_loc
+            start_location_mode = "fixed"
+
+    # Turn 0 默认在场角色：从者模式仅含玩家从者与契约御主；御主模式仅含玩家主控角色与创世已召唤搭档
     if payload.get("present_entities"):
         initial_present = [str(x) for x in payload["present_entities"] if str(x) in manifest["characters"]]
+    elif is_servant_start and resolved_player_servant_id:
+        initial_present = [resolved_player_servant_id]
+        if resolved_master_id and str(resolved_master_id) in manifest["characters"]:
+            initial_present.append(str(resolved_master_id))
     else:
         player_custom_ids = [
             cid for cid, meta in (manifest.get("characters") or {}).items()
@@ -487,6 +637,8 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         "player_opening_hook": player_opening_hook,
         "elapsed_timeline_notes": [],
     }
+    if servant_binding is not None:
+        opening_context["servant_contract"] = servant_binding
 
     state = load_state()
     state.update({
@@ -497,6 +649,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         "worldline_mode": worldline_mode,
         "start_mode": start_mode,
         "master_id": resolved_master_id,
+        "player_servant": resolved_player_servant_id,
         "inherited_from": inherited_from,
         "completed_worldlines": completed_worldlines,
         "glo_day": resolved_day,
@@ -508,6 +661,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         "opening_context": opening_context,
         "divergence_band": "CONVERGENCE",
         "worldbook_visibility": wb_vis,
+        "unlocked_worldbook": {},
         "slot_bindings": slot_bindings,
         "revealed_facts": [],
         "command_seals": init_seals,
@@ -519,11 +673,19 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         "alive_masters": alive_masters,
         "dead_servants": [],
         "dead_masters": [],
+        "departed_masters": [],
         "present_entities": initial_present,
         "active_facets": active_facets,
         "bonds": bonds,
         "body_status": body_status,
         "plot_anchors_override": {},
+        "ending_state": {
+            "can_conclude": str(state.get("worldline_mode") or "").upper() in ("SANDBOX", "FREE_SANDBOX"),
+            "unlock_reasons": ["FREE_SANDBOX"] if str(state.get("worldline_mode") or "").upper() in ("SANDBOX", "FREE_SANDBOX") else [],
+            "end_signals": [],
+            "proposal": None,
+            "last_archive_id": None,
+        },
     })
     state.pop("plot_shields", None)
     state.pop("plot_alert", None)
@@ -543,6 +705,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         locations=locations,
         session_id=session_id,
         activity_weights=roster_settlement.get("activity_weights") or payload.get("activity_weights"),
+        actor_goals=roster_settlement.get("actor_goals"),
         master_id=resolved_master_id,
         reset_chronicle=True,
     )
@@ -559,6 +722,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
             save_world_shadow(sh_gen, session_id)
     if shadow_init.get("elapsed_pre_start_summary"):
         state["opening_context"]["elapsed_timeline_notes"] = list(shadow_init["elapsed_pre_start_summary"])
+    state["opening_context"].setdefault("run_token", uuid.uuid4().hex[:12])
     mem_init = init_memory_db(
         state=state,
         session_id=session_id,
@@ -633,6 +797,9 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
             "day_label": format_day_label(state["glo_day"]),
             "glo_location": state["glo_location"],
             "opening_context": state["opening_context"],
+            "master_id": state.get("master_id"),
+            "player_servant": state.get("player_servant"),
+            "servant_contract": state["opening_context"].get("servant_contract"),
             "divergence_band": state["divergence_band"],
             "present_entities": state["present_entities"],
             "alive_servants": state["alive_servants"],
@@ -723,6 +890,8 @@ async def run_commit_turn(
     total_adv_hours = 0
     used_hours_adv = False
     newly_revealed: list[str] = []
+    pending_wb_unlocks: list[dict[str, str]] = []
+    pending_withdrawals: list[dict[str, Any]] = []
 
     for ev in events:
         etype = ev["type"]
@@ -760,15 +929,64 @@ async def run_commit_turn(
             eid = ev["entity_id"]
             if eid in present:
                 present.remove(eid)
+        elif etype == "entity_withdraw":
+            pending_withdrawals.append(dict(ev))
         elif etype == "reveal_fact":
             fid = str(ev.get("fact_id") or "").strip()
             if fid:
                 newly_revealed.append(fid)
+        elif etype == "unlock_worldbook":
+            tid = str(ev.get("topic_id") or "").strip()
+            stg = str(ev.get("stage") or "").strip().lower()
+            rsn = str(ev.get("reason") or "").strip()
+            if tid and stg in ("hint", "revealed"):
+                pending_wb_unlocks.append({"topic_id": tid, "stage": stg, "reason": rsn})
         elif etype == "somatic_update":
             eid = ev["entity_id"]
             bs = state.setdefault("body_status", {}).setdefault(eid, default_body_status())
             for part, phrase in ev["updates"].items():
                 bs[part] = phrase
+        elif etype == "bond_shift":
+            eid = str(ev.get("entity_id") or "").strip()
+            dim = str(ev.get("dimension") or "").strip().lower()
+            delta_tag = str(ev.get("delta") or "").strip().lower()
+            _BOND_DELTA_MAP = {
+                "up_small": 5.0,
+                "up_medium": 10.0,
+                "up_large": 18.0,
+                "down_small": -5.0,
+                "down_medium": -12.0,
+                "down_large": -22.0,
+            }
+            if eid and dim and delta_tag in _BOND_DELTA_MAP:
+                b_entry = state.setdefault("bonds", {}).setdefault(eid, {
+                    "trust": 15, "respect": 15, "affection": 10,
+                    "understanding": 5, "awe": 0, "betrayal_risk": 10,
+                })
+                raw_step = _BOND_DELTA_MAP[delta_tag]
+                cur_diff = str(state.get("difficulty") or "STANDARD").strip().upper()
+                # 按难度加权羁绊与背叛代价：硬核/绝望下赢得信任更难、触雷与背叛风险飙升更快
+                if dim == "betrayal_risk":
+                    if raw_step > 0:
+                        raw_step *= {"HARDCORE": 1.25, "DESPAIR": 1.50}.get(cur_diff, 1.0)
+                    else:
+                        raw_step *= {"HARDCORE": 0.85, "DESPAIR": 0.70}.get(cur_diff, 1.0)
+                else:
+                    w_val = 0.2
+                    pf_path = get_session_dir(sid) / "characters" / eid / "profile.json"
+                    if pf_path.is_file():
+                        try:
+                            _p = json.loads(pf_path.read_text(encoding="utf-8"))
+                            w_val = float(((_p.get("bond_profile") or {}).get("weights") or {}).get(dim, 0.2))
+                        except Exception:
+                            w_val = 0.2
+                    raw_step = raw_step * (0.75 + max(0.0, min(1.0, w_val)) * 1.25)
+                    if raw_step > 0:
+                        raw_step *= {"HARDCORE": 0.90, "DESPAIR": 0.75}.get(cur_diff, 1.0)
+                    else:
+                        raw_step *= {"HARDCORE": 1.25, "DESPAIR": 1.50}.get(cur_diff, 1.0)
+                cur_val = float(b_entry.get(dim, 0))
+                b_entry[dim] = max(0, min(100, int(round(cur_val + raw_step))))
         elif etype == "vfx_cue":
             if ev["vfx_id"] == "command_seal":
                 seal_chant_override = str(ev.get("chant") or "")
@@ -834,6 +1052,65 @@ async def run_commit_turn(
             session_id=sid,
         )
 
+    # 关键时序修复：先结算本回合的局内退场/弃权/圣遗物被夺与交锋判死，再推进暗箱时钟与延迟召唤队列，
+    # 避免本回合被击杀或离开的角色在推进时钟时仍错误完成召唤。
+    for w_ev in pending_withdrawals:
+        w_eid = str(w_ev.get("entity_id") or "").strip()
+        w_reason = str(w_ev.get("reason") or "departed").strip().lower()
+        w_note = str(w_ev.get("note") or "").strip()
+        if not w_eid:
+            continue
+        if w_reason != "relic_stolen":
+            apply_withdrawal(state, w_eid)
+            if w_eid in present:
+                present.remove(w_eid)
+            shadow_w = load_world_shadow(sid)
+            if shadow_w is not None:
+                flags_w = set(shadow_w.get("world_flags") or [])
+                flags_w.add(f"{w_eid}_{w_reason}")
+                shadow_w["world_flags"] = sorted(flags_w)
+                if w_eid in (shadow_w.get("actors") or {}):
+                    shadow_w["actors"][w_eid]["activity_weight"] = 0.0
+                save_world_shadow(shadow_w, sid)
+        invoke_on_turn_event(
+            "entity_withdraw",
+            {"char_id": w_eid, "reason": w_reason, "note": w_note, "day": old_day, "hour": old_hour},
+            state=state,
+            session_id=sid,
+        )
+    state["present_entities"] = present
+
+    clash_ids = list(payload.get("clash_ids") or [])
+    known_clash_reports = list(get_known_clash_reports(clash_ids))
+    consume_clashes(clash_ids)
+    # 主角光环：黑盒判死的交锋在此提前同步状态、偏离度、世界标记与待召唤队列取消
+    for rep in known_clash_reports:
+        if not rep.get("death_verdict") or not rep.get("killed_entity"):
+            continue
+        dead_id = str(rep["killed_entity"])
+        death = apply_death(state, dead_id)
+        if dead_id in present:
+            present.remove(dead_id)
+        shadow_d = load_world_shadow(sid)
+        if shadow_d is not None:
+            _bump_divergence(shadow_d, state, death["divergence_delta"])
+            flags = set(shadow_d.get("world_flags") or [])
+            flags.add(f"{dead_id}_dead")
+            shadow_d["world_flags"] = sorted(flags)
+            if dead_id in (shadow_d.get("actors") or {}):
+                shadow_d["actors"][dead_id]["activity_weight"] = 0.0
+            save_world_shadow(shadow_d, sid)
+        invoke_on_turn_event(
+            "entity_death",
+            {"char_id": dead_id, "tier": death["tier"]},
+            state=state,
+            session_id=sid,
+        )
+    state["present_entities"] = present
+
+    # 消费上一幕已交付给导演的羁绊梦境提示（推进 dreamed_stage，防止重复做同一个梦）
+    ack_delivered_dream_cues(state, session_id=sid)
+
     shadow_tick_summary = None
     if used_hours_adv and total_adv_hours > 0:
         shadow_tick_summary = tick_world_shadow(
@@ -868,35 +1145,79 @@ async def run_commit_turn(
     # 2. 原子扣减待命令咒（若本轮 resolve_clash 已预扣，则此处补录 chant/summary 防双扣）
     consumed_seal = consume_command_seal_if_armed(state, summary=summary, chant=seal_chant_override, defer_log=False)
 
-    # 3. 消耗 clash_id 并递增幕数
-    clash_ids = list(payload.get("clash_ids") or [])
-    consume_clashes(clash_ids)
-    # 主角光环：黑盒判死的交锋在此同步状态、偏离度与世界标记
-    for rep in get_known_clash_reports(clash_ids):
-        if not rep.get("death_verdict") or not rep.get("killed_entity"):
-            continue
-        dead_id = str(rep["killed_entity"])
-        death = apply_death(state, dead_id)
-        shadow_d = load_world_shadow(sid)
-        if shadow_d is not None:
-            _bump_divergence(shadow_d, state, death["divergence_delta"])
-            flags = set(shadow_d.get("world_flags") or [])
-            flags.add(f"{dead_id}_dead")
-            shadow_d["world_flags"] = sorted(flags)
-            if dead_id in (shadow_d.get("actors") or {}):
-                shadow_d["actors"][dead_id]["activity_weight"] = 0.0
-            save_world_shadow(shadow_d, sid)
-        invoke_on_turn_event(
-            "entity_death",
-            {"char_id": dead_id, "tier": death["tier"]},
-            state=state,
-            session_id=sid,
-        )
+    # 3. 递增幕数
     turn_no = int(state.get("glo_turn", 0)) + 1
     state["glo_turn"] = turn_no
+
+    # 3.5 超规格威胁客观暴露登记（迷雾严守：仅在正面压倒性交锋或公开宝具解放时登记目击者）
+    sh_after = load_world_shadow(sid) or {}
+    has_np_cue = any(
+        ev.get("type") == "vfx_cue" and str(ev.get("vfx_id") or "") not in ("", "command_seal", "beam", "barrage", "domain", "slash")
+        for ev in events
+    )
+    decisive_clash = any(
+        str(rep.get("band") or "").upper() in ("DOMINANT", "CRUSHED") or bool(rep.get("np_released"))
+        for rep in known_clash_reports
+    )
+    if (has_np_cue or decisive_clash) and isinstance(sh_after, dict) and sh_after:
+        cur_loc_info = locations.get(state["glo_location"]) or {}
+        is_public = str(cur_loc_info.get("concealment") or "medium") == "low"
+        exp_res = record_player_threat_exposure(
+            state,
+            sh_after,
+            witnesses=list(state.get("present_entities") or []),
+            evidence=f"第{turn_no}幕在 {state['glo_location']} 展露异常战力/宝具威压：{summary[:45]}",
+            location_id=str(state.get("glo_location") or ""),
+            day=int(state.get("glo_day", 1)),
+            time_slot=str(state.get("glo_time", "")),
+            np_released=has_np_cue or any(bool(rep.get("np_released")) for rep in known_clash_reports),
+            public_rumor=has_np_cue and is_public,
+            session_id=sid,
+        )
+        if exp_res.get("updated"):
+            save_world_shadow(sh_after, sid)
+
+    # 3.6 三层终局客观探测（更新 ending_state.can_conclude 与 end_signals）
+    sc_meta_now = load_scenario_meta(str(state.get("worldline") or "")) or {}
+    tl_pack = load_session_timeline(sid) or {}
+    tl_events_now = list(tl_pack.get("events") or [])
+    new_ending_state, ending_signal_hint = evaluate_campaign_end_signals(
+        state=state,
+        shadow=sh_after,
+        scenario_meta=sc_meta_now,
+        timeline_events=tl_events_now,
+        session_id=sid,
+    )
+    state["ending_state"] = new_ending_state
+
+    # 3.7 两段式机密世界书渐进解锁（AI 申报 + world_flags 客观兜底）
+    newly_unlocked_wb: list[dict[str, Any]] = []
+    try:
+        wb_title_map = {str(e.get("id") or ""): str(e.get("title") or e.get("id") or "") for e in _resolve_worldbook_entries(state, session_id=sid)}
+        for u_ev in pending_wb_unlocks:
+            promoted = promote_worldbook_stage(
+                state,
+                u_ev["topic_id"],
+                u_ev["stage"],
+                reason=u_ev["reason"],
+                title=wb_title_map.get(u_ev["topic_id"], u_ev["topic_id"]),
+            )
+            if promoted:
+                newly_unlocked_wb.append(promoted)
+        auto_wb = evaluate_auto_worldbook_unlocks(
+            state,
+            flags=set((sh_after or {}).get("world_flags") or []),
+            session_id=sid,
+        )
+        if auto_wb:
+            newly_unlocked_wb.extend(auto_wb)
+    except Exception:
+        pass
+
     save_state(state)
 
     # 4. 写 run_log（仅 scene）并静默归档进局内 SQLite 记忆库
+    turn_deaths = [str(rep["killed_entity"]) for rep in known_clash_reports if rep.get("death_verdict") and rep.get("killed_entity")]
     append_run_log({
         "turn_no": turn_no,
         "day": state.get("glo_day", 1),
@@ -905,6 +1226,12 @@ async def run_commit_turn(
         "divergence_band": state.get("divergence_band", "CONVERGENCE"),
         "summary": summary,
         "clash_ids": clash_ids,
+        "events": [
+            {"type": "vfx_cue", "vfx_id": ev.get("vfx_id", "")}
+            for ev in events
+            if ev.get("type") == "vfx_cue"
+        ],
+        "deaths": turn_deaths,
         "seal_used": consumed_seal is not None,
     })
     mem_res = record_turn_memory(
@@ -1005,6 +1332,8 @@ async def run_commit_turn(
 
     await broadcast_event("scene", scene_payload)
     await broadcast_event("state", _public_state_for_stage(state, sid))
+    if newly_unlocked_wb:
+        await broadcast_event("worldbook_update", {"unlocked": newly_unlocked_wb})
 
     if consumed_seal is not None:
         await broadcast_event("vfx", {
@@ -1021,7 +1350,18 @@ async def run_commit_turn(
     if tags:
         bgm_res = match_bgm(tags)
         if bgm_res and bgm_res.get("switched"):
-            await broadcast_event("audio", {"action": "crossfade_bgm", **bgm_res["track"]})
+            await broadcast_event("audio", {
+                "action": "crossfade_bgm",
+                **bgm_res["track"],
+                "pool": bgm_res.get("pool") or [],
+                "matched_tags": bgm_res.get("matched_tags") or [],
+            })
+        elif bgm_res and bgm_res.get("reason") == "same_pool_kept" and bgm_res.get("pool"):
+            await broadcast_event("audio", {
+                "action": "update_bgm_pool",
+                "pool": bgm_res.get("pool") or [],
+                "matched_tags": bgm_res.get("matched_tags") or [],
+            })
 
     # 若当前处于「等待导演 AI 落盘第 1 幕」读条态，在 scene/state/audio 均就绪后冲柱揭幕
     if _awaiting_opening_turn and turn_no >= 1:
@@ -1034,10 +1374,14 @@ async def run_commit_turn(
             "location": loc_name,
         })
 
-    # 6. 异步生 CG（双轨：有 Key 走后端静默生图；无 Key 或 external 模式返回 4 层 prompt 交由宿主 Plan 额度并发出图）
+    # 6. 异步生 CG（受玩家环境设置 cg_enabled 开关控制；默认交由当前模型宿主原生生图：Nano Banana / GPT Image 等）
     cg_job: dict[str, Any] | None = None
     cg_req = payload.get("cg_request")
-    if isinstance(cg_req, dict) and cg_req.get("cg_id"):
+    if (
+        load_gameplay_config().get("cg_enabled", True)
+        and isinstance(cg_req, dict)
+        and any(cg_req.get(k) for k in ("cg_id", "title", "composition", "camera", "mood", "action", "scene_beat", "prompt_extra"))
+    ):
         cg_mode = resolve_cg_mode(
             requested_mode=cg_req.get("mode"),
             has_custom_generator=cg_generator_fn is not None,
@@ -1079,6 +1423,14 @@ async def run_commit_turn(
         or mem_tasks.get("suggest_rollover")
     ):
         resp["memory_tasks"] = mem_tasks
+    pj_count = len((sh_after.get("pending_shadow_jobs") or []))
+    if pj_count > 0:
+        resp["pending_shadow_jobs_count"] = pj_count
+        resp["shadow_jobs_hint"] = f"当前有 {pj_count} 条待推演的幕后 NPC 工单，下一幕落笔前请先调用 get_scene_brief() 并通过 commit_shadow_act 落盘。"
+    if ending_signal_hint:
+        resp["ending_signal_hint"] = ending_signal_hint
+    if newly_unlocked_wb:
+        resp["worldbook_unlocked"] = newly_unlocked_wb
     return resp
 
 
@@ -1248,6 +1600,8 @@ class McpListWorldLoreRequest(BaseModel):
 class McpGetWorldLoreRequest(BaseModel):
     topic_id: str
     session_id: str | None = None
+    director_secret: bool = False
+    reason: str = ""
 
 
 class McpSceneBriefRequest(BaseModel):
@@ -1336,10 +1690,24 @@ class SaveSlotRequest(BaseModel):
     session_id: str | None = None
 
 
+class ProposeEndingRequest(BaseModel):
+    ending_type: str = "NORMAL_END"
+    ending_title: str = ""
+    ending_badge: str = ""
+    ending_subtitle: str = ""
+    summary_preview: str = ""
+    session_id: str | None = None
+
+
 class ArchiveCampaignRequest(BaseModel):
     final_summary: str
     fgo_tags: list[str] | None = None
     ending_title: str = ""
+    ending_type: str = "NORMAL_END"
+    ending_badge: str = ""
+    ending_subtitle: str = ""
+    matched_achievements: list[dict[str, Any]] | None = None
+    custom_epitaph: dict[str, Any] | None = None
     master_id: str | None = None
     master_name: str | None = None
     session_id: str | None = None
@@ -1406,9 +1774,64 @@ async def mcp_request_seal_confirm(req: McpSealConfirmRequest):
     )
 
 
+class McpRequestCgRequest(BaseModel):
+    title: str = ""
+    composition: str = ""
+    camera: str = ""
+    mood: str = ""
+    action: str = ""
+    characters: list[str] | None = None
+    location_id: str | None = None
+    time_slot: str | None = None
+    aspect_ratio: str = "16:9"
+    cg_id: str | None = None
+    prompt_extra: str = ""
+    session_id: str | None = None
+
+
+@app.post("/api/mcp/request_cg")
+async def mcp_request_cg(req: McpRequestCgRequest):
+    """按需独立生成 CG 任务包（不推进回合），交由宿主原生生图能力（Nano Banana / GPT Image 等）异步出图。"""
+    if not load_gameplay_config().get("cg_enabled", True):
+        return {
+            "ok": False,
+            "error": "CG_DISABLED_BY_USER",
+            "message": "玩家已在环境设置中关闭实时名场面 CG（当前为纯文字/无生图模型模式）。",
+        }
+    state = load_state()
+    sid = req.session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    scenario_id = str(state.get("worldline") or "fsn_fuyuki")
+    locations = load_locations(scenario_id)
+    cg_req: dict[str, Any] = {
+        "title": req.title,
+        "composition": req.composition,
+        "camera": req.camera,
+        "mood": req.mood,
+        "action": req.action,
+        "characters": req.characters or [],
+        "location_id": req.location_id or state.get("glo_location") or "",
+        "time_slot": req.time_slot or state.get("glo_time") or "",
+        "aspect_ratio": req.aspect_ratio or "16:9",
+        "prompt_extra": req.prompt_extra,
+    }
+    if req.cg_id:
+        cg_req["cg_id"] = req.cg_id
+    try:
+        job = build_external_cg_job(
+            cg_request=cg_req,
+            turn_no=int(state.get("glo_turn", 0)),
+            state={**state, "session_id": sid},
+            locations=locations,
+        )
+    except ValueError as exc:
+        return {"ok": False, "error": str(exc)}
+    return {"ok": True, "cg_job": job}
+
+
 @app.post("/api/mcp/publish_cg")
 async def mcp_publish_cg(req: McpPublishCgRequest):
     try:
+        state = load_state()
         return await publish_cg_asset(
             cg_id=req.cg_id,
             turn_no=req.turn_no,
@@ -1417,6 +1840,7 @@ async def mcp_publish_cg(req: McpPublishCgRequest):
             broadcast_fn=broadcast_event,
             source_path=req.source_path,
             image_base64=req.image_base64,
+            worldline=str(state.get("worldline") or ""),
         )
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
@@ -1437,7 +1861,13 @@ async def mcp_get_world_lore(req: McpGetWorldLoreRequest):
     sid = req.session_id or state.get("session_id") or DEFAULT_SESSION_ID
     if _awaiting_opening_turn and int(state.get("glo_turn", 0)) == 0:
         await _bump_opening_progress(84, "正在核对世界观设定词条……", f"[MCP] get_world_lore({req.topic_id})")
-    return get_world_lore(req.topic_id, state, session_id=sid)
+    return get_world_lore(
+        req.topic_id,
+        state,
+        session_id=sid,
+        director_secret=bool(req.director_secret),
+        reason=str(req.reason or ""),
+    )
 
 
 @app.post("/api/mcp/get_scene_brief")
@@ -1469,13 +1899,20 @@ async def mcp_commit_shadow_act(payload: dict[str, Any]):
 async def mcp_inspect_scene(req: McpInspectSceneRequest = McpInspectSceneRequest()):
     state = load_state()
     sid = req.session_id or state.get("session_id") or DEFAULT_SESSION_ID
-    return inspect_scene_facts(
+    loc_id = str(req.location_id or state.get("glo_location") or "").strip()
+    res = inspect_scene_facts(
         state=state,
         session_id=sid,
         location_id=req.location_id,
         target_id=req.target_id,
         max_deep_facts=req.max_deep_facts,
     )
+    auto_wb = evaluate_auto_worldbook_unlocks(state, inspected_location=loc_id, session_id=sid)
+    if auto_wb:
+        save_state(state)
+        await broadcast_event("worldbook_update", {"unlocked": auto_wb})
+        res["worldbook_unlocked"] = auto_wb
+    return res
 
 
 @app.post("/api/mcp/commit_memory_digest")
@@ -1582,17 +2019,266 @@ async def mcp_midgame_summon_or_contract(payload: dict[str, Any]):
     return res
 
 
+async def _finalize_archive_to_interlude(
+    *,
+    state: dict[str, Any],
+    sid: str,
+    final_summary: str,
+    ending_title: str,
+    ending_type: str,
+    ending_badge: str = "",
+    ending_subtitle: str = "",
+    fgo_tags: list[str] | None = None,
+    matched_achievements: list[dict[str, Any]] | None = None,
+    custom_epitaph: dict[str, Any] | None = None,
+    master_id: str | None = None,
+    master_name: str | None = None,
+    extra_fgo_profile: dict[str, Any] | None = None,
+    skip_achievement_audit: bool = False,
+) -> dict[str, Any]:
+    from datetime import datetime, timezone
+
+    norm_type = normalize_ending_type(ending_type)
+    wl = str(state.get("worldline") or "fsn_fuyuki")
+    archive_id = f"leg_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}_{uuid.uuid4().hex[:6]}"
+    title_final = str(ending_title or f"{wl} · 终局归档").strip()
+
+    if skip_achievement_audit:
+        ach_res = {
+            "newly_unlocked": [],
+            "ignored_ids": [],
+            "custom_epitaph": None,
+        }
+    else:
+        ach_res = commit_unlocked_achievements(
+            matched_achievements,
+            custom_epitaph,
+            archive_id=archive_id,
+            worldline=wl,
+            ending_title=title_final,
+        )
+
+    audit_stats = build_interlude_audit_pack(sid, state).get("campaign_stats") or {}
+    arc_out = archive_completed_campaign(
+        final_summary=final_summary,
+        fgo_tags=fgo_tags,
+        ending_title=title_final,
+        ending_type=norm_type,
+        ending_badge=ending_badge,
+        ending_subtitle=ending_subtitle,
+        unlocked_achievements=ach_res["newly_unlocked"],
+        custom_epitaph=ach_res["custom_epitaph"],
+        campaign_stats=audit_stats,
+        master_id=master_id,
+        master_name=master_name,
+        session_id=sid,
+        state=state,
+        extra_fgo_profile=extra_fgo_profile,
+        archive_id_override=archive_id,
+    )
+    archive_record = arc_out["archive"]
+
+    es = dict(state.get("ending_state") or {})
+    es["can_conclude"] = True
+    es["last_archive_id"] = archive_id
+    if isinstance(es.get("proposal"), dict):
+        es["proposal"] = {**es["proposal"], "dismissed_by_player": True}
+    state["ending_state"] = es
+    state["phase"] = "INTERLUDE"
+    save_state(state)
+
+    codex = build_interlude_codex_view()
+    interlude_payload = {
+        "ok": True,
+        "archive_id": archive_id,
+        "archive": archive_record,
+        "newly_unlocked": ach_res["newly_unlocked"],
+        "custom_epitaph": ach_res["custom_epitaph"],
+        "codex": codex,
+    }
+    public_st = _public_state_for_stage(state, sid)
+    await broadcast_event("state", public_st)
+    await broadcast_event("campaign_ended", interlude_payload)
+    return {
+        "ok": True,
+        "archive_id": archive_id,
+        "phase": "INTERLUDE",
+        "ending_type": norm_type,
+        "newly_unlocked_count": len(ach_res["newly_unlocked"]),
+        "ignored_achievement_ids": ach_res["ignored_ids"],
+        "archive": archive_record,
+        "interlude_payload": interlude_payload,
+    }
+
+
+@app.post("/api/mcp/propose_ending")
+async def mcp_propose_ending(req: ProposeEndingRequest):
+    state = load_state()
+    sid = req.session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    if str(state.get("phase") or "") != "ACTIVE":
+        return {"ok": False, "error": "INVALID_PHASE", "message": "仅在 ACTIVE 阶段允许发起结团提案。"}
+    norm_type = normalize_ending_type(req.ending_type)
+    proposal = {
+        "ending_type": norm_type,
+        "ending_title": str(req.ending_title or f"{state.get('worldline')} · 终局").strip()[:48],
+        "ending_badge": str(req.ending_badge or "").strip()[:32],
+        "ending_subtitle": str(req.ending_subtitle or "").strip()[:48],
+        "summary_preview": str(req.summary_preview or "").strip()[:160],
+        "proposed_at_turn": int(state.get("glo_turn", 0)),
+        "dismissed_by_player": False,
+    }
+    es = dict(state.get("ending_state") or {})
+    reasons = list(es.get("unlock_reasons") or [])
+    if "AI_PROPOSED" not in reasons:
+        reasons.append("AI_PROPOSED")
+    es["can_conclude"] = True
+    es["unlock_reasons"] = reasons
+    es["proposal"] = proposal
+    state["ending_state"] = es
+    save_state(state)
+    await broadcast_event("ending_proposal", proposal)
+    await broadcast_event("state", _public_state_for_stage(state, sid))
+    return {"ok": True, "proposal": proposal}
+
+
+@app.post("/api/mcp/get_interlude_audit_pack")
+async def mcp_get_interlude_audit_pack(payload: dict[str, Any] | None = None):
+    state = load_state()
+    sid = str((payload or {}).get("session_id") or state.get("session_id") or DEFAULT_SESSION_ID)
+    return build_interlude_audit_pack(session_id=sid, state=state)
+
+
 @app.post("/api/mcp/archive_campaign")
 async def mcp_archive_campaign(req: ArchiveCampaignRequest):
-    return archive_completed_campaign(
+    state = load_state()
+    sid = req.session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    return await _finalize_archive_to_interlude(
+        state=state,
+        sid=sid,
         final_summary=req.final_summary,
-        fgo_tags=req.fgo_tags,
         ending_title=req.ending_title,
+        ending_type=req.ending_type,
+        ending_badge=req.ending_badge,
+        ending_subtitle=req.ending_subtitle,
+        fgo_tags=req.fgo_tags,
+        matched_achievements=req.matched_achievements,
+        custom_epitaph=req.custom_epitaph,
         master_id=req.master_id,
         master_name=req.master_name,
-        session_id=req.session_id,
         extra_fgo_profile=req.extra_fgo_profile,
+        skip_achievement_audit=False,
     )
+
+
+@app.post("/api/interlude/dismiss_proposal")
+async def interlude_dismiss_proposal_api():
+    state = load_state()
+    sid = str(state.get("session_id") or DEFAULT_SESSION_ID)
+    es = dict(state.get("ending_state") or {})
+    if isinstance(es.get("proposal"), dict):
+        es["proposal"] = {**es["proposal"], "dismissed_by_player": True}
+    es["can_conclude"] = True
+    state["ending_state"] = es
+    save_state(state)
+    await broadcast_event("state", _public_state_for_stage(state, sid))
+    return {"ok": True}
+
+
+@app.post("/api/interlude/conclude_offline")
+async def interlude_conclude_offline_api():
+    state = load_state()
+    sid = str(state.get("session_id") or DEFAULT_SESSION_ID)
+    es = state.get("ending_state") if isinstance(state.get("ending_state"), dict) else {}
+    signals = list(es.get("end_signals") or [])
+    inferred_type = "RETIRED_END"
+    sig_codes = {str(sig.get("code") or "") for sig in signals}
+    if "PLAYER_DEAD" in sig_codes:
+        inferred_type = "BAD_END"
+    elif "PRUNED_END" in sig_codes:
+        inferred_type = "PRUNED_END"
+    elif "PLAYER_LAST_SERVANT" in sig_codes:
+        inferred_type = "GOOD_END"
+    diegetic = build_diegetic_archive_view(sid) or {}
+    arcs = list((diegetic.get("records") or {}).get("arcs") or [])
+    rec = list((diegetic.get("records") or {}).get("recent_entries") or [])
+    if arcs:
+        summary_text = " ".join(str(a.get("summary") or "") for a in arcs[-2:]).strip()[:360]
+    elif rec:
+        summary_text = " ".join(str(r.get("summary") or "") for r in rec[:3]).strip()[:360]
+    else:
+        summary_text = f"于第 {int(state.get('glo_day', 1))} 日主动结束本次世界线观测（离线基础归档）。"
+    proposal = es.get("proposal") if isinstance(es.get("proposal"), dict) else {}
+    title = str(proposal.get("ending_title") or f"{state.get('worldline')} · 终局归档")
+    res = await _finalize_archive_to_interlude(
+        state=state,
+        sid=sid,
+        final_summary=summary_text,
+        ending_title=title,
+        ending_type=proposal.get("ending_type") or inferred_type,
+        skip_achievement_audit=True,
+    )
+    return res["interlude_payload"]
+
+
+@app.get("/api/interlude/current")
+async def interlude_current_api():
+    """强门禁：仅当 phase == INTERLUDE 时才返回幕间结算与成就图鉴，正篇阶段绝不泄露成就数据。"""
+    state = load_state()
+    if str(state.get("phase") or "") != "INTERLUDE":
+        raise HTTPException(
+            status_code=403,
+            detail={"ok": False, "error": "INTERLUDE_NOT_ACTIVE"},
+        )
+    es = state.get("ending_state") if isinstance(state.get("ending_state"), dict) else {}
+    aid = str(es.get("last_archive_id") or "").strip()
+    archive = load_legacy_archive(aid) if aid else None
+    if archive is None:
+        all_arcs = list_legacy_archives()
+        archive = all_arcs[0] if all_arcs else None
+    return {
+        "ok": True,
+        "archive": archive,
+        "newly_unlocked": list((archive or {}).get("unlocked_achievements") or []),
+        "custom_epitaph": (archive or {}).get("custom_epitaph"),
+        "codex": build_interlude_codex_view(),
+    }
+
+
+# ==================== 跑团自由度与生图配置 REST 路由 ====================
+
+class GameplayConfigPatch(BaseModel):
+    canon_event_scale: int | None = None
+    shadow_activity_scale: int | None = None
+    cg_enabled: bool | None = None
+
+
+@app.get("/api/config/gameplay")
+async def get_gameplay_config_api():
+    return {
+        "ok": True,
+        "config": load_gameplay_config(),
+        "defaults": dict(DEFAULT_GAMEPLAY_CONFIG),
+    }
+
+
+@app.post("/api/config/gameplay")
+async def save_gameplay_config_api(req: GameplayConfigPatch):
+    updated = save_gameplay_config(req.model_dump(exclude_none=True))
+    return {
+        "ok": True,
+        "config": updated,
+        "defaults": dict(DEFAULT_GAMEPLAY_CONFIG),
+    }
+
+
+@app.post("/api/config/gameplay/reset")
+async def reset_gameplay_config_api():
+    fresh = reset_gameplay_config()
+    return {
+        "ok": True,
+        "config": fresh,
+        "defaults": dict(DEFAULT_GAMEPLAY_CONFIG),
+    }
 
 
 # ==================== V0.2 创世初始化 / 随机召唤 / 多槽存档 / 跨局继承 REST 路由 ====================
@@ -1668,6 +2354,31 @@ async def genesis_validate_build_api(req: GenesisValidateBuildRequest):
             allow_extra_classes=req.allow_extra_classes,
         )
     return validate_master_build(req.model_dump())
+
+
+@app.post("/api/genesis/preview_servant_match")
+async def genesis_preview_servant_match_api(payload: dict[str, Any]):
+    state = load_state()
+    scenario_id = str(payload.get("scenario_id") or payload.get("worldline") or state.get("worldline") or "fsn_fuyuki")
+    raw_traits = payload.get("traits")
+    if isinstance(raw_traits, str):
+        traits = [t.strip() for t in re.split(r"[,，、]+", raw_traits) if t.strip()]
+    elif isinstance(raw_traits, list):
+        traits = [str(t).strip() for t in raw_traits if str(t).strip()]
+    else:
+        traits = []
+    return preview_servant_master_matches(
+        scenario_id,
+        summon_route=str(payload.get("summon_route") or "no_relic_random"),
+        class_name=str(payload.get("class_name") or ""),
+        alignment=str(payload.get("alignment") or ""),
+        attribute=str(payload.get("attribute") or ""),
+        traits=traits,
+        player_servant_id=str(payload.get("player_servant_id") or ""),
+        worldline_mode=str(payload.get("worldline_mode") or "LOOSE"),
+        time_anchor_id=str(payload.get("time_anchor_id") or ""),
+        glo_day=int(payload["glo_day"]) if payload.get("glo_day") is not None else 1,
+    )
 
 
 @app.post("/api/genesis/summon")
@@ -1940,6 +2651,108 @@ async def confirm_seal_prompt(req: SealConfirmRequest):
     return {"ok": True, "request_id": req.request_id, "approved": bool(req.approved)}
 
 
+def _scan_portrait_library() -> dict[str, Any]:
+    """扫描本地 asset/portraits/{char_id}/ 目录（优先读取 index.json 文件夹索引，兼顾免配置平铺图片）。"""
+    portraits_dir = Path(ASSET_DIR) / "portraits"
+    portraits: dict[str, dict[str, str]] = {}
+    avatars: dict[str, str] = {}
+    folders: dict[str, dict[str, Any]] = {}
+    aliases: dict[str, str] = {}
+    meta: dict[str, Any] = {}
+    if not portraits_dir.is_dir():
+        return {"portraits": portraits, "avatars": avatars, "folders": folders, "aliases": aliases, "meta": meta}
+
+    reg_path = portraits_dir / "portrait_registry.json"
+    if reg_path.is_file():
+        try:
+            reg = json.loads(reg_path.read_text(encoding="utf-8"))
+            if isinstance(reg.get("aliases"), dict):
+                aliases = {str(k).strip(): str(v).strip() for k, v in reg["aliases"].items() if str(k).strip() and str(v).strip()}
+            if isinstance(reg.get("meta"), dict):
+                meta = dict(reg["meta"])
+        except Exception:
+            pass
+
+    allowed_ext = {".png", ".webp", ".jpg", ".jpeg"}
+    for sub in sorted(portraits_dir.iterdir()):
+        if not sub.is_dir() or sub.name.startswith("_") or sub.name.startswith("."):
+            continue
+        cid = sub.name
+        prefix = f"/asset/portraits/{cid}"
+        idx_path = sub / "index.json"
+        if idx_path.is_file():
+            try:
+                cidx = json.loads(idx_path.read_text(encoding="utf-8"))
+                if isinstance(cidx, dict):
+                    expr_map: dict[str, str] = {}
+                    base_rel = str(cidx.get("base") or "").strip().lstrip("/")
+                    avatar_rel = str(cidx.get("avatar") or "").strip().lstrip("/")
+                    if base_rel and (sub / base_rel).is_file():
+                        expr_map["normal"] = f"{prefix}/{base_rel}"
+                    sem_map = cidx.get("semantic_map")
+                    if isinstance(sem_map, dict):
+                        for k, rel in sem_map.items():
+                            r = str(rel or "").strip().lstrip("/")
+                            if r and (sub / r).is_file():
+                                expr_map[str(k).strip().lower()] = f"{prefix}/{r}"
+                    exprs = cidx.get("expressions")
+                    if isinstance(exprs, dict):
+                        for k, rel in exprs.items():
+                            r = str(rel or "").strip().lstrip("/")
+                            if r and (sub / r).is_file():
+                                expr_map[str(k).strip().lower()] = f"{prefix}/{r}"
+                    if expr_map:
+                        portraits[cid] = expr_map
+                    avatar_url = f"{prefix}/{avatar_rel}" if (avatar_rel and (sub / avatar_rel).is_file()) else expr_map.get("normal")
+                    if avatar_url:
+                        avatars[cid] = avatar_url
+                    folders[cid] = {
+                        "index": f"{prefix}/index.json",
+                        "avatar": avatar_url,
+                        "base": expr_map.get("normal"),
+                        "expression_count": int(cidx.get("expression_count") or (len(exprs) if isinstance(exprs, dict) else 0)),
+                    }
+                    continue
+            except Exception:
+                pass
+
+        # 回退：未生成 index.json 时直接扫描目录及 expressions/ 子目录
+        expr_map = {}
+        avatar_url = None
+        for f in sorted(sub.iterdir()):
+            if f.is_file() and f.suffix.lower() in allowed_ext:
+                stem = f.stem.strip().lower()
+                if stem == "avatar":
+                    avatar_url = f"{prefix}/{f.name}"
+                else:
+                    expr_map[stem] = f"{prefix}/{f.name}"
+        expr_sub = sub / "expressions"
+        if expr_sub.is_dir():
+            for f in sorted(expr_sub.iterdir()):
+                if f.is_file() and f.suffix.lower() in allowed_ext:
+                    expr_map[f.stem.strip().lower()] = f"{prefix}/expressions/{f.name}"
+        if expr_map:
+            portraits[cid] = expr_map
+        if not avatar_url and "normal" in expr_map:
+            avatar_url = expr_map["normal"]
+        if avatar_url:
+            avatars[cid] = avatar_url
+        if expr_map or avatar_url:
+            folders[cid] = {
+                "index": None,
+                "avatar": avatar_url,
+                "base": expr_map.get("normal"),
+                "expression_count": sum(1 for k in expr_map if k.startswith("expr_")),
+            }
+
+    return {"portraits": portraits, "avatars": avatars, "folders": folders, "aliases": aliases, "meta": meta}
+
+
+@app.get("/api/portraits")
+def api_portraits() -> dict[str, Any]:
+    return {"ok": True, **_scan_portrait_library()}
+
+
 @app.get("/api/backgrounds")
 async def get_backgrounds_api(location_id: str | None = None):
     state = load_state()
@@ -2131,6 +2944,7 @@ async def get_session_archive_api():
     alive_masters = set(state.get("alive_masters") or [])
     dead_servants = set(state.get("dead_servants") or [])
     dead_masters = set(state.get("dead_masters") or [])
+    departed_masters = set(state.get("departed_masters") or [])
     present = set(state.get("present_entities") or [])
     body_status = state.get("body_status") or {}
 
@@ -2158,6 +2972,8 @@ async def get_session_archive_api():
             is_servant = bool(prof.get("class_name"))
             if cid in dead_servants or cid in dead_masters:
                 vital = "已退场"
+            elif cid in departed_masters:
+                vital = "已离场"
             elif cid in alive_servants or cid in alive_masters:
                 vital = "存活"
             else:
@@ -2215,7 +3031,7 @@ async def get_session_archive_api():
             "intel_level": dos.get("intel_level", "LV1"),
             "class_name": dos.get("known_class") or None,
             "is_servant": dos.get("role_type") == "servant",
-            "vital": "已退场" if (cid in dead_servants or cid in dead_masters) else ("存活" if (cid in alive_servants or cid in alive_masters) else "未明"),
+            "vital": "已退场" if (cid in dead_servants or cid in dead_masters) else ("已离场" if cid in departed_masters else ("存活" if (cid in alive_servants or cid in alive_masters) else "未明")),
             "present": cid in present,
             "alignment": None,
             "attribute": None,
@@ -2254,26 +3070,33 @@ async def get_session_archive_api():
                 if _v.get("servant_id"):
                     player_servant_ids.add(str(_v["servant_id"]).strip())
 
+    is_servant_start = state.get("start_mode") in ("servant", "inherit_servant")
+    player_sv_id = str(state.get("player_servant") or "").strip()
     for ent in entities:
         cid = str(ent.get("char_id") or "")
         prof = profile_by_cid.get(cid)
         is_sv = bool(ent.get("is_servant"))
         known_contract = str(ent.get("known_contract") or "")
-        is_self = bool(prof is not None and (prof.get("is_custom") or cid in player_owned_ids))
-        is_player_master = bool(
-            (cid == player_master_id and bool(player_master_id))
-            or (cid == "player_master")
-            or (not is_sv and is_self and state.get("start_mode") != "servant")
-        )
-        is_player_servant = bool(
-            is_sv and (
-                cid in player_servant_ids
-                or (prof is not None and prof.get("is_custom"))
-                or (prof is not None and player_master_id and str(prof.get("master_id") or "").strip() == player_master_id)
-                or (player_master_id and player_master_id in known_contract)
+        if is_servant_start:
+            is_self = bool(cid and ((player_sv_id and cid == player_sv_id) or cid == "player_servant" or (prof is not None and prof.get("is_custom") and is_sv)))
+            is_player_servant = is_self
+            is_player_master = bool(player_master_id and cid == player_master_id)
+        else:
+            is_self = bool(prof is not None and (prof.get("is_custom") or cid in player_owned_ids))
+            is_player_master = bool(
+                (cid == player_master_id and bool(player_master_id))
+                or (cid == "player_master")
+                or (not is_sv and is_self)
             )
-        )
-        name_known = bool(ent.get("true_name_known"))
+            is_player_servant = bool(
+                is_sv and (
+                    cid in player_servant_ids
+                    or (prof is not None and prof.get("is_custom"))
+                    or (prof is not None and player_master_id and str(prof.get("master_id") or "").strip() == player_master_id)
+                    or (player_master_id and player_master_id in known_contract)
+                )
+            )
+        name_known = True if (is_servant_start and is_self) else bool(ent.get("true_name_known"))
         ent["is_self"] = is_self
         ent["is_player_master"] = is_player_master
         ent["is_player_servant"] = is_player_servant
@@ -2339,6 +3162,7 @@ async def get_session_archive_api():
         "difficulty": state.get("difficulty", "STANDARD"),
         "start_mode": state.get("start_mode", "master"),
         "master_id": state.get("master_id"),
+        "player_servant": state.get("player_servant"),
         "glo_day": state.get("glo_day", 1),
         "glo_turn": state.get("glo_turn", 0),
         "glo_location": state.get("glo_location", ""),
@@ -2361,13 +3185,13 @@ async def get_session_archive_api():
 
 @app.get("/api/worldbook")
 async def get_worldbook_api():
-    """舞台『用语辞典』只读接口：严格按当前 worldbook_visibility 过滤，未解锁词条不下发。"""
+    """舞台『用语辞典』只读接口：严格按当前 worldbook_visibility 与 unlocked_worldbook 过滤，绝不向玩家下发 locked 机密。"""
     state = load_state()
     sid = str(state.get("session_id") or DEFAULT_SESSION_ID)
-    catalog = list_world_lore(state, session_id=sid)
+    catalog = list_world_lore(state, session_id=sid, include_director_secrets=False)
     entries: list[dict[str, Any]] = []
     for meta in catalog.get("entries") or []:
-        detail = get_world_lore(str(meta.get("id") or ""), state, session_id=sid)
+        detail = get_world_lore(str(meta.get("id") or ""), state, session_id=sid, director_secret=False)
         if not detail.get("ok"):
             continue
         entries.append({
@@ -2376,6 +3200,8 @@ async def get_worldbook_api():
             "tags": list(meta.get("tags") or []),
             "must_read": bool(meta.get("must_read")),
             "visibility": meta.get("visibility"),
+            "unlock_stage": detail.get("unlock_stage") or meta.get("unlock_stage") or "open",
+            "has_more": bool(detail.get("has_more", False)),
             "source": meta.get("source"),
             "content": detail.get("content") or "",
         })
@@ -2395,7 +3221,7 @@ async def events():
         try:
             yield {
                 "event": "connected",
-                "data": json.dumps({"ok": True}, ensure_ascii=False),
+                "data": json.dumps({"ok": True, "ui_version": _get_ui_asset_version()}, ensure_ascii=False),
             }
             while True:
                 try:
@@ -2421,10 +3247,37 @@ async def test_bgm(tags: list[str] = ["深夜", "神秘", "冬木"], force: bool
     return {"ok": True, **res}
 
 
+@app.get("/api/vfx/catalog")
+def api_vfx_catalog() -> dict[str, Any]:
+    reg = load_vfx_registry()
+    items = list(reg.values())
+    owner_map: dict[str, list[str]] = {}
+    for item in items:
+        vid = item.get("vfx_id")
+        for owner in (item.get("owners") or []):
+            owner_map.setdefault(str(owner), []).append(vid)
+    return {"ok": True, "count": len(items), "items": items, "owners": owner_map}
+
+
 @app.post("/api/test/vfx")
-async def test_vfx(vfx_id: str = "artoria_excalibur", chant: str = ""):
-    await broadcast_event("vfx", {"vfx_id": vfx_id, "chant": chant})
-    return {"ok": True, "vfx_id": vfx_id}
+async def test_vfx(vfx_id: str = "artoria_excalibur", owner_id: str = "", chant: str = ""):
+    reg = load_vfx_registry()
+    resolved_id = vfx_id
+    if owner_id and vfx_id not in reg:
+        for item in reg.values():
+            if owner_id in (item.get("owners") or []):
+                resolved_id = item["vfx_id"]
+                break
+    entry = reg.get(resolved_id) or {}
+    payload = {
+        "vfx_id": resolved_id,
+        "owner_id": owner_id,
+        "chant": chant or entry.get("title") or "",
+        "ruby": entry.get("ruby") or "",
+        "colors": entry.get("default_colors") or {},
+    }
+    await broadcast_event("vfx", payload)
+    return {"ok": True, **payload}
 
 
 @app.post("/api/test/scene")
@@ -2467,7 +3320,14 @@ if os.path.exists(ASSET_DIR):
 
 @app.get("/")
 async def call_INDEX_FILE():
-    return FileResponse(INDEX_FILE, media_type="text/html")
+    return FileResponse(
+        INDEX_FILE,
+        media_type="text/html",
+        headers={
+            "Cache-Control": "no-store, no-cache, must-revalidate",
+            "Pragma": "no-cache",
+        },
+    )
 
 
 if os.path.exists(WEB_DIR):

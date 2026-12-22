@@ -32,58 +32,58 @@
       {
         "slot": "archer",
         "char_id": "zhou_yu",
-        "facet_id": null,
+        "facet_id": "keian_ritual_archer",
         "master_id": "zheng_chenggong",
-        "source": "pending_local"
+        "source": "local"
       },
       {
         "slot": "lancer",
         "char_id": "jeanne_darc",
-        "facet_id": null,
+        "facet_id": "keian_ritual_lancer",
         "master_id": "chiemon",
-        "source": "pending_local"
+        "source": "local"
       },
       {
         "slot": "rider",
         "char_id": "ushi_gozen",
-        "facet_id": null,
+        "facet_id": "keian_ritual_rider",
         "master_id": "yui_shousetsu",
-        "source": "pending_local"
+        "source": "local"
       },
       {
         "slot": "caster",
         "char_id": "hieda_no_are",
-        "facet_id": null,
+        "facet_id": "keian_ritual_caster",
         "master_id": "tsuchimikado_yasuhiro",
-        "source": "pending_local"
+        "source": "local"
       },
       {
         "slot": "assassin",
         "char_id": "koga_saburo",
-        "facet_id": null,
+        "facet_id": "keian_ritual_assassin",
         "master_id": "dorothea_coyett",
-        "source": "pending_local"
+        "source": "local"
       },
       {
         "slot": "berserker",
         "char_id": "miyamoto_musashi",
-        "facet_id": null,
+        "facet_id": "keian_ritual_berserker",
         "master_id": "takao_dayu",
-        "source": "pending_local"
+        "source": "local"
       },
       {
         "slot": "ruler",
         "char_id": "gilgamesh",
-        "facet_id": null,
+        "facet_id": "keian_babyloniya_ruler",
         "master_id": null,
-        "source": "pending_local"
+        "source": "local"
       },
       {
         "slot": "rogue_saber",
         "char_id": "kiso_yoshinaka",
-        "facet_id": null,
+        "facet_id": "keian_rogue_saber",
         "master_id": null,
-        "source": "pending_local"
+        "source": "local"
       },
       {
         "slot": "rogue_archer",
@@ -123,14 +123,84 @@
       {
         "slot": "rogue_berserker",
         "char_id": "samson",
-        "facet_id": null,
+        "facet_id": "keian_rogue_berserker",
         "master_id": null,
-        "source": "pending_local"
+        "source": "local"
       }
     ]
   },
   "summon_policy": {
-    "allow_extra_classes_default": true,
-    "eastern_exclusion_note": "盈月之仪扎根庆安江户灵脉，日本本土及东亚英灵享有高度地域与知名度加成。"
+    "mode": "waxing_moon_ritual",
+    "allow_extra_classes_default": false,
+    "enforce_eastern_exclusion": false,
+    "eastern_exclusion_note": "盈月之仪扎根庆安江户灵脉：不排斥日本/东亚英灵（无触媒随机池给予 1.65x 地域加成），亦无冬木 Assassin 哈桑铁律；七骑无主从者与 Ruler 不占常规七席。"
+  },
+  "plot_anchors": {
+    "miyamoto_iori": {
+      "tier": "core",
+      "hooks": [
+        "二天一流的本能危机直觉在刀锋临体瞬间强行偏转重心，仅留深创而未致命",
+        "随身佩刀与浅草长屋地形的熟悉度让他在烟尘与暗巷间险之又险地拉开距离"
+      ]
+    },
+    "yamato_takeru": {
+      "tier": "major",
+      "hooks": [
+        "天丛云剑激荡出的清冽水雾屏障硬生生弹开要害杀招"
+      ]
+    },
+    "ogasawara_kaya": {
+      "tier": "core",
+      "hooks": [
+        "体内未知的隐秘共鸣在绝境瞬间迸发无形波动震退袭击者，令她重伤昏迷却未陨命",
+        "附近的浅草街坊或赶来的伊织强行打断了致命追击"
+      ]
+    },
+    "zheng_chenggong": {
+      "tier": "major",
+      "hooks": [
+        "随身亲卫与火铳齐射瞬间压制偷袭者，掩护其重伤撤回商船据点"
+      ]
+    },
+    "yui_shousetsu": {
+      "tier": "major",
+      "hooks": [
+        "随身符阵与雷电护幕在最后一瞬偏折了杀招"
+      ]
+    },
+    "chiemon": {
+      "tier": "major",
+      "hooks": [
+        "残破黑焰余烬化作绝望护盾强行逼退追兵，留下焦黑重创"
+      ]
+    },
+    "tsuchimikado_yasuhiro": {
+      "tier": "core",
+      "hooks": [
+        "提前埋下的阴阳替身式神瞬间碎裂承受致命伤势，借烟雾遁入宽永寺深处"
+      ]
+    },
+    "dorothea_coyett": {
+      "tier": "major",
+      "hooks": [
+        "时钟塔随身防御礼装瞬间张开水纹结界，险险避开心脏要害"
+      ]
+    },
+    "takao_dayu": {
+      "tier": "major",
+      "hooks": [
+        "吉原三浦屋暗门与随侍护卫及时拦截，使她重伤脱身"
+      ]
+    }
+  },
+  "slot_rules": {
+    "all_slots_replaceable": true,
+    "allow_irregular_entry": true,
+    "route_groups": {
+      "fsr_ending_branch": [
+        "kanei_ji_yasuhiro_route",
+        "kanei_ji_dorothea_route"
+      ]
+    }
   }
 }

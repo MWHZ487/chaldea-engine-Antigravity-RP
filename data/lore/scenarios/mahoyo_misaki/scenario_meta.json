@@ -3,7 +3,7 @@
   "title": "魔法使之夜 · 三咲町",
   "subtitle": "Mahoutsukai no Yoru · 1989",
   "timeline_year": 1989,
-  "branch": "other",
+  "branch": "mahoyo",
   "supports_servants": false,
   "description": "1989年秋的三咲町，坡道上的洋馆里住着两名前途各异的魔女，误入神秘世界的山村少年卷入了围绕歪芯灵脉与第五魔法的姐妹对决。",
   "default_location": "kuonji_manor",
@@ -27,8 +27,42 @@
     "servants": []
   },
   "summon_policy": {
+    "mode": "no_summon_mystery",
     "allow_extra_classes_default": false,
     "enforce_eastern_exclusion": false,
     "eastern_exclusion_note": "本世界无圣杯战争与从者召唤，战力核心为现代魔术子弹、童话使魔「十个童话」、黄金狼人与第五魔法「魔法·青」。"
+  },
+  "plot_anchors": {
+    "aozaki_aoko": {
+      "tier": "core",
+      "hooks": [
+        "魔术回路瞬间超负荷炸出护身魔弹逼退杀招，留下重伤与脱力",
+        "久远寺洋馆的童话使魔及时闪现阻断致命一击"
+      ]
+    },
+    "kuonji_alice": {
+      "tier": "core",
+      "hooks": [
+        "『十个童话』中的守护使魔瞬间展开暗幕承受致命伤势并掩护撤退"
+      ]
+    },
+    "shizuki_soujuurou": {
+      "tier": "core",
+      "hooks": [
+        "山野淬炼出的非人本能令他在最后一瞬歪开致命部位，仅受重伤"
+      ]
+    },
+    "aozaki_touko_1989": {
+      "tier": "major",
+      "hooks": [
+        "预备卢恩替身与人偶护盾替长姐硬吃致命打击并迅速脱身"
+      ]
+    },
+    "lugh_beowulf": {
+      "tier": "major",
+      "hooks": [
+        "幻想种强韧躯体与超常再生令致命伤迅速止血"
+      ]
+    }
   }
 }

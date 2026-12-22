@@ -3,7 +3,7 @@
   "title": "空之境界 · 观布子市",
   "subtitle": "Kara no Kyoukai · 1998",
   "timeline_year": 1998,
-  "branch": "other",
+  "branch": "knk",
   "supports_servants": false,
   "description": "1998年的观布子市，没有圣杯战争，只有退魔家族遗脉、起源觉醒者、封印指定逃亡者与映照万物之死的魔眼在深夜暗流中交汇。",
   "default_location": "garan_no_dou",
@@ -29,8 +29,43 @@
     "servants": []
   },
   "summon_policy": {
+    "mode": "no_summon_mystery",
     "allow_extra_classes_default": false,
     "enforce_eastern_exclusion": false,
     "eastern_exclusion_note": "本世界无圣杯战争系统，不支持常规从者召唤；核心战力体系为直死之魔眼、退魔武技、起源觉醒与现代魔道工房。"
+  },
+  "plot_anchors": {
+    "ryougi_shiki": {
+      "tier": "core",
+      "hooks": [
+        "直死之魔眼瞬间锁定杀招死线，反手斩开攻击偏转致命伤",
+        "两仪家退魔身法本能后跃避开心脏要害"
+      ]
+    },
+    "kokutou_mikiya": {
+      "tier": "core",
+      "hooks": [
+        "两仪式在千钧一发间撞入战场斩飞杀招",
+        "表侧刑警表兄或周围路人的突然介入打断了致命追击"
+      ]
+    },
+    "aozaki_touko": {
+      "tier": "major",
+      "hooks": [
+        "『本人』早在遭遇前便准备了完美替身人偶承受致命伤，真身在阴影里冷眼反制"
+      ]
+    },
+    "araya_souren": {
+      "tier": "major",
+      "hooks": [
+        "三重结界与舍利骨灰左臂瞬间硬扛杀招，借螺旋空间脱身"
+      ]
+    },
+    "kokutou_azaka": {
+      "tier": "major",
+      "hooks": [
+        "发火魔术失控爆发的橙色火墙强行逼退袭击者"
+      ]
+    }
   }
 }

@@ -37,8 +37,18 @@ from state_store import (
 RULES_FILE = Path(DATA_DIR) / "lint" / "rules_v01.json"
 
 ALLOWED_EVENT_TYPES = frozenset({
-    "location_change", "time_advance", "entity_enter", "entity_exit",
-    "reveal_fact", "vfx_cue", "somatic_update",
+    "location_change", "time_advance", "entity_enter", "entity_exit", "entity_withdraw",
+    "reveal_fact", "unlock_worldbook", "vfx_cue", "somatic_update", "bond_shift",
+})
+VALID_WORLDBOOK_STAGES = frozenset({"hint", "revealed"})
+VALID_WITHDRAW_REASONS = frozenset({
+    "departed", "abandoned_war", "incapacitated", "relic_stolen",
+})
+VALID_BOND_DIMENSIONS = frozenset({
+    "trust", "respect", "affection", "understanding", "awe", "betrayal_risk",
+})
+VALID_BOND_DELTAS = frozenset({
+    "up_small", "up_medium", "up_large", "down_small", "down_medium", "down_large",
 })
 ALLOWED_SEG_TYPES = frozenset({"narration", "dialogue", "thought"})
 ALLOWED_TURN_KINDS = frozenset({"scene", "intercept"})
@@ -293,13 +303,38 @@ def validate_commit_turn(
                     errors.append(_err("SPEAKER_NOT_PRESENT", f"{p}.speaker", f"发言者不在场或已死亡: {speaker}", "若是回忆请设 is_flashback=true"))
 
         portrait = seg.get("portrait")
-        if isinstance(portrait, dict) and portrait.get("entity"):
-            ent = portrait["entity"]
-            if is_fb:
-                if all_known and ent not in all_known and ent != "master":
-                    errors.append(_err("SPEAKER_NOT_PRESENT", f"{p}.portrait.entity", f"立绘角色不存在: {ent}", "确认角色 ID"))
-            elif ent != "master" and ent not in alive_set:
-                errors.append(_err("SPEAKER_NOT_PRESENT", f"{p}.portrait.entity", f"立绘角色已死亡或未登场: {ent}", "若是回忆请设 is_flashback=true"))
+        if portrait is not None:
+            ent = None
+            if isinstance(portrait, str):
+                ent = portrait.strip() or None
+            elif isinstance(portrait, dict) and portrait.get("entity"):
+                ent = str(portrait["entity"]).strip() or None
+            elif isinstance(portrait, dict) and portrait.get("char_id"):
+                ent = str(portrait["char_id"]).strip() or None
+            else:
+                errors.append(_err("SCHEMA_INVALID", f"{p}.portrait", "portrait 必须是角色 ID 字符串或含 entity 的对象", "例如 \"artoria_pendragon\" 或 {\"entity\": \"artoria_pendragon\"}"))
+            if ent and ent not in ("master", "player_master", "player_servant"):
+                if is_fb:
+                    if all_known and ent not in all_known:
+                        errors.append(_err("SPEAKER_NOT_PRESENT", f"{p}.portrait", f"回忆立绘角色不存在: {ent}", "确认角色 ID"))
+                elif ent not in alive_set:
+                    errors.append(_err("SPEAKER_NOT_PRESENT", f"{p}.portrait", f"立绘角色已死亡或未登场: {ent}", "若是回忆请设 is_flashback=true"))
+
+        if "hide_portrait" in seg and seg["hide_portrait"] is not None and not isinstance(seg["hide_portrait"], bool):
+            errors.append(_err("SCHEMA_INVALID", f"{p}.hide_portrait", "hide_portrait 必须是布尔值", "填 true 或 false"))
+
+        expr = seg.get("expression")
+        if expr is not None:
+            if not isinstance(expr, str):
+                errors.append(_err("SCHEMA_INVALID", f"{p}.expression", "expression 必须是字符串", "使用 normal/smile/happy/angry/battle/serious/surprised/sad/blush/smug 等"))
+            else:
+                expr_clean = expr.strip().lower()
+                known_expr_en = {
+                    "normal", "neutral", "default", "smile", "happy", "angry",
+                    "sad", "surprised", "serious", "battle", "blush", "smug", "tired",
+                }
+                if expr_clean and expr_clean.isascii() and expr_clean not in known_expr_en:
+                    raw_warnings.append({"code": "W_EXPRESSION_UNKNOWN", "segment_index": i, "excerpt": expr_clean[:16], "hint": "建议使用标准表情键（normal/neutral/smile/happy/angry/battle/serious/surprised/sad/blush/smug）"})
 
         max_len = d_hard if stype == "dialogue" else n_hard
         if len(text) > max_len:
@@ -452,6 +487,17 @@ def validate_commit_turn(
             eid = ev.get("entity_id")
             if state.get("present_entities") and eid not in present_set:
                 errors.append(_err("EVENT_REJECTED", p, f"离场实体当前不在场: {eid}", "先确认在场名单"))
+        elif etype == "entity_withdraw":
+            eid = str(ev.get("entity_id") or "").strip()
+            if not eid:
+                errors.append(_err("SCHEMA_INVALID", f"{p}.entity_id", "entity_withdraw 缺少 entity_id", "填写离开战场/弃权/被夺圣遗物的角色 ID"))
+            elif known_entities and eid not in known_entities:
+                errors.append(_err("ENTITY_UNKNOWN", f"{p}.entity_id", f"未知实体 ID: {eid}", "核对角色清单"))
+            reason = str(ev.get("reason") or "departed").strip().lower()
+            if reason not in VALID_WITHDRAW_REASONS:
+                errors.append(_err("ENUM_INVALID", f"{p}.reason", f"非法退场原因: {reason}", f"仅允许 {sorted(VALID_WITHDRAW_REASONS)}"))
+            if ev.get("note") is not None and not isinstance(ev.get("note"), str):
+                errors.append(_err("SCHEMA_INVALID", f"{p}.note", "entity_withdraw.note 必须是字符串", "简述离场或圣遗物被夺经过"))
         elif etype == "reveal_fact":
             fid = ev.get("fact_id")
             if allowed_facts is not None and fid not in allowed_facts:
@@ -463,15 +509,15 @@ def validate_commit_turn(
                     errors.append(_err("EVENT_REJECTED", p, "未点亮令咒待命开关，禁止触发 command_seal", "先让玩家点亮右栏令咒按钮"))
             elif vfx_registry and vid not in vfx_registry:
                 errors.append(_err("ENUM_INVALID", p, f"未知 vfx_id: {vid}", "取自 asset/vfx/registry.json"))
-            elif vfx_registry and vfx_registry[vid].get("kind") == "combat":
-                cid = ev.get("clash_id")
-                if not cid or cid not in submitted_set:
-                    errors.append(_err("CLASH_REQUIRED", p, f"战斗类特效 {vid} 必须挂载有效 clash_id", "填入本回合 clash_id"))
-                else:
-                    vfx_meta = vfx_registry[vid]
-                    owners = {str(o).strip() for o in (vfx_meta.get("owners") or []) if str(o).strip()}
-                    is_exclusive_np = bool(owners) and not bool(vfx_meta.get("generic"))
-                    if is_exclusive_np and cid in issued:
+            elif vfx_registry and vid in vfx_registry:
+                vfx_meta = vfx_registry[vid]
+                owners = {str(o).strip() for o in (vfx_meta.get("owners") or []) if str(o).strip()}
+                is_exclusive_np = bool(owners) and not bool(vfx_meta.get("generic"))
+                if vfx_meta.get("kind") == "combat":
+                    cid = ev.get("clash_id")
+                    if not cid or cid not in submitted_set:
+                        errors.append(_err("CLASH_REQUIRED", p, f"战斗类特效 {vid} 必须挂载有效 clash_id", "填入本回合 clash_id"))
+                    elif is_exclusive_np and cid in issued:
                         rep = (issued[cid] or {}).get("report") or {}
                         if str(rep.get("tactic") or "").strip().lower() != "np_release":
                             errors.append(_err(
@@ -486,6 +532,37 @@ def validate_commit_turn(
                                 p,
                                 f"专属宝具 {vid} 不属于本场交锋双方（{rep.get('attacker')} / {rep.get('defender')}）",
                                 "仅可触发当前交锋角色的专属宝具或通用模板",
+                            ))
+                elif is_exclusive_np:
+                    # 专属防御/辅助宝具（如 Avalon / Rho Aias / Lord Camelot / Garden of Avalon）：
+                    # 若挂载 clash_id，则严格校验 np_release 与攻守归属；未挂载 clash_id 时校验至少一名持有者在场存活
+                    cid = ev.get("clash_id")
+                    if cid:
+                        if cid not in submitted_set:
+                            errors.append(_err("CLASH_ID_UNKNOWN", p, f"辅助宝具 {vid} 引用了无效 clash_id: {cid}", "填入本回合有效 clash_id 或省略"))
+                        elif cid in issued:
+                            rep = (issued[cid] or {}).get("report") or {}
+                            if str(rep.get("tactic") or "").strip().lower() != "np_release":
+                                errors.append(_err(
+                                    "NP_RELEASE_REQUIRED",
+                                    p,
+                                    f"专属宝具 {vid} 挂入交锋时仅允许在 tactic='np_release' 下触发",
+                                    "真名解放请使用 tactic='np_release'，非交锋独立守护请省略 clash_id",
+                                ))
+                            elif rep.get("attacker") not in owners and rep.get("defender") not in owners:
+                                errors.append(_err(
+                                    "NP_OWNER_MISMATCH",
+                                    p,
+                                    f"专属宝具 {vid} 不属于本场交锋双方（{rep.get('attacker')} / {rep.get('defender')}）",
+                                    "仅可触发当前交锋角色的专属宝具或通用 buff 模板",
+                                ))
+                    else:
+                        if not (owners & speaking_present_set):
+                            errors.append(_err(
+                                "NP_OWNER_MISMATCH",
+                                p,
+                                f"专属辅助宝具 {vid} 的持有者（{sorted(owners)}）均未在场或已退场",
+                                "仅可触发本回合在场存活角色的专属宝具或通用 buff 模板",
                             ))
             if "segment_index" in ev and ev["segment_index"] is not None:
                 si = ev["segment_index"]
@@ -509,6 +586,42 @@ def validate_commit_turn(
                     errors.append(_err("EVENT_REJECTED", f"{p}.updates.{part}", f"部位描述必须 ≤ {somatic_max} 字", "精简为短语"))
                     continue
                 _check_h3_numeric(val, f"{p}.updates.{part}", cfg, errors)
+        elif etype == "bond_shift":
+            eid = str(ev.get("entity_id") or "").strip()
+            dim = str(ev.get("dimension") or "").strip().lower()
+            delta = str(ev.get("delta") or "").strip().lower()
+            reason = str(ev.get("reason") or "").strip()
+            if not eid or eid not in alive_set:
+                errors.append(_err("EVENT_REJECTED", f"{p}.entity_id", f"好感变更目标不存在或已退场: {eid}", "仅允许填写存活角色的 char_id"))
+            if dim not in VALID_BOND_DIMENSIONS:
+                errors.append(_err("ENUM_INVALID", f"{p}.dimension", f"非法好感维度: {dim}", f"仅允许 {sorted(VALID_BOND_DIMENSIONS)}"))
+            if delta not in VALID_BOND_DELTAS:
+                errors.append(_err("ENUM_INVALID", f"{p}.delta", f"非法定性增减档位: {delta}", f"仅允许 {sorted(VALID_BOND_DELTAS)}"))
+            if reason:
+                if len(reason) > 48:
+                    errors.append(_err("EVENT_REJECTED", f"{p}.reason", "bond_shift.reason 不得超过 48 字", "精简为定性短语"))
+                _check_h3_numeric(reason, f"{p}.reason", cfg, errors)
+        elif etype == "unlock_worldbook":
+            tid = str(ev.get("topic_id") or "").strip()
+            stg = str(ev.get("stage") or "").strip().lower()
+            reason = str(ev.get("reason") or "").strip()
+            if not tid:
+                errors.append(_err("EVENT_REJECTED", f"{p}.topic_id", "unlock_worldbook 必须提供非空 topic_id", "取自 worldbook_secret_index 或 list_world_lore"))
+            else:
+                try:
+                    from lore_loader import _resolve_worldbook_entries
+                    wb_entries = _resolve_worldbook_entries(state, session_id=state.get("session_id"))
+                    valid_ids = {str(x.get("id") or "") for x in wb_entries}
+                    if valid_ids and tid not in valid_ids:
+                        errors.append(_err("EVENT_REJECTED", f"{p}.topic_id", f"未知世界书词条 ID: {tid}", "取自 worldbook_secret_index 或 list_world_lore"))
+                except Exception:
+                    pass
+            if stg not in VALID_WORLDBOOK_STAGES:
+                errors.append(_err("ENUM_INVALID", f"{p}.stage", f"非法世界书解锁阶段: {stg}", "仅允许 'hint'（征兆层）或 'revealed'（真相层）"))
+            if reason:
+                if len(reason) > 60:
+                    errors.append(_err("EVENT_REJECTED", f"{p}.reason", "unlock_worldbook.reason 不得超过 60 字", "精简为简短剧情依据"))
+                _check_h3_numeric(reason, f"{p}.reason", cfg, errors)
 
     if last_loc_ev is not None and last_loc_ev != loc_id:
         errors.append(_err("EVENT_REJECTED", "events", "最后一个 location_change 必须等于 scene.location_id", "对齐地点字段"))

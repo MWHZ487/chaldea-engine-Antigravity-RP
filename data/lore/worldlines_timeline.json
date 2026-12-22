@@ -43,6 +43,13 @@
       "branch": "tsukihime"
     },
     {
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "order": 55,
+      "approx_year": 2003,
+      "era_label": "2000年代初 · 魔眼搜集列车",
+      "branch": "fate"
+    },
+    {
       "scenario_id": "fsn_fuyuki",
       "order": 60,
       "approx_year": 2004,

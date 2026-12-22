@@ -1,0 +1,146 @@
+[
+  {
+    "id": "clock_tower_el_melloi_class",
+    "name": "时钟塔 · 埃尔梅罗教室",
+    "concealment": "high",
+    "tags": [
+      "classroom",
+      "library",
+      "urban",
+      "starting"
+    ],
+    "visual_hint": "mahogany-lined Clock Tower lecture hall piled with antique scrolls, teacups and cigar smoke"
+  },
+  {
+    "id": "clock_tower_london_alley",
+    "name": "伦敦大雾街巷",
+    "concealment": "medium",
+    "tags": [
+      "urban",
+      "alley",
+      "fog",
+      "night"
+    ],
+    "visual_hint": "gaslit misty 2003 London cobblestone street leading toward a hidden magic station"
+  },
+  {
+    "id": "rail_zeppelin_platform",
+    "name": "魔眼搜集列车 · 隐秘月台",
+    "concealment": "high",
+    "tags": [
+      "station",
+      "train",
+      "night",
+      "starting"
+    ],
+    "visual_hint": "ancient stone hidden railway platform shrouded in mist as a black brass mystic train steams in"
+  },
+  {
+    "id": "zeppelin_car1_dining",
+    "name": "1号车厢 · 优雅餐车",
+    "concealment": "medium",
+    "tags": [
+      "train",
+      "dining",
+      "interior",
+      "social"
+    ],
+    "visual_hint": "warm amber-lit Victorian railway dining car with mahogany tables and crisp white linens"
+  },
+  {
+    "id": "zeppelin_car2_cabins",
+    "name": "2号车厢 · 贵宾包厢廊",
+    "concealment": "high",
+    "tags": [
+      "train",
+      "corridor",
+      "interior",
+      "mystery"
+    ],
+    "visual_hint": "narrow carpeted antique train corridor lined with locked brass-handled compartment doors"
+  },
+  {
+    "id": "zeppelin_car3_auction_hall",
+    "name": "3号车厢 · 魔眼拍卖主厅",
+    "concealment": "medium",
+    "tags": [
+      "train",
+      "auction",
+      "interior",
+      "climax"
+    ],
+    "visual_hint": "opulent velvet-and-mahogany auction salon carriage with chandeliers and floating glass cases"
+  },
+  {
+    "id": "zeppelin_car4_vault",
+    "name": "4号车厢 · 封印保管金库",
+    "concealment": "high",
+    "tags": [
+      "train",
+      "vault",
+      "bounded_field",
+      "restricted"
+    ],
+    "visual_hint": "heavily warded iron vault carriage filled with glowing rune-sealed crystalline specimen boxes"
+  },
+  {
+    "id": "zeppelin_car5_observation",
+    "name": "5号车厢 · 尾端观景厅",
+    "concealment": "medium",
+    "tags": [
+      "train",
+      "observation",
+      "night",
+      "social"
+    ],
+    "visual_hint": "arched glass observation lounge at the rear of a rushing night train watching receding misty rails"
+  },
+  {
+    "id": "zeppelin_car6_engine",
+    "name": "6号车厢 · 蒸汽魔导引擎室",
+    "concealment": "high",
+    "tags": [
+      "train",
+      "engine",
+      "industrial",
+      "battlefield"
+    ],
+    "visual_hint": "roaring brass-and-iron mystic steam furnace room humming with golden leyline conduits"
+  },
+  {
+    "id": "zeppelin_roof_top",
+    "name": "疾驰列车车顶",
+    "concealment": "low",
+    "tags": [
+      "train",
+      "rooftop",
+      "open_area",
+      "battlefield"
+    ],
+    "visual_hint": "wind-swept curved iron roof of a speeding black mystic train under pale moonlit storm clouds"
+  },
+  {
+    "id": "forest_of_einnashe_station",
+    "name": "艾因纳什之森 · 废弃站台",
+    "concealment": "high",
+    "tags": [
+      "forest",
+      "station",
+      "night",
+      "climax"
+    ],
+    "visual_hint": "eerie crimson-barked ancient dark forest creeping beside a mossy stone waystation in pale mist"
+  },
+  {
+    "id": "zeppelin_hidden_car",
+    "name": "隐藏车厢 · 伪仪式祭坛",
+    "concealment": "high",
+    "tags": [
+      "train",
+      "ritual",
+      "bounded_field",
+      "climax"
+    ],
+    "visual_hint": "secret unnumbered mahogany carriage inscribed with gleaming stolen summoning circles and mystic eyes"
+  }
+]
