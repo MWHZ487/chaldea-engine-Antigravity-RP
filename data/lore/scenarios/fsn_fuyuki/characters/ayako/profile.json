@@ -7,7 +7,7 @@
   "gender": "女性",
   "alignment": "中立·善",
   "attribute": "人",
-  "tier": 1,
+  "tier": 0,
   "activity_weight": 0.5,
   "stats": {
     "STR": "E",
@@ -17,7 +17,11 @@
     "LCK": "C",
     "NP": "-"
   },
-  "traits": ["人类", "普通人", "冬木"],
+  "traits": [
+    "人类",
+    "普通人",
+    "冬木"
+  ],
   "class_skills": {},
   "personal_skills": {
     "弓道": "C（穗群原学园弓道部主将，射术稳定且观察敏锐）"
@@ -50,12 +54,58 @@
   },
   "summonable": false,
   "status": "ready",
-  "default_facets": ["fsn_npc_ayako"],
+  "default_facets": [
+    "fsn_npc_ayako"
+  ],
   "facets": {
     "fsn_npc_ayako": {
       "file": "fsn_npc_ayako.md",
-      "tags": ["scenario:fsn_fuyuki"],
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
       "default": true
     }
+  },
+  "motivation_profile": {
+    "long_term_goal": "带领弓道部度过平稳充实的校园生活，照顾好身边朋友。",
+    "default_dynamic_goal": "在穗群原学园管理弓道部日常，留意士郎与慎二等人的异常状态。",
+    "grail_wish": {
+      "surface": "无（不知圣杯战争存在）。",
+      "true_desire": "无（不知圣杯战争存在）。",
+      "obsession_level": "low",
+      "on_corruption_known": "若卷入异变将本能寻求逃生与报警。"
+    },
+    "master_stance": {
+      "default_role": "civilian_friend",
+      "loyalty_triggers": [
+        "坦诚相待",
+        "保护学生与同伴"
+      ],
+      "betrayal_redlines": [
+        "无故伤害同学"
+      ]
+    },
+    "likes": [
+      "弓道",
+      "爽朗直接的交流",
+      "和朋友放学后逛街"
+    ],
+    "dislikes": [
+      "阴沉的算计",
+      "装腔作势的傲慢"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "把玩家当成普通熟人或转学生。",
+      "mid": "会直爽地吐槽并提醒对方别太勉强自己。",
+      "high": "关键时刻敢挺身护住身边的朋友。"
+    },
+    "dream_tiers": {
+      "stage_1": "夕阳下的弓道场: 箭矢破空与汗水的单纯日常。"
+    },
+    "fallback_agenda": [
+      "回归普通校园生活",
+      "发现危险时优先疏散同学"
+    ]
   }
 }

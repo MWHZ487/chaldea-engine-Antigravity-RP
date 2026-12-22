@@ -7,7 +7,7 @@
   "gender": "女性",
   "alignment": "秩序·善",
   "attribute": "人",
-  "tier": 1,
+  "tier": 0,
   "activity_weight": 0.3,
   "stats": {
     "STR": "E",
@@ -64,5 +64,47 @@
       ],
       "default": true
     }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守护女儿凛与樱，维系远坂家在表世界的温暖日常。",
+    "default_dynamic_goal": "带着凛留在禅城宅避险，忧心切磋中的丈夫时臣与远赴间桐家的樱。",
+    "grail_wish": {
+      "surface": "无（仅祈愿家人平安）。",
+      "true_desire": "无（仅祈愿家人平安）。",
+      "obsession_level": "low",
+      "on_corruption_known": "面对魔术界残酷真相时内心痛苦却仍渴望守护女儿。"
+    },
+    "master_stance": {
+      "default_role": "gentle_mother",
+      "loyalty_triggers": [
+        "保护凛与樱",
+        "温柔守信"
+      ],
+      "betrayal_redlines": [
+        "伤害女儿"
+      ]
+    },
+    "likes": [
+      "家人团聚",
+      "安静的花园",
+      "温柔的礼节"
+    ],
+    "dislikes": [
+      "毫无缘由的争斗",
+      "被迫骨肉分离"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "保持优雅端庄的夫人礼数。",
+      "mid": "在信任者面前流露对两个女儿的深切牵挂。",
+      "high": "愿舍弃一切只为换回两个孩子完整的幸福。"
+    },
+    "dream_tiers": {
+      "stage_1": "两个女孩的笑声: 阳光洒满远坂家庭院的午后。"
+    },
+    "fallback_agenda": [
+      "带凛远离战场避难",
+      "暗中打听樱的下落"
+    ]
   }
 }

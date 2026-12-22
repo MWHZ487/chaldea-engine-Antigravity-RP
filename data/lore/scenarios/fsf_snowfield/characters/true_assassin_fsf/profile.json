@@ -85,9 +85,9 @@
   },
   "motivation_profile": {
     "long_term_goal": "严格履行暗杀者使命，同时守护正统教团的最后底线。",
-    "default_dynamic_goal": "服从法迪乌斯的战略暗杀指令，在暗影中猎杀失控从者与伪装者。",
+    "default_dynamic_goal": "服从法尔迪乌斯的战略暗杀指令，在暗影中猎杀失控从者与伪装者。",
     "grail_wish": {
-      "surface": "服从法迪乌斯的战略暗杀指令，在暗影中猎杀失控从者与伪装者。",
+      "surface": "服从法尔迪乌斯的战略暗杀指令，在暗影中猎杀失控从者与伪装者。",
       "true_desire": "严格履行暗杀者使命，同时守护正统教团的最后底线。",
       "obsession_level": "medium",
       "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"

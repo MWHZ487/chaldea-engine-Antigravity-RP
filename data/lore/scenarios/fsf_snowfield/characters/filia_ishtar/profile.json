@@ -51,7 +51,7 @@
       "睁眼时散发出令常人与英灵皆感到窒息的纯正神威"
     ]
   },
-  "stance": "boss_anomaly",
+  "stance": "active_combatant",
   "bond_profile": {
     "weights": {
       "trust": 0.25,

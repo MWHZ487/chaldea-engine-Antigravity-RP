@@ -885,7 +885,6 @@
       "id": "rz_train_viaduct_night",
       "file": "el_melloi_rail_zeppelin/rail_zeppelin_train_night.jpg",
       "location_id": "rail_zeppelin_platform",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -898,13 +897,15 @@
         "night",
         "viaduct"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_rooftop_night",
-      "file": "el_melloi_rail_zeppelin/rail_zeppelin_train_night.jpg",
+      "file": "el_melloi_rail_zeppelin/zeppelin_roof_top_night.jpg",
       "location_id": "zeppelin_roof_top",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -916,13 +917,15 @@
         "rooftop",
         "night"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_london_alley_night",
-      "file": "el_melloi_rail_zeppelin/rail_zeppelin_train_night.jpg",
+      "file": "el_melloi_rail_zeppelin/clock_tower_london_alley_night.jpg",
       "location_id": "clock_tower_london_alley",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -935,13 +938,15 @@
         "fog",
         "night"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_zeppelin_car3_auction_hall_night",
       "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
       "location_id": "zeppelin_car3_auction_hall",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -953,13 +958,15 @@
         "interior",
         "salon"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_zeppelin_car1_dining_night",
-      "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
+      "file": "el_melloi_rail_zeppelin/zeppelin_car1_dining_night.jpg",
       "location_id": "zeppelin_car1_dining",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -971,13 +978,15 @@
         "interior",
         "salon"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_zeppelin_car2_cabins_night",
       "file": "el_melloi_rail_zeppelin/zeppelin_corridor_night.jpg",
       "location_id": "zeppelin_car2_cabins",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -989,13 +998,15 @@
         "interior",
         "salon"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_zeppelin_car4_vault_night",
-      "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
+      "file": "el_melloi_rail_zeppelin/zeppelin_car4_vault_night.jpg",
       "location_id": "zeppelin_car4_vault",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -1007,13 +1018,15 @@
         "interior",
         "salon"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_zeppelin_car5_observation_night",
-      "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
+      "file": "el_melloi_rail_zeppelin/zeppelin_car5_observation_night.jpg",
       "location_id": "zeppelin_car5_observation",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -1025,13 +1038,15 @@
         "interior",
         "salon"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_zeppelin_car6_engine_night",
-      "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
+      "file": "el_melloi_rail_zeppelin/zeppelin_car6_engine_night.jpg",
       "location_id": "zeppelin_car6_engine",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -1043,13 +1058,15 @@
         "interior",
         "salon"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_zeppelin_hidden_car_night",
       "file": "el_melloi_rail_zeppelin/zeppelin_hidden_altar_night.jpg",
       "location_id": "zeppelin_hidden_car",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -1061,13 +1078,15 @@
         "interior",
         "salon"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_clock_tower_el_melloi_class_night",
       "file": "el_melloi_rail_zeppelin/clock_tower_classroom_day.jpg",
       "location_id": "clock_tower_el_melloi_class",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -1079,13 +1098,15 @@
         "interior",
         "salon"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "rz_einnashe_forest_night",
       "file": "el_melloi_rail_zeppelin/forest_of_einnashe_night.jpg",
       "location_id": "forest_of_einnashe_station",
-      "scenario_id": "el_melloi_rail_zeppelin",
       "time_slots": [
         "清晨",
         "午后",
@@ -1098,7 +1119,10 @@
         "einnashe",
         "night"
       ],
-      "default": true
+      "default": true,
+      "scenarios": [
+        "el_melloi_rail_zeppelin"
+      ]
     },
     {
       "id": "auto_tsukihime_misaki_arima_residence_day",
@@ -1920,81 +1944,109 @@
       "default": true
     },
     {
-      "id": "ph_tsukihime_misaki_arcueid_hotel",
-      "file": "placeholders/tsukihime_misaki/arcueid_hotel_default.svg",
+      "id": "tm_arcueid_hotel_night",
+      "file": "tsukihime_misaki/arcueid_hotel_night.jpg",
       "location_id": "arcueid_hotel",
       "scenarios": [
         "tsukihime_misaki"
       ],
-      "time_slots": [],
-      "default": true,
-      "placeholder": true
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
     },
     {
-      "id": "ph_tsukihime_misaki_school_back_alley",
-      "file": "placeholders/tsukihime_misaki/school_back_alley_default.svg",
+      "id": "tm_school_back_alley_dusk",
+      "file": "tsukihime_misaki/school_back_alley_dusk.jpg",
       "location_id": "school_back_alley",
       "scenarios": [
         "tsukihime_misaki"
       ],
-      "time_slots": [],
-      "default": true,
-      "placeholder": true
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
     },
     {
-      "id": "ph_tsukihime_remake_souya_north_alley",
-      "file": "placeholders/tsukihime_remake/souya_north_alley_default.svg",
+      "id": "tmr_souya_north_alley_night",
+      "file": "tsukihime_remake/souya_north_alley_night.jpg",
       "location_id": "souya_north_alley",
       "scenarios": [
         "tsukihime_remake"
       ],
-      "time_slots": [],
-      "default": true,
-      "placeholder": true
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
     },
     {
-      "id": "ph_fapo_trifas_trifas_town",
-      "file": "placeholders/fapo_trifas/trifas_town_default.svg",
+      "id": "fapo_trifas_town_dusk",
+      "file": "fapo_trifas/trifas_town_dusk.jpg",
       "location_id": "trifas_town",
       "scenarios": [
         "fapo_trifas"
       ],
-      "time_slots": [],
-      "default": true,
-      "placeholder": true
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
     },
     {
-      "id": "ph_fapo_trifas_foggy_backstreet",
-      "file": "placeholders/fapo_trifas/foggy_backstreet_default.svg",
+      "id": "fapo_foggy_backstreet_night",
+      "file": "fapo_trifas/foggy_backstreet_night.jpg",
       "location_id": "foggy_backstreet",
       "scenarios": [
         "fapo_trifas"
       ],
-      "time_slots": [],
-      "default": true,
-      "placeholder": true
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
     },
     {
-      "id": "ph_fproto_1999_grail_abyss_1999",
-      "file": "placeholders/fproto_1999/grail_abyss_1999_default.svg",
+      "id": "fproto_1999_grail_abyss_night",
+      "file": "fproto_1999/grail_abyss_1999_night.jpg",
       "location_id": "grail_abyss_1999",
       "scenarios": [
         "fproto_1999"
       ],
-      "time_slots": [],
-      "default": true,
-      "placeholder": true
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
     },
     {
-      "id": "ph_fsf_snowfield_snowfield_opera",
-      "file": "placeholders/fsf_snowfield/snowfield_opera_default.svg",
+      "id": "fsf_snowfield_opera_night",
+      "file": "fsf_snowfield/snowfield_opera_night.jpg",
       "location_id": "snowfield_opera",
       "scenarios": [
         "fsf_snowfield"
       ],
-      "time_slots": [],
-      "default": true,
-      "placeholder": true
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
     }
   ]
 }

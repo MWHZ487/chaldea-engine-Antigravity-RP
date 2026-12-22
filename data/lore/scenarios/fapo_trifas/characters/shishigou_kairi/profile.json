@@ -9,9 +9,9 @@
   "class_name": null,
   "role": "master",
   "hero_root": "shishigou_kairi",
-  "alignment": "中立·中庸",
+  "alignment": "混沌·中庸",
   "attribute": "人",
-  "tier": 1,
+  "tier": 2,
   "stats": {
     "STR": "D",
     "END": "D",

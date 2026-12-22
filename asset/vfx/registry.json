@@ -293,7 +293,8 @@
     "kind": "support",
     "owners": [
       "emiya",
-      "emiya_shirou"
+      "emiya_shirou",
+      "shirou"
     ],
     "title": "炽天覆七重圆环",
     "ruby": "Rho Aias",
@@ -2528,7 +2529,7 @@
     "owners": [
       "alcides"
     ],
-    "title": "篡夺天风",
+    "title": "吹天风之篡夺者",
     "ruby": "Reincarnation Pandora",
     "module": "./np/alcides_reincarnation_pandora.js",
     "default_colors": {
@@ -2536,7 +2537,7 @@
       "subColor": "#FFD166"
     },
     "duration_ms": 6200,
-    "default_chant": "吾将夺取天之馈赠，以凡人之力弑神！\n『篡夺天风（Reincarnation Pandora）』"
+    "default_chant": "吾将夺取天之馈赠，以凡人之力弑神！\n『吹天风之篡夺者（Reincarnation Pandora）』"
   },
   {
     "vfx_id": "jack_fsf_natural_born_killers",

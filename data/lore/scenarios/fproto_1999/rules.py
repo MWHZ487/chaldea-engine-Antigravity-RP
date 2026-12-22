@@ -76,20 +76,35 @@ SEMI_SANDBOX_ENTRY_POINTS: list[dict[str, Any]] = [{'id': 'p99_semi_s1_prep',
   'allow_summon': True,
   'note': '黑化爱歌即将现身，在终局前介入。'}]
 
-MASTER_SUMMON_PROFILES: dict[str, dict[str, Any]] = {'sajyou_ayaka': {'name': '沙条绫香',
-                  'default_class': 'Saber',
-                  'default_servant': 'arthur_pendragon',
-                  'location': 'sajyou_home_1999',
-                  'has_relic': True,
-                  'tags': ['誓言', '骑士', '善良', '守护'],
-                  'note': '背负八年誓约的次女'},
- 'reikan_misaya': {'name': '玲珑馆美沙夜',
-                   'default_class': 'Lancer',
-                   'default_servant': 'cu_chulainn_proto',
-                   'location': 'reikan_ruin',
-                   'has_relic': True,
-                   'tags': ['诅咒', '凯尔特', '枪兵'],
-                   'note': '智天使御主'}}
+MASTER_SUMMON_PROFILES: dict[str, dict[str, Any]] = {
+    'sajyou_ayaka': {
+        'name': '沙条绫香',
+        'default_class': 'Saber',
+        'default_servant': 'arthur_pendragon',
+        'location': 'sajyou_home_1999',
+        'has_relic': True,
+        'tags': ['誓言', '骑士', '善良', '守护'],
+        'note': '背负八年誓约的次女',
+    },
+    'reikan_misaya': {
+        'name': '玲珑馆美沙夜',
+        'default_class': 'Lancer',
+        'default_servant': 'cu_chulainn_proto',
+        'location': 'reikan_ruin',
+        'has_relic': True,
+        'tags': ['诅咒', '凯尔特', '枪兵'],
+        'note': '智天使御主',
+    },
+    'sancraid_phahn': {
+        'name': '桑格雷德·法恩',
+        'default_class': 'Berserker',
+        'default_servant': 'heracles_proto',
+        'location': 'industrial_factory',
+        'has_relic': True,
+        'tags': ['秩序', '狂战', '监视', '代行'],
+        'note': '第一阶御主兼监视者',
+    },
+}
 
 EXTRA_NON_SLOT_IDS: list[str] = []
 

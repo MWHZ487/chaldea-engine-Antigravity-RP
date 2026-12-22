@@ -7,7 +7,7 @@
   "gender": "女性",
   "alignment": "秩序·善",
   "attribute": "人",
-  "tier": 1,
+  "tier": 0,
   "activity_weight": 0.3,
   "stats": {
     "STR": "E",
@@ -65,5 +65,47 @@
       ],
       "default": true
     }
+  },
+  "motivation_profile": {
+    "long_term_goal": "成为不辜负父亲时臣期望的出色魔术师，并找回妹妹樱。",
+    "default_dynamic_goal": "随母亲留在禅城宅，偷偷练习基础魔术并留意冬木夜间的异动。",
+    "grail_wish": {
+      "surface": "无（仅想守护家人与朋友）。",
+      "true_desire": "无（仅想守护家人与朋友）。",
+      "obsession_level": "low",
+      "on_corruption_known": "展现超越年龄的勇气与执着。"
+    },
+    "master_stance": {
+      "default_role": "brave_child_heir",
+      "loyalty_triggers": [
+        "遵守约定",
+        "认真对待魔术"
+      ],
+      "betrayal_redlines": [
+        "伤害母亲与朋友"
+      ]
+    },
+    "likes": [
+      "父亲的教导",
+      "红茶与甜点",
+      "堂堂正正的行动"
+    ],
+    "dislikes": [
+      "被人当成弱小孩子敷衍",
+      "无辜同伴失踪"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "挺起胸膛模仿大人的优雅。",
+      "mid": "坦率而热心地伸出援手。",
+      "high": "愿意相信对方会替自己保护重要的人。"
+    },
+    "dream_tiers": {
+      "stage_1": "父女的庭院课: 带着些许憧憬与好胜心的童年记忆。"
+    },
+    "fallback_agenda": [
+      "在禅城宅保护母亲",
+      "尝试自行调查同龄人失踪案"
+    ]
   }
 }

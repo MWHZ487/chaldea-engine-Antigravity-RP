@@ -94,7 +94,7 @@ MASTER_SUMMON_PROFILES: dict[str, dict[str, Any]] = {
     'sigma': {'name': '西格玛', 'default_class': 'Watcher', 'default_servant': 'watcher', 'location': 'swamp_cabin', 'has_relic': False, 'tags': ['佣兵', '试炼', '中立', '冷酷'], 'note': '被 Watcher 试炼选中的佣兵'},
     'bazdilot_cordelion': {'name': '巴兹迪洛特·科德利昂', 'default_class': 'Avenger', 'default_servant': 'alcides', 'location': 'snowfield_canyon', 'has_relic': True, 'tags': ['黑手党', '复仇', '恶', '冷酷'], 'note': '以黑泥强行污染赫拉克勒斯的枭雄'},
     'doris_lusendra': {'name': '多里斯·卢森德拉', 'default_class': 'Rider', 'default_servant': 'hippolyta', 'location': 'desert_outskirts', 'has_relic': True, 'tags': ['骑士', '荣耀', '希腊', '守护'], 'note': '真Rider希波吕忒御主'},
-    'faldeus_dioland': {'name': '法迪乌斯·迪奥兰德', 'default_class': 'Assassin', 'default_servant': 'true_assassin_fsf', 'location': 'snowfield_police', 'has_relic': True, 'tags': ['情报', '暗杀', '国家', '理性'], 'note': '双重圣杯战争幕后操控者'},
+    'faldeus_dioland': {'name': '法尔迪乌斯·迪奥兰德', 'default_class': 'Assassin', 'default_servant': 'true_assassin_fsf', 'location': 'snowfield_police', 'has_relic': True, 'tags': ['情报', '暗杀', '国家', '理性'], 'note': '双重圣杯战争幕后操控者'},
     'haruri_borzak': {'name': '哈露莉·波尔扎克', 'default_class': 'Berserker', 'default_servant': 'humbaba', 'location': 'ishtar_temple', 'has_relic': True, 'tags': ['复仇', '野性', '狂化', '森林'], 'note': '真Berserker芬巴巴御主'},
 }
 

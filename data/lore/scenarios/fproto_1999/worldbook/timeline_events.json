@@ -43,76 +43,129 @@
     {
       "id": "ev_p99_01_reunion",
       "title": "袭击与重逢",
-      "day": 1,
-      "time_slot": "深夜",
+      "window": { "day": 1, "time_slot": "深夜" },
       "location_id": "tokyo_1999_downtown",
-      "required": [
-        "sajyou_ayaka",
-        "arthur_pendragon",
-        "cu_chulainn_proto"
-      ],
-      "divergence_delta": 3,
-      "surface": "深夜街头爆发凛冽风暴与枪影碰撞，一道苍银剑光护住黑发少女。",
-      "deep": "亚瑟回应八年前的誓言救下绫香，两人重缔契约。"
+      "tendency": 1.0,
+      "participants": { "required": ["sajyou_ayaka", "arthur_pendragon", "cu_chulainn_proto"], "optional": [] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 3 },
+      "prep_clue": {
+        "surface": "深夜街头爆发凛冽风暴与枪影碰撞，一道苍银剑光护住黑发少女。",
+        "deep": "蓝衣枪兵夜袭繁华街，却被骤然现界的苍银剑士截下。"
+      }
     },
     {
       "id": "ev_p99_02_school_maze",
       "title": "学校的异界化",
-      "day": 3,
-      "time_slot": "深夜",
+      "window": { "day": 3, "time_slot": "深夜" },
       "location_id": "ayaka_school",
-      "required": [
-        "sajyou_ayaka",
-        "perseus"
-      ],
-      "divergence_delta": 5,
-      "surface": "校舍走廊在月光下扭曲成无尽迷宫，随即被一阵清风悄然抚平。",
-      "deep": "Caster设下异界结界，Rider珀尔修斯暗中解除救下绫香。"
+      "tendency": 0.9,
+      "participants": { "required": ["sajyou_ayaka", "perseus"], "optional": ["arthur_pendragon"] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 5 },
+      "prep_clue": {
+        "surface": "校舍走廊在月光下扭曲成无尽迷宫，随即被一阵清风悄然抚平。",
+        "deep": "学园夜间被异界结界笼罩，却有骑阶身影在暗中介入瓦解。"
+      }
     },
     {
       "id": "ev_p99_03_excalibur_enki",
       "title": "圣剑与终结剑",
-      "day": 6,
-      "time_slot": "深夜",
+      "window": { "day": 6, "time_slot": "深夜" },
       "location_id": "tokyo_bay_1999",
-      "required": [
-        "arthur_pendragon",
-        "gilgamesh_proto"
-      ],
-      "divergence_delta": 10,
-      "surface": "东京湾上空骤然聚集遮天暴雨与炽白星芒，整座海湾被蒸发腾起巨大白雾。",
-      "deep": "Saber解放半数以上十三拘束，正面斩断Enki击败原型英雄王。"
+      "tendency": 0.9,
+      "participants": { "required": ["arthur_pendragon", "gilgamesh_proto"], "optional": ["sajyou_ayaka"] },
+      "on_missing": { "required": "MUTATE", "divergence_delta": 10 },
+      "prep_clue": {
+        "surface": "东京湾上空骤然聚集遮天暴雨与炽白星芒，整座海湾被蒸发腾起巨大白雾。",
+        "deep": "两位王级英灵已在东京湾展开绝无退路的正面宝具交锋。"
+      }
     },
     {
       "id": "ev_p99_04_lancer_pact",
       "title": "绫香与Lancer的契约",
-      "day": 9,
-      "time_slot": "深夜",
+      "window": { "day": 9, "time_slot": "深夜" },
       "location_id": "reikan_ruin",
-      "required": [
-        "sajyou_ayaka",
-        "cu_chulainn_proto",
-        "reikan_misaya"
-      ],
-      "divergence_delta": 7,
-      "surface": "荒废洋馆中传来枪鸣与哀叹，沉重黑雾缓缓散开。",
-      "deep": "库·丘林以超度美沙夜为条件与绫香结成临时同盟救回Saber。"
+      "tendency": 0.85,
+      "participants": { "required": ["sajyou_ayaka", "cu_chulainn_proto", "reikan_misaya"], "optional": [] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 7 },
+      "prep_clue": {
+        "surface": "荒废洋馆中传来枪鸣与哀叹，沉重黑雾缓缓散开。",
+        "deep": "诅咒侵蚀的旧邸深处，枪兵与其御主迎来了命运的转折点。"
+      }
     },
     {
       "id": "ev_p99_05_dark_manaka",
       "title": "黑化的爱歌与终局决战",
-      "day": 12,
-      "time_slot": "深夜",
+      "window": { "day": 12, "time_slot": "深夜" },
       "location_id": "grail_abyss_1999",
-      "required": [
-        "sajyou_manaka_dark",
-        "sajyou_ayaka",
-        "arthur_pendragon"
-      ],
-      "divergence_delta": 15,
-      "surface": "地下深处涌出令人战栗的漆黑浊流，六道模糊的强大暗影一字排开。",
-      "deep": "黑化爱歌携六骑黑化英灵现身，终局生死决战彻底爆发。"
+      "tendency": 0.9,
+      "participants": { "required": ["sajyou_manaka_dark", "sajyou_ayaka", "arthur_pendragon"], "optional": [] },
+      "on_missing": { "required": "INVALIDATED", "divergence_delta": 15 },
+      "prep_clue": {
+        "surface": "地下深处涌出令人战栗的漆黑浊流，六道模糊的强大暗影一字排开。",
+        "deep": "大圣杯深渊的封印正在碎裂，来自八年前的残骸与灾厄即将倾泻现世。"
+      }
+    },
+    {
+      "id": "ev_p99_dyn_factory_clash",
+      "title": "工业厂区暴走狂战",
+      "window": { "day_range": [2, 8], "time_slot": "深夜" },
+      "location_id": "industrial_factory",
+      "tendency": 0.85,
+      "prep_hours": 4,
+      "preconditions": { "min_divergence": 12 },
+      "participants": { "required": ["heracles_proto"], "optional": ["sancraid_phahn", "arthur_pendragon"] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 5 },
+      "prep_clue": {
+        "surface": "废弃工厂的钢梁接连发出刺耳扭曲声，空气里满是暴躁的魔力震荡。",
+        "deep": "第一阶御主已放出极具破坏力的狂战单位封锁外围街区。"
+      }
+    },
+    {
+      "id": "ev_p99_dyn_reikan_curse",
+      "title": "玲珑馆诅咒扩散",
+      "window": { "day_range": [4, 10], "time_slot": "黄昏" },
+      "location_id": "reikan_ruin",
+      "tendency": 0.8,
+      "prep_hours": 4,
+      "preconditions": { "min_divergence": 15 },
+      "participants": { "required": ["reikan_misaya"], "optional": ["cu_chulainn_proto"] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 5 },
+      "prep_clue": {
+        "surface": "荒废洋馆周边的草木一夜枯萎，连路过乌鸦也坠落在地。",
+        "deep": "八年前埋下的古老魔术诅咒正随第二次战争加速侵蚀宿体。"
+      }
+    },
+    {
+      "id": "ev_p99_dyn_abyss_tremor",
+      "title": "大圣杯深渊提前涌动",
+      "window": { "day_range": [6, 12], "time_slot": "深夜" },
+      "location_id": "grail_abyss_1999",
+      "tendency": 0.85,
+      "prep_hours": 8,
+      "preconditions": { "min_divergence": 22 },
+      "sandbox_eligible": true,
+      "participants": { "required": ["sajyou_manaka_dark"], "optional": ["sajyou_ayaka", "arthur_pendragon"] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 8 },
+      "prep_clue": {
+        "surface": "东京市中心地下传来如心跳般沉重的震鸣，地铁信号频频中断。",
+        "deep": "深渊中的污浊魔力正在提前苏醒，试图吞没地表全部灵脉。"
+      }
+    },
+    {
+      "id": "ev_p99_dyn_bay_flood",
+      "title": "东京湾异常潮汐危机",
+      "window": { "day_range": [7, 13], "time_slot": "深夜" },
+      "location_id": "tokyo_bay_1999",
+      "tendency": 0.85,
+      "prep_hours": 8,
+      "preconditions": { "min_divergence": 28 },
+      "sandbox_eligible": true,
+      "participants": { "required": [], "optional": ["gilgamesh_proto", "arthur_pendragon"] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 9 },
+      "prep_clue": {
+        "surface": "海平面违背气象预报骤然抬升，墨黑积雨云压顶整个东京湾。",
+        "deep": "战争偏离度过高引发大圣杯与王级宝具的共鸣风暴。"
+      }
     }
-  ],
-  "dynamic_events": []
+  ]
 }

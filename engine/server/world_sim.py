@@ -1014,7 +1014,12 @@ def _evaluate_timeline_window(
         if is_sandbox and not bool(ev.get("sandbox_eligible", False)):
             continue
 
-        win = ev.get("window") or {}
+        win = ev.get("window")
+        if not isinstance(win, dict) or (win.get("day") is None and win.get("day_range") is None):
+            if ev.get("day") is not None:
+                win = {"day": ev["day"], "time_slot": ev.get("time_slot"), "hour": ev.get("hour")}
+            else:
+                win = {}
         day_range = win.get("day_range")
         is_floating = isinstance(day_range, (list, tuple)) and len(day_range) == 2
         if is_floating:
@@ -1146,10 +1151,17 @@ def _evaluate_timeline_window(
                 outcomes.append({"event_id": eid, "status": "skipped", "reason": "tendency_not_triggered"})
                 continue
 
-        parts = ev.get("participants") or {}
+        parts = ev.get("participants")
+        if not isinstance(parts, dict):
+            parts = {
+                "required": list(ev.get("required") or []),
+                "optional": list(ev.get("optional") or []),
+            }
         req_refs = list(parts.get("required") or [])
         opt_refs = list(parts.get("optional") or [])
-        on_missing = ev.get("on_missing") or {}
+        on_missing = ev.get("on_missing") or (
+            {"divergence_delta": ev.get("divergence_delta")} if ev.get("divergence_delta") is not None else {}
+        )
 
         resolved_req: list[str] = []
         missing_req: list[str] = []

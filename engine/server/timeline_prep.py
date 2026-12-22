@@ -44,8 +44,13 @@ def compute_event_abs_hour(
     ev: dict[str, Any],
     slot_hour_map: dict[str, int] | None = None,
 ) -> int | None:
-    """将 timeline_events.json 条目的 window 转换为绝对小时索引（Day 1 00:00 为 0）。"""
-    win = ev.get("window") or {}
+    """将 timeline_events.json 条目的 window 转换为绝对小时索引（Day 1 00:00 为 0）。兼容旧式顶层 day/time_slot。"""
+    win = ev.get("window")
+    if not isinstance(win, dict) or (win.get("day") is None and win.get("day_range") is None):
+        if ev.get("day") is not None:
+            win = {"day": ev["day"], "time_slot": ev.get("time_slot"), "hour": ev.get("hour")}
+        else:
+            return None
     if win.get("day") is None:
         return None
     day = int(win["day"])

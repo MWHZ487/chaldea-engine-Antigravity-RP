@@ -5,9 +5,9 @@
   "class_name": null,
   "role": "npc",
   "gender": "男性",
-  "alignment": "混乱·恶",
+  "alignment": "混沌·恶",
   "attribute": "地",
-  "tier": 1,
+  "tier": 4,
   "activity_weight": 0.7,
   "stats": {
     "STR": "A",

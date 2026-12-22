@@ -43,116 +43,167 @@
     {
       "id": "ev_frag_01_summon",
       "title": "召唤与坠入爱河",
-      "day": 1,
-      "time_slot": "深夜",
+      "window": { "day": 1, "time_slot": "深夜" },
       "location_id": "sajyou_mansion",
-      "required": [
-        "sajyou_manaka",
-        "arthur_pendragon"
-      ],
-      "divergence_delta": 3,
-      "surface": "沙条邸上空掠过转瞬即逝的纯白星光，整片街区虫鸣骤然止息。",
-      "deep": "沙条爱歌以炽天使之位召唤亚瑟·潘德拉贡，瞬间坠入爱河。"
+      "tendency": 1.0,
+      "participants": { "required": ["sajyou_manaka", "arthur_pendragon"], "optional": [] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 3 },
+      "prep_clue": {
+        "surface": "沙条邸上空掠过转瞬即逝的纯白星光，整片街区虫鸣骤然止息。",
+        "deep": "高浓度魔力在西式洋馆内精准凝结，天使阶梯的第一骑已经现界。"
+      }
     },
     {
       "id": "ev_frag_02_lancer_clash",
       "title": "初战·对布伦希尔德",
-      "day": 3,
-      "time_slot": "深夜",
+      "window": { "day": 3, "time_slot": "深夜" },
       "location_id": "tokyo_downtown",
-      "required": [
-        "arthur_pendragon",
-        "brynhildr"
-      ],
-      "divergence_delta": 5,
-      "surface": "繁华街区被寒霜与风压割裂，行人玻璃无声碎裂。",
-      "deep": "Saber与Lancer在东京街头展开初战，爱歌以对军魔术压阵。"
+      "tendency": 0.9,
+      "participants": { "required": ["arthur_pendragon", "brynhildr"], "optional": ["sajyou_manaka"] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 5 },
+      "prep_clue": {
+        "surface": "繁华街区被寒霜与风压割裂，行人玻璃无声碎裂。",
+        "deep": "剑与枪的两股极强气息在深夜市中心正面碰撞。"
+      }
     },
     {
       "id": "ev_frag_03_serenity",
       "title": "哈桑的臣服",
-      "day": 4,
-      "time_slot": "深夜",
+      "window": { "day": 4, "time_slot": "深夜" },
       "location_id": "shinjuku_alley",
-      "required": [
-        "sajyou_manaka",
-        "hassan_of_the_serenity"
-      ],
-      "divergence_delta": 5,
-      "surface": "暗巷里弥漫着一闪而逝的甜腥紫雾，随即彻底归于沉寂。",
-      "deep": "爱歌体质完全免疫剧毒，静谧哈桑拜倒在其裙下。"
+      "tendency": 0.85,
+      "participants": { "required": ["sajyou_manaka", "hassan_of_the_serenity"], "optional": [] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 5 },
+      "prep_clue": {
+        "surface": "暗巷里弥漫着一闪而逝的甜腥紫雾，随即彻底归于沉寂。",
+        "deep": "带有致命剧毒的暗杀者正悄然逼近某位异常的少女御主。"
+      }
     },
     {
       "id": "ev_frag_04_paracelsus",
       "title": "玲珑馆入侵与Caster折服",
-      "day": 5,
-      "time_slot": "深夜",
+      "window": { "day": 5, "time_slot": "深夜" },
       "location_id": "reikan_mansion",
-      "required": [
-        "sajyou_manaka",
-        "paracelsus"
-      ],
-      "divergence_delta": 6,
-      "surface": "西式洋馆外层的厚重魔术结界仿佛被随手抹去的粉笔灰般无声瓦解。",
-      "deep": "爱歌闯入玲珑馆家并折服炼金术师帕拉塞尔苏斯，埋下美沙夜诅咒。"
+      "tendency": 0.85,
+      "participants": { "required": ["sajyou_manaka", "paracelsus"], "optional": [] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 6 },
+      "prep_clue": {
+        "surface": "西式洋馆外层的厚重魔术结界仿佛被随手抹去的粉笔灰般无声瓦解。",
+        "deep": "洋馆工房内正在发生压倒性的魔术交涉与契约重构。"
+      }
     },
     {
       "id": "ev_frag_05_okutama",
       "title": "奥多摩的遭遇",
-      "day": 8,
-      "time_slot": "黄昏",
+      "window": { "day": 8, "time_slot": "黄昏" },
       "location_id": "mount_okutama",
-      "required": [
-        "arthur_pendragon",
-        "arash"
-      ],
-      "divergence_delta": 6,
-      "surface": "山林间回荡着箭矢划破云层的尖啸与重剑碰撞的铿锵巨响。",
-      "deep": "Saber与大英雄阿拉什在奥多摩山林势均力敌交锋。"
+      "tendency": 0.85,
+      "participants": { "required": ["arthur_pendragon", "arash"], "optional": [] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 6 },
+      "prep_clue": {
+        "surface": "山林间回荡着箭矢划破云层的尖啸与重剑碰撞的铿锵巨响。",
+        "deep": "两位高尚战士已在远离市区的山林中彼此试探剑锋与弓势。"
+      }
     },
     {
       "id": "ev_frag_06_tokyo_bay",
       "title": "东京湾大神殿与流星一条",
-      "day": 11,
-      "time_slot": "深夜",
+      "window": { "day": 11, "time_slot": "深夜" },
       "location_id": "tokyo_bay_temple",
-      "required": [
-        "ozymandias",
-        "arash",
-        "arthur_pendragon"
-      ],
-      "divergence_delta": 10,
-      "surface": "东京湾海面骤然升起耀眼如太阳的金色金字塔巨影，随即被一道贯穿天穹的流星撕裂。",
-      "deep": "阿拉什以灵核为代价释放流星一条击碎太阳船，临终托付救世之责。"
+      "tendency": 0.9,
+      "participants": { "required": ["ozymandias", "arash", "arthur_pendragon"], "optional": ["brynhildr"] },
+      "on_missing": { "required": "MUTATE", "divergence_delta": 10 },
+      "prep_clue": {
+        "surface": "东京湾海面骤然升起耀眼如太阳的金色金字塔巨影，随即被一道贯穿天穹的流星撕裂。",
+        "deep": "太阳王的神殿结界已彻底展开，大英雄与骑士王正在集结迎战。"
+      }
     },
     {
       "id": "ev_frag_07_garden_oath",
       "title": "花园中的誓言",
-      "day": 13,
-      "time_slot": "黄昏",
+      "window": { "day": 13, "time_slot": "黄昏" },
       "location_id": "sajyou_mansion",
-      "required": [
-        "arthur_pendragon",
-        "sajyou_ayaka_child"
-      ],
-      "divergence_delta": 5,
-      "surface": "沙条邸花园里响起温柔低语，微风卷起几片白花。",
-      "deep": "亚瑟向幼年绫香献上永恒守护的骑士誓言。"
+      "tendency": 0.85,
+      "participants": { "required": ["arthur_pendragon", "sajyou_ayaka_child"], "optional": [] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 5 },
+      "prep_clue": {
+        "surface": "沙条邸花园里响起温柔低语，微风卷起几片白花。",
+        "deep": "在最终夜幕降临前，苍银骑士正静静立下跨越八年的守护之约。"
+      }
     },
     {
       "id": "ev_frag_08_beast",
       "title": "背刺与灾厄之兽",
-      "day": 14,
-      "time_slot": "深夜",
+      "window": { "day": 14, "time_slot": "深夜" },
       "location_id": "great_grail_cavern",
-      "required": [
-        "sajyou_manaka",
-        "arthur_pendragon"
-      ],
-      "divergence_delta": 15,
-      "surface": "整座东京地脉剧烈震颤，地底涌起灼眼纯白与漆黑交织的灭世光辉。",
-      "deep": "亚瑟背刺爱歌将其投入大圣杯，解放六道封印讨伐幼体Beast。"
+      "tendency": 0.9,
+      "participants": { "required": ["sajyou_manaka", "arthur_pendragon"], "optional": [] },
+      "on_missing": { "required": "INVALIDATED", "divergence_delta": 15 },
+      "prep_clue": {
+        "surface": "整座东京地脉剧烈震颤，地底涌起灼眼纯白与漆黑交织的灭世光辉。",
+        "deep": "大圣杯深处的仪式已接近失控临界点，所有魔术师都感受到来自根源侧的窒息压迫。"
+      }
+    },
+    {
+      "id": "ev_frag_dyn_temple_projection",
+      "title": "东京湾热浪与金辉异象",
+      "window": { "day_range": [4, 10], "time_slot": "黄昏" },
+      "location_id": "tokyo_bay_temple",
+      "tendency": 0.8,
+      "prep_hours": 4,
+      "preconditions": { "min_divergence": 12 },
+      "participants": { "required": ["ozymandias"], "optional": [] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 5 },
+      "prep_clue": {
+        "surface": "海湾上空反常地升起灼人热浪，夕阳被一层刺目的金色光晕包裹。",
+        "deep": "未知固有结界与神殿术式正在海面上加速成型。"
+      }
+    },
+    {
+      "id": "ev_frag_dyn_shinjuku_poison",
+      "title": "新宿暗巷无声毒雾",
+      "window": { "day_range": [3, 9], "time_slot": "深夜" },
+      "location_id": "shinjuku_alley",
+      "tendency": 0.8,
+      "prep_hours": 4,
+      "preconditions": { "min_divergence": 14 },
+      "participants": { "required": ["hassan_of_the_serenity"], "optional": ["henry_jekyll"] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 4 },
+      "prep_clue": {
+        "surface": "巷口的流浪猫尽数避开某条窄巷，空气中飘着极淡的甘甜花香。",
+        "deep": "剧毒气息与潜行波动在暗处盘旋，一旦接触常人将当场毙命。"
+      }
+    },
+    {
+      "id": "ev_frag_dyn_hyde_rampage",
+      "title": "伦敦雾影与狂化袭击",
+      "window": { "day_range": [5, 11], "time_slot": "深夜" },
+      "location_id": "tokyo_downtown",
+      "tendency": 0.8,
+      "prep_hours": 4,
+      "preconditions": { "min_divergence": 18 },
+      "participants": { "required": ["henry_jekyll"], "optional": ["arthur_pendragon"] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 5 },
+      "prep_clue": {
+        "surface": "街灯接连熄灭，沉重的脚步与嘶哑喘息在狭窄商街间来回回荡。",
+        "deep": "某位双重人格的英灵正陷入失控边缘。"
+      }
+    },
+    {
+      "id": "ev_frag_dyn_manaka_rift",
+      "title": "大圣杯灵脉提前共振",
+      "window": { "day_range": [7, 14], "time_slot": "深夜" },
+      "location_id": "great_grail_cavern",
+      "tendency": 0.85,
+      "prep_hours": 8,
+      "preconditions": { "min_divergence": 26 },
+      "sandbox_eligible": true,
+      "participants": { "required": ["sajyou_manaka"], "optional": ["arthur_pendragon"] },
+      "on_missing": { "required": "SKIP", "divergence_delta": 9 },
+      "prep_clue": {
+        "surface": "东京全城钟表指针短暂逆转，地底涌来令人眩晕的寂静嗡鸣。",
+        "deep": "炽天使御主正在尝试提前连通根源与大圣杯炉心，必须赶在仪式圆满前阻止。"
+      }
     }
-  ],
-  "dynamic_events": []
+  ]
 }

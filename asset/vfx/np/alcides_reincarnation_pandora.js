@@ -1,7 +1,7 @@
 import { playTemplate } from '../core/player.js';
 import { luminousPass, ramp, randomSource } from '../core/light.js';
 
-// 阿尔喀德斯 · 篡夺天风（Reincarnation Pandora）
+// 阿尔喀德斯 · 吹天风之篡夺者（Reincarnation Pandora）
 // 6.2s 五幕编排：
 // 1. 0.00–0.20 漆黑泥沼旋涡在右侧凝成一团黄金虚幻宝具辉光
 // 2. 0.20–0.44 赤黑锁链与黑泥巨爪自左侧窜出缠死并强行撕扯剥离黄金辉光

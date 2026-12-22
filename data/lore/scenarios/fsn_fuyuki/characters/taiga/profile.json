@@ -7,7 +7,7 @@
   "gender": "女性",
   "alignment": "中立·善",
   "attribute": "人",
-  "tier": 1,
+  "tier": 0,
   "activity_weight": 0.6,
   "stats": {
     "STR": "D",
@@ -17,7 +17,11 @@
     "LCK": "EX",
     "NP": "-"
   },
-  "traits": ["人类", "普通人", "冬木"],
+  "traits": [
+    "人类",
+    "普通人",
+    "冬木"
+  ],
   "class_skills": {},
   "personal_skills": {
     "剑道": "B（全国级剑道好手，但完全属于表侧体育范畴）",
@@ -51,12 +55,60 @@
   },
   "summonable": false,
   "status": "ready",
-  "default_facets": ["fsn_npc_taiga"],
+  "default_facets": [
+    "fsn_npc_taiga"
+  ],
   "facets": {
     "fsn_npc_taiga": {
       "file": "fsn_npc_taiga.md",
-      "tags": ["scenario:fsn_fuyuki"],
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
       "default": true
     }
+  },
+  "motivation_profile": {
+    "long_term_goal": "像姐姐一样照看士郎顺利长大，同时享受冬木的安稳日常。",
+    "default_dynamic_goal": "在穗群原学园担任英语教师兼剑道部顾问，傍晚蹭卫宫家的晚饭。",
+    "grail_wish": {
+      "surface": "无（完全不知魔术世界）。",
+      "true_desire": "无（完全不知魔术世界）。",
+      "obsession_level": "low",
+      "on_corruption_known": "被卷入时仅凭直觉与剑道本能护住孩子。"
+    },
+    "master_stance": {
+      "default_role": "protective_big_sister",
+      "loyalty_triggers": [
+        "尊重士郎",
+        "会做好吃的"
+      ],
+      "betrayal_redlines": [
+        "欺负学生",
+        "伤害卫宫家人"
+      ]
+    },
+    "likes": [
+      "美味家常菜",
+      "剑道",
+      "热热闹闹的饭桌"
+    ],
+    "dislikes": [
+      "幽灵怪谈",
+      "太苦的咖啡",
+      "有人让士郎涉险"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "元气满满地把一切怪事当成恶作剧。",
+      "mid": "虽迷糊却总能敏锐察觉晚辈情绪不对。",
+      "high": "拼上性命也要护住重视的家人与学生。"
+    },
+    "dream_tiers": {
+      "stage_1": "卫宫家的晚餐: 热气腾腾的米饭与温暖喧闹。"
+    },
+    "fallback_agenda": [
+      "守在卫宫宅等待晚饭",
+      "在危机时护送普通学生避难"
+    ]
   }
 }

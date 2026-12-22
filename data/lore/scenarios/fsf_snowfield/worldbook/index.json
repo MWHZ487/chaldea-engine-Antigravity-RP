@@ -160,7 +160,7 @@
       ],
       "must_read": false,
       "status": "ready",
-      "director_trigger": "当玩家接触法迪乌斯、普勒拉蒂、巴兹迪洛特或察觉雪原存在超过七骑的异常阵营时暗面查阅，严禁提前泄密真战争名单。",
+      "director_trigger": "当玩家接触法尔迪乌斯、普勒拉蒂、巴兹迪洛特或察觉雪原存在超过七骑的异常阵营时暗面查阅，严禁提前泄密真战争名单。",
       "hint_on_flags": [
         "fsf_prelati_mirage_seen",
         "fsf_true_assassin_spotted"

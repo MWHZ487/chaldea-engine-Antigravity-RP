@@ -30,7 +30,7 @@
     "mode": "no_summon_mystery",
     "allow_extra_classes_default": false,
     "enforce_eastern_exclusion": false,
-    "eastern_exclusion_note": "本世界无圣杯战争与从者召唤，战力核心为直死之魔眼、真祖空想具现化、死徒二十七祖原理血戒、埋葬机关圣器与退魔血统。"
+    "eastern_exclusion_note": "本世界无圣杯战争与从者召唤，战力核心为直死之魔眼、真祖空想具现化、死徒二十七祖固有结界与异能、埋葬机关圣器与退魔血统。"
   },
   "slot_rules": {
     "all_slots_replaceable": true,

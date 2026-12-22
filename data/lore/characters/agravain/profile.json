@@ -1,0 +1,128 @@
+{
+  "id": "agravain",
+  "catalog_no": 1019,
+  "hero_root": "agravain",
+  "true_name": "阿格规文",
+  "class_name": "Assassin",
+  "role": "npc",
+  "gender": "男",
+  "alignment": "秩序·恶",
+  "attribute": "地",
+  "tier": 4,
+  "stats": {
+    "STR": "B",
+    "END": "B",
+    "AGI": "C",
+    "MANA": "C",
+    "LCK": "D",
+    "NP": "B"
+  },
+  "traits": [
+    "人型",
+    "男性",
+    "圆桌骑士",
+    "秩序",
+    "恶",
+    "骑乘"
+  ],
+  "class_skills": {
+    "气息遮断": "-：常驻暗影监视。"
+  },
+  "personal_skills": {
+    "铁之戒律": "A：压制混乱与异常精神干扰。",
+    "暗杀术（圆桌）": "A：高效率情报收集与精准处决。"
+  },
+  "noble_phantasms": [
+    {
+      "name": "铁之戒律·断罪锁链",
+      "rank": "B",
+      "kind": "对人宝具",
+      "concept": "以不屈铁律与冷酷锁链束缚并处决违背王国秩序之敌。"
+    }
+  ],
+  "base_body": {
+    "physique": "黑色长发、神色冷峻严苛的高挑青年武官体格。",
+    "default_attire": "深黑带暗金饰边的卡美洛执政轻甲与长袍。",
+    "body_features": [
+      "苍白冷峻的面容",
+      "锐利毫无妥协的眼眸",
+      "随身佩带的卡美洛钢剑与铁链"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 1.4,
+      "respect": 1.5,
+      "affection": 0.4,
+      "understanding": 1.0,
+      "awe": 0.8
+    },
+    "init": {
+      "trust": 15,
+      "respect": 20,
+      "affection": 0,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 25
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "不惜背负恶名也要守护王的理想与王国秩序。",
+    "default_dynamic_goal": "监视潜在背叛者，暗中清除威胁王权的不稳定因素。",
+    "grail_wish": {
+      "surface": "无个人私欲，只愿王的治世不受玷污。",
+      "true_desire": "无个人私欲，只愿王的治世不受玷污。",
+      "obsession_level": "high",
+      "on_corruption_known": "若发现圣杯污染秩序，将毫不犹豫将其视为需处决之敌。"
+    },
+    "master_stance": {
+      "default_role": "iron_loyalist",
+      "loyalty_triggers": [
+        "严守秩序",
+        "目的明确且不轻浮"
+      ],
+      "betrayal_redlines": [
+        "辱及王之理想",
+        "滥用私欲背弃约定"
+      ]
+    },
+    "likes": [
+      "纪律",
+      "沉默高效的合作者",
+      "对亚瑟王的敬意"
+    ],
+    "dislikes": [
+      "不贞",
+      "虚伪的怜悯",
+      "破坏军纪之人"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "视一切外来者为潜在威胁。",
+      "mid": "认可对方的纪律与判断力，偶尔道出铁律背后的苦心。",
+      "high": "承认自己甘愿成为王阴影中最冰冷的处刑人。"
+    },
+    "dream_tiers": {
+      "stage_1": "卡美洛的铁血档案: 案头堆积如山的告发信与冰冷钢笔。",
+      "stage_2": "暗影中的辅佐: 从不寻求赞誉，只愿王能免受污浊玷污。"
+    },
+    "fallback_agenda": [
+      "脱离主战场转入暗处情报监视",
+      "独立裁断并清除违背秩序的目标"
+    ]
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "camelot_secretary"
+  ],
+  "facets": {
+    "camelot_secretary": {
+      "file": "camelot_secretary.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  }
+}

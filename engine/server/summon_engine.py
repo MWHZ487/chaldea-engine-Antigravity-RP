@@ -1375,7 +1375,7 @@ def summon_servant(
             prof,
             scenario_id=scenario_id,
             allow_fgo=use_fgo,
-            strict_summon_pool=True,
+            strict_summon_pool=(exact_source == "global"),
         )
         matching_facets = allowed_facets if include_non_default else preferred_facets
         # 仅当显式放行特殊角色（allow_unsummonable）且无世界线匹配 tag 时回退到 default=true 侧面

@@ -1,10 +1,11 @@
-# Chaldea Engine（V2.0formal）
+# Chaldea Engine（V2.1）
 
 基于 **Type-Moon（型月）** 世界观构建的 **AI 叙事 × Python 黑盒裁决 × 双模式视觉小说舞台** 跑团引擎。
 
 - **12 条可游玩型月世界线**：Fate/stay night、Fate/Zero、Fate/Samurai Remnant、Fate/Apocrypha、Fate/strange Fake、Fate/Prototype（苍银的碎片 / 本篇）、君主·埃尔梅罗二世事件簿（魔眼搜集列车）、月姬（旧版 / Remake）、空之境界、魔法使之夜（外加自由沙盒 `custom_sandbox` 与 FGO 占位目录）。
 - **143 套宝具 / 异能演出 VFX**：5 套通用模板 + 121 套 Fate 宝具 + 17 套非 Fate 异能（SVG + Canvas 2D 混合渲染，内置离线快照与筛选预览器）。
 - **61 项声明式成就与跨周目继承**：正剧 30 项 + 玩梗 31 项（含彩色隐藏成就 `怎么每一次都有你`），搭配本局专属灵基铭牌与跨世界线继承档案。
+- **V2.1 质量与资源收口**：修复 `catalyst_exact` 剧本本土从者召唤拦截与时间轴兼容兜底，全 12 世界线统一为 V2 时间轴结构；依据型月设定库完成全项目灵格、跨版本术语与 `restricted` 标题防剧透校对；补齐全部 152/152 张 16:9 实景背景图（0 占位图）并同步补全本地角色立绘与头像索引。
 
 ---
 

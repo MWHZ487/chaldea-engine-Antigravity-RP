@@ -7,7 +7,7 @@
   "gender": "女性",
   "alignment": "中立·善",
   "attribute": "人",
-  "tier": 1,
+  "tier": 0,
   "activity_weight": 0.2,
   "stats": {
     "STR": "E",
@@ -64,5 +64,46 @@
       ],
       "default": true
     }
+  },
+  "motivation_profile": {
+    "long_term_goal": "在痛苦中活下去，并渴望姐姐凛和家人能记得自己。",
+    "default_dynamic_goal": "留在间桐宅深处沉默承受改造与训练，尽量不惹来脏砚的注意。",
+    "grail_wish": {
+      "surface": "无（已被绝望压抑得不敢许愿）。",
+      "true_desire": "无（已被绝望压抑得不敢许愿）。",
+      "obsession_level": "low",
+      "on_corruption_known": "在黑暗中若遇一丝温暖便会拼命抓住。"
+    },
+    "master_stance": {
+      "default_role": "broken_child",
+      "loyalty_triggers": [
+        "不带怜悯的温柔",
+        "提起远坂家"
+      ],
+      "betrayal_redlines": [
+        "冷漠的抛弃"
+      ]
+    },
+    "likes": [
+      "姐姐的丝带",
+      "微弱的阳光",
+      "不被注视的安静"
+    ],
+    "dislikes": [
+      "地下虫库",
+      "绝望的哭泣"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "空洞而温顺地低着头，不敢抬头对视。",
+      "mid": "偶尔会流露微弱而脆弱的求救信号。",
+      "high": "把唯一给予善意的人视作黑夜中的微光。"
+    },
+    "dream_tiers": {
+      "stage_1": "褪色的红丝带: 被封存在间桐宅阴影下的童真。"
+    },
+    "fallback_agenda": [
+      "沉默隐匿于间桐宅内等待战争落幕"
+    ]
   }
 }

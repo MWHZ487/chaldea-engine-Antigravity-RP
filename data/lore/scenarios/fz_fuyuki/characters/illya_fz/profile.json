@@ -7,7 +7,7 @@
   "gender": "女性",
   "alignment": "中立·善",
   "attribute": "人",
-  "tier": 1,
+  "tier": 0,
   "activity_weight": 0.2,
   "stats": {
     "STR": "E",
@@ -64,5 +64,46 @@
       ],
       "default": true
     }
+  },
+  "motivation_profile": {
+    "long_term_goal": "等待父母凯旋，一家人在爱因兹贝伦城永远在一起。",
+    "default_dynamic_goal": "在冬木远方的雪原城堡中等待切嗣与爱丽丝菲尔的消息。",
+    "grail_wish": {
+      "surface": "无（尚年幼，只想要父母陪伴）。",
+      "true_desire": "无（尚年幼，只想要父母陪伴）。",
+      "obsession_level": "low",
+      "on_corruption_known": "若感到被抛弃，孤独会埋下日后的怨恨阴影。"
+    },
+    "master_stance": {
+      "default_role": "innocent_child",
+      "loyalty_triggers": [
+        "温柔陪伴",
+        "提起爱丽丝菲尔"
+      ],
+      "betrayal_redlines": [
+        "欺骗并抛下她"
+      ]
+    },
+    "likes": [
+      "雪花",
+      "妈妈讲的故事",
+      "和塞拉/莉洁莉特散步"
+    ],
+    "dislikes": [
+      "长久的分离",
+      "冰冷空荡的房间"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "带着贵族小姐的矜持打量陌生人。",
+      "mid": "很快露出孩子气的依恋与好奇。",
+      "high": "把真心陪伴自己的人视为重要的家人。"
+    },
+    "dream_tiers": {
+      "stage_1": "雪林里的三人手牵手: 年幼少女最单纯而脆弱的心愿。"
+    },
+    "fallback_agenda": [
+      "留在爱因兹贝伦城等待父母归来"
+    ]
   }
 }
