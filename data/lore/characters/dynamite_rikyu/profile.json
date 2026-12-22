@@ -1,0 +1,83 @@
+{
+    "id": "dynamite_rikyu",
+    "hero_root": "sen_no_rikyu",
+    "true_name": "炸药利休（千利休＆驹姬）",
+    "class_name": "Foreigner",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "人",
+    "default_facets": [
+        "summer_dynamite_rikyu"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "A",
+        "END": "B+",
+        "AGI": "C",
+        "MANA": "B",
+        "LCK": "C-",
+        "NP": "B"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "领域外生命",
+        "混沌",
+        "夏模式"
+    ],
+    "class_skills": {
+        "领域外的生命（Re）": "C（在盛夏海滩与驹姬灵基奇妙共振而显现的异界茶席波长，兼备深渊静谧与盛夏狂热）",
+        "一莲托生": "B（千利休的侘寂黑影与明媚活泼的『Cutie 驹』表里一体、随时切换主导权的复合灵基连携）",
+        "和敬清寂": "A（哪怕海滩场面如何爆炸喧嚣，点茶之心依旧澄明如镜的茶圣至高境地）",
+        "道具作成（抹茶拿铁）": "B（将正统侘茶技艺与夏日冰饮大胆融合，调制出兼具清心治愈与魔力振奋奇效的特制冰抹茶拿铁）"
+    },
+    "personal_skills": {
+        "性感与美丽": "EX（セクシー＆ビューティ / Sexy & Beauty；驹姬兴致高涨全力主张的夏日时尚魅力宣言，令敌方目眩神迷并大幅提振己方全军气势）",
+        "悠远之黑": "A（悠遠なる黒；利休引以为傲的深邃漆黑美学，哪怕在烈日骄阳下也能展开吞没光影与攻势的静寂暗幕）",
+        "Re/Q": "B（利休『Rikyu』与重置革新『Re/Q』的双关茶道战技，灵活反转攻守态势并引爆蓄积的怨念漆黑魔力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "涅槃寂静·万物一如",
+            "ruby": "Dynamite Re/Q",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "将极致静寂的一叠半草庵茶室与字面意义上的『Dynamite（炸药级盛夏狂欢）』强行融为一体的破格海滨茶会；在巨大漆黑茶碗旋涡吞没骄阳与海浪的一瞬引爆绚烂震撼的抹茶黑潮，令一切烦忧与强敌尽归寂静"
+        }
+    ],
+    "base_body": {
+        "physique": "常态（一破／二破）为身高 132cm、灵基质量 132kg 的娇小灵动少女姿态（由欢快活泼的『Cutie 驹』主导表侧）；灵基三破完全解放时则化作高 190cm、质量 1000kg 的修长黑衣茶圣御姐威容",
+        "default_attire": "漆黑侘寂和风墨色与绚丽夏日海滩时尚大胆撞色的水着茶人礼装，随身携带着特制冰抹茶茶筅、黑乐茶碗与盛夏遮阳伞",
+        "body_features": [
+            "千利休与驹姬灵基换装转职而成的盛夏 Foreigner 形态，冠以惊世骇俗的『炸药利休（Dynamite Rikyu）』名号",
+            "驹姬高喊着『Sexy & Beauty！』享受碧海蓝天的天真烂漫，与利休一边扶额叹气说“有伤侘寂风雅”一边默默奉上绝品冰抹茶拿铁的反差日常",
+            "漆黑怨念在盛夏阳光下转化为了极具爆发力的『Dynamite Re/Q』，既能静心点茶亦能把不解风情的敌人连同酷暑一并炸飞"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 5,
+            "awe": 5,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_dynamite_rikyu": {
+            "file": "summer_dynamite_rikyu.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

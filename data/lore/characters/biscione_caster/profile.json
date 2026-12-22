@@ -1,0 +1,84 @@
+{
+    "id": "biscione_caster",
+    "hero_root": "biscione",
+    "true_name": "比肖内（Caster）",
+    "class_name": "Caster",
+    "gender": "女性",
+    "alignment": "秩序·中庸",
+    "attribute": "地",
+    "default_facets": [
+        "biscione_mage"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "B",
+        "END": "B",
+        "AGI": "A",
+        "MANA": "A+",
+        "LCK": "D",
+        "NP": "C"
+    },
+    "traits": [
+        "龙",
+        "人型",
+        "女性",
+        "中庸",
+        "秩序",
+        "夏模式"
+    ],
+    "class_skills": {
+        "阵地作成": "A（能在海滨与水畔迅速搭建起清凉舒适的临时外勤服务站与避暑结界）",
+        "道具作成": "C（擅长制作防暑清凉喷雾、精致路亚拟饵与龙牙小护符）",
+        "神性": "B（源自意大利伦巴第古老水蛇信仰与米兰维斯孔蒂纹章毒龙传说的灵格余晖）",
+        "龙种": "B（承袭幻兽比肖内的龙蛇血脉，具备出色的水域适应力与魔力循环韧性）"
+    },
+    "personal_skills": {
+        "夏日出差者": "A（夏の出張者；背着满满装备赶赴海边外勤的认真职场新人干劲，为全队提供敏捷后勤整备与支援）",
+        "龙牙垂钓": "A（トゥース・フィッシング / Tooth Fishing；因把钓鱼抛竿的『Cast』误听成『Caster』而转职魔术师的奇妙绝活，能精准抛投魔力钩锁捕捉战机）",
+        "海风的龙蛇加护": "EX（唤起清爽水雾与守护龙蛇幻影驱散酷暑与异常状态，大幅强化同伴的魔力续航与防护）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "龙牙幻想·播撒之众",
+            "ruby": "Draconic Spartoi",
+            "rank": "B",
+            "kind": "对军宝具",
+            "concept": "将神话中播撒龙牙化作战士（Spartoi）的典故与盛夏海钓结合，挥动特制钓竿向水面抛出闪耀龙牙，瞬间唤醒成群结队、干劲十足的迷你龙牙使魔协同冲锋，以轻快却密集的魔力浪潮淹没敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 148cm，体重 52kg，娇小丰润、充满朝气又总带着一丝职场新人紧张感的龙蛇少女体态，翠绿与浅色挑染的柔顺发丝随海风轻晃，眼神清澈认真",
+        "default_attire": "兼具夏日海钓户外风与清凉泳装设计的出差特勤夏装，随身挎着装满路亚鱼饵、防晒用品与工作手册的防水小包，手持精密魔术路亚钓竿",
+        "body_features": [
+            "从枪阶换装转职而来的盛夏 Caster 灵基，把海滩度假也当成『夏季外勤出差』全力以赴的努力家",
+            "因为把钓鱼术语抛竿『Cast』理解成了魔术师『Caster』，硬是用苦练出的神乎其技路亚抛投撑起了 Caster 职阶",
+            "对同伴的健康与防暑关怀备至，背包里永远备着齐全的创可贴、盐糖与冰毛巾"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 5,
+            "awe": 5,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "biscione_mage": {
+            "file": "biscione_mage.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

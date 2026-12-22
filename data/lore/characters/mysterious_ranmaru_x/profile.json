@@ -1,0 +1,79 @@
+{
+    "id": "mysterious_ranmaru_x",
+    "hero_root": "ranmaru_x",
+    "true_name": "谜之兰丸X",
+    "class_name": "Avenger",
+    "gender": "无（自称“既非男也非女，就是兰丸！”的中性美少年/少女体态）",
+    "alignment": "中立·善",
+    "attribute": "星",
+    "default_facets": [
+        "space_ranmaru_x"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "C",
+        "NP": "B"
+    },
+    "traits": [
+        "人型",
+        "从者宇宙",
+        "复仇者"
+    ],
+    "class_skills": {
+        "复仇者": "B（虽然挂着 Avenger 职阶，却其实是个超级乖巧忠诚的宇宙小侍从，所谓“复仇”多半只是为了替信长大人打抱不平）",
+        "忘却补正": "B（永远铭记着从者宇宙本能寺里信长大人的光辉）",
+        "自我回复（魔力）": "C（只要一想起信长大人的教诲，就会立刻充满干劲）"
+    },
+    "personal_skills": {
+        "宇宙小姓": "A（继承自织田信长最忠诚侍从『森兰丸』的绝对忠心与细致照料，能够无微不至地为御主提供辅助与守护）",
+        "兰丸眼": "B（拥有极其敏锐的宇宙级直觉，能够迅速识破潜伏的危险与敌方破绽）",
+        "魔王侍从（宇宙）": "A（在危急时刻迸发出超越寻常侍从的凌厉星光剑气，扫清一切妨碍主君的敌人）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "兰丸·星之魔枪",
+            "ruby": "Ranmaru X · Stardust",
+            "rank": "B",
+            "kind": "对军宝具",
+            "concept": "将从者宇宙中所有『兰丸』的绝对忠诚与星辰能量凝结于手中的科幻双刃长枪，伴随少年/少女清亮坚定的宣言，化作席卷整片战场的璀璨星光风暴贯穿敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 156cm，体重 44kg，纤细秀美、完全分不清性别的中性美少年／少女体态，柔顺深黑短发略带红紫挑染，清澈认真的深红双瞳",
+        "default_attire": "漆黑、深红与银白星纹交织的从者宇宙复古科幻和风小姓轻甲礼装，手持闪耀着紫红能量光的科幻太刀／长枪",
+        "body_features": [
+            "来自平行『从者宇宙』的超级忠诚小姓（坚信“只要足够努力、绝对忠诚，不管是信长大人还是御主都会开心的！”）",
+            "极致的『兰丸就是兰丸』中性魅力（性格乖巧、认真、礼貌得像个模范管家兼骑士，偶尔会因为太过认真而闹出可爱的小天然）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.25,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "space_ranmaru_x": {
+            "file": "space_ranmaru_x.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

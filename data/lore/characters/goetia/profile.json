@@ -1,0 +1,135 @@
+{
+  "id": "goetia",
+  "hero_root": "goetia",
+  "true_name": "盖提亚",
+  "class_name": "Beast I",
+  "gender": "无（外貌为威严魁梧的男性魔神王姿态）",
+  "alignment": "混沌·恶",
+  "attribute": "兽",
+  "default_facets": [
+    "beast_of_pity",
+    "king_of_humans"
+  ],
+  "tier": 7,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "D",
+    "MANA": "A+++",
+    "LCK": "B",
+    "NP": "A+++"
+  },
+  "traits": [
+    "王",
+    "人类恶",
+    "人型",
+    "魔神"
+  ],
+  "class_skills": {
+    "兽之权能": "C（对人类史与凡人存在具备压倒性的上位压制与概念优势）",
+    "单独显现": "A（无需依赖御主或外部灵脉即可跨越时空稳固现界，免疫常规即死与时间悖论干涉）",
+    "否定召唤": "EX（『Nega-Summon』，作为魔术王七十二柱魔神的集合体，能够从根本上否定并无效化由英灵召唤系统降临的常规从者宝具冲击）"
+  },
+  "personal_skills": {
+    "召唤术": "EX（随时从时间神殿唤出并统御七十二柱魔神柱群，构建永不枯竭的魔术炮火与再生阵线）",
+    "千里眼": "EX（继承自所罗门遗体的终极视界，看穿过去与未来三千年人类史的全部因果与悲剧）",
+    "所罗门之戒": "EX（凭寄宿于所罗门遗体之权能，支配并无效化全人类魔术体系，唯有在第十戒与《Ars Nova》发动后方才崩溃）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "戴冠之时已至，此乃开启一切之物",
+      "ruby": "Ars Almadel Salomonis",
+      "rank": "EX",
+      "kind": "对人理宝具",
+      "concept": "将烧却三千年人类史所收集的亿万热量汇聚成覆盖地球的光之带，每一道光束皆拥有媲美圣剑全力的毁灭热能，足以贯穿星球表面并逆溯时间重塑宇宙创生"
+    },
+    {
+      "name": "诞生之时已至，此乃修正一切之物",
+      "ruby": "Ars Paulina",
+      "rank": "EX",
+      "kind": "固有结界",
+      "concept": "构筑位于通常时间轴之外的『冠位时间神殿』，在神殿存在期间，七十二柱魔神拥有近乎无限的再生与魔力循环"
+    }
+  ],
+  "base_body": {
+    "physique": "身高约 240cm（魔神王形态极其高大魁梧，充满压倒性非人威压），银白长发披散，肌肤呈现深邃青黑与熔金魔术纹路，赤金双瞳冷酷而充满悲悯",
+    "default_attire": "黑金与深红交织的繁复魔神王礼袍，十指戴着闪耀威光的魔术王之戒（人王形态下则收敛非人巨躯，化为伤痕累累却眼神清澈的人类男子体态）",
+    "body_features": [
+      "七十二柱魔神集合体（本质上并非单一个体，而是所罗门生前构筑的人理烧却式魔术回路群体所觉醒的群体知性）",
+      "『怜悯』之人类恶（并非出于残忍私欲毁灭人类，而是因见证了人类三千年来的痛苦、死亡与愚蠢，出于高高在上的怜悯企图亲手重造“没有死亡的新星球”）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.35,
+      "affection": 0.1,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 5,
+      "respect": 10,
+      "affection": 0,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 40
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "beast_of_pity": {
+      "file": "beast_of_pity.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    },
+    "king_of_humans": {
+      "file": "king_of_humans.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": false
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "从根本上改写包含「死亡」在内的脆弱人类存在机制",
+    "default_dynamic_goal": "冷酷审视人类史中的愚蠢与挣扎，验证自身宏大演算",
+    "grail_wish": {
+      "surface": "这等残缺的圣杯连作为燃料都嫌寒酸，远不及我之人理烧却大业。",
+      "true_desire": "源于对人类短暂生命与无尽痛苦的悲悯与暴怒，终究想赋予生命无需恐惧死亡的意义。",
+      "obsession_level": "absolute",
+      "on_corruption_known": "冷眼断言此世污染正是人类丑陋欲望的产物，视之为必须彻底焚尽的腐朽杂质。",
+      "rewrite_hint": "极高羁绊下会放下宏大威压，以低沉而略显困惑的声音询问你为何仍愿意珍惜如此短暂的生命。"
+    },
+    "master_stance": {
+      "default_role": "威严绝对、充满悲悯与傲慢的裁定者",
+      "loyalty_triggers": [
+        "即便知晓自身渺小仍勇敢挺身而出的凡人尊严",
+        "直面宏大议题而不怯懦逃避"
+      ],
+      "betrayal_redlines": [
+        "卑劣自私地消耗他人生命",
+        "沉迷于毫无价值的廉价享乐"
+      ]
+    },
+    "likes": [
+      "坚定不屈的人类意志与完美精密的术式构造"
+    ],
+    "dislikes": [
+      "无意义的互噬与自暴自弃"
+    ],
+    "special_ties": [
+      {
+        "target": "solomon",
+        "relation": "挥之不去的原初王影",
+        "trigger": "声音瞬间低沉剧烈波动，透出深沉不甘与哀伤。"
+      }
+    ],
+    "fallback_agenda": [
+      "解析当前世界灵脉结构并构建压倒性魔术阵地"
+    ]
+  }
+}

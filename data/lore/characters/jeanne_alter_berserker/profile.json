@@ -1,0 +1,79 @@
+{
+    "id": "jeanne_alter_berserker",
+    "hero_root": "jeanne_alter",
+    "true_name": "贞德〔Alter〕",
+    "class_name": "Berserker",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "人",
+    "default_facets": [
+        "servafes_doujin_jalter"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "B",
+        "END": "D",
+        "AGI": "B+",
+        "MANA": "B",
+        "LCK": "C",
+        "NP": "A+"
+    },
+    "traits": [
+        "阿尔托莉雅脸",
+        "贞德脸",
+        "龙",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "狂化": "EX（并非丧失理智的嗜血发狂，而是将全部偏执与热情彻底倾注于『在夏威夷同人展上画出绝世神作本子、彻底赢过泳装贞德！』的究极修罗场赶稿狂热）"
+    },
+    "personal_skills": {
+        "黑之彩": "B（作为同人漫画社团『Gespenst Ketzer』主笔所磨砺出的黑炎笔触与闪避直觉，在危机中轻盈规避致命打击）",
+        "一闪的落幕": "A（将熬夜赶稿的绝望、不甘与漆黑龙炎凝聚于三把中二名刀之上，瞬间引爆极度凶狠的烈焰斩击）",
+        "燃尽灵魂！": "A（源自赶稿死线（Deadline）逼近时的极限爆肝意志，以微弱生命透支为代价强行点燃磅礴魔力与灼烧黑炎）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "烧却天理·鏖杀龙",
+            "ruby": "Völkermord Feuerdrache",
+            "rank": "A+",
+            "kind": "对人宝具",
+            "concept": "将中二之魂燃烧至巅峰、以德语咏唱解放的漆黑火龙绝杀；双手挥舞燃着苍黑烈焰的太刀（荒霸吐七十二闪等）斩出暴雨般的狂乱连击，随后召唤一条遮蔽天际的漆黑炎龙俯冲将单体强敌彻底焚成焦炭"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 159cm，体重 44kg，纤细匀称、曲线优美的少女体态，银白及肩短发，充满傲娇、中二帅气感与熬夜赶稿黑眼圈（雾）的锐利金瞳",
+        "default_attire": "漆黑酷炫的比基尼泳装外搭印有德语中二词与火焰纹饰的宽松黑色连帽短外套，腰间佩挂着造型极其拉风的数柄太刀与小太刀",
+        "body_features": [
+            "热血同人漫画家（在夏威夷为了在同人展上彻底碾压泳装贞德，拉着御主组建社团通宵爆肝画漫画，一边傲娇骂你笨手笨脚一边其实超依赖你的助手支援）",
+            "中二病全开的太刀剑豪（嘴上说着“才不是因为喜欢日本漫画才用太刀和德语必杀技的！”，实际上起名中二到让旁边的人脚趾抠地）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 15
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "servafes_doujin_jalter": {
+            "file": "servafes_doujin_jalter.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

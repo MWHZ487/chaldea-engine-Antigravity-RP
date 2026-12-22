@@ -1,0 +1,107 @@
+{
+  "id": "sajyou_manaka_dark",
+  "true_name": "沙条爱歌（黑化）",
+  "aliases": [
+    "沙条爱歌（黑化）"
+  ],
+  "gender": "女性",
+  "origin": "fproto_1999",
+  "class_name": null,
+  "role": "master",
+  "hero_root": "sajyou_manaka_dark",
+  "alignment": "混沌·恶",
+  "attribute": "天",
+  "tier": 1,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "C",
+    "LCK": "C",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {},
+  "noble_phantasms": [],
+  "traits": [
+    "人类"
+  ],
+  "base_body": {
+    "physique": "笼罩在漆黑泥雾与惨白微光中的绝美少女身影",
+    "default_attire": "符合角色身份的日常装束。",
+    "body_features": [
+      "沙条爱歌（黑化）特有的存在感"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "proto1999_manaka_dark"
+  ],
+  "facets": {
+    "proto1999_manaka_dark": {
+      "file": "proto1999_manaka_dark.md",
+      "tags": [
+        "scenario:fproto_1999"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "无法原谅被背刺与遗弃的痛楚，执意将一切拉入黑化的终局。",
+    "default_dynamic_goal": "再一次夺回只属于自己的亚瑟王子。",
+    "grail_wish": {
+      "surface": "再一次夺回只属于自己的亚瑟王子。",
+      "true_desire": "无法原谅被背刺与遗弃的痛楚，执意将一切拉入黑化的终局。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "谨慎试探各方底细的参战者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "微笑冰冷甜美，指尖环绕着足以吞噬灵脉的黑泥。",
+      "mid": "对能挺到她眼前的挑战者露出一丝兴味。",
+      "high": "声音微颤地低语：难道连你也要从我身边夺走一切吗？"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

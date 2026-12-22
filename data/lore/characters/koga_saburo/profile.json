@@ -1,0 +1,137 @@
+{
+  "id": "koga_saburo",
+  "hero_root": "koga_saburo",
+  "true_name": "甲贺三郎",
+  "class_name": "Assassin",
+  "slot": "assassin",
+  "master_id": "dorothea_coyett",
+  "gender": "男性",
+  "alignment": "中立·中庸",
+  "attribute": "地",
+  "tier": 3,
+  "stats": {
+    "STR": "B+",
+    "END": "C+",
+    "AGI": "A",
+    "MANA": "C",
+    "LCK": "EX",
+    "NP": "B"
+  },
+  "traits": [
+    "人型",
+    "蛇",
+    "魔性",
+    "忍术",
+    "日本",
+    "Assassin",
+    "江户",
+    "盈月"
+  ],
+  "class_skills": {
+    "气息遮断": "A（甲贺忍道之源流与地穴潜行之能）"
+  },
+  "personal_skills": {
+    "地穴遍游": "A（曾坠入地底国度周游诸国并返还现世的异能体魄）",
+    "伊吹神之诅咒": "B（受伊吹山之神诅咒化蛇之躯带来的剧毒与畸变攻击）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "诹访大明神·地穴蛇行",
+      "ruby": "Koga Saburo",
+      "rank": "B",
+      "kind": "对人/对军宝具",
+      "concept": "解放潜藏体内的巨蛇诅咒与地下奔行之力，自敌人盲区骤然贯穿并缠杀目标。"
+    }
+  ],
+  "base_body": {
+    "physique": "身形矫健阴郁、披覆深青忍装与蛇纹护肩的冷峻忍者",
+    "default_attire": "漆黑与深绿相间的古式甲贺忍装，腰佩短刀与锁镰暗器",
+    "body_features": [
+      "隐于暗影时气息几近断绝，隐约散发湿冷泥土与蛇鳞气息"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.15,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "abyss_serpent_wanderer"
+  ],
+  "facets": {
+    "abyss_serpent_wanderer": {
+      "file": "abyss_serpent_wanderer.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "履行对多罗蒂娅的契约护卫之责，绝不重演遭人背叛抛弃之痛",
+    "default_dynamic_goal": "在横须贺与两港间隐匿巡哨，截杀企图渗入西洋魔术阵地的刺客",
+    "grail_wish": {
+      "surface": "助御主赢下盈月之仪，平安返还",
+      "true_desire": "寻得一位绝不会背弃同行者的真正归宿",
+      "obsession_level": "medium",
+      "on_corruption_known": "低哑轻哼——这世间满是污浊算计，但只要契约未碎，利刃便仍在主君掌中"
+    },
+    "master_stance": {
+      "default_role": "沉默锐利的阴影利爪",
+      "loyalty_triggers": [
+        "信守承诺、绝不背弃下属",
+        "对受诅咒或异形者报以平等待遇"
+      ],
+      "betrayal_redlines": [
+        "背叛手足与盟友",
+        "把护卫当成一次性的弃子"
+      ]
+    },
+    "likes": [
+      "静谧无光的地穴与夜雾",
+      "忠义磊落之人"
+    ],
+    "dislikes": [
+      "兄长般的虚伪笑容",
+      "无休止的喧嚣宴乐"
+    ],
+    "special_ties": [
+      {
+        "target": "dorothea_coyett",
+        "relation": "主从护卫",
+        "trigger": "多罗蒂娅遭遇突袭或自责时会默默现身挡在最前"
+      }
+    ],
+    "bond_layers": {
+      "low": "隐没在房梁与夜色中，只以简短音节汇报敌情。",
+      "mid": "认可懂得体恤忍者的异国少女御主。",
+      "high": "坦白自己对伊吹神诅咒与人世冷暖的沉重厌倦。"
+    },
+    "fallback_agenda": [
+      "若失去横须贺阵营，仍隐入江户地下暗渠与港口仓库区独行避险。",
+      "局势剧变时优先护送多罗蒂娅突围海港航线。"
+    ],
+    "dream_tiers": {
+      "stage_1": "夜风掠过瓦檐的极轻摩擦声，潮湿泥土里混杂着地下洞穴的幽冷气息。",
+      "stage_2": "奉命潜入无尽黑暗的年轻武士，在背叛与诅咒中孤身坠入地底深渊。",
+      "stage_3": "重返人间时早已面目全非、不容于世，只剩对伊吹神诅咒与人世冷暖的沉重厌倦。",
+      "stage_4": "藏在阴影里的沉默忍者，心底唯一追寻的是一份绝不会再背弃同行者的真正归宿。"
+    }
+  },
+  "catalog_no": 1003
+}

@@ -1,0 +1,109 @@
+{
+  "id": "suuse_ritsuka",
+  "hero_root": "suuse_ritsuka",
+  "true_name": "周濑律架",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.4,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "D",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "修女",
+    "教会"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "观察洞悉": "B（冷静打量往来教会之人）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "与唯架相似却神色明显更机敏锐利的修女",
+    "default_attire": "合田教会修女服",
+    "body_features": [
+      "偶尔流露超出年龄的老成与警惕"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_suuse_ritsuka"
+  ],
+  "facets": {
+    "mahoyo_suuse_ritsuka": {
+      "file": "mahoyo_suuse_ritsuka.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守护合田教会与姐姐唯架，绝不让怪人扰乱小镇安宁",
+    "default_dynamic_goal": "活泼勤快地在教会与城镇间跑腿，是合田教会最灵动的耳目",
+    "grail_wish": {
+      "surface": "谁敢欺负姐姐我就用扫帚赶出去！",
+      "true_desire": "渴望快点长大，真正成为能保护姐姐的可靠力量",
+      "obsession_level": "low",
+      "on_corruption_known": "皱起眉叉起腰——哎？这附近的结界好像不太对劲哦"
+    },
+    "master_stance": {
+      "default_role": "率真明朗、护姐心切的教会少女",
+      "loyalty_triggers": [
+        "真诚守礼、尊重姐妹二人"
+      ],
+      "betrayal_redlines": [
+        "轻慢唯架或大闹教堂"
+      ]
+    },
+    "likes": [
+      "姐姐的笑容与美味点心"
+    ],
+    "dislikes": [
+      "阴沉沉的魔术师争斗"
+    ],
+    "special_ties": [
+      {
+        "target": "suuse_yuika",
+        "relation": "最爱的姐姐",
+        "trigger": "一切判断都以姐姐安危为最高优先"
+      }
+    ],
+    "bond_layers": {
+      "low": "笑容爽朗、行动力极强的见习修女妹妹。",
+      "mid": "对教会退魔与三咲地脉异动略知一二。",
+      "high": "坚定立誓无论外边风浪多大都要守好这座小教堂。"
+    },
+    "fallback_agenda": [
+      "留在合田教会照看姐姐并传递小镇异常。",
+      "危机逼近时积极协助隐匿与疏散。"
+    ]
+  }
+}

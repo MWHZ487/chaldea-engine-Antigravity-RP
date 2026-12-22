@@ -1,0 +1,81 @@
+{
+    "id": "valkyrie_assassin",
+    "hero_root": "valkyrie",
+    "true_name": "瓦尔基里〔Assassin〕（斯露德／希露德／奥尔特琳德）",
+    "class_name": "Assassin",
+    "gender": "女性（三姐妹独立灵基可切换，活动奖励从者）",
+    "alignment": "秩序·善",
+    "attribute": "天",
+    "default_facets": [
+        "summer_valkyrie_trio"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "女武神",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "气息遮断": "B（为了在北极圈夏日乐园中默默执行巡逻护卫任务而习得的轻盈隐匿技巧）",
+        "对魔力": "B（源自北欧女武神的神代抗魔加护）",
+        "神性": "B（主神奥丁所创的北欧神灵战斗终端血脉）"
+    },
+    "personal_skills": {
+        "原初卢恩（夏）": "B（以北欧符文护佑自己与姐妹，赋予极其稳健的团队魔力运转与爆发支持）",
+        "女武神的假期": "A（虽嘴上依然一丝不苟地喊着“正在执行乐园警备任务！”，实则开心得像小孩子一样享受着泳装与刨冰）",
+        "三姐妹的羁绊": "EX（无论选定斯露德、希露德还是奥尔特琳德为主体，姐妹们都会默契十足地在背后提供全方位支援）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "终末幻想·夏日之光",
+            "ruby": "Ragnarök Lífþrasir · Summer",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "三位女武神姐妹在晴空下展开雪白圣洁的光之羽翼与原初卢恩法阵，伴随夏日海风与北欧极光般的清凉能量，化作三道高速交错的璀璨飞光横扫并净化整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "斯露德（冷静认真银发）、希露德（元气可爱粉发）、奥尔特琳德（文静羞怯黑发），身高均约 163cm，体态轻盈匀称如北欧雪莲，散发着纯洁神圣与少女青春并存的清澈魅力",
+        "default_attire": "蓝白、冰紫与金边交织的北极圈夏日警备队风清凉泳装与轻盈半透明小披肩，背生闪耀着淡蓝微光的精致能量羽翼",
+        "body_features": [
+            "三位一体、个性鲜明的『女武神三姐妹』（斯露德严谨端庄、希露德元气热情、奥尔特琳德害羞体贴——无论哪个都是对御主无比忠诚可爱的北欧天使）",
+            "第一次体验『属于自己的暑假』（告别了机械式收割亡魂的冰冷使命，学会了微笑、选泳装、吃冰淇淋与珍惜伙伴的纯粹感情）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.3,
+            "understanding": 0.1,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_valkyrie_trio": {
+            "file": "summer_valkyrie_trio.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

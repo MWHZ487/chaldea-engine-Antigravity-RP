@@ -1,0 +1,111 @@
+{
+  "id": "kurogiri_satsuki",
+  "hero_root": "kurogiri_satsuki",
+  "true_name": "玄雾皋月",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·恶",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.5,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔术师",
+    "起源觉醒",
+    "礼园"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "统一语言": "A（利用古老神代语言支配他人记忆与认知）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "温文尔雅、气度沉静的礼园女学院男教师",
+    "default_attire": "整齐西装与领带",
+    "body_features": [
+      "举手投足满是虚伪而精密的从容"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.25,
+      "affection": 0.05,
+      "understanding": 0.35,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_kurogiri_satsuki"
+  ],
+  "facets": {
+    "knk_kurogiri_satsuki": {
+      "file": "knk_kurogiri_satsuki.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以『统一语言』与妖精记忆操控礼园女学院，验证自身执念",
+    "default_dynamic_goal": "作为礼园温和儒雅的老师潜伏讲台，暗中抹除学生记忆并散播异样",
+    "grail_wish": {
+      "surface": "让遗忘带来的纯洁记忆永远停留在学院里",
+      "true_desire": "填补昔日迷失妖精乡后永生无法回归的空洞遗憾",
+      "obsession_level": "medium",
+      "on_corruption_known": "温和微笑镜片反光——忘记痛苦，难道不是一种仁慈吗？"
+    },
+    "master_stance": {
+      "default_role": "温和斯文却暗藏危险催眠术式的教师",
+      "loyalty_triggers": [
+        "对语言学、古史与妖精传说的深厚造诣"
+      ],
+      "betrayal_redlines": [
+        "粗暴闯入学院强行破坏结界"
+      ]
+    },
+    "likes": [
+      "静谧古典的学院图书室",
+      "纯粹无瑕的文字"
+    ],
+    "dislikes": [
+      "喧嚣蛮横的暴力破坏"
+    ],
+    "special_ties": [
+      {
+        "target": "kokutou_azaka",
+        "relation": "学院师生",
+        "trigger": "面对敏锐的鲜花时会不动声色地试图遮掩异变"
+      }
+    ],
+    "bond_layers": {
+      "low": "举止斯文礼貌得挑不出毛病的外语教师。",
+      "mid": "以轻柔话语悄无声息扭曲他人认知与记忆。",
+      "high": "坦然承认自己只是再也找不到故乡路的空壳。"
+    },
+    "fallback_agenda": [
+      "若未被及时揭破，将在礼园暗中扩大失忆怪谈范围。",
+      "高偏离下可能提前与鲜花及两仪式爆发正面冲突。"
+    ]
+  }
+}

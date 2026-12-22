@@ -1,0 +1,149 @@
+{
+  "id": "humbaba",
+  "true_name": "芬巴巴",
+  "aliases": [
+    "胡姆巴巴",
+    "真Berserker",
+    "Humbaba"
+  ],
+  "gender": "无",
+  "origin": "fsf_snowfield",
+  "class_name": "Berserker",
+  "role": "servant",
+  "hero_root": "humbaba",
+  "alignment": "混沌·中庸",
+  "attribute": "天",
+  "tier": 5,
+  "stats": {
+    "STR": "A+",
+    "END": "A+",
+    "AGI": "B",
+    "MANA": "A",
+    "LCK": "E",
+    "NP": "A+"
+  },
+  "class_skills": {
+    "狂化": "A"
+  },
+  "personal_skills": {
+    "杉林守护": "A",
+    "神造怪力": "A+"
+  },
+  "noble_phantasms": [
+    {
+      "name": "杉林守护者",
+      "ruby": "Cedar Forest Guardian",
+      "rank": "A+",
+      "kind": "对城/对军宝具",
+      "concept": "解放乌鲁克神话时代巨兽之怒，七重咆哮声浪与裂地巨木摧毁眼前一切。"
+    }
+  ],
+  "traits": [
+    "超巨大",
+    "魔性",
+    "神性",
+    "猛兽",
+    "乌鲁克"
+  ],
+  "base_body": {
+    "physique": "巍峨如移动山岳般披覆巨木与黑曜石壳甲的远古神造守护兽",
+    "default_attire": "缠绕着焦灼熔纹与翠绿苔藓的远古树甲。",
+    "body_features": [
+      "一举一动伴随震撼地表的低频咆哮",
+      "面对吉尔伽美什与恩奇都时会迸发跨越千年的宿怨"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "fsf_humbaba"
+  ],
+  "facets": {
+    "fsf_humbaba": {
+      "file": "fsf_humbaba.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "向闯入并摧毁杉林的昔日双王讨还血债，守护被托付的弱小生命。",
+    "default_dynamic_goal": "听从哈露莉的怒火指引，在森林神殿与荒漠间碾碎敌人。",
+    "grail_wish": {
+      "surface": "听从哈露莉的怒火指引，在森林神殿与荒漠间碾碎敌人。",
+      "true_desire": "向闯入并摧毁杉林的昔日双王讨还血债，守护被托付的弱小生命。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "沉默狂暴却极其护短的远古守护巨兽",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "静谧广袤的森林",
+      "忠诚温柔的少女"
+    ],
+    "dislikes": [
+      "砍伐破坏与傲慢的神王"
+    ],
+    "special_ties": [
+      {
+        "target": "haruri_borzak",
+        "relation": "复仇少女御主",
+        "trigger": "无声地庇护在她身前，回应她的悲鸣。"
+      },
+      {
+        "target": "gilgamesh",
+        "relation": "千年宿敌",
+        "trigger": "察觉英雄王气息时会爆发出震天狂吼。"
+      },
+      {
+        "target": "enkidu",
+        "relation": "千年宿敌",
+        "trigger": "看见天之锁时陷入极端狂暴。"
+      }
+    ],
+    "bond_layers": {
+      "low": "发出低沉警戒的闷吼，仅在御主命令下克制破坏欲。",
+      "mid": "笨拙地将巨臂横在你身前挡下飞来的碎石与流弹。",
+      "high": "温顺伏低如巍峨古林，以最原始的咆哮宣誓替你守住此方天地。"
+    },
+    "dream_tiers": {
+      "stage_1": "遥远神代郁郁葱葱的香杉之林，风拂过万里树海。",
+      "stage_2": "奉神命守望这片圣地，却迎来那两位睥睨天地的挚友。",
+      "stage_3": "燃烧的树林、折断的巨枝与再也无法回头的宿命一击。",
+      "stage_4": "即便化作复仇之兽，它怀念的依然只是那片安静生长的青绿。"
+    },
+    "fallback_agenda": [
+      "盘踞于伊斯塔森林神殿周遭震慑一切侵入者",
+      "感知到双王气息时主动发起正面冲击"
+    ]
+  },
+  "catalog_no": 1018
+}

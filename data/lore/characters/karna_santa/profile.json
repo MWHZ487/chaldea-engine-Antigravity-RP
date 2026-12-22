@@ -1,0 +1,79 @@
+{
+    "id": "karna_santa",
+    "hero_root": "karna",
+    "true_name": "迦尔纳〔圣诞〕",
+    "class_name": "Saber",
+    "gender": "男性",
+    "alignment": "秩序·善",
+    "attribute": "天",
+    "default_facets": [
+        "santa_boxer_karna"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "B",
+        "END": "A",
+        "AGI": "EX",
+        "MANA": "D",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "人型",
+        "男性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "C（能抵消常规低阶咏唱魔术）",
+        "神性": "A（太阳神苏利耶之子，即便换上圣诞礼装亦保有顶级神格）"
+    },
+    "personal_skills": {
+        "贫者的见识": "A（无视伪装与花言巧语，直白洞察他人真实心意与本质）",
+        "拳击手之礼装": "A（虽然职阶是 Saber，但遵循“把拳头练到极致就是最强剑术”的奇妙圣诞理念，以高速敏捷的步法与重拳组合压制对手）",
+        "施舍的圣夜": "EX（作为第六代圣诞老人，将自己“只要有人祈求便无偿给予”的英雄本质化作最纯净温暖的圣夜祝福）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "日轮啊，化作圣夜",
+            "ruby": "Winning Come True",
+            "rank": "A",
+            "kind": "对人宝具",
+            "concept": "将太阳神之炎凝聚于双拳，如疾风骤雨般施展出蕴含太阳光辉的超高速组合连击拳，最后以一记照亮冬夜的炽烈重拳轰开敌方防线并带来温暖的圣夜祝福"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 178cm，体重 65kg，苍白冷峻如雕像般匀称精悍，雪白短发与凌厉的苍蓝双瞳，双拳缠绕着红白拳击绷带",
+        "default_attire": "黑红白相间的现代运动风圣诞连帽短外套与长裤，肩披毛绒圣诞披风，双手佩戴赤金闪耀的格斗拳套与绷带",
+        "body_features": [
+            "拳击系『Saber』圣夜形态（作为第六代圣诞老人现界，舍弃了黄金铠甲与圣枪，改用最纯粹的“迅捷闪耀的太阳拳击”贯彻正义与施舍）",
+            "直白到令人心软的坦诚（依旧说话一针见血毫无恶意，却无比认真地想要把最棒的圣诞礼物与温暖送给每一个需要的人）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.15,
+            "understanding": 0.2,
+            "awe": 0.1
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 10,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "santa_boxer_karna": {
+            "file": "santa_boxer_karna.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

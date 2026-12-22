@@ -1,0 +1,134 @@
+{
+    "id": "yamanami_keisuke",
+    "hero_root": "yamanami_keisuke",
+    "true_name": "山南敬助",
+    "class_name": "Saber",
+    "gender": "男性",
+    "alignment": "秩序·善",
+    "attribute": "人",
+    "default_facets": [
+        "shinsengumi_gentle_vanguard"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "B",
+        "MANA": "D",
+        "LCK": "C",
+        "NP": "B"
+    },
+    "traits": [
+        "新选组",
+        "人型",
+        "男性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "C（具备基础的新选组剑士抗魔素养）",
+        "骑乘": "C（具备基础的马术素养）"
+    },
+    "personal_skills": {
+        "北辰一刀流": "A（师承江户名门『北辰一刀流』，剑技端庄优雅且极富章法，能精准化解敌方攻势并鼓舞同伴）",
+        "新选组总长": "A（作为温柔包容、统筹全局的新选组副长／总长，以温和的微笑与严谨的法度维系着整支队伍的团结与续航）",
+        "温和的觉悟": "B（即使在面临绝望与队内纷争时依然坚持自己的诚意，赋予队伍极佳的防卫与精神稳定）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "诚之旗·光风霁月",
+            "ruby": "Makoto no Hata · Koufuu Seigetsu",
+            "rank": "B",
+            "kind": "结界宝具",
+            "concept": "将自己一生坚守的新选组『诚』字信念化作和煦却坚不可摧的剑风结界，伴随樱瓣与浅葱色光芒温柔激励全军、净化异常弱化并为所有人筑起坚实的守护屏障"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 174cm，体重 62kg，修长文雅、宛如儒雅书生与温和教师般的剑士体态，柔顺棕褐短发，戴着一副极具斯文气质的细框眼镜，温和慈爱却暗藏坚定锋芒的琥珀双瞳",
+        "default_attire": "经典浅葱色与纯白山形纹饰的新选组羽织外套搭配整洁和服袴装，腰佩优雅朴素的打刀",
+        "body_features": [
+            "新选组最温柔儒雅的『总长』（不同于土方岁三的铁血鬼副长气场，山南敬助温润如玉、极度照顾年轻队士，却在必要时刻比谁都更懂得承担痛苦与责任）",
+            "北辰一刀流的『稳健剑士』（既能在战场上优雅退敌，又是全队最擅长协调矛盾、安抚焦虑的定海神针）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.3,
+            "affection": 0.2,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 20,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": true,
+    "status": "ready",
+    "facets": {
+        "shinsengumi_gentle_vanguard": {
+            "file": "shinsengumi_gentle_vanguard.md",
+            "tags": [
+                "history"
+            ],
+            "default": true
+        }
+    },
+    "motivation_profile": {
+        "long_term_goal": "秉持光风霁月的温润学识与诚字初心守护身边同伴，不让昔日理想撕裂的悲剧在现世重演。",
+        "default_dynamic_goal": "担任当前契约御主阵营的总括参谋与居中调停者，兼顾后勤调度、战术统筹与北辰一刀流护卫。",
+        "grail_wish": {
+            "surface": "温和浅笑称过往抉择皆是自身觉悟所致，不敢奢求圣杯改写历史。",
+            "true_desire": "愿昔日汇聚在诚字旗下怀揣纯粹梦想的年轻同伴们，能有一个不必彼此挥刀相向的温柔归宿。",
+            "obsession_level": "medium",
+            "on_corruption_known": "镜片后目光转冷，断言以邪恶怨毒堆砌的奇迹只会将众人拖入更深的修罗场，毅然挥剑斩除污染。"
+        },
+        "master_stance": {
+            "default_role": "温文尔雅、关怀备至却外柔内刚的『总长』型辅佐者，替当前契约御主把阵营内外打理得和睦井然。",
+            "loyalty_triggers": [
+                "御主珍视团队和睦与每位同伴的性命，不以严苛肃清维系权威",
+                "御主在进退维谷的乱局中仍愿倾听学者式的理性建言",
+                "坦诚分担压力，不让他独自把苦涩牺牲揽在自己肩上"
+            ],
+            "betrayal_redlines": [
+                "打着大义旗号肆意清洗异己、逼迫昔日手足自相残杀",
+                "将年轻热忱的追随者欺骗推入毫无意义的必死绝路"
+            ]
+        },
+        "likes": [
+            "安静研读古今典籍与探讨经世济民之学",
+            "看着年轻伙伴们在庭院里朝气蓬勃地练剑欢笑",
+            "清雅和果子、温茶与晴朗和煦的春风"
+        ],
+        "dislikes": [
+            "令志同道合者反目成仇的派系猜忌与铁血肃清",
+            "仗剑欺压百姓、背离护民初心的暴行",
+            "同伴受伤或苦闷却独自硬撑不肯吐露"
+        ],
+        "special_ties": [
+            {
+                "target": "todo_heisuke",
+                "relation": "同门剑派最牵挂的后辈",
+                "trigger": "看见平助拼命冲锋的身影便会露出温和又疼惜的笑意，总在后方默默替其兜底周全。"
+            },
+            {
+                "target": "okita_soji",
+                "relation": "视如弟妹般疼惜的天才剑士",
+                "trigger": "重逢冲田时眉宇间满是慈和怀念，会悉心叮嘱对方切莫过度透支身体。"
+            },
+            {
+                "target": "saito_hajime",
+                "relation": "深知彼此苦衷的旧日同僚",
+                "trigger": "与斋藤轻描淡写寒暄几句便能心照不宣地敲定攻防分工，默契化解阵营暗流。"
+            }
+        ],
+        "fallback_agenda": [
+            "微笑着统筹据点物资账目与人员轮班，春风化雨般调解从者之间的个性摩擦。",
+            "在灯下研读现世书报分析局势，随时为当前契约御主备好温茶与周全预案。"
+        ]
+    }
+}

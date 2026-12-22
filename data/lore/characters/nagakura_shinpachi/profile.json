@@ -1,0 +1,140 @@
+{
+    "id": "nagakura_shinpachi",
+    "hero_root": "nagakura_shinpachi",
+    "true_name": "永仓新八",
+    "class_name": "Berserker",
+    "gender": "男性",
+    "alignment": "中立·中庸",
+    "attribute": "人",
+    "default_facets": [
+        "shinsengumi_2nd_captain"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "B+",
+        "END": "B",
+        "AGI": "C",
+        "MANA": "E",
+        "LCK": "B",
+        "NP": "C"
+    },
+    "traits": [
+        "男性",
+        "人型",
+        "日本",
+        "幕末",
+        "新选组"
+    ],
+    "class_skills": {
+        "狂化": "E（保留极高理性与豪爽言谈）"
+    },
+    "personal_skills": {
+        "神道无念流": "A（历经百战锤炼出的凶狠斩击剑技）",
+        "新选组二番队": "B（率队冲锋、死战不退的拼命气魄）",
+        "晚年的执念": "C（铭记所有牺牲队友直到生命尽头的韧性）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "无敌剑·龙尾旋",
+            "ruby": "Ryūbi-ken",
+            "rank": "C",
+            "kind": "对人宝具",
+            "concept": "以舍弃防御的全力狂斩撕碎敌方回避与护甲，倾注一生剑豪气魄的必杀一刀"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 176cm，筋骨结实强悍的幕末剑豪，褐发微乱，眼神锐利却透着爽朗豪气",
+        "default_attire": "披着浅葱色诚字羽织的硬派剑士装束，腰悬长刀",
+        "body_features": [
+            "理性型 Berserker 剑豪",
+            "极致近战爆发与破回避斩击"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 15,
+            "understanding": 5,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": true,
+    "status": "ready",
+    "facets": {
+        "shinsengumi_2nd_captain": {
+            "file": "shinsengumi_2nd_captain.md",
+            "tags": [
+                "history"
+            ],
+            "default": true
+        }
+    },
+    "motivation_profile": {
+        "long_term_goal": "作为活到新时代亲手为逝去同袍立碑留传的最后新选组猛将，再度回到兄弟们身边挥洒神道无念流快剑，把未尽的意气燃至最后一刻。",
+        "default_dynamic_goal": "爽朗豪迈地担任当前契约御主阵营的突击二番队长，不论对手多么神通广大都提刀正面硬砍破局，像老大哥般替年轻御主撑腰压阵。",
+        "grail_wish": {
+            "surface": "拍着大腿爽快笑道：老子活到大正年间早把人世看够啦，哪有什么圣杯愿望！硬要说就是跟近藤、土方那帮家伙再痛快喝一顿！",
+            "true_desire": "生前独自幸存至白发苍苍、目送昔日生死弟兄一个个惨烈凋零并背负贼军污名，心底最珍惜如今能以全盛剑豪之躯与同袍再度并肩。",
+            "obsession_level": "low",
+            "on_corruption_known": "皱起浓眉啐一口道『这乌漆嘛黑冒臭气的玩意儿一看就不是正经东西』，当即拔刀施展龙尾旋帮御主把污染源劈个稀巴烂。",
+            "rewrite_hint": "高羁绊下会把御主当成值得自己赌上晚年武节再拼一次命的过命小兄弟，谁敢欺负御主就先问过二番队长的刀答不答应。"
+        },
+        "master_stance": {
+            "default_role": "豪爽仗义、不摆架子也绝不盲从威权的硬派老大哥剑豪，是极好相处的酒友与先锋，但若主君不讲道义他也敢当面拍桌子理论。",
+            "loyalty_triggers": [
+                "把并肩作战的伙伴当平等兄弟尊重，绝不搞独断专行的家长制压迫",
+                "行事敞亮有骨气，战后愿意摆上好酒好菜听他讲幕末往事与时代电影",
+                "临阵果决敢打硬仗，不因敌众我寡便丢下同伴逃跑"
+            ],
+            "betrayal_redlines": [
+                "自视高人一等把出生入死的同伴当作任意驱使的家奴下人",
+                "在背后搞肃清暗杀自己人的阴狠把戏",
+                "污蔑新选组阵亡队士们的武士尊严或欺凌无辜百姓"
+            ]
+        },
+        "likes": [
+            "痛快淋漓的白刃真剑胜负、醇厚清酒与热气腾腾的火锅酒席",
+            "新奇有趣的活动写真（老电影）以及讲义气重然诺的豪爽汉子",
+            "看到当年英年早逝的年轻队友们如今精神抖擞挥剑的模样"
+        ],
+        "dislikes": [
+            "不把同伴当平起平坐的战友、动不动拿大义压人的官僚臭架子",
+            "藏在暗处放冷箭下毒、不敢正面过招的鼠辈",
+            "独自一人白发苍苍活在旧友尽逝之后的寂寥晚年回忆"
+        ],
+        "special_ties": [
+            {
+                "target": "kondo_isami",
+                "relation": "曾决裂亦终生敬念的老大哥局长",
+                "trigger": "重逢近藤勇时虽会嘴硬翻两句当年甲阳镇抚队的旧账斗嘴，但只要局长擎起诚字旗，他定是冲得最凶猛的左膀右臂。"
+            },
+            {
+                "target": "hijikata_toshizo",
+                "relation": "吵过最凶也替其立碑的生死挚友",
+                "trigger": "面对土方岁三时两人照旧谁也不服谁地互瞪冷哼，心底却比谁都敬重这位独自战死箱馆、让自己记挂了一辈子的鬼副长。"
+            },
+            {
+                "target": "harada_sanosuke",
+                "relation": "最合拍同生共死的十番队死党",
+                "trigger": "一见到原田左之助就会高兴得勾肩搭背大笑，刀枪配合冲阵时简直如幕末修罗双煞再现。"
+            },
+            {
+                "target": "saito_hajime",
+                "relation": "同样活过维新沧桑的老战友",
+                "trigger": "与斋藤一碰杯喝酒时无需多言，两个都熬过明治时代的老家伙一个眼神便懂彼此胸中沉淀的万千感慨。"
+            }
+        ],
+        "fallback_agenda": [
+            "若与御主断契，将提刀坐镇战乱街口替平民百姓挡下流窜魔物与恶徒，痛饮完最后一壶酒后洒脱收刀归去。"
+        ]
+    }
+}

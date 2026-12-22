@@ -1,0 +1,81 @@
+{
+  "id": "sakata_kintoki_rider",
+  "hero_root": "sakata_kintoki",
+  "true_name": "坂田金时〔Rider〕",
+  "class_name": "Rider",
+  "gender": "男性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "default_facets": [
+    "golden_biker_hero"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "A",
+    "END": "B",
+    "AGI": "A+",
+    "MANA": "C",
+    "LCK": "A",
+    "NP": "A"
+  },
+  "traits": [
+    "男性",
+    "人型",
+    "神性",
+    "源氏",
+    "爱人",
+    "骑乘"
+  ],
+  "class_skills": {
+    "神性": "C（作为赤龙雷神与山姥之子，在卸下狂化干扰、以更清澈自如的 Rider 灵基现界时，体内流淌的雷神血统神性反而显现得更为稳定纯粹）"
+  },
+  "personal_skills": {
+    "千里疾走": "A（在风驰电掣的极限突进中将速度、雷电传导与爆发力推至顶峰，令自身攻势如雷霆飙车般连绵不绝且极速积蓄宝具魔力）",
+    "动物会话": "C（承袭足柄山与野兽为伍长大的纯粹天性，无需言语亦能与山野兽类、飞禽及低智性魔兽心意相通）",
+    "天性的肉体": "A（生来便如百炼黄金般强韧完美的超人体格，具备极强抗毒、抗异常与战场上迅速振作恢复的强悍生命力）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "夜狼死九·黄金疾走",
+      "ruby": "Golden Drive - Good Night",
+      "rank": "B",
+      "kind": "对军宝具",
+      "concept": "召唤并驾驭融合了平安神话“金熊坐骑”与现代超级机车浪漫的魔导重型机车《熊号（Unit Golden Bear）》；将赤龙雷神之血转化为灼目黄金雷焰灌注引擎，伴随震耳欲聋的引擎轰鸣以超越音速的金色闪电轨迹直接撞穿并碾碎整片敌阵，同时以超高速雷击爆发重创目标灵核"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 190cm，体重 88kg，体格高大挺拔、精壮矫健的金发墨镜硬汉青年，少了狂阶的一丝焦躁暴戾，更显潇洒帅气的酷炫机车骑士风采",
+    "default_attire": "印有金色火焰纹样的漆黑现代机车皮夹克、红色围巾、暗色紧身牛仔长裤与重型皮靴，手持一对蕴含雷电拳劲与高频冲击的黄金指虎拳套，跨骑硕大霸气的金黑重机车《熊号》",
+    "body_features": [
+      "从者一线天花板级别的超高速突击机动与近战拳脚爆发（筋力 A、敏捷 A+、幸运 A，既能骑车音速冲锋，下车后一对雷电铁拳亦足以硬撼一流大英灵）",
+      "卸去狂化后的绝佳理性与爽快默契（不再有 Berserker 形态下负伤触发龙血暴走失控的隐患，战术执行力、护卫细腻度与配合稳定性大幅提升）",
+      "依旧纯粹炽热的“Golden 侠义热血魂”（热爱酷炫重机、黄金质感、小孩与堂堂正正的硬汉对决，面对妖艳女性的直球挑逗依然会纯情脸红）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.15,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "golden_biker_hero": {
+      "file": "golden_biker_hero.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

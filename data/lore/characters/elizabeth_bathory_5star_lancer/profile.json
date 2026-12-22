@@ -1,0 +1,83 @@
+{
+    "id": "elizabeth_bathory_5star_lancer",
+    "hero_root": "elisabeth_bathory",
+    "true_name": "伊丽莎白·巴托里（五星枪）",
+    "class_name": "Lancer",
+    "gender": "女性",
+    "alignment": "混沌·恶",
+    "attribute": "星",
+    "default_facets": [
+        "grand_dragon_idol_lancer"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "A",
+        "END": "A+",
+        "AGI": "C",
+        "MANA": "A+",
+        "LCK": "C",
+        "NP": "EX"
+    },
+    "traits": [
+        "龙",
+        "人型",
+        "女性",
+        "善恶逆转潜力",
+        "伊丽莎白",
+        "魔性"
+    ],
+    "class_skills": {
+        "对魔力": "A（承袭远古火星『卡星（南瓜星）』巫女与高纯度红龙血脉的强固魔术抗性）",
+        "阵地作成": "B（无论身处荒芜戈壁还是战乱废墟，皆能瞬息搭建起回荡偶像歌声的巨型星际演唱会舞台）",
+        "龙种": "A+（在终焉万圣节完全觉醒的五星红龙灵格，魔力炉心功率与吐息威势远凌驾于常规四星枪阶形态）"
+    },
+    "personal_skills": {
+        "继承卡星之人": "EX（カ星を継ぐ者；背负远古火星『南瓜星』三龙教团圣女宿命的星辰加护，大幅拔高全军宝具威势与魔力奔流）",
+        "伊丽莎白·进化论": "EX（エリザベート・エヴォルツィオ / Evoluzio；跨越历代万圣节闹剧与试炼后抵达的五星完全体偶像蜕变，攻防与舞台统治力全面升华）",
+        "伊丽莎粒子": "A（エリザ粒子；伴随全力歌唱洒满战场的绯红魔力星尘，能振奋己方同伴并持续削弱敌方战意）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "迈向完全之血的惑星",
+            "ruby": "Vérmars Erzsébet",
+            "rank": "EX",
+            "kind": "对星·对军宝具",
+            "concept": "由失忆期的『不完全·鲜血惑星』彻底觉醒升华而来的终焉万圣节星辰宝具；将整座鲜血魔娘城塞扩音器与远古火星『卡星』的赤红行星重力场重叠轰落，以响彻星海的真红龙鸣音波粉碎一切强敌（在为所爱之人而唱时展现出守护星辰的璀璨光芒）"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 44kg，纤细娇美却迸发着堂堂五星大偶像气场的龙娘少女体态，标志性的粉金双角、尖耳与修长龙尾流转着宛如赤红星辰般的魔力辉光",
+        "default_attire": "镶嵌璀璨星辰饰件与绯红龙翼裙摆的华丽五星歌姬皇冠礼装，手持兼作星际扩音麦克风的真红龙枪",
+        "body_features": [
+            "终焉万圣节（Final Halloween）于远古火星『卡星』觉醒的五星 Lancer 完全体形态",
+            "曾以失忆少女的身份在荒凉南瓜火星上被『终焉的伊丽莎白』作为母亲温柔抚育了两年半，重拾记忆后兼具偶像的热血自信与珍惜羁绊的成长心智",
+            "当为了私欲炫耀而唱时依旧是毁天灭地的魔音，但为了御主与养母的约定放声高歌时，『伊丽莎粒子』会化作真正能拯救星球的奇迹旋律"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 5,
+            "awe": 5,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "grand_dragon_idol_lancer": {
+            "file": "grand_dragon_idol_lancer.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

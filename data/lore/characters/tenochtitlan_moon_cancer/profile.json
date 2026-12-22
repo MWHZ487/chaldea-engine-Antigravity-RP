@@ -1,0 +1,88 @@
+{
+  "id": "tenochtitlan_moon_cancer",
+  "hero_root": "tlaloc",
+  "true_name": "特诺奇蒂特兰〔Moon Cancer〕",
+  "class_name": "Moon Cancer",
+  "gender": "女性",
+  "alignment": "秩序·中庸",
+  "attribute": "地",
+  "default_facets": [
+    "dubai_rabbit_city_spirit"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "C",
+    "END": "B",
+    "AGI": "B+",
+    "MANA": "A",
+    "LCK": "B",
+    "NP": "A"
+  },
+  "traits": [
+    "女性",
+    "人型",
+    "神性",
+    "都市灵",
+    "南美/阿兹特克神话关联",
+    "夏装"
+  ],
+  "class_skills": {
+    "阵地作成": "EX（彻底卸下雨神特拉洛克假名、以真实名号「特诺奇蒂特兰」现身于未来迪拜海岸都市主场，能瞬间将任意空间升级改写为顶级摩天楼水城度假区）",
+    "道具作成": "B（极其热衷为心爱市民定制智能家居、全套海滨防晒装备与精致兔耳市政徽章）",
+    "神性": "B（保留水城首都神庙与战神维齐洛波奇特利之神格残影）"
+  },
+  "personal_skills": {
+    "未来水城・迪拜升级": "A（吸收未来迪拜的宏伟摩天大楼美学、将特斯科科湖圣城进化为兼具奢华现代感与森严秩序的超级都市主场，全面激发己方攻防势能）",
+    "兔耳市政警备": "A（本人极其严肃认真地佩戴着时尚兔耳装束维持迪拜海滨治安；能灵巧闪避并迅速封锁、压制一切乱丢垃圾或破坏公共秩序的闹事强敌）",
+    "永久居住许可（特等席）": "EX（彻底把御主视作自家最核心尊贵的顶级长租业主——瞬间赋予强力护壁、充盈魔力并毫无保留地倾注重女般的绝对偏爱守护）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "新都降临・维齐洛波奇特利Ⅱ（暂译）",
+      "ruby": "Ometeotl - Future Tenochtitlan",
+      "rank": "A",
+      "kind": "对城/对军宝具",
+      "concept": "以真实真名「特诺奇蒂特兰」觉醒的未来都市版终极防卫协议；解放之际，浩瀚碧蓝的海湾与闪耀霓虹的未来阿兹特克摩天巨城拔地而起，经过现代科幻迪拜级升级改造的超巨型翡翠战神机甲《维齐洛波奇特利》携排山倒海的水幕重炮轰然压落，无情驱逐一切胆敢惊扰她心爱市民与海滨安宁的入侵者"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 158cm，体重 46kg，体态纤细精致、气质如高岭冰山建筑师般端庄冷清的浅冰蓝长发赤瞳少女，戴着极其醒目可爱（本人却严肃坚称为高级都市雷达！）的未来风兔耳发饰",
+    "default_attire": "极致时髦精致的纯白、天蓝与黑金未来迪拜风兔女郎/度假都市礼装泳装、飘逸半透明外搭、金属机械感兔耳发饰与精致短靴，随身伴随现代全息都市网格与海滨全自动清洁无人机意象",
+    "body_features": [
+      "与 No.372 Pretender 特拉洛克严格共享 hero_root 'tlaloc'！（这一次她不再披着雨神特拉洛克的伪装，而是大大方方以真正真名「特诺奇蒂特兰」亮相未来都市舞台！）",
+      "更加进化升级的“高冷洁癖建筑师 + 超级重女海景房房东小姐”（比起 Pretender 形态，Moon Cancer 的她显然对御主更加坦诚霸道一点点——开口便是「既然已经签了迪拜夏日永久居住协议，就绝不准搬去别家城市住了哦？」）",
+      "对兄长主神特斯卡特利波卡的虔诚忠心丝毫未减，而本体肉搏力量依旧温和中等、主要依赖未来水城主场与升级版巨像战神清场"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.25,
+      "affection": 0.25,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "dubai_rabbit_city_spirit": {
+      "file": "dubai_rabbit_city_spirit.md",
+      "tags": [],
+      "default": true
+    },
+    "summer_city_spirit": {
+      "file": "summer_city_spirit.md",
+      "tags": [],
+      "default": false
+    }
+  }
+}

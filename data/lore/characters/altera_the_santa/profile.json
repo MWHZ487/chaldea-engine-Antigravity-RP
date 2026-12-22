@@ -1,0 +1,81 @@
+{
+    "id": "altera_the_santa",
+    "hero_root": "altera",
+    "true_name": "阿提拉·the·San〔ta〕",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "地",
+    "default_facets": [
+        "sheep_santa_archer"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "B",
+        "MANA": "B",
+        "LCK": "EX",
+        "NP": "A"
+    },
+    "traits": [
+        "王",
+        "神性",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "A（即便换上毛茸茸的圣诞绵羊装束，源自白色巨神终端的顶级抗魔体质依然稳固）",
+        "单独行动": "A（作为游牧大王兼勤劳的圣诞老人，即便御主不在身旁亦能骑着大绵羊独自踏遍冥界与雪夜派发礼物）",
+        "神性": "C（作为游牧之王与游星兵器末裔残留的异质神格）"
+    },
+    "personal_skills": {
+        "圣者的礼物": "B（身为三代圣诞老人的诚挚祝愿，能向指定同伴倾注温暖的魔力与爆发活力）",
+        "彩虹的糖果杖": "B（挥舞军神之剑变化而成的梦幻彩虹糖果杖，在为自己激发锐利攻势的同时赋予战友抵御异常的守护）",
+        "闪耀的星之冠": "EX（将游星文明『星之纹章』化作圣诞夜闪耀的绵羊星冠，瞬间凝聚庞大魔力与精准洞察，甚至能令大绵羊发威压制敌阵）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "圣夜的虹之羊",
+            "ruby": "Photon Ray Candy Star",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "将原本毁灭文明的军神之剑光炮『泪之星』化作骑乘巨大软绵绵的“大绵羊（Zerk）”冲锋天际、向大地倾泻漫天璀璨彩光与礼物的梦幻圣诞彩虹炮击，在给予敌人猛烈光束轰炸的同时为圣夜带来奇妙的祝福"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 160cm，体重 48kg，体态纤细匀称，如星辉般柔顺的浅银白长发，健康小麦色肌肤上隐约可见奇异的发光纹路，神情总是呆萌严肃却清澈温柔的深红双瞳",
+        "default_attire": "雪白毛茸茸的圣诞绵羊兜帽斗篷与红白节日短裙礼装，手持化作巨大彩条糖果拐杖的军神之剑，身旁总是跟着一只名叫“大绵羊”的软萌巨型绵羊坐骑",
+        "body_features": [
+            "天然呆的『好文明/坏文明』判定机制（性格比起常态剑阶更加放松柔软，认真履行着圣诞老人“给好孩子送礼物、把坏文明轰飞”的神圣职责）",
+            "与绵羊军团的奇妙亲和力（不仅自己披着绵羊皮斗篷、口癖常带柔和的“咩~”，连宝具都是骑着巨大发光彩虹羊飞天轰炸）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.25,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "sheep_santa_archer": {
+            "file": "sheep_santa_archer.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

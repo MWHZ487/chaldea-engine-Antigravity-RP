@@ -1,0 +1,144 @@
+{
+  "id": "li_shuwen",
+  "hero_root": "li_shuwen",
+  "true_name": "李书文",
+  "class_name": "Assassin",
+  "gender": "男性",
+  "alignment": "中立·恶",
+  "attribute": "人",
+  "default_facets": [
+    "old_master_bajiquan"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "B",
+    "END": "C",
+    "AGI": "A",
+    "MANA": "E",
+    "LCK": "C",
+    "NP": "B"
+  },
+  "traits": [
+    "人型",
+    "男性",
+    "无主从者",
+    "Assassin",
+    "江户"
+  ],
+  "class_skills": {
+    "气息遮断": "A（并非靠魔术隐身，而是将自身杀气、呼吸乃至存在感与周遭自然融为一体、达到“如死水般无波无澜”的武道绝境『无影』）"
+  },
+  "personal_skills": {
+    "中国拳法": "A+++（已将八极拳“刚猛暴烈、崩撼突击”推至凡人武道极限的老宗师境界，寸劲一发便足以震碎敌方五脏六腑）",
+    "圈境": "A（武道家将自身气息彻底抹消于天地之间、无声无息步入对手怀中的最高境界）",
+    "阴阳交错": "B（历经岁月沉淀后的老辣武艺，动静相宜、刚柔并济，令敌方在防不胜防间承受致命绝杀）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "无二打",
+      "ruby": "No Second Strike",
+      "rank": "—（以超越宝具等级的概念武技显现）",
+      "kind": "对人宝具",
+      "concept": "完美诠释李书文生前威名“李书文打人不需要第二下”的终极八极拳绝技；无声步入敌人死角，仅凭最纯粹朴素的一记顶心肘或崩拳，将全身精气神与穿透内劲瞬间灌入对手体内，直接震碎心脏与灵核"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 166cm，体重 62kg（虽然身材矮小精瘦，衰老的皱纹与雪白胡须下却蕴含着如钢铁浇铸般恐怖爆炸性的老宗师体格），深邃锐利如枯井寒潭般的双瞳",
+    "default_attire": "深黑与暗金纹饰的晚清民国中式传统武师长衫、黑色布鞋与长髯，无需任何多余兵器",
+    "body_features": [
+      "晚年全盛期的『老宗师』（与血气方刚、追求刺激的青年枪阶李书文不同，晚年拳阶李书文彻底沉淀下了所有浮躁，宛如一尊内敛深沉、不出手则已、出手必夺命的武道化石）",
+      "武者纯粹的杀意与慈祥（平日如邻家喝茶下棋的温和老头，一旦踏入演武场便化作令顶级英雄胆寒的“无二打”死神）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.35,
+      "affection": 0.1,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 20,
+      "affection": 5,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "old_master_bajiquan": {
+      "file": "old_master_bajiquan.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "activity_weight": 0.2,
+  "scenario_note": "赤手空拳寻觅强者切磋的无主 Assassin 老翁。",
+  "role": "servant",
+  "slot": "rogue_assassin",
+  "master_id": null,
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "寻访足以令拳锋燃烧的真正巅峰武者，痛快领教当世武艺",
+    "default_dynamic_goal": "驻足日本桥与神田一带静观各派武风，非夺取灵脉或主动切磋挑衅绝不出手",
+    "grail_wish": {
+      "surface": "对盈月之器毫无兴趣，唯求一场无愧本心的生死切磋",
+      "true_desire": "以“无二打”之极致拳境会尽天下英豪",
+      "obsession_level": "low",
+      "on_corruption_known": "冷峻微笑——虚妄之器不足挂齿，倒不如看清眼前强敌的破绽"
+    },
+    "master_stance": {
+      "default_role": "沉稳肃杀、令人望而生畏的八极拳宗师",
+      "loyalty_triggers": [
+        "踏实磨练筋骨武艺、心怀敬畏",
+        "堂堂正正全力出手"
+      ],
+      "betrayal_redlines": [
+        "仗着小聪明亵渎武道",
+        "欺凌手无寸铁之民"
+      ]
+    },
+    "likes": [
+      "纯粹至极的武艺对决",
+      "烈酒与干练弟子"
+    ],
+    "dislikes": [
+      "花拳绣腿与怯懦诡辩"
+    ],
+    "special_ties": [
+      {
+        "target": "miyamoto_iori",
+        "relation": "武道鉴赏",
+        "trigger": "一眼看穿伊织蕴藏在冷静外表下的惊人求道尖锐"
+      }
+    ],
+    "bond_layers": {
+      "low": "双目如鹰隼微眯，沉默审视来者的呼吸与步法。",
+      "mid": "愿随手点拨一两句扎实无比的拳理根基。",
+      "high": "微微颔首，称其已具备令老夫认真出拳的资格。"
+    },
+    "fallback_agenda": [
+      "自在云游江户诸道场。",
+      "大灾厄现世时以一双肉掌直击要害，绝不退缩半步。"
+    ],
+    "dream_tiers": {
+      "stage_1": "清晨庭院里平稳绵长的吐纳声，一拳击出时空气骤然炸裂的脆响。",
+      "stage_2": "在沧州苦练八极与大枪的武者，一生从未有过半分多余的虚浮招式。",
+      "stage_3": "踏遍江湖会尽无数好手，越是接近武道巅峰，越感叹世间能接下一击者寥寥无几。",
+      "stage_4": "不求长生亦不求虚名，唯盼以「无二打」之极致拳境痛快会尽天下真正的英豪。"
+    }
+  },
+  "stance": "territorial_neutral",
+  "home_base": "nihonbashi",
+  "patrol_zone": [
+    "nihonbashi",
+    "kanda"
+  ],
+  "roam_mode": "tethered"
+}

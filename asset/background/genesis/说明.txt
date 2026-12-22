@@ -1,0 +1,5 @@
+【创世入口页 Fate 仪式贴图与世界观全景底图（本地保留，不提交 git）】
+- fate_summon_circle.jpg / fate_magic_circuits.jpg：纯黑底 screen 滤色叠加纹理。
+- bg_opening_chamber.jpg：开场地下圣杯教堂底图。
+- diff_*.jpg：三色难度圣肖像卡；mode_*.jpg：三种开局圣肖像卡。
+- world_<scenario_id>.jpg：左侧 35mm 胶卷缩略图与全屏切换底图。

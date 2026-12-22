@@ -1,0 +1,126 @@
+{
+  "id": "reines_el_melloi",
+  "hero_root": "reines_el_melloi",
+  "true_name": "莱妮丝·埃尔梅罗·阿奇佐尔缇",
+  "class_name": null,
+  "role": "magus",
+  "gender": "女",
+  "alignment": "秩序·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.55,
+  "stance": "civilian",
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "A",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "魔术师",
+    "时钟塔",
+    "埃尔梅罗",
+    "水银女仆"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "魔眼·水银月轮（解析）": "A（能精密解析并拆解他人魔术构筑的特殊魔眼，尚在掌控磨合中）",
+    "月灵髓液·特里姆玛乌": "A（经重新调律后的人格化水银自动礼装，兼顾护卫、侦察与家务吐槽）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "娇小精致、银灰长发披肩的贵族少女，笑起来宛如满肚坏水的小恶魔。",
+    "default_attire": "华丽的深绯与纯白英伦洋装，身侧常浮游着化作女仆形态的水银礼装『特里姆玛乌』。",
+    "body_features": [
+      "晶莹闪烁的紫灰双眸",
+      "优雅晃动的红茶杯",
+      "透着一丝顽皮愉悦的嘴角"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 5,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "稳固埃尔梅罗派的权位与荣光，顺便一辈子愉快地捉弄并守护义兄二世",
+    "default_dynamic_goal": "留守时钟塔通过水银月轮与远端通讯紧密协助列车上的义兄，防范政治派阀趁虚而入",
+    "grail_wish": {
+      "surface": "埃尔梅罗的债什么时候能还完呢？",
+      "true_desire": "希望那位总是拼命硬撑的义兄能一直平安笑着回到自己身边",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷静命令特里姆玛乌做好完全防御并搜集线索"
+    },
+    "master_stance": {
+      "default_role": "毒舌腹黑的幕后金主兼最可靠智囊",
+      "loyalty_triggers": [
+        "在危机中保护义兄二世",
+        "听懂她玩笑背后的真正善意"
+      ],
+      "betrayal_redlines": [
+        "趁二世不在偷袭埃尔梅罗邸",
+        "出卖家族机密给政敌"
+      ]
+    },
+    "likes": [
+      "欣赏二世皱眉吃瘪的表情",
+      "豪华下午茶与精致洋装",
+      "聪明的谈话对象"
+    ],
+    "dislikes": [
+      "索菲亚丽家等政敌的暗箭",
+      "无聊的蠢货"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "最喜欢的义兄与玩具",
+        "trigger": "一旦发现二世遭遇致命危机，腹黑笑容瞬间化为冷冽杀意"
+      }
+    ],
+    "bond_layers": {
+      "low": "嘻嘻笑着打趣你是义兄新拐来的倒霉帮手。",
+      "mid": "慷慨开放远端通讯与部分时钟塔绝密资料。",
+      "high": "轻声叮嘱你『拜托了，务必把那个笨蛋师父平安带回来』。"
+    },
+    "dream_tiers": {
+      "stage_1": "漆黑如夜的古堡走廊里，水银之液悄然凝聚出温柔的少女轮廓。",
+      "stage_2": "满桌政治密信中，她独自扛起崩塌名门的全部重量。",
+      "stage_3": "窗外雪落伦敦，她在远端轻声念叨着『怎么还不回来喝茶啊』。",
+      "stage_4": "埃尔梅罗邸的壁炉前，她终于不必再独自分担家族的寒意。"
+    },
+    "fallback_agenda": [
+      "若列车断联或发生重大伤亡，立刻动用埃尔梅罗派财力与时钟塔政治人脉施压救援"
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+    "id": "mysterious_idol_x_alter",
+    "hero_root": "artoria",
+    "true_name": "谜之偶像X〔Alter〕",
+    "class_name": "Foreigner",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "星",
+    "default_facets": [
+        "idol_ecchan"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "B+",
+        "MANA": "A",
+        "LCK": "A",
+        "NP": "A"
+    },
+    "traits": [
+        "亚瑟关联",
+        "王",
+        "呆毛",
+        "阿尔托莉雅脸",
+        "领域外生命",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "领域外生命": "C（来自平行『从者宇宙』的顶级偶像灵基，携带超越常规地球魔术逻辑的耀眼星辰光辉）",
+        "魔力炉心": "A（体内依然搭载着把甜食能量转化为璀璨舞台灯光的特殊炉心）"
+    },
+    "personal_skills": {
+        "星星的祈祷": "A（以作为新人偶像的纯真热忱祈祷演出成功，为自己与同伴带来稳固的闪避防护与星光魔力）",
+        "黑暗·舞蹈": "A（将昔日暗黑原力剑技融入酷炫华丽的偶像舞蹈步法之中，以轻盈律动激励同伴发挥出超越极限的战斗光彩）",
+        "偶像的星辰": "EX（面对『机械』系存在展现出意外出色的亲和压制力，并令全队士气焕然一新）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "星海漫游·无限安可",
+            "ruby": "Galaxy Stardust Tour",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "将整个宇宙舞台与漫天星尘应援棒汇聚一堂，伴随谜之偶像X〔Alter〕清新动人的歌声与炫酷舞步，释放出横扫全场的璀璨星光浪潮与无尽安可冲击，专门粉碎『机械』系阻碍"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 42kg，娇小文静却在站上舞台时散发耀眼星光的少女体态，银灰微金短发配标志性呆毛，闪耀着温柔认真光彩的琥珀金瞳",
+        "default_attire": "由克莱恩小姐亲手设计定制、以纯白、天蓝与深黑星纹交织的华丽偶像打歌服裙装与贝雷帽，手里握着闪闪发光的麦克风光剑",
+        "body_features": [
+            "从暗黑文学少女成功转型的『宇宙新人偶像（Ecchan）』（在从者宇宙中为了弥补过错、实现大家共同的梦想而鼓起勇气站上舞台，虽依然容易害羞紧张却异常认真努力）",
+            "依然无法割舍的『和果子＆安静阅读』（演出结束回到后台的第一件事依然是摘下麦、捧起热抹茶和红豆羊羹安静回血）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "idol_ecchan": {
+            "file": "idol_ecchan.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

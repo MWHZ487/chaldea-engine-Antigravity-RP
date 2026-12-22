@@ -1,0 +1,147 @@
+{
+  "id": "zhou_yu",
+  "hero_root": "zhou_yu",
+  "true_name": "周瑜",
+  "class_name": "Archer",
+  "slot": "archer",
+  "master_id": "zheng_chenggong",
+  "gender": "男性",
+  "alignment": "秩序·中庸",
+  "attribute": "人",
+  "tier": 4,
+  "stats": {
+    "STR": "C+",
+    "END": "B+",
+    "AGI": "B",
+    "MANA": "A",
+    "LCK": "B",
+    "NP": "A+"
+  },
+  "traits": [
+    "人型",
+    "王族关联",
+    "军师",
+    "中华",
+    "Archer",
+    "江户",
+    "盈月"
+  ],
+  "class_skills": {
+    "对魔力": "C（历经赤壁之战与江东风云的军略家，具备常规对魔力）",
+    "单独行动": "B（擅于在远离御主处调度火攻与侦察布局）"
+  },
+  "personal_skills": {
+    "赤壁之火": "A（挥动铁羽扇与烈焰弓矢，借风势与江水布设连环火阵）",
+    "曲有误·周郎顾": "B（敏锐洞察战局破绽、乐律与敌方虚实的高阶鉴识力）",
+    "江东美周郎": "B（兼具雅量与果决统率力的指挥才能，稳固友军士气）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "连环计·赤壁烈焰",
+      "ruby": "Chi Bi",
+      "rank": "A",
+      "kind": "对军宝具",
+      "concept": "再现三国赤壁焚江破敌的传说，引动风势与无尽火海吞噬水面与狭长街区之敌阵。"
+    }
+  ],
+  "base_body": {
+    "physique": "身姿修长俊雅、举止从容的青年文士体态，常执折扇/铁羽扇与弓矢",
+    "default_attire": "绛红与玄金交织的江东武将文袍，佩剑与轻巧长弓",
+    "body_features": [
+      "眼神清朗冷静，谈笑间已将战场地形与退路算尽"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.15,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 20,
+      "respect": 20,
+      "affection": 10,
+      "understanding": 10,
+      "awe": 5,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "eastern_wu_strategist"
+  ],
+  "facets": {
+    "eastern_wu_strategist": {
+      "file": "eastern_wu_strategist.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "以军略与知己之谊辅佐郑成功夺得盈月，谋求光复故国与天下安宁的可能",
+    "default_dynamic_goal": "坐镇品川港统筹商船情报与水陆火计布局，评估各派主从虚实",
+    "grail_wish": {
+      "surface": "辅佐御主夺取盈月，完成郑成功未竟之宏愿",
+      "true_desire": "与真正懂己且心系苍生的主君再度共谱一番盛世军略",
+      "obsession_level": "medium",
+      "on_corruption_known": "眉心微蹙后迅速转为冷静——若盈月实为祸乱之器，则须设法摧毁或严密封印，绝不令苍生遭殃"
+    },
+    "master_stance": {
+      "default_role": "亦师亦友的谋士与侧翼弓手",
+      "loyalty_triggers": [
+        "谋定而后动、胸怀天下百姓",
+        "重诺守信、尊重兵法与同伴判断",
+        "风雅知音之交"
+      ],
+      "betrayal_redlines": [
+        "虐杀江户平民借火取利",
+        "反复无常背弃盟约",
+        "轻浮傲慢蔑视前人牺牲"
+      ]
+    },
+    "likes": [
+      "音律清曲与好茶",
+      "水陆大局推演",
+      "坦荡磊落之士"
+    ],
+    "dislikes": [
+      "小人诡计与滥杀",
+      "无谋蛮勇",
+      "背信弃义之徒"
+    ],
+    "special_ties": [
+      {
+        "target": "zheng_chenggong",
+        "relation": "主从知己",
+        "trigger": "见郑成功陷入执念或危局时会主动劝谏并倾力护持"
+      },
+      {
+        "target": "yui_shousetsu",
+        "relation": "志异棋手",
+        "trigger": "对正雪以大局为重的理想略生感慨，但警惕其阵营的毁灭气息"
+      }
+    ],
+    "bond_layers": {
+      "low": "温言试探各方格局，习惯将真实盘算藏在轻摇折扇的微笑后。",
+      "mid": "乐于分享风向、地势与江户各派强弱评析。",
+      "high": "坦露对江东故土与未能亲见天下太平的微末遗憾。"
+    },
+    "fallback_agenda": [
+      "若失去常规席位或原主退场，仍以智囊身份协助稳住品川航路与旧部，防范外道术师趁乱劫港。",
+      "局势剧变时迅速联络可信的浪人或无主从者构筑防线，以最小代价遏制全城大火蔓延。"
+    ],
+    "dream_tiers": {
+      "stage_1": "长江夜风与悠扬琴音，羽扇轻摇间江面上隐约亮起漫天跳跃的赤红火光。",
+      "stage_2": "年轻有为的江东都督，与知己并肩规划山河、指点风向的意气风发岁月。",
+      "stage_3": "尚未亲眼看见天下太平便早早油尽灯枯的微末遗憾，以及永不熄灭的智谋锋芒。",
+      "stage_4": "渴望与真正懂己且心系苍生的主君再度同行，在这陌生时代重新谱写一番盛世军略。"
+    }
+  },
+  "catalog_no": 1000
+}

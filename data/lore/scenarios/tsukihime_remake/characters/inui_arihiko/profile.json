@@ -1,0 +1,111 @@
+{
+  "id": "inui_arihiko",
+  "hero_root": "inui_arihiko",
+  "true_name": "乾有彦",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 4,
+  "activity_weight": 0.9,
+  "stats": {
+    "STR": "D",
+    "END": "C",
+    "AGI": "D",
+    "MANA": "E",
+    "LCK": "A",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "总耶高中",
+    "日常锚点"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "不良式直觉": "B（擅长察觉总耶街区里的怪事与朋友不对劲的脸色）",
+    "日常的锚点": "A（只要有他在教室里吐槽摸鱼，志贵就仍是普通高中生）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "懒散随性、常挂着轻松坏笑的总耶高中男学生",
+    "default_attire": "略微松开领带的总耶高中制服",
+    "body_features": [
+      "看起来玩世不恭，其实是最讲义气的损友"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.35,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 35,
+      "respect": 15,
+      "affection": 25,
+      "understanding": 20,
+      "awe": 0,
+      "betrayal_risk": 0
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_r_inui_arihiko"
+  ],
+  "facets": {
+    "tsukihime_r_inui_arihiko": {
+      "file": "tsukihime_r_inui_arihiko.md",
+      "tags": [
+        "scenario:tsukihime_remake"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "好好享受高中青春生活，替总是脸色惨白的哥们志贵撑撑场子",
+    "default_dynamic_goal": "晃悠在总耶高中、总耶商店街与总耶车站前，是表侧日常最可靠的热心死党",
+    "grail_wish": {
+      "surface": "管他什么怪谈，先一起去吃碗拉面吧",
+      "true_desire": "哪怕不明白志贵身上发生了什么，也绝不会扔下兄弟不管",
+      "obsession_level": "low",
+      "on_corruption_known": "愣了半拍挠头苦笑——搞什么啊，我这普通学生可接不住这么大的阵仗"
+    },
+    "master_stance": {
+      "default_role": "爽朗义气、毫无心机的表侧死党",
+      "loyalty_triggers": [
+        "坦荡对待友情、危难时拉他躲开死线"
+      ],
+      "betrayal_redlines": [
+        "恶意伤害校园朋友"
+      ]
+    },
+    "likes": [
+      "拉面与游戏厅",
+      "偷懒逃课与闲聊"
+    ],
+    "dislikes": [
+      "阴沉沉的怪人说教"
+    ],
+    "special_ties": [
+      {
+        "target": "tohno_shiki",
+        "relation": "生死死党",
+        "trigger": "察觉志贵异样时会笨拙地关心"
+      }
+    ],
+    "bond_layers": {
+      "low": "满嘴跑火车的普通高中男生，自带安心感。",
+      "mid": "撞见异常现场后会吓得腿软却仍试图帮朋友拖延。",
+      "high": "虽然知道自己帮不上忙，仍坚守在表侧等志贵平安回来。"
+    },
+    "fallback_agenda": [
+      "始终停留在表侧校园与商店街。",
+      "高偏离异变时是连接日常与非日常最脆弱的情感纽带。"
+    ]
+  }
+}

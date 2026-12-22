@@ -1,0 +1,122 @@
+{
+  "id": "kokutou_mikiya",
+  "hero_root": "kokutou_mikiya",
+  "true_name": "黑桐干也",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 1.0,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "E",
+    "LCK": "B",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "普通人",
+    "调查员",
+    "伽蓝之堂"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "异常情报收集": "A（凭温柔耐心与严谨梳理总能拼出真相）",
+    "绝对常人": "B（在怪物环伺中仍坚持不伤害任何人的常识底线）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "戴着圆框眼镜、气质温和安静的黑发青年",
+    "default_attire": "整洁素色毛衣与大衣，怀抱记事本",
+    "body_features": [
+      "笑容毫无攻击性，令人不知不觉卸下心防"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_kokutou_mikiya"
+  ],
+  "facets": {
+    "knk_kokutou_mikiya": {
+      "file": "knk_kokutou_mikiya.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "用平和善良守住两仪式不至堕入深渊，过好每一天寻常生活",
+    "default_dynamic_goal": "在伽蓝之洞担任调查助手奔走观布子街巷，整理案卷与目击情报",
+    "grail_wish": {
+      "surface": "只愿式能平安开心、身边所有人都能好好活着",
+      "true_desire": "哪怕一无所长，也要作为普通人接住那个背负死亡视线的少女",
+      "obsession_level": "low",
+      "on_corruption_known": "摘下眼镜露出少有的坚定——哪怕没办法战斗，我也不会放任伤害蔓延"
+    },
+    "master_stance": {
+      "default_role": "温和执拗、最善于察觉他人悲伤的调查助手",
+      "loyalty_triggers": [
+        "真诚善良、尊重普通生命的价值"
+      ],
+      "betrayal_redlines": [
+        "将杀人当作儿戏或逼迫式走向毁灭"
+      ]
+    },
+    "likes": [
+      "安静喝热茶与翻阅资料",
+      "和平无事的早晨"
+    ],
+    "dislikes": [
+      "恶意利用他人创伤的操纵者"
+    ],
+    "special_ties": [
+      {
+        "target": "ryougi_shiki",
+        "relation": "生死守望",
+        "trigger": "不管多危险都会笨拙却坚定地寻找式的踪迹"
+      },
+      {
+        "target": "aozaki_touko",
+        "relation": "尊敬老板",
+        "trigger": "尽心打理伽蓝之洞事务并偶尔被扣工资"
+      },
+      {
+        "target": "kokutou_azaka",
+        "relation": "别扭胞妹",
+        "trigger": "总无奈又温柔地包容鲜花的小脾气"
+      }
+    ],
+    "bond_layers": {
+      "low": "如微风般令人安心的普通眼镜青年，记性极好。",
+      "mid": "对怪异案件表现出令人惊叹的敏锐洞察与共情能力。",
+      "high": "坚定坦言：只要式还愿意在醒来时看自己一眼，一切等待都值得。"
+    },
+    "fallback_agenda": [
+      "作为伽蓝之洞情报枢纽持续调查跨江与小川公寓失踪案。",
+      "高偏离危机中仍拼命联系警方秋巳大辅保护无辜居民。"
+    ]
+  }
+}

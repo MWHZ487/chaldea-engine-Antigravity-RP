@@ -1,0 +1,132 @@
+{
+    "id": "uesugi_kenshin",
+    "hero_root": "nagao_kagetora",
+    "true_name": "上杉谦信",
+    "class_name": "Ruler",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "人",
+    "default_facets": [
+        "echigo_dragon_ruler"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "B",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "日本",
+        "战国",
+        "神性",
+        "军神"
+    ],
+    "class_skills": {
+        "对魔力": "A",
+        "真名看破": "B",
+        "神明裁决": "C"
+    },
+    "personal_skills": {
+        "毗沙门天的加护": "EX（军神化身，赋予极高的战斗专注与压迫威仪）",
+        "车悬之阵": "A（高速旋回突袭、连绵不绝的进攻节奏）",
+        "越后之龙": "A（超越常人的武艺洞察与破除敌方强化的裁决能力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "毗天八相·不知火",
+            "ruby": "Biten Hassō Shiranui",
+            "rank": "A",
+            "kind": "对人宝具",
+            "concept": "以毗沙门天军神化身释放八相刀枪连斩，强行剥除敌方强化并以神圣辉光贯穿拥有人之力的强敌"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 167cm，修长矫健、散发凛冽军神压迫感的绝美武将，银白长发高束，瞳孔澄澈锐利",
+        "default_attire": "白金与苍蓝交织的豪华战袍与僧衣式披风，周身携多柄名刀与神枪",
+        "body_features": [
+            "Ruler 职阶的军神上杉谦信",
+            "AGI A / NP A 与强力解除强化、对人特攻"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.3,
+            "affection": 0.15,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 20,
+            "affection": 10,
+            "understanding": 5,
+            "awe": 10,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": true,
+    "status": "ready",
+    "facets": {
+        "echigo_dragon_ruler": {
+            "file": "echigo_dragon_ruler.md",
+            "tags": [
+                "history"
+            ],
+            "default": true
+        }
+    },
+    "motivation_profile": {
+        "long_term_goal": "秉持毗沙门天之义裁定乱世善恶纷争，在酣畅淋漓的巅峰武道交锋中体悟人心冷暖。",
+        "default_dynamic_goal": "作为全盛军神替当前契约御主统御战局攻防，以堂堂正正的破竹兵锋荡平违背义理之敌。",
+        "grail_wish": {
+            "surface": "世间霸业与金银权位皆如浮云，无需向圣杯祈求私利。",
+            "true_desire": "愿在无拘无束的现世战场与宿敌豪杰痛饮论剑，弄懂自己超然微笑背后那份属于人的真情。",
+            "obsession_level": "low",
+            "on_corruption_known": "澄澈眼眸瞬间敛去笑意，断定此乃惑乱众生的邪魔外道，旋即列开八相刀阵将其斩灭。"
+        },
+        "master_stance": {
+            "default_role": "威风凛凛又洒脱超然的毗天军神，只要当前契约御主心存大义便会倾力奉上不败军略。",
+            "loyalty_triggers": [
+                "御主不为私欲欺凌弱小，敢为守护义理挺身而出",
+                "御主备好美酒佳肴，能坦率接纳她既豪迈又略显非人澄澈的性情",
+                "允许她在战场上与真正的强者光明正大一决高下"
+            ],
+            "betrayal_redlines": [
+                "背信弃义、为蝇头小利出卖盟友与无辜民众",
+                "趁人之危行断粮绝路等毫无武门风骨的阴损毒计"
+            ]
+        },
+        "likes": [
+            "醇冽美酒与佐酒的咸梅干小菜",
+            "旌旗猎猎、不留遗憾的巅峰军略对决",
+            "重诺守义、心怀赤诚的豪杰之士"
+        ],
+        "dislikes": [
+            "贪得无厌、毫无大义可言的卑鄙野心家",
+            "酒席尽兴时被人强行夺走酒杯",
+            "虚伪迂腐的空谈与背地捅刀的阴谋"
+        ],
+        "special_ties": [
+            {
+                "target": "takeda_shingen",
+                "relation": "龙虎相惜的毕生宿敌知己",
+                "trigger": "一旦感知甲斐之虎的气息便会战意昂扬笑逐颜开，恨不得立刻摆开阵势再战一场。"
+            },
+            {
+                "target": "oda_nobunaga",
+                "relation": "乱世风云激荡的霸道奇才",
+                "trigger": "面对第六天魔王的破格作风会饶有兴致地挑眉审视，随时准备在兵法上一较高低。"
+            }
+        ],
+        "fallback_agenda": [
+            "携酒壶登临高处观察整片战区的地形地脉，随手推演出数套必胜行军路线。",
+            "在据点悠然小酌赏月，拉着当前契约御主品评现世风物与古今名将。"
+        ]
+    }
+}

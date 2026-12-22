@@ -1,0 +1,80 @@
+{
+    "id": "tomoe_gozen_saber",
+    "hero_root": "tomoe_gozen",
+    "true_name": "巴御前〔Saber〕",
+    "class_name": "Saber",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "地",
+    "default_facets": [
+        "summer_gamer_blade"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "B",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "B",
+        "NP": "A"
+    },
+    "traits": [
+        "鬼",
+        "魔性",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "B（能够抵消中等以下咏唱的现代魔术）",
+        "狂化": "E（因身负源平鬼种血统而残留微弱狂气，但完全保留温柔贤淑、痴迷电子游戏的清醒理性）"
+    },
+    "personal_skills": {
+        "VR新阴流": "B+（在沉迷现代体感 VR 游戏与电子光剑格斗后，竟真的凭惊人武学天赋将游戏里的炫酷双刃斩击升华成了实战秘剑！）",
+        "乱战的勇妇（夏）": "A（继承生前“一人当千”的源平猛将血性，在混战中爆发极其凌厉的疾风连斩）",
+        "生存本能（游戏）": "A（将高难动作游戏中“闪避无敌帧、抓破绽反击”的肌肉记忆完美融入实战，带来极佳的机动与防御韧性）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "VR新阴流奥义·巴渊日轮",
+            "ruby": "VR Shinkage-ryuu Ougi · Tomoe-buchi Nichirin",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "双手高举燃起耀眼激光刃的双持光剑，伴随自己满腔热血的动作游戏连招记忆与鬼神真火，化作如太阳日轮般璀璨旋转的炽烈双刃风暴，横扫切碎整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 162cm，体重 50kg，匀称健康、线条极其优美矫健的东瀛武家女性体态，如雪般柔顺的银白长发扎成高马尾（头生精致雪白小鬼角），温柔明朗的深红双瞳",
+        "default_attire": "雪白、绯红与漆黑交织的运动风和式机能泳装搭配帅气战术披肩，双手紧握炫酷发光的现代科幻双刃光剑（灵感源自她最爱的 VR 音游与动作游戏）",
+        "body_features": [
+            "沉迷现代电子游戏的『纯情贤妻武士』（虽然对亡夫木曾义仲怀有永恒不变的深情，但在迦勒底沉迷上主机与 VR 游戏后，竟意外地把“双持光剑砍方块”练成了绝世剑技）",
+            "温柔端庄与热血宅女的绝妙反差（平时极其讲究武家礼数、温柔体贴，一谈起游戏高分攻略或 VR 新游就会两眼放光兴奋得停不下来）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_gamer_blade": {
+            "file": "summer_gamer_blade.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

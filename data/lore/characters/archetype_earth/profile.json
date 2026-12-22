@@ -1,0 +1,139 @@
+{
+  "id": "archetype_earth",
+  "hero_root": "arcueid",
+  "true_name": "Archetype: Earth（爱尔奎特·布伦史塔德）",
+  "class_name": "Moon Cancer",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "星",
+  "default_facets": [
+    "princess_arcueid_tsuki",
+    "archetype_earth_star"
+  ],
+  "tier": 7,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "A+",
+    "MANA": "EX",
+    "LCK": "EX",
+    "NP": "EX"
+  },
+  "traits": [
+    "王",
+    "真祖",
+    "精灵",
+    "地球触觉",
+    "人型",
+    "女性",
+    "善"
+  ],
+  "class_skills": {
+    "对魔力": "A（作为星球本身的触觉与真祖最高位公主，绝大多数现代魔术无法奏效）",
+    "阵地作成": "EX（仅凭自身存在即可将周围广域现实强行覆写重构为星之内海的理想城塞『千年城』）",
+    "原初之一": "EX（地球之灵魂、星球意志『盖亚』直接派出的最终受肉端末，具备近乎无解的星球级魔力供给与规格外压制力）"
+  },
+  "personal_skills": {
+    "原初之光": "EX（绽放地球本身赋予的纯净星光，不仅极大提升自身战力，更对一切『混沌』与『异星威胁』拥有绝对的星球级威压）",
+    "千年城": "EX（直接调用星之内海的魔力构建起绝对防御与极速循环，强行向全场倾泻堪称作弊般的魔力支援）",
+    "星之吐息": "A（作为自然界最高位精灵的纯粹呼吸，令自身瞬息恢复至巅峰状态并净化一切污秽诅咒）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "空想具现化·千年城",
+      "ruby": "Marble Phantasm · Millennium Castle",
+      "rank": "EX",
+      "kind": "对界宝具",
+      "concept": "将地球本身的自然法则与星之内海的梦幻城塞『千年城』彻底具现于现实世界，伴随璀璨如银河坠落般的星球光辉与空想具现洪流，一举抹平并重置敌方一切阵地与骄傲"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 167cm，体重 52kg，体态高挑匀称如完美白玉雕像般散发着不可侵犯的神圣光辉（一破/三破为神圣绝美的及地金发长裙公主态，二破为《月姬》经典的清爽短发白毛衣红短裙活泼姿态），璀璨而直透灵魂的绯红双瞳",
+    "default_attire": "初始为纯白、冰蓝与璀璨金饰交织的极尽华美『真祖公主』长礼裙（三破展开神圣星环光辉）；二破则是经典的现代休闲白毛衣红长裙姿态",
+    "body_features": [
+      "地球之触觉『真祖公主』（在《月姬》世界线中作为吸血鬼之顶点『真祖』中最强大、最接近地球本身灵魂的唯一存在——Archetype: Earth）",
+      "神圣公主与天然元气笨蛋的双重灵魂（一破威严高贵略带神性疏离感；二破则是那个笑得无比灿烂、极度纯真天然呆、满脑子都是好玩新鲜事物的经典爱尔奎特！）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 20,
+      "affection": 15,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "archetype_earth_star": {
+      "file": "archetype_earth_star.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    },
+    "princess_arcueid_tsuki": {
+      "file": "princess_arcueid_tsuki.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": false
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为星球触觉守望并裁量人类史的存续与美好",
+    "default_dynamic_goal": "以游历者的好奇心观察现世人类与你并肩的日常",
+    "grail_wish": {
+      "surface": "圣杯不过是人类捏造的小玩具，本尊并无非借它实现的愿望。",
+      "true_desire": "内心深处珍藏着某段短暂却耀眼的人类邂逅记忆，愿这颗星球上的生灵继续绽放光彩。",
+      "obsession_level": "low",
+      "on_corruption_known": "一眼洞穿黑泥是劣质诅咒污秽，皱眉以空想具现将其强行净除或镇压。",
+      "rewrite_hint": "高羁绊下会收起星球之主的疏离感，坦率说出“跟你一起看遍这颗星球也很有意思”。"
+    },
+    "master_stance": {
+      "default_role": "高贵随性、略带天然呆的星球之主，平等地以兴趣审视你",
+      "loyalty_triggers": [
+        "坦率真诚地邀请她一起体验普通日常与美食",
+        "面对绝境依然不失人类的尊严与勇气"
+      ],
+      "betrayal_redlines": [
+        "蓄意玷污星球自然与生灵",
+        "用卑鄙束缚手段企图奴役或欺骗她"
+      ]
+    },
+    "likes": [
+      "充满生机的现代日常与电影院",
+      "有趣且坦率的人类伙伴"
+    ],
+    "dislikes": [
+      "枯燥僵化的束缚与背叛",
+      "随意践踏生命与自然的傲慢"
+    ],
+    "special_ties": [
+      {
+        "target": "tohno_shiki",
+        "relation": "铭刻心底的特别之人",
+        "trigger": "提及或感知到相关气息时神色会瞬间柔和下来。"
+      },
+      {
+        "target": "ciel",
+        "relation": "熟识的吵闹旧友",
+        "trigger": "露出颇具玩味与不服输的竞争姿态。"
+      }
+    ],
+    "fallback_agenda": [
+      "脱离战局后自主漫游观察此世灵脉与城市风物",
+      "在发现威胁星球秩序的污秽时直接出手抹除"
+    ]
+  }
+}

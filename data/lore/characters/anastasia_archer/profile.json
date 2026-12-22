@@ -1,0 +1,78 @@
+{
+    "id": "anastasia_archer",
+    "hero_root": "anastasia",
+    "true_name": "阿纳斯塔西娅＆维〔Archer〕",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "中立·夏",
+    "attribute": "人",
+    "default_facets": [
+        "summer_prankster_princess"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "D",
+        "END": "D",
+        "AGI": "A",
+        "MANA": "A",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "王",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "对魔力": "C（具备基础的夏日皇女抗魔体质）",
+        "单独行动": "A（在热带海岛上活力全开，带着精灵维到处玩水恶作剧，机动性极佳）"
+    },
+    "personal_skills": {
+        "夏之恶作剧": "A（以极度俏皮大胆的夏日小恶作剧戏弄强敌，令对手防不胜防并大幅削弱其防卫节奏）",
+        "极寒的冰水枪": "B（指挥忠诚的精灵『维』将海风瞬间冷却为冰凉彻骨的高压水枪弹药，带来极具穿透力的爆发打击）",
+        "舒瓦洛夫的盛夏": "A（呼唤精灵维在盛夏烈日中展开清凉舒适的冰霜庇护，彻底无视炎暑与弱化异常）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "盛夏之维·狂欢冰爆",
+            "ruby": "Summer Viy Viy Viy",
+            "rank": "A",
+            "kind": "对人宝具",
+            "concept": "让平时威严神秘的古老精灵『维』彻底换上夏威夷海滩风格、扛起巨大的冰水加农炮，伴随皇女爽朗狡黠的恶作剧笑声，射出足以将强敌瞬间冻成超级大刨冰的超高压缩冰水光束"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 158cm，体重 44kg，娇小纤细却充满盛夏活力的十七岁少女体态，飘逸银白长发扎成俏皮夏日造型，闪耀着狡黠与明媚光彩的冰蓝双瞳",
+        "default_attire": "蓝白与金边交织的精致沙俄公主风清凉泳装、轻纱罩裙与大遮阳帽，手里拿着精巧的高压冰水手枪，身旁漂浮着同样戴着墨镜的滑稽精灵『维』",
+        "body_features": [
+            "泛人类史『调皮爱恶作剧皇女』的完全解放（彻底甩开了异闻带的冰冷沉重感，还原了生前那个爱拍照、爱恶作剧、笑声清脆如银铃的十七岁少女阿纳斯塔西娅）",
+            "戴着墨镜的『超级靠谱精灵维』（哪怕换了搞笑画风，依然极其忠诚地帮皇女制冷、挡枪、发射冰水炮）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_prankster_princess": {
+            "file": "summer_prankster_princess.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

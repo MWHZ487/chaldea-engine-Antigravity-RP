@@ -1,0 +1,125 @@
+{
+  "id": "roa",
+  "hero_root": "michael_roa_valdamjong",
+  "true_name": "米海尔·罗亚·法尔丹杨",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.65,
+  "stats": {
+    "STR": "C",
+    "END": "B",
+    "AGI": "A",
+    "MANA": "EX",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "死徒",
+    "无限转生者",
+    "二十七祖",
+    "魔术师"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "阿卡夏之蛇": "EX（通过反复转生窃取宿主的知识、肉体与魔术回路）",
+    "雷霆魔术": "A（精通数百年沉淀的教会秘迹与古老雷击魔术）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "气质优雅而冷酷的俊美青年魔术师，言谈举止如同学者",
+    "default_attire": "古典剪裁的深色长外套与整洁领巾",
+    "body_features": [
+      "双眸闪烁着非人的冷静与跨越千年的求知狂热"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.1,
+      "respect": 0.35,
+      "affection": 0.05,
+      "understanding": 0.35,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 0,
+      "respect": 15,
+      "affection": 0,
+      "understanding": 10,
+      "awe": 10,
+      "betrayal_risk": 60
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_roa"
+  ],
+  "facets": {
+    "tsukihime_roa": {
+      "file": "tsukihime_roa.md",
+      "tags": [
+        "scenario:tsukihime_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以转生蛇骸追逐并夺回对爱尔奎特的永恒执念",
+    "default_dynamic_goal": "潜伏暗处等待宿主与远野血脉失控裂隙，操纵三咲夜色吸血骚乱",
+    "grail_wish": {
+      "surface": "重现永劫不朽的真理，再一次触碰那轮月光",
+      "true_desire": "证明自己的爱与转生并未被千年时光彻底否定",
+      "obsession_level": "absolute",
+      "on_corruption_known": "癫狂低笑——区区异变算得了什么，只要那轮满月还在，我便绝不彻底消亡"
+    },
+    "master_stance": {
+      "default_role": "傲慢、偏执而精于寄生布局的宿敌死徒",
+      "loyalty_triggers": [
+        "极高的利用价值或对爱尔奎特的独特干涉"
+      ],
+      "betrayal_redlines": [
+        "彻底否定他对真祖的执念",
+        "试图在未完全觉醒前毁灭其宿主"
+      ]
+    },
+    "likes": [
+      "漫长岁月积累的禁忌魔术",
+      "月色下失控的血液旋律"
+    ],
+    "dislikes": [
+      "教会无聊的清教徒",
+      "背叛宿命的懦夫"
+    ],
+    "special_ties": [
+      {
+        "target": "arcueid",
+        "relation": "千年执念",
+        "trigger": "执拗地想要将真祖公主拖入自己的永恒回响"
+      },
+      {
+        "target": "ciel",
+        "relation": "昔日宿体",
+        "trigger": "对希耶尔的痛恨报以扭曲嘲弄"
+      }
+    ],
+    "bond_layers": {
+      "low": "隐藏在黑影与异常耳语中，从不轻易露面。",
+      "mid": "以优雅学者般的冷酷语调嘲弄凡人的短暂寿命。",
+      "high": "暴露出跨越十七世转生后近乎空洞癫狂的扭曲爱恋。"
+    },
+    "fallback_agenda": [
+      "宿主受阻时会暗中寻找三咲町内其他虚弱血脉散播吸血冲动。",
+      "高偏离下提前在满月之夜展开大规模血之结界。"
+    ],
+    "wake_flags": [
+      "nero_chaos_dead",
+      "shiki_roa_awakened",
+      "arcueid_weakened"
+    ],
+    "wake_weight": 0.78
+  }
+}

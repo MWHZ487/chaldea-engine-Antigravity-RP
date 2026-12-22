@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chaldea-engine/character-profile.schema.json",
+  "title": "Chaldea Engine 角色档案标准结构（profile.json）",
+  "description": "适用于 data/lore/characters/<char_id>/profile.json 与 data/lore/scenarios/<scenario_id>/characters/<char_id>/profile.json。任何字段增删改必须先同步更新本文件。",
+  "type": "object",
+  "required": [
+    "id",
+    "hero_root",
+    "true_name",
+    "class_name",
+    "gender",
+    "alignment",
+    "attribute",
+    "tier",
+    "stats",
+    "traits",
+    "class_skills",
+    "personal_skills",
+    "noble_phantasms",
+    "base_body",
+    "bond_profile",
+    "summonable",
+    "status",
+    "default_facets",
+    "facets"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "角色唯一目录 ID（全小写英文+下划线），须与父目录名一致。"
+    },
+    "catalog_no": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "可选。图鉴编号：1–999 预留给 FGO 官方图鉴编号（兼容后续更新），1000+ 为非 FGO / 扩展型月从者专用图鉴编号区。"
+    },
+    "hero_root": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "同一英灵本源标识（用于圣杯战争同本源互斥校验）。"
+    },
+    "true_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "角色中文真名。"
+    },
+    "class_name": {
+      "type": ["string", "null"],
+      "description": "从者职阶名（如 Saber、Archer、Foreigner）；非从者本土角色可为 null。"
+    },
+    "role": {
+      "type": "string",
+      "enum": ["master", "servant", "npc", "magus", "church", "irregular"],
+      "description": "可选。分剧本本土角色定位（如 master / npc）。"
+    },
+    "gender": {
+      "type": "string",
+      "description": "性别描述。"
+    },
+    "alignment": {
+      "type": "string",
+      "description": "阵营属性（如 秩序·善、混沌·恶）。"
+    },
+    "attribute": {
+      "type": "string",
+      "description": "隐藏属性（天 / 地 / 人 / 星 / 兽）。"
+    },
+    "tier": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "description": "全型月 8 阶灵格档位（详见 SPEC.md）。"
+    },
+    "activity_weight": {
+      "type": "number",
+      "minimum": 0,
+      "description": "可选。分剧本角色在暗箱推演中的活跃权重。"
+    },
+    "stance": {
+      "type": "string",
+      "enum": ["active_combatant", "territorial_neutral", "civilian"],
+      "description": "可选。分剧本角色在暗箱与场上的交战姿态（territorial_neutral 表示驻守灵脉中立守护者，非夺取灵脉或主动挑衅绝不开战）。"
+    },
+    "stats": {
+      "type": "object",
+      "required": ["STR", "END", "AGI", "MANA", "LCK", "NP"],
+      "properties": {
+        "STR": { "type": "string" },
+        "END": { "type": "string" },
+        "AGI": { "type": "string" },
+        "MANA": { "type": "string" },
+        "LCK": { "type": "string" },
+        "NP": { "type": "string" }
+      },
+      "description": "六维面板等级（无宝具人类可填 '-'）。"
+    },
+    "traits": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "特性标签数组（供特攻、相性与剧情检索）。"
+    },
+    "class_skills": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "职阶技能字典（键=技能名，值=等级与定性说明）；非从者为空对象 {}。"
+    },
+    "personal_skills": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "保有技能/魔术字典（键=技能名，值=等级与定性说明）。"
+    },
+    "noble_phantasms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "rank", "kind", "concept"],
+        "properties": {
+          "name": { "type": "string" },
+          "ruby": { "type": "string" },
+          "rank": { "type": "string" },
+          "kind": { "type": "string" },
+          "concept": { "type": "string" }
+        }
+      },
+      "description": "宝具列表；无宝具角色为空数组 []。"
+    },
+    "base_body": {
+      "type": "object",
+      "required": ["physique", "default_attire", "body_features"],
+      "properties": {
+        "physique": { "type": "string" },
+        "default_attire": { "type": "string" },
+        "body_features": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "description": "外貌、默认服饰与体格特征。"
+    },
+    "bond_profile": {
+      "type": "object",
+      "required": ["weights", "init"],
+      "properties": {
+        "weights": {
+          "type": "object",
+          "required": ["trust", "respect", "affection", "understanding", "awe"],
+          "additionalProperties": { "type": "number" }
+        },
+        "init": {
+          "type": "object",
+          "required": ["trust", "respect", "affection", "understanding", "awe", "betrayal_risk"],
+          "additionalProperties": { "type": "number" }
+        }
+      },
+      "description": "五维关系向量权重与初始值。"
+    },
+    "summonable": {
+      "type": "boolean",
+      "description": "是否允许进入常规/随机召唤池（泳装、活动谐星、不可召唤变体与本土御主为 false）。"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ready", "draft", "placeholder"],
+      "description": "档案审定状态。"
+    },
+    "default_facets": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "默认侧面 ID 列表（需与 facets 中 default=true 的条目保持同步）。"
+    },
+    "facets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "tags", "default"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^.+\\.md$",
+            "description": "facets/ 子目录下的 .md 文件名。"
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "池标签：history / fgo / scenario:<id> / custom（空数组永不随机抽出）。"
+          },
+          "default": {
+            "type": "boolean",
+            "description": "是否为常规召唤优先候选侧面。"
+          }
+        }
+      },
+      "description": "角色侧面映射表。"
+    },
+    "motivation_profile": {
+      "type": "object",
+      "description": "可选。参考 FGO 个人空间（My Room）的从者动机、嗜好、雷区、羁绊阶段心声与特殊角色触发器，供动态事件引擎与导演扮演调用。",
+      "required": [
+        "grail_wish",
+        "master_stance",
+        "likes",
+        "dislikes",
+        "special_ties",
+        "fallback_agenda"
+      ],
+      "properties": {
+        "long_term_goal": {
+          "type": "string",
+          "description": "可选。只读长期终极执念锚点（≤60字，防后台推演跑偏 OOC；缺省回退至 grail_wish.true_desire）。"
+        },
+        "default_dynamic_goal": {
+          "type": "string",
+          "description": "可选。局势未脱轨时的初始动态目标（≤70字；缺省回退至 grail_wish.surface）。"
+        },
+        "wake_flags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "可选。触发低活跃/0.0 幕后黑手自动唤醒的世界旗标列表（如 true_assassin_slot_open）。"
+        },
+        "wake_weight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "可选。命中 wake_flags 或高偏离时唤醒后的暗箱行动权重（如 0.40）。"
+        },
+        "grail_wish": {
+          "type": "object",
+          "required": ["surface", "true_desire", "on_corruption_known"],
+          "properties": {
+            "surface": { "type": "string", "description": "对外宣称或表层的圣杯愿望（无愿望则写明态度）。" },
+            "true_desire": { "type": "string", "description": "内心深处真正的执念或渴望。" },
+            "obsession_level": { "type": "string", "enum": ["low", "medium", "high", "absolute"], "description": "可选。对圣杯愿望的执念强度。" },
+            "on_corruption_known": { "type": "string", "description": "得知圣杯被污染/无法正常许愿时的典型反应。" },
+            "rewrite_hint": { "type": "string", "description": "可选。高羁绊（阶段三及以上）才向导演解锁的愿望松动/改写方向。" }
+          }
+        },
+        "master_stance": {
+          "type": "object",
+          "required": ["default_role", "loyalty_triggers", "betrayal_redlines"],
+          "properties": {
+            "default_role": { "type": "string", "description": "默认主从定位与相处态度。" },
+            "loyalty_triggers": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "会显著提升信任/忠诚的御主行为（2-4 条）。"
+            },
+            "betrayal_redlines": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "会触发反感、抗命或背叛的红线（2-4 条）。"
+            }
+          }
+        },
+        "likes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "喜欢的事物、行为或相处方式（2-4 条，参考 FGO My Room）。"
+        },
+        "dislikes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "讨厌的事物、行为或雷区（2-4 条，参考 FGO My Room）。"
+        },
+        "special_ties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["target", "relation", "trigger"],
+            "properties": {
+              "target": { "type": "string", "description": "关联角色 ID 或特征标签（如 artoria_pendragon / 亚瑟王系）。" },
+              "target_tags": { "type": "array", "items": { "type": "string" }, "description": "可选。补充匹配的特性/职阶标签数组（如 ['轻浮', '魔术师']）。" },
+              "relation": { "type": "string", "description": "对该对象的核心关系或态度（4-12 字）。" },
+              "trigger": { "type": "string", "description": "在战局或日常中遭遇该对象时的典型情绪/行动触发。" }
+            }
+          },
+          "description": "对特定角色的特殊反应与宿敌/旧识触发器（1-4 条）。"
+        },
+        "bond_layers": {
+          "type": "object",
+          "required": ["low", "mid", "high"],
+          "properties": {
+            "low": { "type": "string", "description": "低羁绊（初期戒备/面具态）的对话与行动基调。" },
+            "mid": { "type": "string", "description": "中羁绊（开始卸防/建立默契）的变化表现。" },
+            "high": { "type": "string", "description": "高羁绊（交心托付/愿望松动）的内心真话与态度。" }
+          }
+        },
+        "dream_tiers": {
+          "type": "object",
+          "description": "可选。按羁绊跨档（stage_1..stage_4）解锁的梦境同步记忆碎片；缺省时引擎自动回退读取 bond_layers / facets 阶段切片 / grail_wish.rewrite_hint。",
+          "properties": {
+            "stage_1": { "type": "string", "description": "羁绊 2（阶段 1）入睡时可揭示的模糊意象或往事残影。" },
+            "stage_2": { "type": "string", "description": "羁绊 3（阶段 2）入睡时可揭示的关键往事轮廓。" },
+            "stage_3": { "type": "string", "description": "羁绊 4（阶段 3）入睡时可揭示的深层创伤或执念。" },
+            "stage_4": { "type": "string", "description": "羁绊 5（阶段 4）入睡时可揭示的核心真意与终极秘密。" }
+          },
+          "additionalProperties": false
+        },
+        "fallback_agenda": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "脱离原剧本、失去原御主或局势剧变时的自主 B 计划（1-3 条）。"
+        }
+      }
+    }
+  }
+}

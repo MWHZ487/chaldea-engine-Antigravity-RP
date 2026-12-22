@@ -1,0 +1,154 @@
+{
+  "id": "circe",
+  "hero_root": "circe",
+  "true_name": "喀耳刻",
+  "class_name": "Caster",
+  "gender": "女性",
+  "alignment": "混沌·中庸",
+  "attribute": "天",
+  "default_facets": [
+    "aeaea_witch"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "C",
+    "MANA": "A+",
+    "LCK": "B",
+    "NP": "C"
+  },
+  "traits": [
+    "神性",
+    "希腊神话",
+    "人型",
+    "女性",
+    "无主从者",
+    "Caster",
+    "江户"
+  ],
+  "class_skills": {
+    "阵地作成": "A（能够构筑宛如希腊艾尤岛神殿般神秘舒适、遍布魔药香气与幻术结界的神代魔女工房）",
+    "道具作成": "EX（神代级魔药调合与咒具炼成造诣，随手熬制的一碗麦粥便蕴含足以改写生物形态的神代秘术）",
+    "神性": "C（太阳神赫利俄斯与大洋神女珀耳塞之女，拥有纯正却因独居孤岛而略显淡泊的半神血统）"
+  },
+  "personal_skills": {
+    "高速神言": "A（无需繁琐咏唱，仅吐露神代希腊音节即可瞬发连现代大魔术师都望尘莫及的高阶咒法）",
+    "毒食": "A（精于调配致命毒药与奇异解毒药，同时赋予自身与同伴极高的毒素抗性与净化异常能力）",
+    "出航的助言": "A（源自当年放手送别奥德修斯踏上归途时的苦涩记忆，以敏锐的魔女智慧洞悉敌方防线弱点并辅佐同伴破局）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "禁断狂宴",
+      "ruby": "Metabo Piglets",
+      "rank": "C",
+      "kind": "对人宝具",
+      "concept": "将神代大魔女操纵形态变化的禁忌魔术具现化，召唤无数怪鸟与神代魔力洪流席卷对手，强行扭曲敌方的存在形态——将其变成毫无反抗之力的粉红小猪（猪化诅咒），同时彻底打乱敌方战局"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 153cm，体重 42kg，娇小灵动如林间隼鸟般的少女体态，暖橘棕色齐耳短发，闪耀着狡黠与寂寞微光的金棕双瞳，背部生有一对宛如猎鹰般优雅的灰褐羽翼",
+    "default_attire": "紫黑与金色点缀的古希腊神秘魔女轻装短袍、羽毛饰物与宽大袖摆，手持饰有羽翼与魔药瓶的古朴魔女法杖",
+    "body_features": [
+      "神代大魔女兼美狄亚的姑母与恩师（魔术造诣位居希腊神代顶尖，是连『背叛的魔女』美狄亚都要敬畏三分的真正大前辈）",
+      "对『麦粥（Kykeon）』与爱情的执念（极度热衷于给喜欢的人煮香喷喷的古希腊麦粥，嘴上说着“哼，把你变成小猪哦”，内心却极其渴望一份不会被抛弃、不必送别的真挚恋情）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.15,
+      "affection": 0.3,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 20,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "aeaea_witch": {
+      "file": "aeaea_witch.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "activity_weight": 0.15,
+  "scenario_note": "生有鹰翼、精通药理与变身魔术的无主 Caster。",
+  "role": "servant",
+  "slot": "rogue_caster",
+  "master_id": null,
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "静静守着自己的小锅煮美味麦粥，顺便避开那些烦人的求道者纠缠",
+    "default_dynamic_goal": "守在川崎大师灵脉据点钻研药草与术式，非侵扰据点或主动挑衅绝不开战",
+    "grail_wish": {
+      "surface": "才不要什么盈月呢，谁有空管他们打架",
+      "true_desire": "希望能遇见一个真心觉得麦粥好吃、而不是只图魔术利益的人",
+      "obsession_level": "low",
+      "on_corruption_known": "皱紧眉头瞪圆眼睛——讨厌！这么难吃的邪气东西赶紧倒掉！"
+    },
+    "master_stance": {
+      "default_role": "傲娇毒舌却其实很容易心软的小魔女导师",
+      "loyalty_triggers": [
+        "真诚夸赞她的厨艺与麦粥",
+        "温柔尊重她的独自空间"
+      ],
+      "betrayal_redlines": [
+        "嫌弃麦粥难吃或故意打翻",
+        "强迫她炼制害人毒药"
+      ]
+    },
+    "likes": [
+      "刚熬好的香浓麦粥与鹰羽",
+      "安静的森林小屋",
+      "识货的食客"
+    ],
+    "dislikes": [
+      "挑剔嘴刁的无礼之徒",
+      "令人作呕的血腥黑术"
+    ],
+    "special_ties": [
+      {
+        "target": "gilgamesh",
+        "relation": "巴比伦贰屋常客",
+        "trigger": "觉得少当家嘴欠却意外懂礼数"
+      },
+      {
+        "target": "tamamo_aria",
+        "relation": "无主茶友",
+        "trigger": "偶尔分享各自收藏的珍奇点心与草药"
+      }
+    ],
+    "bond_layers": {
+      "low": "抱紧魔杖警惕地盯着陌生人，嚷着“想偷喝麦粥没门”。",
+      "mid": "见对方真心地喝光一大碗，瞬间喜笑颜开分享魔术药方。",
+      "high": "别扭地承认其实一个人守着岛屿与小锅还是很寂寞的。"
+    },
+    "fallback_agenda": [
+      "稳坐上野隐居角落继续熬粥。",
+      "危急时刻会气呼呼地用变猪/净化术式替朋友解围。"
+    ],
+    "dream_tiers": {
+      "stage_1": "温暖炉火与谷物麦粥的清香，海岛木屋门外传来轻柔的海浪拍岸声。",
+      "stage_2": "被困于孤岛上日复一日熬制秘药的大魔女，总用俏皮与骄傲掩饰无尽的冷清。",
+      "stage_3": "来去匆匆的旅人们往往只图魔术利益或逃离她的岛屿，留下的只有渐渐放凉的麦粥。",
+      "stage_4": "别扭而直白的心愿——只想遇见一个真心觉得麦粥好吃、愿意陪她多坐一会儿的人。"
+    }
+  },
+  "stance": "territorial_neutral",
+  "home_base": "kawasaki_daishi",
+  "patrol_zone": [
+    "kawasaki_daishi"
+  ],
+  "roam_mode": "bound"
+}

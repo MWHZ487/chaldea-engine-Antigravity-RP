@@ -1,0 +1,122 @@
+{
+  "id": "shizuki_soujuurou",
+  "hero_root": "shizuki_soujuurou",
+  "true_name": "静希草十郎",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 1.0,
+  "stats": {
+    "STR": "C",
+    "END": "B",
+    "AGI": "C",
+    "MANA": "E",
+    "LCK": "B",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "转学生",
+    "山村"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "山村直觉": "A（对危险、生命与纯粹力量的直觉近乎野兽）",
+    "舍身一击": "EX（在毫无退路的绝境下可撼动古老神秘）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "神情朴拙真诚、黑发清爽的转学生少年",
+    "default_attire": "三咲高中制服与简朴打工围裙",
+    "body_features": [
+      "看待现代都市家电与繁华总是充满新鲜惊奇"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_shizuki_soujuurou"
+  ],
+  "facets": {
+    "mahoyo_shizuki_soujuurou": {
+      "file": "mahoyo_shizuki_soujuurou.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "好好适应现代都市生活、打工读书，守住洋馆里两位奇怪却珍贵的朋友",
+    "default_dynamic_goal": "往返三咲高中、打工点与破旧公寓，懵懂笨拙地融入 1989 年秋日日常",
+    "grail_wish": {
+      "surface": "大家能像昨天一样一起吃晚饭就好了",
+      "true_desire": "不懂复杂的魔术大道理，只在意别让青子和有珠因自己受苦",
+      "obsession_level": "low",
+      "on_corruption_known": "歪头认真握紧拳头——虽然不太明白，但我觉得不能放着你伤害大家"
+    },
+    "master_stance": {
+      "default_role": "天然澄澈、关键时刻爆发非人爆发力的山野少年",
+      "loyalty_triggers": [
+        "真心以朋友相待、坦诚直白"
+      ],
+      "betrayal_redlines": [
+        "恶意伤害身边的朋友或欺凌弱小"
+      ]
+    },
+    "likes": [
+      "丰盛的热饭与打工薪水",
+      "热闹的电视机与学校日常"
+    ],
+    "dislikes": [
+      "复杂难懂的魔术术语",
+      "让人流血伤心的争斗"
+    ],
+    "special_ties": [
+      {
+        "target": "aozaki_aoko",
+        "relation": "吵闹向导",
+        "trigger": "真心敬佩并想报答青子的照顾"
+      },
+      {
+        "target": "kuonji_alice",
+        "relation": "安静友人",
+        "trigger": "从不畏惧有珠的古怪，令魔女颇感意外"
+      },
+      {
+        "target": "lugh_beowulf",
+        "relation": "致命强敌",
+        "trigger": "毫无恐惧的纯粹山野拳技反而是黄金狼人最大天敌"
+      }
+    ],
+    "bond_layers": {
+      "low": "眼神澄澈得像山间清泉的朴实少年，对城市电器处处好奇。",
+      "mid": "直面怪物时展现出令人震撼的毫无杂念与绝对冷静。",
+      "high": "淡淡笑着说自己早在山里习惯了寂静，所以现在的每一天都像珍贵的宝物。"
+    },
+    "fallback_agenda": [
+      "一旦好友遇险便会毫无保留地冲向最前线。",
+      "若遭遇鲁格·贝奥武夫伏击，极可能爆发震惊整个魔术界的搏命一击。"
+    ]
+  }
+}

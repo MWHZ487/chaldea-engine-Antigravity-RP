@@ -1,0 +1,78 @@
+{
+  "id": "oda_nobunaga_berserker",
+  "hero_root": "oda_nobunaga",
+  "true_name": "织田信长",
+  "class_name": "Berserker",
+  "gender": "女性",
+  "alignment": "混沌·夏",
+  "attribute": "人",
+  "default_facets": [
+    "summer_rock_demon_king"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "B",
+    "END": "C",
+    "AGI": "B",
+    "MANA": "C",
+    "LCK": "B",
+    "NP": "?"
+  },
+  "traits": [
+    "王",
+    "人型",
+    "女性"
+  ],
+  "class_skills": {
+    "狂化": "C（完全保留清晰理智与霸道幽默谈吐，狂气全数倾注于“在盛夏海滩举办最炸裂的摇滚演唱会、把摇滚与天下布武推向极致！”）",
+    "神性": "D（原设夏日狂阶信长虽反神性，但在炎夏狂热下偶尔自封“夏日第六天魔王摇滚神”）"
+  },
+  "personal_skills": {
+    "愚者的摇滚": "B（以震耳欲聋的重金属电吉他噪音声波点燃自身战意、持续激发体能并在生死关头绝不倒下）",
+    "敦盛节拍": "B（将名曲《敦盛》彻底魔改成了极度炸裂的盛夏硬核摇滚节奏，令己方全员热血沸腾、魔力涌动并源源不断凝聚战斗势头）",
+    "盛夏的第六天魔王": "A-（即便穿着清凉泳装也毫不收敛的霸道魔王威压，能精准锁定敌方破绽并引动灼热炎夏之火焚烧一切）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "第六天魔王波旬～夏盛～",
+      "ruby": "Nobunaga THE Rock 'n' Roll",
+      "rank": "E～EX",
+      "kind": "对神宝具",
+      "concept": "将原本的固有结界『波旬变生·三千大千天魔王』与盛夏摇滚舞台彻底融合，背后显现出宛如巨大骷髅摇滚魔神般的炽烈烈焰虚影，伴随撕裂耳膜的电吉他嘶吼与业火斩击焚尽一切神明与强敌——对『神性』存在依旧具备恐怖特攻"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 154cm，体重 43kg，娇小精悍却气场狂野霸气，乌黑长发随风狂舞，燃烧着赤红野心与摇滚狂热的猩红双瞳",
+    "default_attire": "印有“是非もなし（无可奈何）”字样的白色露脐T恤搭配漆黑热裤泳装、霸气红色长风衣，背着或单手拎着一把造型拉风、既能当电吉他弹又能直接当大剑砍人的重型吉他巨斧“黑铁压切”",
+    "body_features": [
+      "重金属摇滚魔王（迷上了现代摇滚乐后一发不可收拾，把战国霸业与“Live House 炸翻全场”画上了等号）",
+      "对『神性』的绝对克星（哪怕换上泳装玩摇滚，骨子里依然是那个高喊“人定胜天、焚尽神佛”的第六天魔王）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.2,
+      "understanding": 0.15,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "summer_rock_demon_king": {
+      "file": "summer_rock_demon_king.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

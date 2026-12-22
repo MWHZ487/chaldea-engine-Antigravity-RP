@@ -1,0 +1,81 @@
+{
+    "id": "nero_caster",
+    "hero_root": "nero",
+    "true_name": "尼禄·克劳狄乌斯",
+    "class_name": "Caster",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "人",
+    "default_facets": [
+        "summer_theater_emperor"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "D",
+        "END": "D",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "A",
+        "NP": "B"
+    },
+    "traits": [
+        "罗马",
+        "王",
+        "呆毛",
+        "阿尔托莉雅脸",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "阵地作成": "A+（将盛夏海滩与赛道化作属于皇帝的华丽露天剧场结界，极大增幅自身魔导炮火与舞台表现力）",
+        "道具作成": "B（活用生前向魔术师西门学来的知识，亲手打造出悬浮于身侧、能将美声化为激光烟花轰击的剧场礼装『管风琴炮』）"
+    },
+    "personal_skills": {
+        "暴走特权": "EX（皇帝特权在盛夏热情下的全面暴走态，凭绝世自信在夏日海滩与赛车场上强行引出源源不断的魔力与爆发力）",
+        "七顶之冠": "C（作为罗马七丘之帝王所佩戴的盛夏加护，不仅极大强化自身火力与防御韧性，甚至能无视常规职阶相性劣势硬撼强敌）",
+        "不死的马格努斯": "A（以皇帝包容万物的炽热博爱与舞台光芒庇佑指定同伴，赋予其战意激发与一次绝境重生的守护）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "赞颂吾之黄金剧场",
+            "ruby": "Laudarentum Domus Illustrius",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "将原本的固有结界『黄金剧场』彻底改造为漂浮于盛夏海天之间的超华丽露天水上舞台，伴随皇帝高亢（且极具震撼力）的咏叹调，指挥浮游管风琴与巨型剧场光束炮倾泻如盛大烟花般绚烂而致命的全方位激光齐射"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 150cm，体重 42kg，娇小玲珑、充满盛夏活力的罗马皇帝少女体态，金色长发盘起配俏皮呆毛，翡翠般闪耀的碧绿双瞳",
+        "default_attire": "鲜红与纯白交织的华丽盛夏舞台泳装礼服、金色桂冠发饰与轻盈长裙摆，身侧悬浮着两座造型华丽的金色浮游管风琴炮台",
+        "body_features": [
+            "剧场礼装『浮游管风琴』（尼禄亲自结合魔术师西门之术打造的杰作，能把她的歌声直接转换成激光、火焰弹与绚烂烟花轰炸全场）",
+            "自恋与博爱合二为一的盛夏太阳（极度热爱自己、也同样热烈地深爱着世间每一个人，走到哪里都能把气氛点燃成罗马狂欢节）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.15,
+            "awe": 0.1
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_theater_emperor": {
+            "file": "summer_theater_emperor.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

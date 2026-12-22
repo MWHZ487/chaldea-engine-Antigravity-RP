@@ -1,0 +1,78 @@
+{
+    "id": "scathach_assassin",
+    "hero_root": "scathach",
+    "true_name": "斯卡哈",
+    "class_name": "Assassin",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "人",
+    "default_facets": [
+        "summer_mentor_assassin"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "A+",
+        "MANA": "C",
+        "LCK": "D",
+        "NP": "A+"
+    },
+    "traits": [
+        "王",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "气息遮断": "E（作为堂堂影之国女王，哪怕换上刺客灵基也根本懒得完全藏起那股令人敬畏的宗师气场，但凭借高超体术仍能出其不意突袭）"
+    },
+    "personal_skills": {
+        "海滩的危机！": "A+（在盛夏海滩上展现成熟傲人的女王风韵，既能强行吸引敌方火力为同伴创造机会，自身亦能借势反击）",
+        "原初卢恩（海）": "A（以神代原初卢恩结合盛夏海风，为自己或同伴施加极效治愈与抵御异常的强力庇护）",
+        "盛夏的错失": "C（在海风与烈日中施展凌厉迅捷的刺杀连击，令敌方在眼花缭乱间丧失防御空隙）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "贯穿死翔之枪",
+            "ruby": "Gáe Bolg Alternative",
+            "rank": "B+",
+            "kind": "对军宝具",
+            "concept": "即便在 Assassin 灵基下依然随手掷出的魔枪绝技；以一枪封锁空间、另一枪化作遮蔽天空的赤红雷光箭雨，从高空如暴雨般贯穿整片敌阵，兼具极强的即死压迫力"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 168cm，体重 55kg，修长曼妙、肌肉线条匀称极具武者美感，深紫长发飘逸，深邃锐利的绯红双瞳",
+        "default_attire": "漆黑与暗紫交织的性感比基尼泳装搭配半透明黑色轻纱长披肩，手持两把短刀与随时可唤出的暗红魔枪",
+        "body_features": [
+            "魔术自改灵基（为了充分享受夏日海滩，凭借神代原初卢恩强行亲手将自己的灵基改写为了 Assassin）",
+            "跨越千年的宗师威仪（虽换上了轻快的夏日装束，但骨子里依然是那个严厉、孤高却极度护短的影之国女王）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.35,
+            "affection": 0.15,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 10,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_mentor_assassin": {
+            "file": "summer_mentor_assassin.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

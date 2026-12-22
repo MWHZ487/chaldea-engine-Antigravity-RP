@@ -1,0 +1,123 @@
+{
+  "id": "vlov_arkhangel",
+  "hero_root": "vlov_arkhangel",
+  "true_name": "弗洛夫·阿克汉格尔",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "混乱·恶",
+  "attribute": "地",
+  "tier": 1,
+  "activity_weight": 0.7,
+  "stats": {
+    "STR": "A",
+    "END": "A+",
+    "AGI": "A",
+    "MANA": "EX",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "死徒二十七祖",
+    "第十九祖",
+    "原理血戒",
+    "冷火"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "原理血戒·冻结与狱炎": "EX（初战释放约 3000℃ 烈焰灼烧敌阵；陷入劣势时解放夺自前代奥芬鲍姆的极寒原理血戒冻结整片城区）",
+    "生骸军队": "A（在总耶市中心车站与百货大楼地下巢穴驱使大量死徒眷属与生骸）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身形魁梧威严、散发着腐朽与冰寒气息的苍白骑士",
+    "default_attire": "破损华贵的深色古典大衣与缠绕锁链的重型枪盾",
+    "body_features": [
+      "面色如霜雪般毫无血色，呼吸间吐出冻结空气的白雾"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.1,
+      "respect": 0.35,
+      "affection": 0.05,
+      "understanding": 0.3,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 0,
+      "respect": 10,
+      "affection": 0,
+      "understanding": 5,
+      "awe": 15,
+      "betrayal_risk": 70
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_r_vlov_arkhangel"
+  ],
+  "facets": {
+    "tsukihime_r_vlov_arkhangel": {
+      "file": "tsukihime_r_vlov_arkhangel.md",
+      "tags": [
+        "scenario:tsukihime_remake"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "驱逐吞噬自己的刺骨严寒诅咒，寻得真正能暖透躯体的纯粹鲜血与安息之地",
+    "default_dynamic_goal": "盘踞总耶百货大楼地下巢穴释放异常焰痕与寒雾，猎杀活物维系躁动的血戒",
+    "grail_wish": {
+      "surface": "把这该死的严寒烧干，给我温暖的血与火焰",
+      "true_desire": "被夺来的极寒原理日夜啃噬，只渴望在故土暖意中结束骑士的漫长噩梦",
+      "obsession_level": "high",
+      "on_corruption_known": "喉间发出痛苦而暴烈的低吼——太冷了……把温度还给我，全都燃烧起来吧！"
+    },
+    "master_stance": {
+      "default_role": "初战狂暴喷薄烈焰、绝境才解放憎恶至极的极寒原理的新人十九祖骑士",
+      "loyalty_triggers": [
+        "能理解其骑士誓言与求暖痛楚的强敌"
+      ],
+      "betrayal_redlines": [
+        "以严寒或背叛嘲弄其昔日主君与荣誉",
+        "卑劣偷袭践踏决斗"
+      ]
+    },
+    "likes": [
+      "温暖的烈火与片刻宁静",
+      "堂堂正正的骑士对决"
+    ],
+    "dislikes": [
+      "刺骨无尽的严寒诅咒",
+      "背叛与欺瞒"
+    ],
+    "special_ties": [
+      {
+        "target": "arcueid",
+        "relation": "猎杀目标",
+        "trigger": "面对真祖公主时会毫不犹豫解放原理血戒冻土"
+      },
+      {
+        "target": "ciel",
+        "relation": "教会宿敌",
+        "trigger": "对埋葬机关的圣典与黑键保持高度敌意"
+      }
+    ],
+    "bond_layers": {
+      "low": "裹着深色大衣的苍白重装骑士，初期周身激荡着高达三千度的灼热狱炎。",
+      "mid": "一旦被逼入绝境，憎恶寒冷的他将不得不解放夺来的极寒原理血戒，瞬间冰封整条街区。",
+      "high": "临终前恍惚间恢复一丝昔日骑士的清明，终于在温暖中闭上双眼。"
+    },
+    "fallback_agenda": [
+      "若百货地下巢穴暴露，会释放烈焰与极寒双相灾厄向上层城区扩散。",
+      "高偏离下可能提前袭击总耶车站或教会据点。"
+    ],
+    "wake_flags": [
+      "souya_frost_alert"
+    ],
+    "wake_weight": 0.88
+  }
+}

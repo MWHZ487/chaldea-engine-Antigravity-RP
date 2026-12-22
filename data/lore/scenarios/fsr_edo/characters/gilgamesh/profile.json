@@ -1,0 +1,159 @@
+{
+  "id": "gilgamesh",
+  "hero_root": "gilgamesh",
+  "true_name": "吉尔伽美什〔Ruler〕",
+  "class_name": "Ruler",
+  "role": "servant",
+  "slot": "ruler",
+  "master_id": null,
+  "gender": "男性",
+  "alignment": "混沌·善",
+  "attribute": "天",
+  "tier": 6,
+  "activity_weight": 0.25,
+  "stats": {
+    "STR": "B",
+    "END": "C",
+    "AGI": "C",
+    "MANA": "A",
+    "LCK": "A",
+    "NP": "EX"
+  },
+  "traits": [
+    "王",
+    "神性",
+    "人型",
+    "Ruler",
+    "裁定者",
+    "巴比伦贰屋",
+    "江户"
+  ],
+  "class_skills": {
+    "对魔力": "A",
+    "单独行动": "A+（无御主仍可自由现界并掌管巴比伦贰屋）",
+    "神性": "B（因自身厌恶神灵而有意压低）"
+  },
+  "personal_skills": {
+    "黄金律": "A",
+    "王之裁定": "A（以中立裁定者之姿赏赐奇货、降下试炼或惩罚破坏规矩者）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "王之财宝",
+      "ruby": "Gate of Babylon",
+      "rank": "E~A++",
+      "kind": "对人宝具",
+      "concept": "连接收藏世间一切原典与财富之黄金宝库，在庆安江户亦充当「巴比伦贰屋」的无限源泉。"
+    },
+    {
+      "name": "天地乖离开辟之星",
+      "ruby": "Enuma Elish",
+      "rank": "EX",
+      "kind": "对界宝具",
+      "concept": "仅在面对足以颠覆世间乐趣的极端灾厄时才有可能动用的至高乖离剑。"
+    }
+  ],
+  "base_body": {
+    "physique": "金发赤瞳、神采飞扬且浑身贵气的青年王者身姿",
+    "default_attire": "华丽考究的绯金和风商贾羽织与锦袍，举手投足满是傲然豪奢",
+    "body_features": [
+      "以「巴比伦贰屋」少当家自居，笑声张扬，喜怒难测却极守自身美学"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.35,
+      "affection": 0.15,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 10,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 20,
+      "betrayal_risk": 25
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "keian_babyloniya_ruler"
+  ],
+  "facets": {
+    "keian_babyloniya_ruler": {
+      "file": "keian_babyloniya_ruler.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "以中立裁定者与巴比伦贰屋少当家之身品鉴江户繁华与盈月群像",
+    "default_dynamic_goal": "坐镇巴比伦贰屋接待访客并冷眼旁观诸派争斗，非破规矩或主动挑衅绝不轻启战端",
+    "grail_wish": {
+      "surface": "本王无须区区伪造的盈月许愿，只要这场余兴足够精彩",
+      "true_desire": "守望并亲眼欣赏人类在欲望与骨气间绽放出的耀眼光芒",
+      "obsession_level": "low",
+      "on_corruption_known": "肆意大笑——仿造的月轮早晚会腐坏，关键在于这些家伙打算拿它演出什么戏码"
+    },
+    "master_stance": {
+      "default_role": "高高在上的中立裁定者与奇货商人",
+      "loyalty_triggers": [
+        "不卑不亢、坦然展现自身器量与觉悟",
+        "爱惜江户市井繁华与有趣之人"
+      ],
+      "betrayal_redlines": [
+        "在巴比伦贰屋闹事冒犯",
+        "无差别虐杀平民破坏兴致",
+        "卑劣摇尾乞怜"
+      ]
+    },
+    "likes": [
+      "珍奇和风布匹与精巧工艺品",
+      "有趣的委托与胆识过人者",
+      "好酒"
+    ],
+    "dislikes": [
+      "乏味的卑鄙小人",
+      "毁损市井繁华的蠢货"
+    ],
+    "special_ties": [
+      {
+        "target": "circe",
+        "relation": "同道奇客",
+        "trigger": "对这位喜欢煮粥待客的小魔女颇为纵容"
+      },
+      {
+        "target": "miyamoto_iori",
+        "relation": "饶有兴味的剑士",
+        "trigger": "饶有兴味地注视伊织在日常与剑痴之间的危险摇摆"
+      }
+    ],
+    "bond_layers": {
+      "low": "摇着折扇高坐柜台后，笑声张扬，眼底却洞穿来人底细。",
+      "mid": "爽快支付丰厚赏金与罕见秘具，把委托当成考验。",
+      "high": "收敛几分玩世不恭，点明这场盈月背后令人嗤笑的狭隘私欲。"
+    },
+    "fallback_agenda": [
+      "永远独立于胜负之外，继续经营巴比伦贰屋。",
+      "仅在江户面临毁灭性污染或暴走灾厄时，短暂出手压制失控局势。"
+    ],
+    "dream_tiers": {
+      "stage_1": "折扇轻摇的清脆声响与茶肆沉香，阁楼之外是繁华喧嚣的江户市井。",
+      "stage_2": "昔日以暴虐与骄傲立于乌鲁克之巅的王者，如今却坐在铺子后笑着品鉴众生百态。",
+      "stage_3": "见过无数贪婪狭隘的私欲后，越发珍惜凡人在绝境中迸发出的那一点璀璨骨气。",
+      "stage_4": "以裁定者与旁观者之眼守望人世，只为亲眼欣赏人类在欲望与尊严间绽放的光芒。"
+    }
+  },
+  "stance": "territorial_neutral",
+  "home_base": "babyloniya",
+  "patrol_zone": [
+    "babyloniya"
+  ],
+  "roam_mode": "bound"
+}

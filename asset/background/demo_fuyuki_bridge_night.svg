@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050914" />
+      <stop offset="42%" stop-color="#0b1528" />
+      <stop offset="68%" stop-color="#14233c" />
+      <stop offset="100%" stop-color="#0d1727" />
+    </linearGradient>
+    <radialGradient id="moonGlow" cx="76%" cy="22%" r="28%">
+      <stop offset="0%" stop-color="#d8e8ff" stop-opacity="0.32" />
+      <stop offset="35%" stop-color="#6fa2d8" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#0b1528" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cityGlow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#2c4a72" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#1b2d47" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#050914" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#122138" />
+      <stop offset="40%" stop-color="#091220" />
+      <stop offset="100%" stop-color="#04070e" />
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8fb5dc" stop-opacity="0" />
+      <stop offset="50%" stop-color="#7fa4cc" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#08101e" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="lampAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe7b5" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#e39a48" stop-opacity="0" />
+    </linearGradient>
+    <filter id="blurSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="blurTiny" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" />
+    </filter>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" stitchTiles="stitch" result="n" />
+      <feColorMatrix type="matrix" in="n" values="0 0 0 0 0.7  0 0 0 0 0.8  0 0 0 0 1  0 0 0 0.04 0" />
+    </filter>
+    <linearGradient id="bridgeArch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#531b26" />
+      <stop offset="45%" stop-color="#35141f" />
+      <stop offset="100%" stop-color="#190e18" />
+    </linearGradient>
+  </defs>
+
+  <!-- Night Sky -->
+  <rect width="1920" height="1080" fill="url(#sky)" />
+  <rect width="1920" height="1080" fill="url(#moonGlow)" />
+  <rect width="1920" height="1080" fill="url(#cityGlow)" />
+
+  <!-- High clouds -->
+  <g opacity="0.22" filter="url(#blurSoft)" fill="#5879a4">
+    <ellipse cx="420" cy="230" rx="340" ry="38" />
+    <ellipse cx="1050" cy="180" rx="460" ry="44" />
+    <ellipse cx="1580" cy="290" rx="320" ry="36" />
+    <ellipse cx="760" cy="340" rx="520" ry="48" />
+  </g>
+
+  <!-- Crisp moon -->
+  <circle cx="1460" cy="235" r="46" fill="#d9e7fa" opacity="0.88" />
+  <circle cx="1445" cy="224" r="40" fill="#eef5ff" opacity="0.28" />
+
+  <!-- Stars -->
+  <g fill="#dbeafe" opacity="0.55">
+    <circle cx="190" cy="110" r="1.3" /><circle cx="310" cy="190" r="0.9" /><circle cx="520" cy="95" r="1.1" />
+    <circle cx="670" cy="160" r="1.4" /><circle cx="840" cy="70" r="1" /><circle cx="990" cy="135" r="1.2" />
+    <circle cx="1180" cy="90" r="0.9" /><circle cx="1290" cy="175" r="1.3" /><circle cx="1640" cy="120" r="1.1" />
+    <circle cx="1770" cy="210" r="1.2" /><circle cx="430" cy="290" r="0.8" /><circle cx="1110" cy="260" r="0.9" />
+  </g>
+
+  <!-- Distant mountain ridge -->
+  <path d="M0,610 Q240,515 510,565 T1080,535 T1520,560 T1920,510 L1920,660 L0,660 Z" fill="#09101d" />
+  <path d="M0,625 Q300,565 620,600 T1240,575 T1920,595 L1920,670 L0,670 Z" fill="#0c1526" />
+
+  <!-- Distant city skyline lights (Shinto side) -->
+  <g fill="#0b1322">
+    <rect x="60" y="545" width="46" height="115" /><rect x="115" y="510" width="38" height="150" />
+    <rect x="165" y="555" width="52" height="105" /><rect x="230" y="485" width="36" height="175" />
+    <rect x="275" y="535" width="48" height="125" /><rect x="340" y="520" width="60" height="140" />
+    <rect x="415" y="560" width="44" height="100" /><rect x="470" y="540" width="52" height="120" />
+    <rect x="1390" y="560" width="50" height="100" /><rect x="1450" y="530" width="38" height="130" />
+    <rect x="1500" y="550" width="62" height="110" /><rect x="1575" y="525" width="42" height="135" />
+    <rect x="1635" y="545" width="58" height="115" /><rect x="1710" y="505" width="46" height="155" />
+    <rect x="1770" y="540" width="70" height="120" />
+  </g>
+  <!-- Subtle window flecks -->
+  <g fill="#ffdca0" opacity="0.45">
+    <rect x="126" y="524" width="4" height="3" /><rect x="135" y="542" width="4" height="3" />
+    <rect x="242" y="504" width="4" height="3" /><rect x="252" y="522" width="4" height="3" />
+    <rect x="242" y="552" width="4" height="3" /><rect x="355" y="538" width="5" height="3" />
+    <rect x="380" y="554" width="4" height="3" /><rect x="1462" y="548" width="4" height="3" />
+    <rect x="1722" y="522" width="4" height="3" /><rect x="1736" y="538" width="4" height="3" />
+  </g>
+  <g fill="#93c5fd" opacity="0.42">
+    <rect x="75" y="564" width="4" height="3" /><rect x="178" y="575" width="4" height="3" />
+    <rect x="292" y="552" width="4" height="3" /><rect x="1520" y="568" width="5" height="3" />
+    <rect x="1588" y="546" width="4" height="3" /><rect x="1655" y="566" width="4" height="3" />
+  </g>
+
+  <!-- River surface -->
+  <rect x="0" y="655" width="1920" height="425" fill="url(#water)" />
+
+  <!-- River moon reflection -->
+  <g opacity="0.22" filter="url(#blurTiny)" fill="#b9d8ff">
+    <rect x="1420" y="675" width="84" height="4" rx="2" />
+    <rect x="1400" y="698" width="118" height="3" rx="1.5" />
+    <rect x="1430" y="726" width="70" height="3" rx="1.5" />
+    <rect x="1395" y="762" width="132" height="4" rx="2" />
+    <rect x="1410" y="806" width="102" height="3" rx="1.5" />
+  </g>
+
+  <!-- Iconic dark crimson steel cable-stayed bridge (distant atmospheric sweep) -->
+  <!-- Far cables -->
+  <g stroke="#2a3d58" stroke-width="1.4" opacity="0.65">
+    <line x1="650" y1="295" x2="290" y2="625" /><line x1="650" y1="320" x2="365" y2="625" />
+    <line x1="650" y1="345" x2="435" y2="625" /><line x1="650" y1="370" x2="505" y2="625" />
+    <line x1="650" y1="295" x2="1005" y2="625" /><line x1="650" y1="320" x2="930" y2="625" />
+    <line x1="650" y1="345" x2="860" y2="625" /><line x1="650" y1="370" x2="790" y2="625" />
+    <line x1="1270" y1="295" x2="915" y2="625" /><line x1="1270" y1="320" x2="990" y2="625" />
+    <line x1="1270" y1="345" x2="1060" y2="625" /><line x1="1270" y1="370" x2="1130" y2="625" />
+    <line x1="1270" y1="295" x2="1625" y2="625" /><line x1="1270" y1="320" x2="1550" y2="625" />
+    <line x1="1270" y1="345" x2="1480" y2="625" /><line x1="1270" y1="370" x2="1410" y2="625" />
+  </g>
+  <!-- Towers -->
+  <g fill="url(#bridgeArch)" stroke="#12080d" stroke-width="2">
+    <polygon points="622,685 636,285 664,285 678,685 659,685 650,338 641,685" />
+    <rect x="633" y="395" width="34" height="12" /><rect x="628" y="495" width="44" height="14" />
+    <polygon points="1242,685 1256,285 1284,285 1298,685 1279,685 1270,338 1261,685" />
+    <rect x="1253" y="395" width="34" height="12" /><rect x="1248" y="495" width="44" height="14" />
+  </g>
+  <!-- Tower beacon lights -->
+  <circle cx="650" cy="282" r="4" fill="#fb7185" opacity="0.85" />
+  <circle cx="1270" cy="282" r="4" fill="#fb7185" opacity="0.85" />
+  <!-- Bridge deck -->
+  <rect x="0" y="620" width="1920" height="22" fill="#17141f" />
+  <rect x="0" y="618" width="1920" height="4" fill="#52202b" />
+
+  <!-- Deck amber streetlamps + water streaks -->
+  <g fill="#ffdfa0" opacity="0.85">
+    <circle cx="160" cy="613" r="3" /><circle cx="320" cy="613" r="3" /><circle cx="480" cy="613" r="3" />
+    <circle cx="800" cy="613" r="3" /><circle cx="960" cy="613" r="3" /><circle cx="1120" cy="613" r="3" />
+    <circle cx="1440" cy="613" r="3" /><circle cx="1600" cy="613" r="3" /><circle cx="1760" cy="613" r="3" />
+  </g>
+  <g opacity="0.28" filter="url(#blurTiny)">
+    <rect x="157" y="655" width="6" height="120" fill="url(#lampAmber)" />
+    <rect x="317" y="655" width="6" height="140" fill="url(#lampAmber)" />
+    <rect x="477" y="655" width="6" height="150" fill="url(#lampAmber)" />
+    <rect x="797" y="655" width="6" height="175" fill="url(#lampAmber)" />
+    <rect x="957" y="655" width="6" height="190" fill="url(#lampAmber)" />
+    <rect x="1117" y="655" width="6" height="175" fill="url(#lampAmber)" />
+    <rect x="1437" y="655" width="6" height="145" fill="url(#lampAmber)" />
+    <rect x="1597" y="655" width="6" height="135" fill="url(#lampAmber)" />
+    <rect x="1757" y="655" width="6" height="120" fill="url(#lampAmber)" />
+  </g>
+
+  <!-- Foreground wet railing silhouette (left & right depth framing) -->
+  <path d="M0,765 L360,720 L360,730 L0,782 Z" fill="#060910" opacity="0.72" />
+  <path d="M1920,765 L1560,720 L1560,730 L1920,782 Z" fill="#060910" opacity="0.72" />
+
+  <!-- Low hovering river fog -->
+  <rect x="0" y="545" width="1920" height="220" fill="url(#mist)" />
+
+  <!-- Fine atmospheric grain -->
+  <rect width="1920" height="1080" filter="url(#grain)" pointer-events="none" />
+</svg>

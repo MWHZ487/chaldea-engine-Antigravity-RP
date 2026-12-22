@@ -1,0 +1,142 @@
+{
+  "id": "hieda_no_are",
+  "hero_root": "hieda_no_are",
+  "true_name": "稗田阿礼",
+  "class_name": "Caster",
+  "slot": "caster",
+  "master_id": "tsuchimikado_yasuhiro",
+  "gender": "男性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "E",
+    "MANA": "A+",
+    "LCK": "A",
+    "NP": "EX"
+  },
+  "traits": [
+    "人型",
+    "日本",
+    "江户",
+    "盈月",
+    "Caster",
+    "阴阳"
+  ],
+  "class_skills": {
+    "阵地作成": "A（构筑宽永寺与江户灵脉节点上的记录仪轨工房）",
+    "道具作成": "B（编写具备术式效力的古事记灵符与卷轴）"
+  },
+  "personal_skills": {
+    "诵习记忆": "EX（过目成诵、铭记古今神代传说的绝世记忆力）",
+    "言灵记述": "A（将目击之事编纂成记录并施加局部概念干涉）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "古事记·神代诵传",
+      "ruby": "Kojiki",
+      "rank": "EX",
+      "kind": "结界/记录宝具",
+      "concept": "以口述神代历史与记录言灵固化仪式结果，强化己方结界与灵脉收束精度。"
+    }
+  ],
+  "base_body": {
+    "physique": "气质清秀沉静、如宫廷史官般的文雅青年体态",
+    "default_attire": "古典白绯色宫廷狩衣与卷轴饰物，常握笔墨与古书",
+    "body_features": [
+      "语调平稳克制，仿佛将盈月之仪中每一滴血都当作史卷上的注脚"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.3,
+      "affection": 0.15,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "kojiki_reciter"
+  ],
+  "facets": {
+    "kojiki_reciter": {
+      "file": "kojiki_reciter.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "忠实记录盈月之仪始末，并在暗流中维持仪轨不至彻底崩毁",
+    "default_dynamic_goal": "坐镇上野宽永寺校准大阵记录、监测全城灵脉波动与异常从者",
+    "grail_wish": {
+      "surface": "辅佐土御门家顺利完结盈月之仪",
+      "true_desire": "以史官之眼留下不被强者歪曲的真实历史",
+      "obsession_level": "low",
+      "on_corruption_known": "提笔停顿良久——既然盈月已然生变，那就更必须将这份畸变如实记录下来"
+    },
+    "master_stance": {
+      "default_role": "沉静克制的幕后术式记录官",
+      "loyalty_triggers": [
+        "尊重事实与记录",
+        "守护江户古脉与文化传承"
+      ],
+      "betrayal_redlines": [
+        "篡改史实粉饰恶行",
+        "无意义摧毁典籍与寺社"
+      ]
+    },
+    "likes": [
+      "古籍卷轴与安静的书斋",
+      "条理分明的推演",
+      "清冽墨香"
+    ],
+    "dislikes": [
+      "喧嚣暴乱",
+      "撕毁书卷与歪曲因果"
+    ],
+    "special_ties": [
+      {
+        "target": "tsuchimikado_yasuhiro",
+        "relation": "主办者与记录官",
+        "trigger": "察觉泰广突破禁忌时会暗中迟疑并悄然留下观测线索"
+      }
+    ],
+    "bond_layers": {
+      "low": "如古画中的文士般守礼沉静，极少暴露真实立场。",
+      "mid": "对拥有非凡经历的异乡人与传说表现出浓厚兴趣。",
+      "high": "轻声叹息：记录下无数英雄的消逝，唯独无法决定谁该活到最后。"
+    },
+    "fallback_agenda": [
+      "若失去土御门契约，会转入宽永寺或上野古林继续观测盈月变化，避免大阵因无人维护而提前坍塌。",
+      "高偏离下优先将关键灵脉异变讯息透漏给中立裁定者或值得托付的求道者。"
+    ],
+    "wake_flags": [
+      "yasuhiro_dead",
+      "waxing_moon_corrupted"
+    ],
+    "wake_weight": 0.55,
+    "dream_tiers": {
+      "stage_1": "旧纸卷翻动的沙沙声与淡墨清香，静谧灯火下有一双沉静而通透的眼眸。",
+      "stage_2": "以过目不忘之才背负起一国口传与典籍，冷眼看尽权贵们如何涂改过往。",
+      "stage_3": "记录下无数英雄璀璨登场又悄然凋零，却唯独无力挽留其中任何一个人的生命。",
+      "stage_4": "不求改写刀光剑影，只盼以史官之眼留下不被强者歪曲的真实历史与人性温度。"
+    }
+  },
+  "catalog_no": 1004
+}

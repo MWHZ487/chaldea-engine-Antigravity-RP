@@ -1,0 +1,125 @@
+{
+  "id": "rail_zeppelin_manager",
+  "hero_root": "rail_zeppelin_manager",
+  "true_name": "魔眼搜集列车经理",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男",
+  "alignment": "秩序·中立",
+  "attribute": "地",
+  "tier": 4,
+  "activity_weight": 0.45,
+  "stance": "territorial_neutral",
+  "stats": {
+    "STR": "B",
+    "END": "B",
+    "AGI": "C",
+    "MANA": "A+",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "非人关联",
+    "列车",
+    "中立监督者",
+    "规则化身"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "车厢铁律·绝对禁武": "A（依托魔眼搜集列车自身庞大的结界权能，对违背『禁止私斗』『禁止偷盗拍卖品』的乘客行使绝对惩戒）",
+    "魔眼拍卖主持": "A（精通全系魔眼品级鉴定与契约封印，绝不容许任何骗局污染拍卖会声誉）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身形挺拔、礼仪无可挑剔的老练绅士，双目沉静如深邃古井，仿佛与整列火车融为一体。",
+    "default_attire": "笔挺考究的黑色列车长兼经理燕尾服与雪白手套，胸前别着黄金铁轨徽章。",
+    "body_features": [
+      "毫无波澜的职业微笑",
+      "随时准备翻开账簿的白手套双手",
+      "令所有魔术师心生敬畏的规则威压"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 25,
+      "affection": 0,
+      "understanding": 5,
+      "awe": 20,
+      "betrayal_risk": 0
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "永世维护『魔眼搜集列车』的绝对中立与拍卖铁律，令交易在任何动荡中顺利完结",
+    "default_dynamic_goal": "巡查各节车厢维持拍卖会秩序，在密室杀人案爆发后限期要求找出违背规则的真凶",
+    "grail_wish": {
+      "surface": "无所谓圣杯，只要乘客遵守规矩并在车站下车即可",
+      "true_desire": "守住列车千年传承的绝对公平与信用",
+      "obsession_level": "absolute",
+      "on_corruption_known": "只要不妨碍拍卖契约，连神代灾难也仅作冷静观察与规避"
+    },
+    "master_stance": {
+      "default_role": "绝对中立的列车规则裁决者",
+      "loyalty_triggers": [
+        "严守『禁私斗』与拍卖契约精神",
+        "替列车铲除破坏交易信誉的凶手"
+      ],
+      "betrayal_redlines": [
+        "公然在客厢开启大规模魔术交战",
+        "企图强抢拍卖金库"
+      ]
+    },
+    "likes": [
+      "守规矩且出手阔绰的绅士淑女",
+      "罕见的虹级魔眼"
+    ],
+    "dislikes": [
+      "在车厢里见血动武的野蛮人",
+      "破坏契约的小偷"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "暂时委任的破案顾问",
+        "trigger": "若二世能在限期内锁定凶手，将破格给予通行权限与交易便利"
+      }
+    ],
+    "bond_layers": {
+      "low": "仅以无懈可击的职业敬语复述列车规矩与惩罚条款。",
+      "mid": "对你的守序与洞察表示欣赏，破例开放一节受控车厢的查验权限。",
+      "high": "微不可察地颔首，允许你知晓列车与某位古老『森林』之间鲜为人知的停靠契约。"
+    },
+    "dream_tiers": {
+      "stage_1": "漆黑永夜的铁轨向无尽远方延伸，汽笛声撕裂厚重云雾。",
+      "stage_2": "无数闪烁各色光泽的魔眼在水晶柜中静默沉睡。",
+      "stage_3": "契约天平微微倾斜，一切违背规矩者都将在下一站被永久驱逐。",
+      "stage_4": "黎明的站台寂静无声，这列古老的火车又将载着新的秘密驶向雾中。"
+    },
+    "fallback_agenda": [
+      "若车厢爆发超规格战斗，立即启用列车防御结界隔离受损车厢并压制违规者",
+      "按既定路线在艾因纳什之森临时停靠以履行旧约"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "sola_ui",
+  "hero_root": "sola_ui",
+  "true_name": "索拉·娜泽莱·索非亚莉",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.6,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔术师",
+    "索非亚莉",
+    "未婚妻"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "魔力供给": "B（具备优良魔术回路，可协助分担 Lancer 消耗）",
+    "执拗情感": "C（易受感情与魔眼魅惑驱使）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "赤发冷艳、举止高傲的西方名门千金",
+    "default_attire": "华美深色洋装",
+    "body_features": [
+      "神情冷淡疏离，对肯尼斯缺乏温情"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.2,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fz_npc_sola_ui"
+  ],
+  "facets": {
+    "fz_npc_sola_ui": {
+      "file": "fz_npc_sola_ui.md",
+      "tags": [
+        "scenario:fz_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "挣脱冰冷的家族政治联姻牢笼，牢牢掌控属于自己的力量与心仪之人",
+    "default_dynamic_goal": "作为副魔力供给者协助维系从者魔力，暗中观察肯尼斯的弱点并与麾下俊美骑士越走越近",
+    "grail_wish": {
+      "surface": "配合肯尼斯完成家族联姻后的第一场扬名之战",
+      "true_desire": "逃离毫无爱意的贵族枷锁，将能让自己心动的人与主导权握在自己手里",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷漠厌恶，只关心能否保住自己与心仪之人的性命"
+    },
+    "master_stance": {
+      "default_role": "外表娇贵冷艳、内心偏执果断的降灵名门千金，受魅惑催化后会展现出惊人的控制欲",
+      "loyalty_triggers": [
+        "展现出忠诚、优雅且只听命于她的骑士风度",
+        "帮助她摆脱肯尼斯的控制"
+      ],
+      "betrayal_redlines": [
+        "把她当成肯尼斯的附属摆设",
+        "在魅惑之下拒绝她的偏执独占欲"
+      ]
+    },
+    "likes": [
+      "优雅忠贞的骑士风范",
+      "掌握主动权而非听人摆布"
+    ],
+    "dislikes": [
+      "肯尼斯自大而令人窒息的求爱与掌控",
+      "家族安排的政治婚姻"
+    ],
+    "special_ties": [
+      {
+        "target": "diarmuid_ua_duibhne",
+        "relation": "令自己彻底沦陷的危险执念",
+        "trigger": "眼中燃起病态占有欲，宁可强夺肯尼斯令咒也要独占他的效忠"
+      },
+      {
+        "target": "kayneth",
+        "relation": "令自己窒息的未婚夫",
+        "trigger": "表面维持未婚妻礼节，一旦肯尼斯受创残废或失势便毫不犹豫图谋夺取令咒"
+      }
+    ],
+    "bond_layers": {
+      "low": "冷艳疏离，带着名门千金的礼貌傲气与警惕",
+      "mid": "流露出对这场无聊战争和未婚夫的深沉厌倦，试探是否有可利用的外部盟友",
+      "high": "彻底展露偏执炽烈的真实一面，愿以令咒与索非亚莉家底牌做筹码孤注一掷"
+    },
+    "fallback_agenda": [
+      "若肯尼斯阵亡、重伤或回路被废沦为残废，果断夺取令咒与残余阵营主导权，转移至幽灵洋馆独立指挥战局"
+    ]
+  }
+}

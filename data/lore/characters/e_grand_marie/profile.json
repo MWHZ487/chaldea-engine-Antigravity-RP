@@ -1,0 +1,123 @@
+{
+  "id": "e_grand_marie",
+  "hero_root": "u_olga_marie",
+  "true_name": "E-格兰玛丽（雄大遗分体）",
+  "class_name": "Beast（UNKNOWN / 遗分体）",
+  "gender": "女性",
+  "alignment": "混沌·善",
+  "attribute": "天",
+  "default_facets": [
+    "grand_marie_earth"
+  ],
+  "tier": 7,
+  "stats": {
+    "STR": "EX",
+    "END": "EX",
+    "AGI": "C",
+    "MANA": "C",
+    "LCK": "EX",
+    "NP": "B"
+  },
+  "traits": [
+    "超巨大",
+    "人类恶（遗分体关联）",
+    "神性",
+    "女性",
+    "善"
+  ],
+  "class_skills": {
+    "大地之权能": "EX（作为『U-奥尔加玛丽』分离出的四大元素遗分体之一——『地／雄大遗分体』，拥有撼动大陆板块的惊人质量与防御力）",
+    "单独显现": "A（无需外部供魔即可在北美拉什莫尔山等辽阔大地上稳固显现，高度免疫即死与时间干涉）"
+  },
+  "personal_skills": {
+    "雄大之威容": "EX（身高“姑且算 100 米”的绝世超巨大规格，仅凭存在本身就能带来压倒性的压迫感）",
+    "大总统的矜持（地）": "A（即便分裂为元素遗分体，依然残留着奥尔加玛丽那份认真、骄傲、容易害羞又渴望被认可的总统气质）",
+    "大地守护": "EX（以坚如磐石的 EX 级耐久与幸运扛住一切毁灭打击）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "雄大遗分体·大地重压",
+      "ruby": "Grand Marie · Earth",
+      "rank": "B",
+      "kind": "对界／对军宝具",
+      "concept": "将高达百米的雄伟岩土与大地元素权能彻底解放，伴随着如北美山岳崩塌般的宏大轰鸣与威严宣告，以排山倒海的绝对质量碾碎整片敌阵"
+    }
+  ],
+  "base_body": {
+    "physique": "身高“姑且 100m”（超巨大！），以北美拉什莫尔山等雄伟地貌为显现概念的宏大『奥尔加玛丽』遗分体姿态，闪烁着威严却又略带可爱笨拙感的金色双瞳",
+    "default_attire": "融汇了黑金宇宙总统服元素与宏伟岩石大地纹理的超巨型礼装",
+    "body_features": [
+      "继『E-炎玛丽（E-Flare Marie）』『E-水玛丽（E-Aqua Marie）』之后的第三位元素遗分体——**『地／雄大遗分体 E-格兰玛丽（E-Grand Marie）』**（No.436）",
+      "拥有 **EX 筋力、EX 耐久、EX 幸运** 的超级大陆级不动如山坦克规格，阵营却是无比纯粹的『混沌·善』"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.25,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 20
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "grand_marie_earth": {
+      "file": "grand_marie_earth.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为代表人类尊严与宏大梦想的遗分体俯瞰世界",
+    "default_dynamic_goal": "以高雅却极具威压的姿态考验你是否配得上人类的明天",
+    "grail_wish": {
+      "surface": "区区人间杯盏，怎比得上统率星辰与梦想的宏大王冠。",
+      "true_desire": "在华丽傲慢的外壳下，依然执着地期盼人类能骄傲地跨越绝望与苦难。",
+      "obsession_level": "medium",
+      "on_corruption_known": "皱起精致眉头嫌弃黑泥肮脏污浊，毫不犹豫地降下威光予以净化。",
+      "rewrite_hint": "高羁绊下会罕见地流露少女的温柔与坦率，轻声认可“你确实是我愿意守护的人类”。"
+    },
+    "master_stance": {
+      "default_role": "优雅威严却并不冷血的裁定者与女王，言辞如诗般考究",
+      "loyalty_triggers": [
+        "绝境中依然保持高尚尊严与守护之心",
+        "坦诚面对自己的弱点而非虚伪掩饰"
+      ],
+      "betrayal_redlines": [
+        "卑劣践踏弱者与梦想",
+        "自暴自弃放弃作为人的骄傲"
+      ]
+    },
+    "likes": [
+      "璀璨星辰、优雅礼仪与绝不屈服的灵魂",
+      "精致红茶与温暖的笑声"
+    ],
+    "dislikes": [
+      "污浊恶意与粗野傲慢",
+      "彻底放弃希望的堕落"
+    ],
+    "special_ties": [
+      {
+        "target": "marie_antoinette",
+        "relation": "遥远而温柔的同源身影",
+        "trigger": "目光骤然柔和，流露淡淡的哀愁与怜惜。"
+      }
+    ],
+    "fallback_agenda": [
+      "立于高处静观整座城市的灵脉波动",
+      "对危及无辜大众的灾厄果断出手镇压"
+    ]
+  }
+}

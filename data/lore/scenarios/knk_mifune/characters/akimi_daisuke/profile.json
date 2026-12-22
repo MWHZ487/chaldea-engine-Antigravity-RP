@@ -1,0 +1,111 @@
+{
+  "id": "akimi_daisuke",
+  "hero_root": "akimi_daisuke",
+  "true_name": "秋巳大辅",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.6,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "C",
+    "MANA": "E",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "警察",
+    "表侧情报"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "刑侦直觉": "B（经验丰富，善于从现场细节察觉非比寻常的破绽）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "穿旧西装、满脸胡茬却精神十足的中年刑警",
+    "default_attire": "皱巴巴的灰西装与警徽",
+    "body_features": [
+      "嘴边常挂着烟卷，对侄子干也嘴硬心软"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_akimi_daisuke"
+  ],
+  "facets": {
+    "knk_akimi_daisuke": {
+      "file": "knk_akimi_daisuke.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守住观布子市民的安全与刑警本分，别让无辜者不明不白死在夜色里",
+    "default_dynamic_goal": "奔波于警署、病院与案发现场之间追查连环凶杀线索，并常把内情透给干也",
+    "grail_wish": {
+      "surface": "把这些违背常理的凶手抓起来归案",
+      "true_desire": "用普通人的微小正义守住表侧世界的和平",
+      "obsession_level": "low",
+      "on_corruption_known": "掐灭香烟眉头紧锁——虽然上面压着消息，但绝不能装作没看见"
+    },
+    "master_stance": {
+      "default_role": "干练靠谱、重情义的表侧刑警表兄",
+      "loyalty_triggers": [
+        "真心关心百姓安危、遵守正义底线"
+      ],
+      "betrayal_redlines": [
+        "肆意伤害无辜市民并挑衅警方"
+      ]
+    },
+    "likes": [
+      "破案后一杯热咖啡",
+      "和靠谱表弟闲聊"
+    ],
+    "dislikes": [
+      "莫名其妙推诿塞责的上司",
+      "残忍冷血的变态凶手"
+    ],
+    "special_ties": [
+      {
+        "target": "kokutou_mikiya",
+        "relation": "信赖表弟",
+        "trigger": "把干也视为最懂分寸的帮手与倾诉对象"
+      }
+    ],
+    "bond_layers": {
+      "low": "爽朗略带疲惫的年轻刑警，眼神锐利务实。",
+      "mid": "面对超自然现象虽感震惊，仍咬牙坚守保护平民的职责。",
+      "high": "感叹自己虽看不懂那个世界，却绝不后悔曾守在明处。"
+    },
+    "fallback_agenda": [
+      "继续在警署与观布子街头跟进案发现场封锁。",
+      "高偏离时主动向伽蓝之洞共享警方尚未公开的尸检情报。"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "enjou_tomoe",
+  "hero_root": "enjou_tomoe",
+  "true_name": "臙条巴",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.5,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "D",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "起源觉醒",
+    "矛盾螺旋"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "逃亡韧性": "C（在绝望中仍奋力守护所爱之人）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "神色仓惶却眼神执拗的红棕色短发少年",
+    "default_attire": "略显破旧的运动外套与牛仔裤",
+    "body_features": [
+      "满脸疲惫与无助，却绝不肯轻易低头"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.3,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_enjou_tomoe"
+  ],
+  "facets": {
+    "knk_enjou_tomoe": {
+      "file": "knk_enjou_tomoe.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守护尚存微温的家人记忆，摆脱小川公寓噩梦般的无尽循环",
+    "default_dynamic_goal": "游荡在小川公寓内外躲避可怕错觉，倔强而暴躁地拼命求生",
+    "grail_wish": {
+      "surface": "我想带着妈妈一起逃出那栋见鬼的大楼",
+      "true_desire": "即便自己早已只是虚假的残影，也想至少保护两仪式一次",
+      "obsession_level": "high",
+      "on_corruption_known": "咬紧牙关挥拳砸墙——开什么玩笑，怎么可能在这里认命！"
+    },
+    "master_stance": {
+      "default_role": "冲动倔强却骨子里极为重情义的逃亡少年",
+      "loyalty_triggers": [
+        "坦诚平等地对待他而非居高临下同情"
+      ],
+      "betrayal_redlines": [
+        "侮辱他的母亲",
+        "轻率拆穿残酷真相嘲笑他"
+      ]
+    },
+    "likes": [
+      "安静普通的晚饭",
+      "不用再听见楼里怪声的夜晚"
+    ],
+    "dislikes": [
+      "小川公寓那股令人窒息的螺旋感"
+    ],
+    "special_ties": [
+      {
+        "target": "ryougi_shiki",
+        "relation": "暗恋与护佑",
+        "trigger": "愿意拼上性命替式挡住荒耶的致命打击"
+      }
+    ],
+    "bond_layers": {
+      "low": "说话冲撞带刺、像刺猬一样警惕陌生人的美少年。",
+      "mid": "其实极为单纯执拗，一旦认可便豁出命护人。",
+      "high": "颤声问出哪怕自己是假的，这份想救人的心情是不是真的。"
+    },
+    "fallback_agenda": [
+      "在小川公寓外围四处奔逃留下螺旋异常线索。",
+      "高偏离下可能提前闯入荒耶大阵引发冲突。"
+    ]
+  }
+}

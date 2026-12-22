@@ -1,0 +1,125 @@
+{
+  "id": "mario_gallo_bestino",
+  "hero_root": "mario_gallo_bestino",
+  "true_name": "马里奥·加洛·贝斯蒂诺",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "秩序·中立",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.75,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "A",
+    "LCK": "A",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "圣堂教会",
+    "司祭",
+    "傀儡师"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "代理司祭之权柄": "A（代表圣堂教会第八秘迹会在总耶市调动人员、封锁情报与发布处刑令）",
+    "丝线操控·傀儡术": "A（借助精巧秘迹丝线远程操演多具人偶与辅助战术）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身材娇小精致、外表如少年般却散发老练政客气场的年轻司祭",
+    "default_attire": "剪裁考究的黑色圣堂教会司祭长袍与白色领圈",
+    "body_features": [
+      "总是挂着毒舌而自信的轻笑，眼神精明如鹰"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.1,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 5,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 10,
+      "awe": 5,
+      "betrayal_risk": 30
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_r_mario_gallo_bestino"
+  ],
+  "facets": {
+    "tsukihime_r_mario_gallo_bestino": {
+      "file": "tsukihime_r_mario_gallo_bestino.md",
+      "tags": [
+        "scenario:tsukihime_remake"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "维持圣堂教会总耶管区的神秘隐匿与肃清秩序，妥善收尾罗亚事件",
+    "default_dynamic_goal": "以毒舌代理司祭身份在总耶教会统筹善后与情报网，冷眼衡量希耶尔与诺艾尔",
+    "grail_wish": {
+      "surface": "尽快解决这堆讨厌的吸血鬼垃圾，别让我加班写善后报告",
+      "true_desire": "在冷峻现实与教会规则间保住自己尚存的一点底线与秩序",
+      "obsession_level": "medium",
+      "on_corruption_known": "烦躁地啧了一声扯松衣领——真是一群不省心的疯子，准备封锁整个城区吧"
+    },
+    "master_stance": {
+      "default_role": "嘴毒心冷却极度务实的教会代理司祭",
+      "loyalty_triggers": [
+        "懂规矩不乱添乱、能干脆利落处理问题"
+      ],
+      "betrayal_redlines": [
+        "把神秘大张旗鼓捅到现代网络与媒体上",
+        "失控牵连大批无辜市民"
+      ]
+    },
+    "likes": [
+      "安静喝杯意式浓缩",
+      "高效不废话的善后执行"
+    ],
+    "dislikes": [
+      "失控的狂热信徒与麻烦报告",
+      "乱跑的诺艾尔与不按常理出牌的真祖"
+    ],
+    "special_ties": [
+      {
+        "target": "ciel",
+        "relation": "棘手王牌",
+        "trigger": "表面嫌弃希耶尔我行我素，实则极其倚重她的绝对战力"
+      },
+      {
+        "target": "noel",
+        "relation": "头疼部下",
+        "trigger": "嘴上刻薄训斥诺艾尔，暗地里其实明白她快撑不住了"
+      }
+    ],
+    "bond_layers": {
+      "low": "双手插兜、满脸嫌弃的少年模样毒舌神父。",
+      "mid": "面对突发死徒危机时展现出惊人的操偶术式与决断力。",
+      "high": "坦然承认教会从来不是温情港湾，但总得有人守住人类社会的堤坝。"
+    },
+    "fallback_agenda": [
+      "总耶市暴露度过高时，将果断启动教会大规模信息封锁与武力清场。",
+      "诺艾尔崩坏时将被迫亲自带队收束失控代行者。"
+    ],
+    "wake_flags": [
+      "vlov_dead",
+      "noel_turned_or_dead",
+      "souya_coverup_crisis"
+    ],
+    "wake_weight": 0.72
+  }
+}

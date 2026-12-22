@@ -1,0 +1,147 @@
+{
+  "id": "arjuna",
+  "hero_root": "arjuna",
+  "true_name": "阿周那",
+  "class_name": "Archer",
+  "gender": "男性",
+  "alignment": "秩序·中庸",
+  "attribute": "天",
+  "default_facets": [
+    "mahabharata_honored_archer"
+  ],
+  "tier": 5,
+  "stats": {
+    "STR": "A",
+    "END": "B",
+    "AGI": "B",
+    "MANA": "A",
+    "LCK": "A",
+    "NP": "EX"
+  },
+  "traits": [
+    "神性",
+    "男性",
+    "人型",
+    "印度",
+    "弓兵",
+    "无主从者",
+    "Archer",
+    "江户"
+  ],
+  "class_skills": {
+    "对魔力": "C",
+    "单独行动": "A",
+    "神性": "B（雷神因陀罗之子）"
+  },
+  "personal_skills": {
+    "千里眼": "C+（精准捕捉远距离高速目标）",
+    "授受的英雄": "A（生前受诸神与命运眷顾，能稳定获得所需武具与战机）",
+    "魔力放出（炎）": "A（将魔力转化为炎雷缠绕于矢锋与神弓《炎神咆哮》）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "破坏神的手影",
+      "ruby": "Pashupata",
+      "rank": "EX",
+      "kind": "对人宝具",
+      "concept": "湿婆赐予的终极解脱之神箭，对具备「神性」或判定不合格者释放范围性即死与粉碎裁决"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 177cm，体重 72kg；端正挺拔、肌肤偏深的印度大英雄体格，黑发微卷，眼神冷峻澄澈",
+    "default_attire": "白蓝金三色交织的修身礼装与披风，手持散发青白雷焰的炎神神弓《Gandiva》",
+    "body_features": [
+      "破格级全能弓兵面板（STR A / MANA A / LCK A）",
+      "兼具炎雷射术与破坏神终极裁决矢"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.15,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 20,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "mahabharata_honored_archer": {
+      "file": "mahabharata_honored_archer.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "activity_weight": 0.2,
+  "scenario_note": "清廉光明、手持苍炎弓游走江户的无主 Archer。",
+  "role": "servant",
+  "slot": "rogue_archer",
+  "master_id": null,
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "以无瑕正道守护应有的秩序与武士尊严，清剿扰乱江户的恶念",
+    "default_dynamic_goal": "驻守神田灵脉保持中立戒备，非夺取灵脉、虐杀平民或主动挑衅绝不开战",
+    "grail_wish": {
+      "surface": "不涉足盈月私斗，唯独讨伐违背天道与污浊的灾厄",
+      "true_desire": "寻求真正清澈无瑕的决战之地与值得托付信赖的御主",
+      "obsession_level": "medium",
+      "on_corruption_known": "神色冷凛拉开长弓——既有亵渎天理的秽物，便当以神授之炎尽数净化"
+    },
+    "master_stance": {
+      "default_role": "克制自律、孤高冷峻的无主弓兵",
+      "loyalty_triggers": [
+        "守礼正直、绝不施展卑劣诡计",
+        "以纯粹武艺保护平民"
+      ],
+      "betrayal_redlines": [
+        "肆意亵渎荣誉与无辜生命"
+      ]
+    },
+    "likes": [
+      "静谧修习与清茶",
+      "毫无杂质的剑技与弓术"
+    ],
+    "dislikes": [
+      "肮脏暗算与混乱恶念"
+    ],
+    "special_ties": [
+      {
+        "target": "cu_chulainn",
+        "relation": "无主同道",
+        "trigger": "认可这位光之子的爽朗武勇，但偶尔觉得他太过随性"
+      }
+    ],
+    "bond_layers": {
+      "low": "端正拘谨，宛如随时蓄势待发的孤高箭矢。",
+      "mid": "愿意替守规矩的旅人指点前路并暂时同行。",
+      "high": "低声承认内心始终畏惧着那股追求“绝对完美”背后压抑的孤独。"
+    },
+    "fallback_agenda": [
+      "作为无主从者保持巡游。",
+      "面对丑御前暴走或盈月腐化时毫不犹豫张弓迎战。"
+    ],
+    "dream_tiers": {
+      "stage_1": "弓弦轻震的清越余音与洁净莲香，白羽箭矢在静谧晨光中泛着寒意。",
+      "stage_2": "始终被要求做到「绝对完美」的王子，在众人赞誉背后默默压抑内心的阴暗。",
+      "stage_3": "古战场上宿敌倒下时那一瞬的空虚，以及无法彻底原谅自己曾有过一丝动摇的自责。",
+      "stage_4": "渴望一场清澈无瑕的决战与真正值得托付信赖的御主，卸下完美偶像背后孤独的重担。"
+    }
+  },
+  "stance": "territorial_neutral",
+  "home_base": "kanda",
+  "patrol_zone": [
+    "kanda"
+  ],
+  "roam_mode": "bound"
+}

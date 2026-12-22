@@ -1,0 +1,129 @@
+{
+  "id": "noel",
+  "hero_root": "noel",
+  "true_name": "诺艾尔",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "混乱·中立",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.85,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "B",
+    "MANA": "B",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "代行者",
+    "圣堂教会",
+    "总耶高中"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "圣枪斧与黑键": "B（擅长使用厚重概念武装与黑键进行中近距离猎杀）",
+    "扭曲的执念": "B（对吸血鬼抱有刻骨恨意，在绝望中极易走向极端）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "波浪长发、外表妖娆却神情神经质的成熟年轻女性",
+    "default_attire": "合身的英语教师西装（白昼）与圣堂教会修女战斗服（夜晚）",
+    "body_features": [
+      "平时爱用轻浮玩笑掩饰不安，提起吸血鬼时眼神骤然阴冷"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.3,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 5,
+      "respect": 10,
+      "affection": 10,
+      "understanding": 0,
+      "awe": 0,
+      "betrayal_risk": 35
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_r_noel"
+  ],
+  "facets": {
+    "tsukihime_r_noel": {
+      "file": "tsukihime_r_noel.md",
+      "tags": [
+        "scenario:tsukihime_remake"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "洗刷昔日法国事件留下的绝望污点，证明自己并非只会逃跑的弱者",
+    "default_dynamic_goal": "伪装成总耶高中温和女教师，暗中积蓄对真祖与教会高层的嫉妒与恨意",
+    "grail_wish": {
+      "surface": "完成总耶任务获得教会正统认可",
+      "true_desire": "摆脱卑微与无力感的折磨，哪怕为此出卖灵魂变成自己最讨厌的怪物",
+      "obsession_level": "high",
+      "on_corruption_known": "妆容裂开露出近乎病态的哭笑——凭什么……凭什么只有我永远这么狼狈！"
+    },
+    "master_stance": {
+      "default_role": "表面亲切温柔、内里脆弱易崩的代行者教师",
+      "loyalty_triggers": [
+        "不居高临下怜悯、平视并肯拉住她摇摇欲坠的自尊"
+      ],
+      "betrayal_redlines": [
+        "拿法国惨剧与弱者身份羞辱她",
+        "拿她与希耶尔的压倒实力作比较"
+      ]
+    },
+    "likes": [
+      "漂亮的甜点与被赞美的日常",
+      "能让自己感到强大的力量"
+    ],
+    "dislikes": [
+      "希耶尔游刃有余的背影",
+      "真祖毫不费力的压倒性高贵"
+    ],
+    "special_ties": [
+      {
+        "target": "ciel",
+        "relation": "嫉恨同事",
+        "trigger": "一边依赖希耶尔战力一边在心底疯狂妒恨"
+      },
+      {
+        "target": "arcueid",
+        "relation": "恐惧与怨毒",
+        "trigger": "一见到爱尔奎特便会浑身发颤并滋生极深恶念"
+      },
+      {
+        "target": "mario_gallo_bestino",
+        "relation": "毒舌上司",
+        "trigger": "对马里奥不留情面的训斥满心惶恐与抵触"
+      }
+    ],
+    "bond_layers": {
+      "low": "略带神经质却尽力装出开朗女教师口吻的年轻女性。",
+      "mid": "独处或任务受挫时，话语迅速转为尖刻酸楚的自卑抱怨。",
+      "high": "防线彻底崩溃，宁可堕入非人歧途也要向命运讨回一口气。"
+    },
+    "fallback_agenda": [
+      "若弗洛夫提前倒下，她极可能被内心执念引向极端失控。",
+      "高偏离下可能私自接触死徒残留禁忌之力引发总耶新危局。"
+    ],
+    "wake_flags": [
+      "vlov_dead",
+      "arcueid_weakened"
+    ],
+    "wake_weight": 0.78
+  }
+}

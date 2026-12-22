@@ -1,0 +1,80 @@
+{
+    "id": "mysterious_heroine_x",
+    "hero_root": "artoria_pendragon_servant_verse",
+    "true_name": "谜之女主角 X",
+    "class_name": "Assassin",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "星",
+    "default_facets": [
+        "saber_hunter_from_space"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "B",
+        "END": "C",
+        "AGI": "A+",
+        "MANA": "B",
+        "LCK": "D",
+        "NP": "A++"
+    },
+    "traits": [
+        "阿尔托莉雅脸",
+        "女性",
+        "王",
+        "星",
+        "从者宇宙"
+    ],
+    "class_skills": {
+        "气息遮断": "EX（只要戴上帽子与围巾就自以为完全隐身）",
+        "骑乘": "EX（驾驭太空战机）"
+    },
+    "personal_skills": {
+        "支援炮击": "EX（呼唤飞船进行延迟炮击）",
+        "直感": "C+（战斗与危机嗅觉）",
+        "银河流星剑": "C（针对 Saber 职阶的执念特攻）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "无铭胜利剑",
+            "ruby": "Secret Calibur",
+            "rank": "A++",
+            "kind": "对人宝具",
+            "concept": "以双剑交击释放的超高速连斩光束，专门用来「肃清」宇宙中增殖过剩的 Saber 们"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 42kg；娇小矫健、与阿尔托莉雅如出一辙的少女体格，金色短发微翘",
+        "default_attire": "蓝白运动外套、鸭舌帽、红色围巾与百褶短裙，手持圣剑 Excalibur 与 Excalibur Morgan 仿若光剑的双刃",
+        "body_features": [
+            "从者宇宙系破格敏捷 A+",
+            "对 Saber 职阶有强烈执念与特攻"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.25,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 5,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "saber_hunter_from_space": {
+            "file": "saber_hunter_from_space.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "sigma",
+  "true_name": "西格玛",
+  "aliases": [
+    "西格玛"
+  ],
+  "gender": "男性",
+  "origin": "fsf_snowfield",
+  "class_name": null,
+  "role": "master",
+  "hero_root": "sigma",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 1,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "C",
+    "LCK": "C",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {},
+  "noble_phantasms": [],
+  "traits": [
+    "人类"
+  ],
+  "base_body": {
+    "physique": "冷峻淡漠的年轻佣兵，持有 Watcher 赋予的异常试炼",
+    "default_attire": "符合角色身份的日常装束。",
+    "body_features": [
+      "西格玛特有的存在感"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_sigma"
+  ],
+  "facets": {
+    "fsf_sigma": {
+      "file": "fsf_sigma.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "救下被父母当作实验品的缲丘椿，找到真正「活着的实感」。",
+    "default_dynamic_goal": "破坏这场扭曲的圣杯战争。",
+    "grail_wish": {
+      "surface": "破坏这场扭曲的圣杯战争。",
+      "true_desire": "救下被父母当作实验品的缲丘椿，找到真正「活着的实感」。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "冷静克制、言简意赅的实用主义佣兵",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [
+      {
+        "target": "tsubaki_kuruoka",
+        "relation": "誓要守护的少女",
+        "trigger": "只要危及小椿就会瞬间动用全部底牌。"
+      }
+    ],
+    "bond_layers": {
+      "low": "只用最简短的战术语言确认敌我与撤离路线。",
+      "mid": "认可你的可靠性，偶尔透露关于 Watcher 试炼的一角。",
+      "high": "第一次露出发自内心的温度，承认自己想要保护眼前的人。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

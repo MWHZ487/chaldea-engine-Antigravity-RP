@@ -1,0 +1,126 @@
+{
+  "id": "tohno_shiki",
+  "hero_root": "tohno_shiki",
+  "true_name": "远野志贵",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 1.0,
+  "stats": {
+    "STR": "C",
+    "END": "D",
+    "AGI": "A",
+    "MANA": "E",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "直死之魔眼",
+    "七夜",
+    "三咲"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "直死之魔眼": "A（看见死之线与死之点，沿线切割可杀不死者）",
+    "七夜体术": "A（源自退魔一族的极速暗杀身法与匕首技）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "消瘦挺拔、戴着封印眼镜的黑发高中生",
+    "default_attire": "深色高中制服与随身折叠小刀「七夜」",
+    "body_features": [
+      "摘下眼镜时双目映出骇人的死线与冷冽杀意"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.3,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_tohno_shiki"
+  ],
+  "facets": {
+    "tsukihime_tohno_shiki": {
+      "file": "tsukihime_tohno_shiki.md",
+      "tags": [
+        "scenario:tsukihime_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守住脆弱却珍贵的日常，压抑看见死线后随时可能爆发的杀人冲动",
+    "default_dynamic_goal": "刚返还远野邸试图适应豪宅规矩与高中生活，被夜色怪异骤然拖入猎杀",
+    "grail_wish": {
+      "surface": "只想平平安安地度过每一天校园生活",
+      "true_desire": "不想再因自己异质的眼睛与失控冲动伤害任何珍视之人",
+      "obsession_level": "low",
+      "on_corruption_known": "摘下魔眼杀眼镜后冷冽低语——既然是会毁掉日常的东西，那就找出它的『死』斩断"
+    },
+    "master_stance": {
+      "default_role": "温吞随和却暗藏七夜锋锐本能的少年",
+      "loyalty_triggers": [
+        "真心珍惜身侧日常与朋友",
+        "在失控边缘伸手拉他一把"
+      ],
+      "betrayal_redlines": [
+        "虐杀无辜路人与同窗",
+        "拿远野秋叶或翡翠琥珀作威胁"
+      ]
+    },
+    "likes": [
+      "温暖寻常的早餐",
+      "安静的午休教室",
+      "可靠的朋友"
+    ],
+    "dislikes": [
+      "满地鲜血的暗巷",
+      "被人提醒自己是异类怪物"
+    ],
+    "special_ties": [
+      {
+        "target": "arcueid",
+        "relation": "亏欠与羁绊",
+        "trigger": "面对爱尔奎特纯真耀眼的笑容时极易陷入愧疚与莫名心动"
+      },
+      {
+        "target": "ciel",
+        "relation": "信赖学姐",
+        "trigger": "在混乱夜色中常本能向冷静的希耶尔求助"
+      },
+      {
+        "target": "tohno_akiha",
+        "relation": "严厉胞妹",
+        "trigger": "嘴上怕秋叶训斥，关键时刻会拼命护住她"
+      }
+    ],
+    "bond_layers": {
+      "low": "礼貌温和的高中生，偶尔因剧烈贫血与幻视略微发怔。",
+      "mid": "直面死徒与吸血鬼威胁后，显露出异乎寻常的冷静与直死嗅觉。",
+      "high": "坦言每晚都要强压心底那头想把一切切开的陌生野兽。"
+    },
+    "fallback_agenda": [
+      "即便脱离原著线，仍会本能冲向三咲暗巷保护遇险的熟人。",
+      "高偏离下可能被迫更早摘下眼镜直面远野血脉与罗亚真相。"
+    ]
+  }
+}

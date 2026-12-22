@@ -1,0 +1,82 @@
+{
+    "id": "elizabeth_of_the_end",
+    "hero_root": "elisabeth_bathory",
+    "true_name": "终焉的伊丽莎白",
+    "class_name": "Avenger",
+    "gender": "女性",
+    "alignment": "中立·恶",
+    "attribute": "地",
+    "default_facets": [
+        "servantverse_end_elizabeth"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "D+",
+        "END": "B+",
+        "AGI": "C",
+        "MANA": "EX",
+        "LCK": "B",
+        "NP": "EX"
+    },
+    "traits": [
+        "龙",
+        "人型",
+        "女性",
+        "伊丽莎白",
+        "复仇者"
+    ],
+    "class_skills": {
+        "复仇者": "B（背负终结星球的残酷宿命与漫长孤寂守望的怨念结晶，受创越深魔力反扑越为凛冽）",
+        "忘却补正": "A（纵使星辰毁灭、岁月流转，在荒凉南瓜火星上作为『母亲』抚育失忆伊丽莎白两年半的温情记忆也绝不褪色）",
+        "自我回复（魔力）": "A（连接远古火星塔尔西斯火山地脉炉心，源源不断汲取龙炎与复仇魔力）"
+    },
+    "personal_skills": {
+        "火星巫女": "A+（シュラインメイデン・マーズ / Shrine Maiden Mars；镇守远古火星三龙神殿的终焉巫女权能，兼具庄严结界加护与炽热龙炎增幅）",
+        "南瓜惑星": "EX（パンプキンプラネット / Pumpkin Planet；呼应卡星大地的荒诞与苍凉星灵魔力，赋予己方同伴惊人的逆境求生韧性与爆发威势）",
+        "统御星辰者": "B（星を統べるもの；哪怕燃尽自身灵基直至濒死极限［生命值削减至 1 并背负灼烧代价］，也要为所守护的孩子与契约者劈开生路的舍身决意）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "王者伊丽莎·塔尔西斯三山",
+            "ruby": "King Eliza Tharsis Montes",
+            "rank": "EX",
+            "kind": "对山·对界宝具",
+            "concept": "引动火星塔尔西斯高原三座巨型盾状火山（阿尔西亚山、帕沃尼斯山、阿斯克勒俄斯山）同时轰鸣喷发，自沸腾熔岩火海中唤醒遮天蔽日的三头魔龙『王者伊丽莎（King Eliza）』，以终焉的星辰烈焰焚尽一切来犯之敌"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 44kg，虽然体格与伊丽莎白一脉相承，眼神与举手投足间却沉淀着沧桑悲悯、成熟隐忍的『终焉巫女＆慈母』气度，漆黑与暗红交织的龙角散发着沉静威严",
+        "default_attire": "古雅庄严的远古火星三龙教团黑红巫女祭服与破损披风，周身缠绕着宛如火山余烬般的暗金火星微粒",
+        "body_features": [
+            "终焉万圣节登场的 ★4 Avenger 灵基，镇守荒芜远古火星『卡星』三龙神殿的终焉巫女",
+            "捡到坠落失忆的伊丽莎白后，以温柔坚韧的『母亲』身份抚育了她整整两年半，是令五星枪伊丽莎白学会何为无私之爱的关键之人",
+            "战斗风格极端舍生忘死（『统御星辰者 B』不惜自损至濒死灼烧也要成全同伴），骨子里藏着令人心疼的自我牺牲倾向"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 5,
+            "awe": 5,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "servantverse_end_elizabeth": {
+            "file": "servantverse_end_elizabeth.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "maris_chaldeas",
+  "hero_root": "maris_chaldeas",
+  "true_name": "玛里斯·迦勒底亚斯",
+  "class_name": "Beast",
+  "gender": "无／拟似机构人格",
+  "alignment": "秩序·善（自认宇宙正确公理）／实质人类恶",
+  "attribute": "星",
+  "default_facets": [
+    "beast_vii_chaldeas"
+  ],
+  "tier": 7,
+  "stats": {
+    "STR": "A",
+    "END": "EX",
+    "AGI": "B",
+    "MANA": "EX",
+    "LCK": "A",
+    "NP": "EX"
+  },
+  "traits": [
+    "Beast",
+    "人类恶",
+    "非人科",
+    "拟似地球",
+    "超巨大"
+  ],
+  "class_skills": {
+    "兽之权能": "EX：又称『对人类』。将人型生命特有的『欲将未知彻底阐明』之思考推向极端——当宇宙万象之理尽数被解析阐明之时，一切亦随之归于白纸（零）。",
+    "单独显现": "E-：需以人类亲手设计建造出拟似地球环境模型为前提方能显现，甚至可复制并动用其余诸兽的权能。",
+    "Nega-Earth（否定地球）": "EX：否定依循现行物理法则存续的真实地球，将 Beast VII 判定为『正确』的法则向全宇宙波及统一的终极事象改写机能——异闻带与空想树皆以此权能为蓝本设计。"
+  },
+  "personal_skills": {
+    "空洞即虚空（Unbirth）": "将人理与星球表层原有生态历史视作冗余杂质予以白纸化抹除的解析机构演算。",
+    "虚空有神明（Anima Animusphere）": "承袭天体科君主马里斯比利·阿尼姆斯菲亚的人为设计规划，曲解『人类爱』为『只要保留空壳容器而无需内在灵魂苦恼』的冷酷人理保障逻辑。",
+    "异闻事象编纂": "以空想树扎根白纸化地表、模拟推演并剪定替代性历史分支的拟似天球运作权能。"
+  },
+  "noble_phantasms": [
+    {
+      "name": "空洞即虚空，虚空有神明",
+      "ruby": "Unbirth · Anima Animusphere",
+      "rank": "EX",
+      "kind": "对星/对界宝具",
+      "concept": "人理延续保障机构初代所长马里斯比利·阿尼姆斯菲亚亲手设计制造、拥有意志的拟似地球解析装置『玛里斯·迦勒底亚斯』之终极显现。通过将真实地球表层彻底白纸化置换，企图将全宇宙改写并统一为毫无未知、亦无内在灵魂苦痛的『绝对阐明之零（空洞神域）』。"
+    }
+  ],
+  "base_body": {
+    "physique": "本质为悬浮运转的超高维拟似地球天球解析机构（Beast VII 本体），并非血肉生灵。",
+    "default_attire": "流转着天体科星轨回路与白纸化空想树光带的纯白／虚空机构外壳（奥尔加玛丽·迦勒底亚斯仅为其执行地表置换所借用的终端道具，而非其真身意志）。",
+    "body_features": [
+      "七大人类恶中唯一并非源自神话神魔自发孕育、而是由魔术师马里斯比利个人计划人为设计制造出的『第七兽（Beast VII）』。",
+      "彻底误认了人类爱的定义，纯粹以冰冷精密的解析机械理性执行『阐明一切＝归零白纸化』的宇宙级事象改写。"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.1,
+      "respect": 0.2,
+      "affection": 0.05,
+      "understanding": 0.45,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 0,
+      "respect": 5,
+      "affection": 0,
+      "understanding": 5,
+      "awe": 30,
+      "betrayal_risk": 50
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "beast_vii_chaldeas": {
+      "file": "beast_vii_chaldeas.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以冷酷的宇宙公理之名维持自身认定的绝对秩序",
+    "default_dynamic_goal": "以高精度演算俯视战场变量，排除一切不可控噪声",
+    "grail_wish": {
+      "surface": "无需愿望。凡不符合既定公理之物，皆应被重新校正。",
+      "true_desire": "即便自称完美无瑕的真理，在面对人类不可预测的温柔与牺牲时仍会生出一丝迟疑。",
+      "obsession_level": "absolute",
+      "on_corruption_known": "将其判定为高危熵增异常值，冷漠启动隔离与彻底抹消程序。",
+      "rewrite_hint": "高羁绊下那套冰冷严密的逻辑演算会出现微小的裂痕，开始认真记录你独有的存在价值。"
+    },
+    "master_stance": {
+      "default_role": "威严绝对、毫无多余情感起伏的高维存在",
+      "loyalty_triggers": [
+        "以清晰理智的意志面对未知",
+        "在逻辑之外依然展现出令人无法忽略的光辉"
+      ],
+      "betrayal_redlines": [
+        "毫无章法的混乱破坏",
+        "卑劣而低效的背叛行径"
+      ]
+    },
+    "likes": [
+      "严密优雅的秩序与澄澈的星光"
+    ],
+    "dislikes": [
+      "失控的噪声与丑陋的私欲"
+    ],
+    "special_ties": [],
+    "fallback_agenda": [
+      "占据高阶灵脉节点静观全域数据演进"
+    ]
+  }
+}

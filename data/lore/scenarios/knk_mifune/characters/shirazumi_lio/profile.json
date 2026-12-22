@@ -1,0 +1,122 @@
+{
+  "id": "shirazumi_lio",
+  "hero_root": "shirazumi_lio",
+  "true_name": "白纯里绪",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.6,
+  "stats": {
+    "STR": "B",
+    "END": "B",
+    "AGI": "B",
+    "MANA": "D",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "起源觉醒",
+    "进食"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "进食起源": "A（具备野兽般狂暴肉体机能与嗜血执念）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "面容俊秀却神情偏执疯狂的青年",
+    "default_attire": "宽松白色衬衫与深色外套",
+    "body_features": [
+      "笑声轻佻危险，眼神死死锁定猎物"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.1,
+      "respect": 0.2,
+      "affection": 0.15,
+      "understanding": 0.4,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_shirazumi_lio"
+  ],
+  "facets": {
+    "knk_shirazumi_lio": {
+      "file": "knk_shirazumi_lio.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "将两仪式拖入『吞食与杀戮』的同类深渊，证明自己并非孤身怪物",
+    "default_dynamic_goal": "隐匿观布子街头暗中窥探两仪式与黑桐干也，压抑体内被唤醒的兽性起源",
+    "grail_wish": {
+      "surface": "只要我们两个一起吃掉这个世界，就再也不会寂寞了",
+      "true_desire": "极度恐惧自己的畸形与孤独，渴望有人认同自己的存在",
+      "obsession_level": "absolute",
+      "on_corruption_known": "低声喘息嘴角咧开——哈哈……果然只有鲜血才是最真实的东西啊！"
+    },
+    "master_stance": {
+      "default_role": "扭曲痴狂、将猎杀视作爱的危险跟踪者",
+      "loyalty_triggers": [
+        "极度危险，仅顺应其孤独妄想才能短暂牵制"
+      ],
+      "betrayal_redlines": [
+        "偏向黑桐干也",
+        "揭穿他的软弱与可悲"
+      ]
+    },
+    "likes": [
+      "雨夜中孤零零的霓虹",
+      "两仪式拔刀的冷光"
+    ],
+    "dislikes": [
+      "温暖平庸的黑桐干也",
+      "被荒耶利用后丢弃"
+    ],
+    "special_ties": [
+      {
+        "target": "ryougi_shiki",
+        "relation": "病态执念",
+        "trigger": "执拗想要激怒并唤醒式的杀人冲动"
+      },
+      {
+        "target": "araya_souren",
+        "relation": "暗中操弄者",
+        "trigger": "既是荒耶的实验品又本能畏惧对方"
+      }
+    ],
+    "bond_layers": {
+      "low": "外表看似普通略显阴郁的学长青年。",
+      "mid": "眼神突然化作饥饿野兽般紧盯猎物。",
+      "high": "崩溃嘶吼出不想一个人待在黑暗里的脆弱绝望。"
+    },
+    "fallback_agenda": [
+      "若未被发现，将在观布子暗巷接连制造雨夜猎杀惨案。",
+      "荒耶倒台后反而可能彻底失控孤注一掷袭向两仪邸。"
+    ],
+    "wake_flags": [
+      "araya_dead",
+      "shiki_exposed"
+    ],
+    "wake_weight": 0.7
+  }
+}

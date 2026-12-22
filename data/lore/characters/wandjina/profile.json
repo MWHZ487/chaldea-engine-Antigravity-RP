@@ -1,0 +1,130 @@
+{
+    "id": "wandjina",
+    "hero_root": "wandjina",
+    "true_name": "旺吉娜",
+    "class_name": "Foreigner",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "星",
+    "default_facets": [
+        "sky_rain_spirit_girl"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "A+",
+        "END": "B",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "B",
+        "NP": "B+"
+    },
+    "traits": [
+        "神性",
+        "女性",
+        "人型",
+        "星",
+        "精霊"
+    ],
+    "class_skills": {
+        "领域外生命": "C",
+        "神性": "B"
+    },
+    "personal_skills": {
+        "精灵之怒": "A（积累风暴与雷云之怒，骤然倾泻毁灭性冲击）",
+        "雨季的祝福": "A（以雨水与丰饶滋养同伴、净化污染）",
+        "天穹游弋": "B（在云层与风暴间高速机动）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "旺吉娜之怒",
+            "ruby": "Wandjina Mamaragan Seven Stars",
+            "rank": "B+",
+            "kind": "对人宝具",
+            "concept": "汇聚暴雨、雷霆与星辰之怒轰击「人类的威胁」，精灵之怒积蓄越深，破坏力越惊人"
+        }
+    ],
+    "base_body": {
+        "physique": "身高约 160cm，轻盈充满活力的少女精霊体格，蓝白挑染长发与闪耀眼眸",
+        "default_attire": "带有澳洲原住民星云与雨水彩绘纹样的白色轻纱礼装，脚踏云雾与水流",
+        "body_features": [
+            "STR A+ / AGI A 的高机动星之精灵",
+            "掌控风雨雷云与「人类的威胁」特攻"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 5,
+            "awe": 5,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": true,
+    "status": "ready",
+    "facets": {
+        "sky_rain_spirit_girl": {
+            "file": "sky_rain_spirit_girl.md",
+            "tags": [
+                "history"
+            ],
+            "default": true
+        }
+    },
+    "motivation_profile": {
+        "long_term_goal": "秉持远古银河与大气精灵的本能守望蔚蓝地球，让丰沛雨水、清风与地上万物生生不息。",
+        "default_dynamic_goal": "操控云雨雷电与大气魔力护卫当前契约御主，无情驱逐一切企图污染毁灭地球生态的侵略威胁。",
+        "grail_wish": {
+            "surface": "寡言的自然精灵并不理解人类社会复杂的许愿机制。",
+            "true_desire": "唯愿脚下这颗星球的山川草木、鸟兽与人类能在纯净云雨滋养下长久共生。",
+            "obsession_level": "low",
+            "on_corruption_known": "直觉感知到黑泥是对大地与水脉的剧毒污染，瞬间召来狂风暴雨与星之怒火将其涤荡殆尽。"
+        },
+        "master_stance": {
+            "default_role": "沉默纯粹、宛如晴雨天空般澄澈的大气守护灵，对心怀善意的当前契约御主展现出温顺亲昵的庇护。",
+            "loyalty_triggers": [
+                "御主敬畏自然万物、爱惜地球环境与渺小生命",
+                "御主能读懂她细微肢体动作与云气变化背后的纯真情绪",
+                "为保护大地免遭毁灭性破坏而奋力作战"
+            ],
+            "betrayal_redlines": [
+                "为夺取胜利肆意焚毁山林、毒化水源或虐杀自然生灵",
+                "企图招来毁灭地表生态的异星灾厄"
+            ]
+        },
+        "likes": [
+            "雨后清新的泥土芬芳、彩虹与舒卷白云",
+            "地球上充满生机的花草动物与淳朴人群",
+            "静静悬浮在微风中俯瞰广袤大地"
+        ],
+        "dislikes": [
+            "污染天空与水脉的恶毒魔术及生态浩劫",
+            "傲慢宣称要征服或毁灭地球的破坏者",
+            "隔绝阳光雨露的污浊密闭空间"
+        ],
+        "special_ties": [
+            {
+                "target": "voyager",
+                "relation": "同样深爱蔚蓝星球的星际同伴",
+                "trigger": "相遇时会温柔环绕对方飘浮，分享地球雨季的气息与遥远星空的共鸣。"
+            },
+            {
+                "target": "破坏地球生态的灾厄",
+                "relation": "绝不姑息的天罚驱逐对象",
+                "trigger": "一旦探测到威胁地表生灵存续的毁灭魔力，平静无口的神情便会转为雷霆万钧的大气震怒。"
+            }
+        ],
+        "fallback_agenda": [
+            "悄无声息地飘浮在据点上空调节局部气流湿度，以云层视野监控整片战区。",
+            "在雨后停歇时靠近草木鸟兽静静守望，替当前契约御主净化周遭浑浊魔力。"
+        ]
+    }
+}

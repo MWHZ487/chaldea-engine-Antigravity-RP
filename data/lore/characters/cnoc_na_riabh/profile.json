@@ -1,0 +1,82 @@
+{
+  "id": "cnoc_na_riabh",
+  "hero_root": "cnoc_na_riabh",
+  "true_name": "诺克娜蕾娅·亚兰杜",
+  "class_name": "Foreigner",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "星",
+  "default_facets": [
+    "northern_queen_cnoc"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "B",
+    "MANA": "A",
+    "LCK": "B",
+    "NP": "A"
+  },
+  "traits": [
+    "妖精",
+    "王",
+    "领域外生命",
+    "人型",
+    "女性",
+    "善"
+  ],
+  "class_skills": {
+    "领域外生命": "C（在 2023 夏日活动里莫名其妙被宇宙异星概念『亚兰杜（Yaraan-doo）』附着，却依然保持着绝对高贵自信的妖精女王姿态）",
+    "对魔力": "A（受妖精国北方大妖精王冠与外星微光加护，现代魔术难以奏效）",
+    "阵地作成": "A（能迅速将夏祭据点打造成极尽优雅高贵、飘满巧克力香气的北方女王宫廷）"
+  },
+  "personal_skills": {
+    "北方之王冠": "A（虽生前在妖精国遭卑鄙妖精毒杀，但她依然以毫无阴霾的高贵气魄激励同伴、赋予绝佳防御与斗志）",
+    "亚兰杜的恩宠": "B（源自附着在身上的奇妙星外存在『亚兰杜』之力，带来出其不意的魔力涌动与防护）",
+    "巧克力军团": "A（以极度傲娇却超级真诚的“好闺蜜”心态鼓舞阿尔托莉雅·卡斯特与全队士气）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "盛夏之星·北方王冠",
+      "ruby": "Cnoc na Riabh · Starlight",
+      "rank": "A",
+      "kind": "对军宝具",
+      "concept": "绽放着属于妖精国爱丁堡北方之王的高傲光辉与星外奇迹，召唤出无数闪耀着绚烂霓虹星光的巧克力兵士虚影与宏大冰晶光炮，以绝美女王之姿横扫整片敌阵"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 158cm，体重 46kg（与梅芙相近的娇小高贵体态），如夕阳般耀眼的绚丽浅粉紫长发，眼神高傲自信却藏着无比温柔善良光芒的碧蓝/赤金双瞳",
+    "default_attire": "雪白、粉紫与璀璨金饰交织的极尽奢华北方妖精女王夏日泳装礼裙与可爱小王冠，手持散发星辉的精致手杖",
+    "body_features": [
+      "第六异闻带中最令人心碎又敬佩的『北方女王』（是阿尔托莉雅·卡斯特唯一真正的好闺蜜，生前虽一直用傲慢语气和术呆斗嘴，内心却无比善良、最终为了保护大家死于卑鄙妖精的毒酒）",
+      "在 2023 夏日活动重获新生的『骄傲大小姐』（虽然还是口嫌体正直，超级爱吃甜食和巧克力，其实最珍惜的就是能再次和术呆以及御主站在一起！）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.3,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "northern_queen_cnoc": {
+      "file": "northern_queen_cnoc.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+    "id": "charlotte_corday_caster",
+    "hero_root": "charlotte_corday",
+    "true_name": "夏洛特·科黛〔Caster〕",
+    "class_name": "Caster",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "人",
+    "default_facets": [
+        "summer_magician_charlotte"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "D",
+        "END": "D",
+        "AGI": "C",
+        "MANA": "B",
+        "LCK": "A",
+        "NP": "C"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "阵地作成": "B（能把海边帐篷或小舞台布置成充满法式浪漫与魔术扑克机关的温馨表演角）",
+        "道具作成": "C（擅长制作各类令人会心一笑的扑克牌、鸽子魔术道具与可爱小礼装）"
+    },
+    "personal_skills": {
+        "海边的魔术师": "B（以极其认真笨拙却又无比努力的近景小魔术表演逗乐大家，极大鼓舞自己与同伴的斗志）",
+        "纯真的扑克": "A（凭自己那份不掺杂任何算计的纯粹善意与 A 级幸运，在战斗中总能打出连强敌都意想不到的奇异破绽）",
+        "天使之翼（夏）": "A（继承自生前陪伴着她的无形天使小跟班，展开温柔防护并随时协助魔术变戏法）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "盛夏之梦·白日焰火",
+            "ruby": "Rêve d'Été",
+            "rank": "C",
+            "kind": "对人宝具",
+            "concept": "将自己精心苦练许久的“终极海滩魔术秀”与『一击必杀的真心勇气』彻底融为一体，伴随漫天飞舞的扑克牌、彩色礼带与璀璨白鸽虚影，在令敌人眼花缭乱间施展出一记出其不意的绚烂绝杀"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 166cm，体重 54kg，匀称健康、带着邻家温柔大姐姐亲和力的少女体态，柔软浅栗色短发配可爱发夹，清澈明亮、总是充满真诚与微弱羞怯的紫蓝双瞳",
+        "default_attire": "蓝白相间、融合了优雅魔术师礼服燕尾与清凉夏日泳装的华丽演出服与可爱迷你小礼帽，手里总捏着一叠扑克牌与一根小巧魔术棒",
+        "body_features": [
+            "在亚特兰蒂斯留下泪目绝唱的『普通善良女孩』（为了帮助御主与拯救世界，拼尽全力练习了并不算厉害却满载心意的夏日近景小魔术）",
+            "超级温柔、容易害羞又极其认真的『纯爱少女』（虽然没有任何破格神格或大英雄面板，却有着比星星更纯净炽热的真心）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.1,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_magician_charlotte": {
+            "file": "summer_magician_charlotte.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

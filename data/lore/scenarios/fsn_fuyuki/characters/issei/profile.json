@@ -1,0 +1,61 @@
+{
+  "id": "issei",
+  "hero_root": "issei",
+  "true_name": "柳洞一成",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.5,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "E",
+    "MANA": "-",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": ["人类", "普通人", "冬木"],
+  "class_skills": {},
+  "personal_skills": {
+    "事务管理": "C（认真严谨的学生会统筹能力，熟悉学园与柳洞寺日常安排）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约170cm，黑色齐整短发、面容清秀端正的认真高中生",
+    "default_attire": "一丝不苟扣好扣子的穗群原学园制服",
+    "body_features": [
+      "举止守礼古板，常为同学和学校琐事操心",
+      "与远坂凛经常互相拌嘴但毫无恶意"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.35,
+      "respect": 0.3,
+      "affection": 0.15,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 0
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": ["fsn_npc_issei"],
+  "facets": {
+    "fsn_npc_issei": {
+      "file": "fsn_npc_issei.md",
+      "tags": ["scenario:fsn_fuyuki"],
+      "default": true
+    }
+  }
+}

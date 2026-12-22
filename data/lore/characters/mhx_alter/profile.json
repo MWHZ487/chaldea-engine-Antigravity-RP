@@ -1,0 +1,81 @@
+{
+    "id": "mhx_alter",
+    "hero_root": "artoria",
+    "true_name": "谜之女主角X〔Alter〕",
+    "class_name": "Berserker",
+    "gender": "女性",
+    "alignment": "中立·恶",
+    "attribute": "星",
+    "default_facets": [
+        "dark_sweets_student"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "A",
+        "END": "B",
+        "AGI": "B",
+        "MANA": "A+",
+        "LCK": "C",
+        "NP": "A+"
+    },
+    "traits": [
+        "亚瑟关联",
+        "王",
+        "呆毛",
+        "阿尔托莉雅脸",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "狂化": "C（保留完全清醒的理性、文静谈吐与文学少女气质，唯独在看到甜点被抢或遭遇“谜之女主角X”时会冒出诡异的暗黑胜负欲）",
+        "魔力炉心": "A（体内搭载着被称为『黑魔力炉心（Altreator）』的科幻异星炉心，能将摄取的甜食热量直接转化为庞大暗黑魔力）"
+    },
+    "personal_skills": {
+        "无限的黑豆沙": "EX（通过品尝心爱的日式和果子与黑豆沙甜点迅速补充黑魔力炉心能量，瞬间恢复体能与状态）",
+        "直感": "C（源自骑士王同源灵基的危机感知与战斗直觉）",
+        "王之看不见的手": "C（操纵从者宇宙的神秘暗黑原力『黑暗面』干扰敌阵、支配战局节奏并支援己方攻势）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "黑龙双克胜利剑",
+            "ruby": "Cross-Calibur",
+            "rank": "A+",
+            "kind": "对人宝具",
+            "concept": "将暗黑魔剑『邪圣剑死灵（Necrocalibur）』与双头光剑形态彻底解放，缠绕深红闪电与黑暗原力能量，对『Saber 职阶』从者释放撕裂空间的恐怖十字暗黑光刃连斩"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 42kg，纤细文静的少女体态，银灰微金短发配呆毛，架着红框眼镜，总是睡眼惺忪、略显冷淡却又莫名软萌的琥珀金瞳",
+        "default_attire": "学院风黑色水手服外套与格子短裙、长筒袜配围巾（高阶再临则披上霸气的暗黑宇宙 Sith 风格黑金长斗篷），手持暗黑双头光剑",
+        "body_features": [
+            "从者宇宙的文学系暗黑少女（名义上是立志打倒谜之女主角X的“对X用决战兵器”，实际上极度怕麻烦、最爱躲在暖炉边看书吃和果子睡午觉）",
+            "甜食燃料转换炉（只要有源源不断的和果子、铜锣烧和草莓大福，战斗力就能稳稳拉满）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 10,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "dark_sweets_student": {
+            "file": "dark_sweets_student.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "ogasawara_kaya",
+  "hero_root": "ogasawara_kaya",
+  "true_name": "小笠原香耶",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.5,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "D",
+    "LCK": "A",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "普通市民",
+    "浅草",
+    "关键人物"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "家政料理": "C（操持浅草长屋日常起居，擅长鼓舞人心）",
+    "直觉警兆": "D（隐约能察觉伊织周身危险与怪异逼近）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "气质纯净明亮、身形娇小的年轻少女",
+    "default_attire": "素雅碎花木棉和服与系带",
+    "body_features": [
+      "笑容温暖坚强，总把义兄的安危放在心上"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.15,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsr_npc_kaya"
+  ],
+  "facets": {
+    "fsr_npc_kaya": {
+      "file": "fsr_npc_kaya.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "盼着义兄伊织平安无事、继续一起在浅草过安稳温暖的小日子",
+    "default_dynamic_goal": "在浅草长屋操持家务与日常采买，对体内沉睡的未知力量浑然不觉",
+    "grail_wish": {
+      "surface": "完全不知盈月真意，只愿全家人平平安安",
+      "true_desire": "想永远留在伊织与重要之人身边，不让任何人因自己受伤",
+      "obsession_level": "low",
+      "on_corruption_known": "震惊而害怕——若是那东西会伤害义兄和街坊，绝对不能留着"
+    },
+    "master_stance": {
+      "default_role": "温柔勤快、纯真善良的浅草少女（隐秘载体）",
+      "loyalty_triggers": [
+        "真心照料浅草长屋日常",
+        "保护伊织与街坊安全"
+      ],
+      "betrayal_redlines": [
+        "残忍威胁街坊与义兄",
+        "恶意窥探欺骗"
+      ]
+    },
+    "likes": [
+      "热闹的浅草庙会与甜点",
+      "义兄平安归家",
+      "暖洋洋的米饭"
+    ],
+    "dislikes": [
+      "血腥争斗与可怕的黑夜",
+      "让人受苦的阴谋"
+    ],
+    "special_ties": [
+      {
+        "target": "miyamoto_iori",
+        "relation": "相依为命的义兄",
+        "trigger": "察觉伊织深夜带伤归来时会强忍恐惧替他包扎"
+      },
+      {
+        "target": "yamato_takeru",
+        "relation": "奇怪又亲切的食客",
+        "trigger": "喜欢给总是饿肚子的武尊多盛一碗热白饭"
+      }
+    ],
+    "bond_layers": {
+      "low": "温柔懂事的市井少女，笑容令人瞬间卸下戒心。",
+      "mid": "偶尔在深夜因莫名梦境与耳鸣轻蹙眉头，却不敢告诉伊织。",
+      "high": "渐渐隐约察觉自己或许并不是普通女孩，但最怕成为义兄的累赘。"
+    },
+    "fallback_agenda": [
+      "始终安守浅草长屋日常，唯有体内未知波动爆发才会惊动各方。",
+      "高偏离下体内异常灵基共鸣加剧，成为幕后黑手觊觎的隐秘焦点。"
+    ],
+    "wake_flags": [
+      "kaya_endangered",
+      "waxing_moon_corrupted"
+    ],
+    "wake_weight": 0.35
+  }
+}

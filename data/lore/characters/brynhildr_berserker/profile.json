@@ -1,0 +1,81 @@
+{
+    "id": "brynhildr_berserker",
+    "hero_root": "brynhildr",
+    "true_name": "布伦希尔德〔Berserker〕",
+    "class_name": "Berserker",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "天",
+    "default_facets": [
+        "summer_lovestruck_valkyrie"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "A",
+        "END": "A",
+        "AGI": "B",
+        "MANA": "C",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "女武神",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "B（能抵消中等以下咏唱的现代魔术）",
+        "狂化": "A（并非失去理智的凶残疯癫，而是因为“终于能和最深爱的丈夫齐格鲁德一起度过甜蜜暑假、太开心太幸福了！”，致使情感彻底满溢成纯爱狂热的温柔狂化）",
+        "神性": "E（作为受主神奥丁放逐、失去神格的女武神，神性已大幅衰落）"
+    },
+    "personal_skills": {
+        "原初卢恩（夏）": "B（以北欧神代符文护佑自己与深爱之人，赋予极其强悍的防御韧性与抵抗异常）",
+        "夏日恋歌": "A（沉浸在幸福夏日爱恋中的女武神爆发出的耀眼光辉，极大地强化自身战斗与续航）",
+        "爱之火焰（夏）": "A（将苍蓝色的冰冷死炎化作守护爱人、斩碎一切妨碍二人约会之敌的炽热双锯剑）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "直至死亡将我俩分离·夏",
+            "ruby": "Brynhildr Romantia · Summer",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "将原本充满悲剧死意的苍炎枪击彻底改写为与挚爱齐格鲁德并肩共舞的华丽双锯连斩，在满天飞舞的苍蓝玫瑰火焰与幸福笑颜中将一切打扰二人时光的强敌彻底斩碎"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 172cm，体重 52kg，体态修长优雅却散发着难以言喻的幸福红晕，浅灰/冰蓝渐变长发扎起清爽夏日造型，眼神不再只有忧郁，而是闪耀着温柔灿烂的恋慕星光",
+        "default_attire": "雪白与深蓝交织的清凉夏日泳装外搭优雅半透明纱裙与发饰，双手竟然各自拎着一把造型极其夸张炫酷的巨大苍蓝火焰链锯剑（！）",
+        "body_features": [
+            "极度幸福的『夫妻狂化 A』（常态枪阶总是背负着“爱得越深越想杀掉对方”的沉重悲剧诅咒；而夏日狂阶的她因为终于能和齐格鲁德堂堂正正地手牵手去夏令营度假，幸福得几乎忘记了悲伤，甚至拿链锯剑把来捣乱的怪物统统切成碎块！）",
+            "优雅温柔却破坏力惊人的『链锯女武神』（一边带着宛如新婚妻子般的柔美笑容轻声说着“呀，打扰我和亲爱的约会可不行哦”，一边极其干脆地拉响链锯剑大杀四方）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.3,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_lovestruck_valkyrie": {
+            "file": "summer_lovestruck_valkyrie.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

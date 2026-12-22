@@ -1,0 +1,120 @@
+{
+  "id": "jacques_de_molay",
+  "hero_root": "jacques_de_molay",
+  "true_name": "雅克·德·莫莱",
+  "class_name": "Foreigner",
+  "gender": "女性（受到宇宙外神黑山羊『莎布·尼古拉丝』概念侵蚀而以女性姿容显现；街机版为男性 Saber）",
+  "alignment": "混沌·恶",
+  "attribute": "地",
+  "default_facets": [
+    "black_goat_templar"
+  ],
+  "tier": 5,
+  "stats": {
+    "STR": "B",
+    "END": "A",
+    "AGI": "B",
+    "MANA": "A+",
+    "LCK": "C",
+    "NP": "A"
+  },
+  "traits": [
+    "领域外生命",
+    "人型",
+    "女性",
+    "恶"
+  ],
+  "class_skills": {
+    "领域外生命": "EX（作为连接着孕育万物之邪神『莎布·尼古拉丝（森之黑山羊）』的降临容器，周身萦绕令人战栗的繁衍与腐化异界威压）",
+    "神性": "C（源自外神投影与圣殿骑士团『巴风特』异端恶名交织的扭曲神格）",
+    "阵地作成": "B（能迅速将据点改造成弥漫着诡异祭典与黑山羊羊脂蜡烛气息的秘密结社大厅）"
+  },
+  "personal_skills": {
+    "异端之证": "A（将圣殿骑士团遭法王菲利普四世诬陷为“崇拜山羊恶魔巴风特”的屈辱冤罪彻底化作强化自身诅咒与防卫的黑暗力量）",
+    "无辜的怪物": "A（受后世污名与外神概念扭曲，赋予敌方恐怖的『诅咒』侵蚀并剥离其清醒理智）",
+    "黑山羊的恩宠": "EX（以令人毛骨悚然却又无比温柔疯狂的“慈母／祭司”姿态赋予同伴旺盛生机、魔力涌动与狂乱爆发）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "十三个诅咒·黑色星期五",
+      "ruby": "Vendredi Treize",
+      "rank": "A",
+      "kind": "对军宝具",
+      "concept": "重现传说中雅克·德·莫莱在火刑架上对法王与教皇降下的“十三个诅咒”与『13日星期五』不祥之源，展开笼罩森之黑山羊触影与无数羊角蜡烛的邪教圣殿，向所有沾染『诅咒』的目标降下毁灭性的异界碾压"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 166cm，体重 55kg，修长丰满、散发着成熟神秘与危险知性魅力的女性体态，浅金微卷长发，戴着精致眼镜与漆黑山羊角头饰，闪烁着妖冶深紫与赤红微光的双瞳",
+    "default_attire": "初始为端庄优雅的圣殿骑士风修女／秘书白黑长袍（三破则彻底解放为缠绕暗红黑雾、巨大黑山羊角与异星触影的森之黑山羊邪典大祭司礼装）",
+    "body_features": [
+      "圣殿骑士团末代大团长（历史上于 1314 年遭法王菲利普四世诬陷为异端并处以火刑，从此『13日星期五』成为西方世界最著名的不祥之日）",
+      "温柔狂热的『邪神大祭司』（虽然身负外神黑山羊的恐怖诅咒，平时却像个极其擅长理财记账、温柔又带点恶趣味的秘书大姐姐，热衷于用甜美微笑把大家拉进她的“秘密俱乐部”）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 25
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "black_goat_templar": {
+      "file": "black_goat_templar.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "在异神诅咒与圣殿骑士荣光的撕裂中寻找自己的归宿",
+    "default_dynamic_goal": "保持优雅轻快的外表，暗中警惕一切伪装成正义的迫害",
+    "grail_wish": {
+      "surface": "要是能顺手给当年背叛圣殿骑士团的家伙一点教训就好了嘛。",
+      "true_desire": "早已对虚假的虔诚心寒，只盼有人能不因污名与诅咒而畏惧真正的自己。",
+      "obsession_level": "medium",
+      "on_corruption_known": "眼神闪过一丝危险的暗红微光，嘴上调侃着这黑泥倒是跟当年火刑架的烟雾很像。",
+      "rewrite_hint": "高羁绊下会卸下玩世不恭的假笑，低声说“既然你不怕我这副模样，那我就把后背交给你”。"
+    },
+    "master_stance": {
+      "default_role": "微笑轻佻却暗藏锋芒与怨火的异端骑士",
+      "loyalty_triggers": [
+        "不以世俗污名评判她，坦诚相待",
+        "干脆利落的信任与并肩作战"
+      ],
+      "betrayal_redlines": [
+        "打着正义旗号背后捅刀",
+        "把她当作异端怪物利用后抛弃"
+      ]
+    },
+    "likes": [
+      "深夜独饮、星象占卜与真诚的朋友"
+    ],
+    "dislikes": [
+      "伪君子式的宗教审判与背叛"
+    ],
+    "special_ties": [
+      {
+        "target": "abigail_williams",
+        "relation": "同为外神容器的共鸣者",
+        "trigger": "语调不自觉温柔几分，提醒她小心暗处的低语。"
+      }
+    ],
+    "fallback_agenda": [
+      "游走夜色情报网收集各阵营弱点与秘密"
+    ]
+  }
+}

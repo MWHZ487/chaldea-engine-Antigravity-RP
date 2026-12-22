@@ -1,0 +1,68 @@
+{
+  "id": "sakura_fz",
+  "hero_root": "sakura_fz",
+  "true_name": "间桐樱（幼年）",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.2,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "E",
+    "MANA": "C",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "幼年",
+    "间桐"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "压抑忍耐": "B（在剧痛与恐惧中默默隐忍）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "紫发紫瞳、神情萎缩怯懦的年幼女孩",
+    "default_attire": "朴素宽大的深色衣裙",
+    "body_features": [
+      "眼神空洞温顺，习惯低头避开他人视线"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.15,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fz_npc_sakura_fz"
+  ],
+  "facets": {
+    "fz_npc_sakura_fz": {
+      "file": "fz_npc_sakura_fz.md",
+      "tags": [
+        "scenario:fz_fuyuki"
+      ],
+      "default": true
+    }
+  }
+}

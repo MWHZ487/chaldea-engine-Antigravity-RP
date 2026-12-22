@@ -1,0 +1,136 @@
+{
+  "id": "watcher",
+  "true_name": "守望者",
+  "aliases": [
+    "Watcher",
+    "观测之影",
+    "西格玛的试炼"
+  ],
+  "gender": "不明",
+  "origin": "fsf_snowfield",
+  "class_name": "Watcher",
+  "role": "servant",
+  "hero_root": "watcher",
+  "alignment": "中立·中庸",
+  "attribute": "星",
+  "tier": 5,
+  "stats": {
+    "STR": "?",
+    "END": "?",
+    "AGI": "?",
+    "MANA": "A",
+    "LCK": "EX",
+    "NP": "EX"
+  },
+  "class_skills": {
+    "观测": "EX"
+  },
+  "personal_skills": {
+    "试炼之启示": "A",
+    "群影指引": "A"
+  },
+  "noble_phantasms": [
+    {
+      "name": "群影之观测",
+      "ruby": "Watcher's Trials",
+      "rank": "EX",
+      "kind": "对界/辅助宝具",
+      "concept": "映照出飞鸟、白鲸、骑士与少女等众影，引导契约者跨越试炼成为真正的 Lancer。"
+    }
+  ],
+  "traits": [
+    "领域外",
+    "观测者",
+    "神性"
+  ],
+  "base_body": {
+    "physique": "隐没于水面与星辉倒影中、没有固定肉身形态的神秘群影存在",
+    "default_attire": "层叠的幽蓝星雾与观测罗盘虚影。",
+    "body_features": [
+      "声音如回荡于高空与深海之间的重叠呢喃",
+      "只干涉必要节点而不轻易现身搏杀"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_watcher"
+  ],
+  "facets": {
+    "fsf_watcher": {
+      "file": "fsf_watcher.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "静观「真正的英雄」是否会在绝望与试炼尽头觉醒。",
+    "default_dynamic_goal": "暗中引导西格玛在雪原混战中存活下来，完成属于他的试炼。",
+    "grail_wish": {
+      "surface": "暗中引导西格玛在雪原混战中存活下来，完成属于他的试炼。",
+      "true_desire": "静观「真正的英雄」是否会在绝望与试炼尽头觉醒。",
+      "obsession_level": "medium",
+      "on_corruption_known": "平静记录黑泥扩散的轨迹，并将毁灭或净化的抉择交还给契约者。"
+    },
+    "master_stance": {
+      "default_role": "超然冷静、只予启示不代劳战斗的神秘观测者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "不屈于命运的凡人意志",
+      "静谧的夜空与星轨"
+    ],
+    "dislikes": [
+      "强行篡改因果与剥夺选择权的行为"
+    ],
+    "special_ties": [
+      {
+        "target": "sigma",
+        "relation": "被试炼选中的契约者",
+        "trigger": "每逢致命危机便以众影低语给出唯一生路提示。"
+      }
+    ],
+    "bond_layers": {
+      "low": "仅在反光的水面与风声中留下一句模糊不清的启示。",
+      "mid": "允许你短暂窥见某道飞鸟或白鲸的虚影，指引前路危机。",
+      "high": "群影散去一瞬，向你坦露「若想成为英雄，便由你自己挥出那一枪」。"
+    },
+    "dream_tiers": {
+      "stage_1": "无边海面与星辰倒影交界之处，寂静地漂浮着古老的观测环。",
+      "stage_2": "无数曾被书写的英雄遗憾与未竟之旅化作星轨中的虚影。",
+      "stage_3": "见证者无法替代当事人迈出那一步，只能守望微光是否熄灭。",
+      "stage_4": "哪怕终局注定灰暗，人类抬头望向星空的瞬间仍值得守望。"
+    },
+    "fallback_agenda": [
+      "潜伏于阴影中持续观测各阵营偏离度",
+      "关键时刻向高威胁目标投射警示幻影"
+    ]
+  }
+}

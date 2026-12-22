@@ -91,7 +91,7 @@ flowchart LR
 
 ## 四、目录结构与本地素材包部署
 
-由于版权素材与个人存档不上传至 GitHub，以下目录已在 `.gitignore` 中排除；克隆仓库后如需完整声画与角色体验，请将对应本地素材包放回相同相对路径：
+由于立绘、音频、个人存档与草稿目录不上传至 GitHub，以下 `[仅本地]` 目录已在 `.gitignore` 中排除；克隆仓库后如需完整声画体验，请将对应本地素材包放回相同相对路径：
 
 ```text
 chaldea-engine-Antigravity-RP/
@@ -102,22 +102,22 @@ chaldea-engine-Antigravity-RP/
 ├── asset/
 │   ├── vfx/                        # 143 套宝具/技能 VFX 与预览器（已跟踪）
 │   ├── audio/                      # [仅本地] BGM / SFX 音频素材
-│   ├── background/                 # [仅本地] 16:9 场景背景图与 14 张创世世界封面
+│   ├── background/                 # 16:9 场景背景图与 14 张创世世界封面（已跟踪）
 │   ├── portraits/                  # [仅本地] 角色半身立绘、128×128 头像与表情差分
-│   └── cg/                         # [仅本地] 局内 CG 图档
+│   └── cg/                         # 局内 CG 图档（已跟踪）
 ├── data/
 │   ├── achievements_registry.json  # 61 项成就注册表（已跟踪）
 │   ├── state.json                  # 初始 GENESIS 状态模板（运行后请勿提交个人进度）
 │   ├── _state_schema.json          # 运行态 Schema（已跟踪）
 │   ├── lore/
 │   │   ├── worldbook/              # 通用世界书与 Schema（已跟踪）
-│   │   ├── characters/             # [仅本地] 全局可召唤角色静态档案
+│   │   ├── characters/             # 全局可召唤角色静态档案（已跟踪）
 │   │   └── scenarios/<id>/
 │   │       ├── scenario_meta.json  # 剧本元数据（已跟踪）
 │   │       ├── rules.py            # 剧本专属规则插件（已跟踪）
 │   │       ├── locations_patch.json# 地点节点（已跟踪）
 │   │       ├── worldbook/          # 分世界书与统一时间轴（已跟踪）
-│   │       └── characters/         # [仅本地] 剧本本土角色静态档案
+│   │       └── characters/         # 剧本本土角色静态档案（已跟踪）
 │   ├── saves/                      # [仅本地] 玩家手动存档
 │   ├── sessions/                   # [仅本地] 当前局 SQLite 记忆库与暗箱日志
 │   ├── profiles/                   # [仅本地] 全局成就解锁进度与玩家设置
@@ -147,4 +147,4 @@ chaldea-engine-Antigravity-RP/
 ## 六、开发与协作约束
 
 - **Schema 先行**：修改 `profile.json`、`scenario_meta.json`、`worldbook/index.json`、`state.json` 字段前，先同步更新对应 `_schema.json`。
-- **隐私与版权**：严禁将本机绝对路径、账号密钥、官方版权素材（立绘/音频/CG/背景）与个人存档提交至 Git。
+- **隐私与版权**：严禁将本机绝对路径、账号密钥、仅本地保留素材（立绘/音频）与个人存档提交至 Git。

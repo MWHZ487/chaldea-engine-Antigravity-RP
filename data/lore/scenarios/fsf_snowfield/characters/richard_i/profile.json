@@ -1,0 +1,144 @@
+{
+  "id": "richard_i",
+  "true_name": "理查一世",
+  "aliases": [
+    "理查一世"
+  ],
+  "gender": "男性",
+  "origin": "fsf_snowfield",
+  "class_name": "Saber",
+  "role": "servant",
+  "hero_root": "richard_i",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 5,
+  "stats": {
+    "STR": "B",
+    "END": "B",
+    "AGI": "A",
+    "MANA": "B",
+    "LCK": "B",
+    "NP": "A"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "神速": "A",
+    "狮子之心": "A",
+    "亚瑟王崇拜": "EX"
+  },
+  "noble_phantasms": [
+    {
+      "name": "永久遥远的胜利之剑",
+      "ruby": "Excalibur",
+      "rank": "D~A+",
+      "kind": "对城宝具",
+      "concept": "将手中任意器物视作誓约胜利之剑释放光柱。"
+    },
+    {
+      "name": "圆桌之影·狮心群星",
+      "ruby": "Rounds of Lionheart",
+      "rank": "B",
+      "kind": "对军宝具",
+      "concept": "呼唤追随狮心王的七道影之从臣虚影齐冲援护。"
+    }
+  ],
+  "traits": [
+    "王",
+    "人型",
+    "亚瑟粉",
+    "骑乘"
+  ],
+  "base_body": {
+    "physique": "红发碧眼、笑容豪爽耀眼的英格兰狮心王",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "炽热奔放如正午烈阳的王者战意"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_lionheart"
+  ],
+  "facets": {
+    "fsf_lionheart": {
+      "file": "fsf_lionheart.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为没能守护完美王国的凡人之王，仍渴望见识理想骑士王的余晖。",
+    "default_dynamic_goal": "痛快体验这场汇聚古今英雄的盛宴，顺便找亚瑟王签个名！",
+    "grail_wish": {
+      "surface": "痛快体验这场汇聚古今英雄的盛宴，顺便找亚瑟王签个名！",
+      "true_desire": "作为没能守护完美王国的凡人之王，仍渴望见识理想骑士王的余晖。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "豪爽仗义、行动派极强的骑士王伙伴",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "亚瑟王传说",
+      "吉他与摇滚歌谣",
+      "爽快直率的战斗"
+    ],
+    "dislikes": [
+      "欺凌弱小的卑鄙行径",
+      "死气沉沉的官僚束缚"
+    ],
+    "special_ties": [
+      {
+        "target": "ayaka_sajyou_fsf",
+        "relation": "奇妙契约御主",
+        "trigger": "不管她怎么否认都坚定护在她身前。"
+      }
+    ],
+    "bond_layers": {
+      "low": "咧嘴笑着吹口哨打招呼，坦荡得完全不像秘密参战的从者。",
+      "mid": "爽快跟你击掌并肩作战，私下还会兴奋地聊起亚瑟王的传奇。",
+      "high": "收敛几分玩笑，郑重承认你是能托付性命与荣誉的真正挚友。"
+    },
+    "dream_tiers": {
+      "stage_1": "红十字旗帜在黄沙与烈日中猎猎作响，远方隐约传来鲁特琴的弦音。",
+      "stage_2": "追逐着理想中那位完美骑士王的身影，却在权谋与征伐里渐渐满手鲜血。",
+      "stage_3": "十字军东征无休止的围城与背叛，临终前在箭矢贯穿的寂静中轻笑。",
+      "stage_4": "自知成不了亚瑟王那般完美的圣王，却依旧热爱着并肩奔跑在人世间的光芒。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

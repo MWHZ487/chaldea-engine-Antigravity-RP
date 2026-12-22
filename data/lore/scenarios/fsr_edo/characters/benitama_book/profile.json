@@ -1,0 +1,114 @@
+{
+  "id": "benitama_book",
+  "hero_root": "benitama_book",
+  "true_name": "红玉之书",
+  "class_name": null,
+  "role": "npc",
+  "gender": "无性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.4,
+  "stats": {
+    "STR": "E",
+    "END": "C",
+    "AGI": "E",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "魔术礼装",
+    "指导者",
+    "江户",
+    "书灵"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "魔道教授": "A（精通实用魔术知识与灵地布阵技巧）",
+    "毒舌谏言": "B（在危机前常以刻薄口吻提醒盲区）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "封面嵌有赤色宝石、可自行浮空翻页的厚重古书",
+    "default_attire": "暗红皮革装帧与金属包角",
+    "body_features": [
+      "浮空时会发出低沉微光，偶尔因激动剧烈抖动书页"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.3,
+      "affection": 0.1,
+      "understanding": 0.35,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsr_npc_benitama"
+  ],
+  "facets": {
+    "fsr_npc_benitama": {
+      "file": "fsr_npc_benitama.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "辅助宫本伊织在盈月之仪中活下来，并妥善传授魔术常识",
+    "default_dynamic_goal": "伴随浅草长屋充当话唠而严谨的魔术导师与解说者",
+    "grail_wish": {
+      "surface": "无个人私愿，仅作为古魔导书履行传承职责",
+      "true_desire": "避免毫无魔术常识的弟子蠢乎乎送命",
+      "obsession_level": "low",
+      "on_corruption_known": "纸页哗啦震响——早就警告过你这仪式透着古怪，立刻做好销毁准备！"
+    },
+    "master_stance": {
+      "default_role": "啰嗦可靠、充满学术自豪感的魔术导师礼装",
+      "loyalty_triggers": [
+        "认真学习魔术基础与情报分析",
+        "懂得克制而非鲁莽送死"
+      ],
+      "betrayal_redlines": [
+        "把珍贵典籍当柴火",
+        "无视战术警告横冲直撞"
+      ]
+    },
+    "likes": [
+      "井然有序的魔术笔记",
+      "懂得敬重知识的学徒"
+    ],
+    "dislikes": [
+      "文盲蛮夫与粗暴翻页"
+    ],
+    "special_ties": [
+      {
+        "target": "miyamoto_iori",
+        "relation": "导师与学徒",
+        "trigger": "对伊织不按常理出牌的剑士直觉既头疼又暗自佩服"
+      }
+    ],
+    "bond_layers": {
+      "low": "自傲地翻动书页念叨魔术师礼仪与危险警告。",
+      "mid": "细心拆解江户灵脉与无主从者的行动规律。",
+      "high": "少见地放缓语气，流露出老导师般笨拙的关切。"
+    },
+    "fallback_agenda": [
+      "静待浅草书案等待下一位求知者。",
+      "局势大乱时倾尽魔术知识提供灵脉破解方案。"
+    ]
+  }
+}

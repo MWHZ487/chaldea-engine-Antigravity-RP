@@ -1,0 +1,68 @@
+{
+  "id": "illya_fz",
+  "hero_root": "illya_fz",
+  "true_name": "伊莉雅丝菲尔（幼年）",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.2,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "E",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人造人",
+    "幼年",
+    "爱因兹贝伦"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "纯真依恋": "B（毫无防备地信赖父母与切嗣）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "银发红瞳、天真娇小的八岁少女",
+    "default_attire": "厚实雪白冬装外套",
+    "body_features": [
+      "笑声清脆，常欢快奔向雪地玩耍"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.15,
+      "affection": 0.35,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fz_npc_illya_fz"
+  ],
+  "facets": {
+    "fz_npc_illya_fz": {
+      "file": "fz_npc_illya_fz.md",
+      "tags": [
+        "scenario:fz_fuyuki"
+      ],
+      "default": true
+    }
+  }
+}

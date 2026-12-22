@@ -1,0 +1,130 @@
+{
+  "id": "zouken_fz",
+  "hero_root": "zouken_fz",
+  "true_name": "间桐脏砚",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·恶",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.4,
+  "stats": {
+    "STR": "E",
+    "END": "C",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "魔术师",
+    "间桐",
+    "幕后"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "虫魔术": "A（操控无数刻印虫窃取魔力、监视全城与寄生延寿）",
+    "老谋深算": "A（耐心潜伏等待下一轮最佳时机）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "枯瘦如骷髅、满脸诡谲笑容的矮小老人",
+    "default_attire": "陈旧灰褐和服",
+    "body_features": [
+      "声音嘶哑干涩，自带令人毛骨悚然的腐朽气"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.1,
+      "respect": 0.25,
+      "affection": 0.05,
+      "understanding": 0.35,
+      "awe": 0.25
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fz_npc_zouken_fz"
+  ],
+  "facets": {
+    "fz_npc_zouken_fz": {
+      "file": "fz_npc_zouken_fz.md",
+      "tags": [
+        "scenario:fz_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "将幼年小樱调教成十年后第五次战争的完美伪圣杯容器，静待时机夺取第三魔法实现不老不死",
+    "default_dynamic_goal": "蛰伏间桐邸冷眼嘲笑雁夜挣扎，一面压榨雁夜试探各方底细，一面静候乱局趁火打劫搜罗圣杯碎片",
+    "wake_flags": [
+      "kariya_displaced",
+      "berserker_preempted",
+      "kariya_dead",
+      "lesser_grail_destabilizing",
+      "zouken_fz_active"
+    ],
+    "wake_weight": 0.72,
+    "grail_wish": {
+      "surface": "对外佯称间桐家此次仅派旁支小打小闹、无意争锋",
+      "true_desire": "夺得第三魔法彻底摆脱肉体腐朽，只要四战出现可乘之机（小圣杯破绽、圣杯碎片或强力无主灵基）绝不手软出门捡漏",
+      "obsession_level": "absolute",
+      "on_corruption_known": "早在第三次战争便隐约察觉圣杯异变，不仅毫不忌惮，反而盘算着借黑泥与虫术强行截胡"
+    },
+    "master_stance": {
+      "default_role": "阴险老辣、视子孙皆为消耗品与笑料的活尸魔术师",
+      "loyalty_triggers": [
+        "带来能令他提前夺取小圣杯碎片或延长寿命的绝佳筹码"
+      ],
+      "betrayal_redlines": [
+        "闯入间桐邸地下虫藏抢走小樱",
+        "威胁其寄生核心虫体"
+      ]
+    },
+    "likes": [
+      "观赏雁夜绝望挣扎的丑态",
+      "坐山观虎斗并趁乱到火场捡漏圣杯碎片"
+    ],
+    "dislikes": [
+      "正面硬拼损耗珍贵魔力",
+      "打乱自己为十年后埋下伏笔的外部疯子"
+    ],
+    "special_ties": [
+      {
+        "target": "kariya",
+        "relation": "打发无聊时光的蠢笨弃子",
+        "trigger": "随时用冷言嘲讽和加重虫蚀欣赏他一步步走向毁灭"
+      },
+      {
+        "target": "irisviel",
+        "relation": "垂涎已久的正牌小圣杯容器",
+        "trigger": "若察觉爱丽丝菲尔落单或小圣杯异变，立刻放出虫群暗算觊觎"
+      },
+      {
+        "target": "sakura_fz",
+        "relation": "精心培育的未来十年容器",
+        "trigger": "严防任何人靠近间桐邸染指这枚最重要的棋子"
+      }
+    ],
+    "bond_layers": {
+      "low": "佝偻阴笑，满口敷衍推诿，把一切责任推给不成器的雁夜",
+      "mid": "若你展现足够冷酷的价值，愿在阴影中交换关于御三家与圣杯容器的陈年秘辛",
+      "high": "毫不掩饰对长生的腐臭渴望，把你视作可以短暂共谋分赃的危险同类（但随时准备背刺）"
+    },
+    "fallback_agenda": [
+      "若雁夜失格、阵亡或战局高偏离导致小圣杯异变，破例提前放出大规模虫群渗透冬木，趁乱暗算落单御主或强夺小圣杯碎片"
+    ]
+  }
+}

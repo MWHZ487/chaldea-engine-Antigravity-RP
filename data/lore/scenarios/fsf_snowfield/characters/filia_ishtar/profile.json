@@ -1,0 +1,142 @@
+{
+  "id": "filia_ishtar",
+  "true_name": "菲莉亚（神灵伊斯塔）",
+  "aliases": [
+    "菲莉亚",
+    "伊斯塔",
+    "Filia",
+    "Goddess Ishtar"
+  ],
+  "gender": "女性",
+  "origin": "fsf_snowfield",
+  "class_name": null,
+  "role": "npc",
+  "hero_root": "ishtar",
+  "alignment": "混沌·中庸",
+  "attribute": "天",
+  "tier": 5,
+  "stats": {
+    "STR": "C",
+    "END": "B",
+    "AGI": "B",
+    "MANA": "EX",
+    "LCK": "A",
+    "NP": "EX"
+  },
+  "class_skills": {
+    "女神之神核": "EX"
+  },
+  "personal_skills": {
+    "天之公牛召唤": "EX"
+  },
+  "noble_phantasms": [
+    {
+      "name": "天之公牛·古伽兰那",
+      "ruby": "Gugalanna",
+      "rank": "EX",
+      "kind": "对界宝具",
+      "concept": "以菲莉亚之身降临雪原市的神代天之公牛，践踏大地掀起雷暴。"
+    }
+  ],
+  "traits": [
+    "神灵",
+    "神性",
+    "女性",
+    "美索不达米亚"
+  ],
+  "base_body": {
+    "physique": "圣洁金发碧瞳的人造人少女躯壳内，栖宿着傲然冷漠的远古美索不达米亚女神",
+    "default_attire": "缀有青金石与黄金神纹的洁白神殿祭衣。",
+    "body_features": [
+      "睁眼时散发出令常人与英灵皆感到窒息的纯正神威"
+    ]
+  },
+  "stance": "boss_anomaly",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_filia_ishtar"
+  ],
+  "facets": {
+    "fsf_filia_ishtar": {
+      "file": "fsf_filia_ishtar.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "彻底粉碎吉尔伽美什与恩奇都，在雪原市重建乌鲁克女神的威严。",
+    "default_dynamic_goal": "于森林伊斯塔神殿积蓄魔力并解放天之公牛古伽兰那。",
+    "grail_wish": {
+      "surface": "于森林伊斯塔神殿积蓄魔力并解放天之公牛古伽兰那。",
+      "true_desire": "彻底粉碎吉尔伽美什与恩奇都，在雪原市重建乌鲁克女神的威严。",
+      "obsession_level": "high",
+      "on_corruption_known": "不屑地冷笑，认为区区泥污不过是可以碾碎或玩弄的玩具。"
+    },
+    "master_stance": {
+      "default_role": "威严赫赫、极难驯服的神代女神降临体",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "华贵宝石与青金石",
+      "绝对的崇敬与贡品"
+    ],
+    "dislikes": [
+      "吉尔伽美什的傲慢嘲讽",
+      "恩奇都的冷眼"
+    ],
+    "special_ties": [
+      {
+        "target": "gilgamesh",
+        "relation": "最痛恨的凡人王",
+        "trigger": "一旦感应到英雄王便会怒火冲天解放神威。"
+      },
+      {
+        "target": "enkidu",
+        "relation": "杀牛之仇",
+        "trigger": "势必夺回被剥夺的荣耀与天之公牛。"
+      }
+    ],
+    "bond_layers": {
+      "low": "高高在上地俯视着你，仿佛在打量一只闯入神殿的蝼蚁。",
+      "mid": "因你献上真诚敬意或有趣提议而暂缓降罚。",
+      "high": "体内属于菲莉亚的温柔一瞬苏醒，在神威裂缝中留下一句恳求。"
+    },
+    "dream_tiers": {
+      "stage_1": "遥远乌鲁克城上空闪烁的青金石星辰与金光神殿。",
+      "stage_2": "被凡人王断然拒绝与嘲笑的屈辱，燃成了千年不散的雷云。",
+      "stage_3": "借助人造人少女的纯净躯壳再度睁眼，俯瞰陌生的沙漠都市。",
+      "stage_4": "神明的骄傲不容折辱，而躯壳深处的少女却仍渴望被世界温柔相待。"
+    },
+    "fallback_agenda": [
+      "扩张森林神殿结界抽取周边灵脉",
+      "释放古伽兰那制造覆盖全城的天灾威压"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+    "id": "udk_barghest",
+    "hero_root": "barghest",
+    "true_name": "UDK-巴格斯特",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "秩序·夏",
+    "attribute": "地",
+    "default_facets": [
+        "summer_rescue_ranger"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "A+",
+        "END": "B",
+        "AGI": "C",
+        "MANA": "C",
+        "LCK": "A",
+        "NP": "B+"
+    },
+    "traits": [
+        "妖精",
+        "女性",
+        "人型",
+        "圆桌",
+        "夏日"
+    ],
+    "class_skills": {
+        "对魔力": "A",
+        "单独行动": "A"
+    },
+    "personal_skills": {
+        "救援的姿态": "A（为守护弱小与受困者爆发全力与治愈支援）",
+        "夏日的妖精骑士": "A（在阳光与水域环境中发挥高强火力）",
+        "日轮的礼仪": "B（自律克制骑士职责，同时兼顾厨房与后勤）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "驱灾日轮之角",
+            "ruby": "Water Save Galatine",
+            "rank": "B+",
+            "kind": "对军宝具",
+            "concept": "以重型高压水炮与转轮日轮光焰横扫灾厄与强敌，同时兼具救援与灭火概念的夏日魔装"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 190cm，体格高大健美、肩背修长挺拔的妖精骑士，金色短发，端庄威严却又容易害羞",
+        "default_attire": "蓝白救援制服风夏日轻装，肩扛重型水炮武装与救生装备",
+        "body_features": [
+            "STR A+ 的压倒性体格与火力",
+            "自律认真、热心保护弱小的夏日骑士"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 15,
+            "understanding": 5,
+            "awe": 5,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_rescue_ranger": {
+            "file": "summer_rescue_ranger.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

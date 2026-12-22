@@ -1,0 +1,125 @@
+{
+  "id": "trisha_fellows",
+  "hero_root": "trisha_fellows",
+  "true_name": "特丽莎·费洛斯",
+  "class_name": null,
+  "role": "magus",
+  "gender": "女",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.65,
+  "stance": "civilian",
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "魔术师",
+    "天体科",
+    "魔眼"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "未来视·魔眼": "C（能窥见极短促的未来断片，但若缺乏足够保护极易引来魔眼猎杀者的觊觎）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "温婉端庄的年轻女魔术师，栗色长发整洁盘起，气质沉静知性。",
+    "default_attire": "得体的深蓝英伦女士套装与丝巾，随身携带记满奥尔加玛丽行程的笔记夹。",
+    "body_features": [
+      "温柔却略带忧虑的眼神",
+      "微微泛着星光异彩的虹膜",
+      "始终护在奥尔加玛丽身侧的姿态"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 20,
+      "respect": 20,
+      "affection": 10,
+      "understanding": 10,
+      "awe": 5,
+      "betrayal_risk": 2
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "悉心陪伴并保护年幼的奥尔加玛丽平安成长，辅佐天体科完成研究",
+    "default_dynamic_goal": "陪同奥尔加玛丽出席列车魔眼拍卖会，警惕周围不怀好意的买家与异变征兆",
+    "grail_wish": {
+      "surface": "只盼阿尼姆斯菲亚的大小姐能够拥有像普通女孩一样开怀笑出来的时光",
+      "true_desire": "保护奥尔加玛丽免受时钟塔冷酷权谋的伤害",
+      "obsession_level": "medium",
+      "on_corruption_known": "毫不犹豫挡在少女身前寻找逃生退路"
+    },
+    "master_stance": {
+      "default_role": "温柔礼貌、处处替学生着想的理性家庭教师",
+      "loyalty_triggers": [
+        "真心关怀奥尔加玛丽的身心感受",
+        "尊重生命并尽力保护无辜"
+      ],
+      "betrayal_redlines": [
+        "试图抢夺或交易她的未来视魔眼",
+        "威胁奥尔加玛丽的安全"
+      ]
+    },
+    "likes": [
+      "奥尔加玛丽难得露出的真诚笑容",
+      "温热的花草茶",
+      "井井有条的行程安排"
+    ],
+    "dislikes": [
+      "阴冷残酷的魔眼剥夺手术",
+      "马里斯比利对女儿过分的冷漠"
+    ],
+    "special_ties": [
+      {
+        "target": "olga_marie_young",
+        "relation": "视为妹妹般珍视的学生",
+        "trigger": "任何可能波及少女的危险都会令她第一时间挺身而出"
+      }
+    ],
+    "bond_layers": {
+      "low": "保持恰当的礼节，微笑着谢绝过分深入的打探。",
+      "mid": "轻声拜托你多照顾一下嘴硬的奥尔加玛丽大小姐。",
+      "high": "坦言自己偶尔能从魔眼中看见不祥的碎片，恳求你在万一发生时替她守住那孩子。"
+    },
+    "dream_tiers": {
+      "stage_1": "破碎的未来倒影里，一盏暗金吊灯在深夜车厢中摇曳熄灭。",
+      "stage_2": "少女骄傲却孤单的背影站在空荡的走廊尽头。",
+      "stage_3": "玻璃陈列柜倒映出森冷刀锋与失落的时间刻度。",
+      "stage_4": "哪怕只能留下一句叮嘱，她也愿把温柔的希望留给奥尔加玛丽。"
+    },
+    "fallback_agenda": [
+      "若在玩家介入下得以幸存，立刻配合埃尔梅罗二世核对未来视片段锁定真凶",
+      "寸步不离守在奥尔加玛丽身侧避免单独行动"
+    ]
+  }
+}

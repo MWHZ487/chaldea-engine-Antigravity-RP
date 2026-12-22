@@ -1,0 +1,107 @@
+{
+  "id": "orlando_reeve",
+  "true_name": "奥兰德·利夫",
+  "aliases": [
+    "奥兰德·利夫"
+  ],
+  "gender": "男性",
+  "origin": "fsf_snowfield",
+  "class_name": null,
+  "role": "master",
+  "hero_root": "orlando_reeve",
+  "alignment": "秩序·中庸",
+  "attribute": "人",
+  "tier": 1,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "C",
+    "LCK": "C",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {},
+  "noble_phantasms": [],
+  "traits": [
+    "人类"
+  ],
+  "base_body": {
+    "physique": "气质冷硬沉稳的雪原市警察局长，统率二十八人的怪物",
+    "default_attire": "符合角色身份的日常装束。",
+    "body_features": [
+      "奥兰德·利夫特有的存在感"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_orlando"
+  ],
+  "facets": {
+    "fsf_orlando": {
+      "file": "fsf_orlando.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "即便明知城市将被高层抛弃，也要守住自己的都市与弟兄。",
+    "default_dynamic_goal": "凭人类与部下之手击倒超越常识的英灵。",
+    "grail_wish": {
+      "surface": "凭人类与部下之手击倒超越常识的英灵。",
+      "true_desire": "即便明知城市将被高层抛弃，也要守住自己的都市与弟兄。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "谨慎试探各方底细的参战者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "公事公办、眼神锐利如审讯室里的老警长。",
+      "mid": "认可你的胆量与克制，分享部分城市防卫情报。",
+      "high": "坦言即使没有胜算也绝不逃离雪原市。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

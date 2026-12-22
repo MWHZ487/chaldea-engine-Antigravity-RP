@@ -1,0 +1,80 @@
+{
+    "id": "illyasviel_archer",
+    "hero_root": "illyasviel_prisma",
+    "true_name": "伊莉雅丝菲尔·冯·爱因兹贝伦〔Archer〕",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "人",
+    "default_facets": [
+        "summer_prisma_illya"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "D",
+        "END": "C",
+        "AGI": "B+",
+        "MANA": "B",
+        "LCK": "A",
+        "NP": "A"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "善",
+        "孩童"
+    ],
+    "class_skills": {
+        "对魔力": "C（受夏日改装后的万华镜红宝石加护，能抵消常规低阶咏唱魔术）",
+        "单独行动": "A（在夏令营与海滩上充满活力地到处探险，机动性极佳）",
+        "无限魔力供给": "C（搭档魔杖『红宝石之星』依然能从平行世界源源不断地抽取充沛魔力）"
+    },
+    "personal_skills": {
+        "夏之假期！（魔法少女）": "A（以夏日露营与海边玩水的满腔期待鼓舞自己，迅速凝聚魔力并激发凌厉的连射攻势）",
+        "愉悦的夏日礼装": "B（与变得比平时更爱胡闹的红宝石默契配合，展开炫目的彩弹水枪连射与防护）",
+        "彩虹之星（夏）": "A（以纯粹善良的魔法少女勇气激励同行朋友，抚平恐惧并赋予团队稳固保护）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "少女啊，成为彩虹吧",
+            "ruby": "Girls, Be Ambitious / Prisma Splash Rainbow",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "将红宝石魔杖变形重构为炫酷的高压魔力水枪与彩虹喷射器，伴随伊莉雅元气满满的跃起与漫天飞溅的水花，释放出如同盛夏彩虹般璀璨夺目的广域高压水弹齐射，横扫整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 133cm，体重 29.5kg，娇小可爱、充满朝气的小学生少女体态，银白柔顺长发扎成俏皮夏日造型，清澈明亮的绯红双瞳",
+        "default_attire": "色彩明快可爱的蓝白粉夏日运动风泳装搭配防晒连帽短外套与太阳镜，手持被红宝石魔改而成的炫酷彩虹水枪魔杖",
+        "body_features": [
+            "平行世界『魔法少女☆伊莉雅』的夏日假期态（终于能暂时放下沉重的拯救世界任务，开开心心参加夏令营、玩水枪、烤肉与拍鬼片）",
+            "怕鬼到极致却又拼命逞强（在 2020 惊悚夏令营里被吓得满场乱跑哭唧唧，却依然为了保护同伴而鼓起勇气开枪）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 10,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_prisma_illya": {
+            "file": "summer_prisma_illya.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

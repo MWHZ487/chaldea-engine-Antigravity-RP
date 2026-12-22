@@ -1,0 +1,126 @@
+{
+  "id": "tsuchimikado_yasuhiro",
+  "hero_root": "tsuchimikado_yasuhiro",
+  "true_name": "土御门泰广",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "中立·恶",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.6,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "阴阳师",
+    "主办者",
+    "御主"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "阴阳秘术": "A（统筹江户全城灵脉与大规模式神阵法）",
+    "权谋操控": "B（擅长借主办者身份隐身幕后并利用他派厮杀）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身着整洁狩衣、神色雍容莫测的阴阳师宗家当主",
+    "default_attire": "深紫阴阳道狩衣与乌帽",
+    "body_features": [
+      "笑容温和却全无温度，举手投足满是算计"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.1,
+      "respect": 0.3,
+      "affection": 0.05,
+      "understanding": 0.25,
+      "awe": 0.3
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsr_master_yasuhiro"
+  ],
+  "facets": {
+    "fsr_master_yasuhiro": {
+      "file": "fsr_master_yasuhiro.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "暗中操控盈月之仪收束全城灵脉，夺取绝世秘法巩固土御门宗家霸业",
+    "default_dynamic_goal": "坐镇上野宽永寺以主办者伪装操控局势，暗中观察各派互相消耗",
+    "grail_wish": {
+      "surface": "主持并见证公正的盈月之仪落幕",
+      "true_desire": "借全江户参战者的血与灵脉打破魔道界限，证明阴阳宗家凌驾一切",
+      "obsession_level": "absolute",
+      "on_corruption_known": "阴柔微笑——污染？无妨，只要祭坛在我手中，污秽也可炼成至高阶梯"
+    },
+    "master_stance": {
+      "default_role": "笑面藏刀、居高临下操盘全局的阴沉主办者",
+      "loyalty_triggers": [
+        "展现惊人利用价值或足以令宗家侧目的古老神秘"
+      ],
+      "betrayal_redlines": [
+        "揭穿宽永寺地下密阵",
+        "正面破坏土御门权威"
+      ]
+    },
+    "likes": [
+      "精密运作的灵脉大阵",
+      "乖乖互斗的棋子",
+      "古典香道"
+    ],
+    "dislikes": [
+      "脱离掌控的变数",
+      "愚钝鲁莽的浪人"
+    ],
+    "special_ties": [
+      {
+        "target": "hieda_no_are",
+        "relation": "主从工具",
+        "trigger": "视稗田阿礼为好用的记录器与阵眼，绝不容其偏离指令"
+      },
+      {
+        "target": "yui_shousetsu",
+        "relation": "暗中操弄",
+        "trigger": "对正雪与丑御前的危险结合既利用又严加堤防"
+      }
+    ],
+    "bond_layers": {
+      "low": "满口冠冕堂皇的规矩礼数，眼神却如蛇般冰冷打量。",
+      "mid": "偶尔吐露关于灵脉收束与江户结界的傲慢见解。",
+      "high": "冷笑着揭开主办者的真实面目：所谓公平仪式从来只是筛选祭品的筛子。"
+    },
+    "fallback_agenda": [
+      "即便失去 Caster，仍凭借土御门家秘传大阵与大量符咒强行推进灵脉收束。",
+      "高偏离时全面撕下主办者面具，启动宽永寺暗阵强夺盈月之器。"
+    ],
+    "wake_flags": [
+      "yasuhiro_exposed",
+      "waxing_moon_corrupted",
+      "caster_preempted"
+    ],
+    "wake_weight": 0.85
+  }
+}

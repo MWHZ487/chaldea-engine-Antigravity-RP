@@ -1,0 +1,81 @@
+{
+    "id": "cait_cu_cerpriestess",
+    "hero_root": "baobhan_sith",
+    "true_name": "凯特·库·米可科尔",
+    "class_name": "Pretender",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "地",
+    "default_facets": [
+        "summer_priestess_baobhan"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "A",
+        "AGI": "C",
+        "MANA": "A",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "妖精",
+        "女性",
+        "人型",
+        "夏日",
+        "诅咒"
+    ],
+    "class_skills": {
+        "阵地作成": "B",
+        "道具作成": "B",
+        "妖精眼": "A"
+    },
+    "personal_skills": {
+        "祭司的诅咒": "A（以布偶祭仪干扰并削弱敌方战力）",
+        "妖精骑士的执念": "B（在保护或嫉妒情绪下爆发高额魔力）",
+        "缝制的祝福": "B（通过精致手工礼装与人偶提供守护与强化）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "祝贺跃祭",
+            "ruby": "Easter Failnaught",
+            "rank": "A",
+            "kind": "对界宝具",
+            "concept": "以祭司之舞与巨型咒偶释放覆压敌阵的妖精诅咒祝祭，对人类属性目标具备强力特攻"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 163cm，纤细娇俏的妖精少女体格，亮红长发与尖耳，眼神骄傲狡黠",
+        "default_attire": "华丽怪诞的红白祭司礼裙与猫耳头饰，身边环绕着诡异可爱的咒术布偶",
+        "body_features": [
+            "高魔力 MANA A 与强韧耐久 END A",
+            "以布偶祭仪与诅咒掌控战场"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.2,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 10,
+            "affection": 15,
+            "understanding": 0,
+            "awe": 5,
+            "betrayal_risk": 15
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_priestess_baobhan": {
+            "file": "summer_priestess_baobhan.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

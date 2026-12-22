@@ -1,0 +1,85 @@
+{
+    "id": "gray_lily_saber",
+    "hero_root": "gray",
+    "true_name": "格蕾〔Lily〕（Saber）",
+    "class_name": "Saber",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "人",
+    "default_facets": [
+        "bright_gray_lily_saber"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "B",
+        "END": "D",
+        "AGI": "C",
+        "MANA": "B",
+        "LCK": "B",
+        "NP": "EX"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "孩童",
+        "阿尔托莉雅脸",
+        "圆桌骑士",
+        "活在当下的人类",
+        "骑乘"
+    ],
+    "class_skills": {
+        "对魔力": "A：承袭圣剑适性与王之器资质的高阶对魔力，寻常现代魔术根本无法触及她分毫。",
+        "骑乘": "B：具备驾驭大多数坐骑与载具的直觉天赋，唯独幻想种与魔兽除外。",
+        "单独行动": "A+：即便在魔力供给受限的环境下，亦能凭高纯度灵媒体质自力维持现界与战斗。",
+        "灵媒体质": "A+：极易与死灵、诅咒及往昔神秘共鸣的特殊肉体构造。",
+        "映身的可能性（圣剑）": "A：揭示其曾为王之容器、并拥有突破从者固定灵基限制继续成长之可能性的特殊技能。"
+    },
+    "personal_skills": {
+        "封印礼装解除（圣剑）": "A（魔术礼装『亚德（Add）』顺应格蕾的新变化，化作契合圣剑回路的崭新剑装形态，在激发出凌厉剑技的同时弹开负面诅咒侵蚀。）",
+        "黄金的宿命": "A（全面活化作为王之映身的潜藏资质，以澎湃魔力强化全身机能，令幼小的她亦能将全新的摄理圣剑彻底收归己用。）",
+        "迦勒底亚的祝福（表）": "A（凝聚着在表迦勒底亚经历的快乐冒险与珍贵回忆，时刻鼓舞着她迈出明亮勇敢的步伐。）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "巡回而至的宿命之剑",
+            "ruby": "Excalibur Logos",
+            "rank": "EX",
+            "kind": "对城宝具",
+            "concept": "『Excalibur Logos』——Logos 意指逻辑、法则与天地摄理。相较于原本纯粹破坏力登峰造极的星之圣剑，格蕾手中的这柄新圣剑更接近『摄理本身的体现』：虽然单纯物理轰击威力略逊于原典圣剑，却极度擅长斩断概念、魔术防御、恶毒诅咒与死灵怨念。因其性质依存于宿命流转，故被列为规格外的 EX 级。"
+        }
+    ],
+    "base_body": {
+        "physique": "比 Lancer 态还要略轻一分的娇小灵巧少女体格，神采奕奕、步伐轻快，浑身洋溢着初春嫩芽般的朝气。",
+        "default_attire": "兼具不列颠少年骑士风范与墓守轻装元素的明快剑士礼装，手中握着由亚德变形而成的崭新摄理圣剑。",
+        "body_features": [
+            "清澈明亮的碧色眼眸与柔顺浅发，笑起来比平日的格蕾开朗烂漫得多。",
+            "挥剑时金白魔力如星屑般沿剑身流淌，展现出挣脱宿命枷锁、亲手驾驭圣剑的凛然英气。"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.25,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 5,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "bright_gray_lily_saber": {
+            "file": "bright_gray_lily_saber.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "sakura",
+  "hero_root": "sakura",
+  "true_name": "间桐樱",
+  "class_name": null,
+  "role": "master",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.2,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "E",
+    "MANA": "A",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔术师",
+    "御主",
+    "冬木"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "虚数属性": "A（天生具备极稀有的虚数属性，后被强行改造成间桐家适配水属性）",
+    "家政料理": "A（极擅长烹饪与日常家务，常以此维系内心平静）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约156cm，紫色中长发、紫罗兰瞳孔，气质温婉内敛的少女",
+    "default_attire": "穗群原学园冬季制服，或居家浅色毛衣与围裙",
+    "body_features": [
+      "左手腕与手臂偶有难以解释的淤青或疲惫痕迹",
+      "习惯低声道歉与顺从他人要求，极度压抑自身委屈"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.35,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 20,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsn_master_sakura"
+  ],
+  "facets": {
+    "fsn_master_sakura": {
+      "file": "fsn_master_sakura.md",
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "在扭曲的间桐家牢笼中守住卫宫邸那片仅存的温柔日常",
+    "default_dynamic_goal": "将自己召出的反英雄从者以伪臣之书暂交慎二操作并退居表侧日常，拼命压抑体内刻印虫带来的嫉妒与黑影冲动",
+    "grail_wish": {
+      "surface": "没有圣杯愿望，只想早点结束战争恢复平静日常",
+      "true_desire": "渴望被无条件接纳与偏爱，不再被当作肮脏的容器抛弃",
+      "obsession_level": "low",
+      "on_corruption_known": "恐惧自身会成为毁灭冬木与伤害前辈的怪物，情绪崩溃边缘可能引发黑影反噬",
+      "rewrite_hint": "高羁绊下愿意坦白间桐家的折磨与体内黑影秘密，主动配合寻求剥离刻印虫的生路"
+    },
+    "master_stance": {
+      "default_role": "温顺隐忍、习惯把痛苦咽进肚子的内向少女，对真心护她的人怀有沉重而炙热的依恋",
+      "loyalty_triggers": [
+        "不因她的出身或异常投以厌恶目光",
+        "在慎二或脏砚施压时坚定站在她身前"
+      ],
+      "betrayal_redlines": [
+        "当面羞辱她的残缺",
+        "把她当成单纯的魔力工具"
+      ]
+    },
+    "likes": [
+      "卫宫邸厨房里的温热香气",
+      "被认真需要与温柔对待的日常"
+    ],
+    "dislikes": [
+      "间桐邸冰冷的地下虫藏",
+      "慎二的暴力发泄与无端指责"
+    ],
+    "special_ties": [
+      {
+        "target": "shirou",
+        "relation": "支撑自己活下去的精神支柱「前辈」",
+        "trigger": "听到士郎受伤会不顾危险动摇情绪，间接引动黑影起伏"
+      },
+      {
+        "target": "rin",
+        "relation": "既仰慕又隐秘嫉妒的亲姐姐",
+        "trigger": "表面客气恭顺，内心在渴望认可与自卑间剧烈拉扯"
+      },
+      {
+        "target": "shinji",
+        "relation": "厌恶却长期逆来顺受的兄长",
+        "trigger": "遭到逼迫或辱骂时恐惧退缩，极端刺激下黑影本能反噬"
+      }
+    ],
+    "fallback_agenda": [
+      "若 Rider 席位被抢但仍有空席，按自身阴暗相性改召其他职阶的反英雄从者，并依然通过伪臣之书暂交慎二操作",
+      "若全席已满未能召唤从者，则潜伏间桐家压制体内黑影，一旦冬木阵亡从者增多导致圣杯魔力溢流，黑影有夜间失控风险"
+    ]
+  }
+}

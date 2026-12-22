@@ -1,0 +1,150 @@
+{
+  "id": "miyamoto_musashi",
+  "hero_root": "miyamoto_musashi",
+  "true_name": "宫本武藏〔Berserker〕",
+  "class_name": "Berserker",
+  "role": "servant",
+  "slot": "berserker",
+  "master_id": "takao_dayu",
+  "gender": "女性",
+  "alignment": "混沌·善",
+  "attribute": "人",
+  "tier": 5,
+  "activity_weight": 1.0,
+  "stats": {
+    "STR": "A",
+    "END": "B",
+    "AGI": "B",
+    "MANA": "E",
+    "LCK": "B",
+    "NP": "A"
+  },
+  "traits": [
+    "人型",
+    "剑豪",
+    "异界",
+    "日本",
+    "Berserker",
+    "江户",
+    "盈月"
+  ],
+  "class_skills": {
+    "狂化": "C（异界漂流带来的奔放剑痴狂热，仍能正常流畅对话与嬉笑）"
+  },
+  "personal_skills": {
+    "天眼": "A（锁定万物刹那破绽、直达必中之境的剑道极眼）",
+    "五势": "A（二天一流自由切换的双刀猛攻）",
+    "无空": "A（超越刀剑形态抵达无我境界的绝技）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "六道五轮·俱利伽罗天象",
+      "ruby": "Rikudou Gorin: Kurikara Tenshou",
+      "rank": "A",
+      "kind": "对人/对军宝具",
+      "concept": "化身不动明王般威压天地之剑势，双刀斩出贯穿空间与劫火的决定性一击。"
+    }
+  ],
+  "base_body": {
+    "physique": "爽朗明媚、身形矫健的异界女剑豪，银白长发高扎马尾，眼神明亮如鹰",
+    "default_attire": "绯红与绀青交错的改良和服战袍，腰悬长短双刀",
+    "body_features": [
+      "平时像爱吃乌冬面与酒菜的豪爽游侠，一旦拔刀便化作令江户群雄颤栗的绝代剑豪"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.25,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 20,
+      "affection": 20,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "keian_ritual_berserker"
+  ],
+  "facets": {
+    "keian_ritual_berserker": {
+      "file": "keian_ritual_berserker.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "在庆安江户畅快挥剑、守护重情重义的高尾太夫与投缘之人",
+    "default_dynamic_goal": "流连吉原三浦屋品酒吃面，兴起时走访浅草与日本桥寻访绝世剑豪切磋",
+    "grail_wish": {
+      "surface": "顺便帮高尾太夫摆脱乱局、讨个好彩头",
+      "true_desire": "见识超越生死的极致一剑，并将这份绚烂铭刻心间",
+      "obsession_level": "low",
+      "on_corruption_known": "哈哈大笑着握紧双刀——愿望机坏掉了？那正好用剑把它劈开免得祸害大家！"
+    },
+    "master_stance": {
+      "default_role": "亦姐亦友、豪爽可靠的最强剑客搭档",
+      "loyalty_triggers": [
+        "坦荡磊落的剑士交情",
+        "重义气守护普通市井",
+        "大方请客好酒好面"
+      ],
+      "betrayal_redlines": [
+        "欺凌弱小与吉原女子",
+        "卑劣偷袭后还洋洋得意"
+      ]
+    },
+    "likes": [
+      "热腾腾的乌冬面与好酒",
+      "酣畅淋漓的剑术切磋",
+      "漂亮利落的人"
+    ],
+    "dislikes": [
+      "阴沉闷人的权谋算计",
+      "残忍虐杀无辜"
+    ],
+    "special_ties": [
+      {
+        "target": "miyamoto_iori",
+        "relation": "异界师承渊源",
+        "trigger": "察觉伊织眼底疯狂纯粹的求剑之心时，会罕见收起玩笑并温柔提醒"
+      },
+      {
+        "target": "takao_dayu",
+        "relation": "主从挚友",
+        "trigger": "高尾太夫身陷险境时会瞬间切换杀意凛然的绝代剑豪姿态"
+      },
+      {
+        "target": "samson",
+        "relation": "三浦屋熟识",
+        "trigger": "对这位护着太夫的绿发怪力大汉颇具好感"
+      }
+    ],
+    "bond_layers": {
+      "low": "满脸笑容讨酒讨饭，浑身透着让人瞬间放松的游侠气。",
+      "mid": "一旦拿起木刀切磋，气场骤然凌厉得仿佛划开空气。",
+      "high": "轻描淡写地说起自己随时可能再度被卷往未知世界。"
+    },
+    "fallback_agenda": [
+      "即使未正式签约，也会以游侠剑客身份流连吉原与浅草，遇不平便拔刀相助。",
+      "终局危机下会爽快站出直面失控雷鬼或腐化盈月，替众人斩开破局通路。"
+    ],
+    "dream_tiers": {
+      "stage_1": "酒壶轻晃的清脆声响与烤鱼香气，阳光下有一抹耀眼而潇洒的刀光。",
+      "stage_2": "浪迹异界与人世的豪爽剑客，看似随性散漫，握刀刹那却锋利得割开空气。",
+      "stage_3": "漂泊于无数可能性的缝隙之间，明白自己随时可能再度被命运卷往未知世界。",
+      "stage_4": "正因为无法长久停留，才更加贪恋并珍惜眼前这一战——想见证超越生死的极致一剑。"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "siegfried",
+  "true_name": "齐格飞",
+  "aliases": [
+    "齐格飞"
+  ],
+  "gender": "男性",
+  "origin": "fapo_trifas",
+  "class_name": "Saber",
+  "role": "servant",
+  "hero_root": "siegfried",
+  "alignment": "混沌·善",
+  "attribute": "地",
+  "tier": 5,
+  "stats": {
+    "STR": "B+",
+    "END": "A",
+    "AGI": "B",
+    "MANA": "C",
+    "LCK": "E",
+    "NP": "A+"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {},
+  "noble_phantasms": [
+    {
+      "name": "幻想大剑·天魔失坠",
+      "ruby": "Balmung",
+      "rank": "A+",
+      "kind": "对军宝具",
+      "concept": "释放魔剑巴尔蒙克的苍蓝屠龙光波。"
+    }
+  ],
+  "traits": [
+    "Saber",
+    "地"
+  ],
+  "base_body": {
+    "physique": "红白短发、温和寡言的屠龙英雄",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "齐格飞特有的存在感"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fapo_siegfried"
+  ],
+  "facets": {
+    "fapo_siegfried": {
+      "file": "fapo_siegfried.md",
+      "tags": [
+        "scenario:fapo_trifas"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "想把「活着」的希望交给真正渴望明日的人。",
+    "default_dynamic_goal": "只求无愧地回应召唤并保护弱小。",
+    "grail_wish": {
+      "surface": "只求无愧地回应召唤并保护弱小。",
+      "true_desire": "想把「活着」的希望交给真正渴望明日的人。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "维持礼貌或冷淡的距离，审慎观察你的为人与器量。",
+      "mid": "认可你的诚意与实力，愿意在战术与心事上透露更多。",
+      "high": "卸下所有防备与面具，将最真实的信念与后背托付给你。"
+    },
+    "dream_tiers": {
+      "stage_1": "与齐格飞传说息息相关的模糊声响与光影。",
+      "stage_2": "齐格飞生前最为炽烈或沉重的转折片段。",
+      "stage_3": "深埋在齐格飞心底难以启齿的遗憾与伤痛。",
+      "stage_4": "此刻最真实的执念：想把「活着」的希望交给真正渴望明日的人。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+    "id": "murasaki_shikibu_rider",
+    "hero_root": "murasaki_shikibu",
+    "true_name": "紫式部〔Rider〕",
+    "class_name": "Rider",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "人",
+    "default_facets": [
+        "summer_reading_fair_murasaki"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "E",
+        "END": "C",
+        "AGI": "D",
+        "MANA": "B",
+        "LCK": "A+",
+        "NP": "C"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "骑乘",
+        "爱人",
+        "平安关联"
+    ],
+    "class_skills": {
+        "骑乘": "B+（换上夏日海滨礼装与妖异蜘蛛/蝙蝠伞具后，能娴熟驾驭水上载具、暗夜马车及常规坐骑，唯独幻想种与龙种除外）"
+    },
+    "personal_skills": {
+        "夏夜黑寡妇": "EX（化作盛夏古装恐怖故事朗读者般的妖冶气场，强行封锁敌方宝具真名解放并显著削弱其护壁防御，令目标仿佛坠入鬼影幢幢的夏日怪谈深渊）",
+        "猎奇兴趣（夏）": "C++（因举办夏日怪谈推荐图书展而彻底激发的暗黑文学热情；大幅压制敌方的精神异常抗性与术式防线、封印敌方固有技能运转，令对手如遭鬼魅缠身般寸步难行）",
+        "文学少女（夏）": "A（静心品读古今奇谭所凝聚的优雅才思与专注力；可持续稳固自身魔力回流并大幅敏锐捕捉敌方破绽）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "衣通郎姬·蜘蛛行",
+            "ruby": "Sotoorihime Kumo no Okonai",
+            "rank": "B+",
+            "kind": "对人宝具",
+            "concept": "取材于平安时代绝世才女衣通姬之和歌传说“今宵伊人当来也，蜘蛛之丝现瑞兆”；紫式部撑开暗紫洋伞、以纤细柔美的蛛丝魔术束缚强敌并召唤出盘旋夜空的幽冥蝙蝠群与鬼火蝶影撕裂敌方防壁——对拥有「地」之神秘与魔性根源的目标具有极强概念特攻，同时瓦解对手的魔术护持与战意蓄势"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 163cm，体重 51kg，体态丰腴端庄、容貌温婉典雅的墨黑长发紫瞳平安才女，眉眼间总带着一丝文人特有的羞怯与温柔书卷气",
+        "default_attire": "漆黑与深紫蕾丝交织、融合和风纹样与哥特夏日怪谈美学的大胆复古泳装礼服、黑色轻纱披肩与精致蕾丝洋伞（本人诚惶诚恐地解释这只是夏日推荐图书展的Cosplay正装），随身携带精装夏日怪谈古籍与折扇",
+        "body_features": [
+            "从者中极其出色的“单体封技能封宝具 + 对地特攻控制大师”（《夏夜黑寡妇 EX》与《猎奇兴趣（夏）C++》双重封印，堪称依赖技能连段与宝具爆发的强敌噩梦）",
+            "极其脆弱的纯物理近战面板（筋力 E、敏捷 D，缺乏对魔力职阶技能，严禁与顶级重装战士近身拼力）",
+            "温婉书卷大姐姐外壳下深藏着狂热“夏日恐怖怪谈/猎奇文学爱好”的反差萌（一提起恐怖鬼故事、蜘蛛怪谈或哥特小说就会双眼发光、语速悄悄加快，事后又瞬间满脸绯红羞愧捂脸）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_reading_fair_murasaki": {
+            "file": "summer_reading_fair_murasaki.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

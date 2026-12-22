@@ -1,0 +1,83 @@
+{
+    "id": "artoria_archer",
+    "hero_root": "artoria",
+    "true_name": "阿尔托莉雅·潘德拉贡",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "地",
+    "default_facets": [
+        "summer_king_archer"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "B+",
+        "MANA": "A+",
+        "LCK": "A+",
+        "NP": "A"
+    },
+    "traits": [
+        "亚瑟关联",
+        "王",
+        "呆毛",
+        "阿尔托莉雅脸",
+        "龙",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "A（即便是夏日度假灵基，源自红龙炉心的顶级对魔力依然稳固，常规现代魔术几乎无法伤及）",
+        "单独行动": "A（在夏日海滩上行动极其自由敏捷，即便御主不在身边也能独自大显身手）"
+    },
+    "personal_skills": {
+        "盛夏的泼水！": "A+（将骑士王的极致武艺与直觉融入水枪射击之中，每一发高压水弹皆如神射手般精准凌厉）",
+        "海之家加护": "EX（在夏日海滩的美食与饮品补给下迅速恢复体力与斗志——但若摄入过量魔力反而会稍微影响气势节拍）",
+        "海滨之花": "B（以清爽自信的夏日骑士王姿态鼓舞同行同伴，令队伍士气高涨）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "阳光照射的胜利之剑",
+            "ruby": "Excalibur Vivian",
+            "rank": "A",
+            "kind": "对人宝具",
+            "concept": "将圣剑誓约胜利之剑的庞大魔力压缩注入特制高压水枪，并融入湖之仙女薇薇安的清澈水之祝福，射出如烈日彩虹与圣剑光流般极具穿透力的超高压缩水流炮击"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 42kg，娇小匀称却充满活力，金色长发束成清爽单马尾（头顶保留标志性呆毛），清澈翠绿双瞳",
+        "default_attire": "蓝白相间的运动风泳装搭配白色连帽短外套或皇冠发饰，手持造型拉风的高压魔力水枪与备用圣剑",
+        "body_features": [
+            "难得放松的度假骑士王（暂时卸下不列颠沉重的王冠，展现出罕见的少女胜负欲与明朗活力）",
+            "红龙魔力炉心（即便手里拿的是水枪，灌注进其中的魔力密度依然是货真价实的圣剑级）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.15,
+            "awe": 0.1
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_king_archer": {
+            "file": "summer_king_archer.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

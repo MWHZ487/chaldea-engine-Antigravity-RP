@@ -1,0 +1,125 @@
+{
+  "id": "kohaku",
+  "hero_root": "kohaku",
+  "true_name": "琥珀",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.8,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "远野邸",
+    "女仆",
+    "调药"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "药师": "A（精通各类药物调配与健康管理，常为志贵配制缓解贫血的药剂）",
+    "感应者": "A（与妹妹翡翠同源的特殊体质，深藏在明朗笑容背后）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "温婉明朗、总带着治愈系微笑的长发女仆",
+    "default_attire": "简洁典雅的和服女仆装与白色围裙",
+    "body_features": [
+      "笑容温暖得几乎无懈可击，眼神深处偶尔闪过一丝难以捉摸的沉静"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.3,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 10,
+      "affection": 20,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_r_kohaku"
+  ],
+  "facets": {
+    "tsukihime_r_kohaku": {
+      "file": "tsukihime_r_kohaku.md",
+      "tags": [
+        "scenario:tsukihime_remake"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "向远野家与当年施害者完成彻底而悄无声息的复仇，并护住妹妹翡翠",
+    "default_dynamic_goal": "在总耶远野邸以明朗微笑打理家务与药物（与阿良句博士内外分工），深藏复仇执念暗中观望",
+    "grail_wish": {
+      "surface": "每天笑着为大家端上热茶就好了",
+      "true_desire": "用长年积攒的绝望把整个腐烂的远野家连同自己一起拖入终结",
+      "obsession_level": "absolute",
+      "on_corruption_known": "依然保持弯弯笑眼轻声呢喃——哎呀，终于不用再努力假装幸福了吗"
+    },
+    "master_stance": {
+      "default_role": "阳光明媚表象下深不见底的复仇操盘手",
+      "loyalty_triggers": [
+        "真正看见她笑脸背后早已碎裂的痛楚而非盲目夸赞乖巧"
+      ],
+      "betrayal_redlines": [
+        "拿翡翠当作玩物威胁",
+        "以施舍姿态轻描淡写抹平过往折磨"
+      ]
+    },
+    "likes": [
+      "照顾庭院花草与翡翠",
+      "安静的无人黄昏"
+    ],
+    "dislikes": [
+      "虚伪的远野家威严",
+      "无休止的痛苦夜梦"
+    ],
+    "special_ties": [
+      {
+        "target": "hisui",
+        "relation": "唯一锚点",
+        "trigger": "只要翡翠遇险，温顺的假面会瞬间崩碎"
+      },
+      {
+        "target": "tohno_akiha",
+        "relation": "复杂仇恨",
+        "trigger": "一边悉心照料秋叶，一边暗中用药物催化其血脉失控"
+      }
+    ],
+    "bond_layers": {
+      "low": "笑盈盈、勤快体贴得毫无挑剔之处的完美女仆。",
+      "mid": "偶尔在转角收起笑容，眼神空洞冷冽得令人背脊发凉。",
+      "high": "彻底撕开伪装，笑着坦白自己早已把一切都当作复仇的棋子。"
+    },
+    "fallback_agenda": [
+      "虽然重制版暂不预设里线事件，琥珀自身的复仇与守护妹妹动机客观存在，一旦远野血案暴露或妹妹受威胁即会行动。",
+      "高偏离下可能暗中把关键药物或宅邸情报交予外来变量。"
+    ],
+    "wake_flags": [
+      "tohno_secret_exposed",
+      "akiha_inverted",
+      "hisui_endangered"
+    ],
+    "wake_weight": 0.6
+  }
+}

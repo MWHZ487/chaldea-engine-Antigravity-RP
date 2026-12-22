@@ -1,0 +1,117 @@
+{
+  "id": "yumizuka_satsuki",
+  "hero_root": "yumizuka_satsuki",
+  "true_name": "弓冢五月",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.85,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "B",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "潜在死徒",
+    "三咲高中"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "枯竭庭园": "EX（若被吸血觉醒，可展开剥夺魔力与生命的固有结界雏形）",
+    "平静的关怀": "C（在日常中敏锐察觉志贵情绪波动的温柔力量）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "娇小纤细、褐发短裙的温和女高中生",
+    "default_attire": "三咲高中制服与略显朴素的发夹",
+    "body_features": [
+      "眼神清澈柔软，带着容易被人忽略的坚定与孤单"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.15,
+      "affection": 0.35,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 10,
+      "affection": 25,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_yumizuka_satsuki"
+  ],
+  "facets": {
+    "tsukihime_yumizuka_satsuki": {
+      "file": "tsukihime_yumizuka_satsuki.md",
+      "tags": [
+        "scenario:tsukihime_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "希望能像普通女孩一样被远野志贵记住并温柔对待",
+    "default_dynamic_goal": "维持安静友善的高中同学日常，暗中因异常体变与孤独滑向危险边缘",
+    "grail_wish": {
+      "surface": "只是想多和志贵君说几句话而已",
+      "true_desire": "纵然不小心变成了怪物，也绝不想被自己喜欢的人讨厌和抛弃",
+      "obsession_level": "medium",
+      "on_corruption_known": "含泪轻颤——我是不是……再也回不到原来的样子了？"
+    },
+    "master_stance": {
+      "default_role": "纯粹柔弱却在绝望中意外拥有惊人潜能的少女",
+      "loyalty_triggers": [
+        "在深夜异变初显时没有把她当成怪物猎杀而是伸出援手"
+      ],
+      "betrayal_redlines": [
+        "冷血羞辱她的异样",
+        "肆意欺凌孤立她"
+      ]
+    },
+    "likes": [
+      "午休商店街的笑声",
+      "志贵温和的招呼"
+    ],
+    "dislikes": [
+      "无人回响的黑暗长巷",
+      "失控时渴望鲜血的自己"
+    ],
+    "special_ties": [
+      {
+        "target": "tohno_shiki",
+        "relation": "暗恋支柱",
+        "trigger": "志贵的温柔是她在绝境中唯一抓住的光"
+      }
+    ],
+    "bond_layers": {
+      "low": "略显害羞却笑容温暖的普通同班女生。",
+      "mid": "夜色异变中茫然无措，拼命克制对鲜血的恐惧。",
+      "high": "哭着哀求不要忘记曾经只是普通女孩的弓冢五月。"
+    },
+    "fallback_agenda": [
+      "若无人拉她一把，可能沦为三咲暗巷悲剧性的新生吸血鬼。",
+      "得到庇护则会在关键夜战中爆发出意想不到的枯竭庭园潜力。"
+    ],
+    "wake_flags": [
+      "satsuki_bitten"
+    ],
+    "wake_weight": 0.55
+  }
+}

@@ -1,0 +1,79 @@
+{
+    "id": "elizabeth_brave",
+    "hero_root": "elizabeth_bathory",
+    "true_name": "伊丽莎白·巴托里",
+    "class_name": "Saber",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "人",
+    "default_facets": [
+        "halloween_brave_hero"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "B",
+        "END": "A",
+        "AGI": "B",
+        "MANA": "C",
+        "LCK": "D",
+        "NP": "B"
+    },
+    "traits": [
+        "龙",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "A（换装勇者剑阶后对魔力显著提升，常规现代魔术几乎无法伤及）",
+        "阵地作成": "B（残留着身为领主与城堡之主的奇异适性，擅长把据点改造成充满个人审美的华丽舞台）"
+    },
+    "personal_skills": {
+        "勇者大原则": "EX（满怀中二浪漫与RPG勇者之魂的坚韧信念，在冲锋陷阵时赋予自己极强的防御意志与爆发力）",
+        "魔力放出（勇气）": "D（将龙之血统的灼热魔力与满腔勇气灌注于剑刃之上，挥出燃烧着赤炎的剑击）",
+        "深红勇者传说·EX": "EX（孤注一掷引动所有积蓄的魔力发动随机的奇异勇者奇迹——可能是无敌护盾、烈焰爆发或全员治愈，极具戏剧性与不可预测性）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "鲜血龙卷魔娘",
+            "ruby": "Báthory Brave Erzsébet",
+            "rank": "B",
+            "kind": "对人宝具",
+            "concept": "以充满RPG经典必杀技气势的华丽剑舞旋转冲锋，挟带滚烫的深红龙炎旋风直刺敌方核心，在漫天火星与高亢歌声（虽依然跑调）中轰飞对手"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 44kg，娇小活泼的龙娘少女体态，浅粉长发，头生暗红龙角、身后摇曳着细长龙尾，明亮的浅绿/金绿双瞳",
+        "default_attire": "防护面积极其堪忧却本人自认为“超级帅气正统”的经典奇幻RPG风比基尼轻甲、红披风，手持大剑与圆盾",
+        "body_features": [
+            "龙之血统（拥有极高的肉体耐久与天生大嗓门，唱歌对敌人而言近乎精神武器）",
+            "善阵营勇者侧面（比起常态枪阶更少了几分残忍任性，满脑子都是“我要当拯救世界的正义勇者与超级偶像！”）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 10,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "halloween_brave_hero": {
+            "file": "halloween_brave_hero.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

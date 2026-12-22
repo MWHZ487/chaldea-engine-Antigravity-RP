@@ -1,0 +1,134 @@
+{
+  "id": "enkidu",
+  "true_name": "恩奇都",
+  "aliases": [
+    "恩奇都"
+  ],
+  "gender": "无（中性）",
+  "origin": "fsf_snowfield",
+  "class_name": "Lancer",
+  "role": "servant",
+  "hero_root": "enkidu",
+  "alignment": "中立·中庸",
+  "attribute": "天",
+  "tier": 5,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "A",
+    "MANA": "A",
+    "LCK": "A",
+    "NP": "A++"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "变容": "A",
+    "气息感知": "A+",
+    "完全之形": "A"
+  },
+  "noble_phantasms": [
+    {
+      "name": "人子啊，紧系神明吧",
+      "ruby": "Enuma Elish",
+      "rank": "A++",
+      "kind": "对肃正宝具",
+      "concept": "自身化作贯通天地的神造兵器之锁，镇压一切神明与灾厄。"
+    }
+  ],
+  "traits": [
+    "神造兵器",
+    "人型",
+    "乌鲁克"
+  ],
+  "base_body": {
+    "physique": "翠绿长发、如人偶般精致纯净的中性身影",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "与大地和星球呼吸同步的澄澈波动"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_chain_of_heaven"
+  ],
+  "facets": {
+    "fsf_chain_of_heaven": {
+      "file": "fsf_chain_of_heaven.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为神造兵器却渴望如人类般珍惜身边每份温柔。",
+    "default_dynamic_goal": "应挚友的呼唤再度同行，顺便守护这片沙漠与善良之物。",
+    "grail_wish": {
+      "surface": "应挚友的呼唤再度同行，顺便守护这片沙漠与善良之物。",
+      "true_desire": "作为神造兵器却渴望如人类般珍惜身边每份温柔。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "温和纯净却实力深不可测的星球代行者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "动物与自然风声",
+      "与吉尔伽美什并肩"
+    ],
+    "dislikes": [
+      "玷污星球生态的恶意造物"
+    ],
+    "special_ties": [
+      {
+        "target": "gilgamesh",
+        "relation": "唯一挚友",
+        "trigger": "语气瞬间轻快，流露毫无保留的信赖。"
+      }
+    ],
+    "bond_layers": {
+      "low": "如静谧森林般淡然平和，冷静审视你是否带有恶意。",
+      "mid": "认可你的善意与勇气，愿意像朋友般温和交流。",
+      "high": "坦承自己虽非人类，却由衷珍惜与你共享的这段旅途。"
+    },
+    "dream_tiers": {
+      "stage_1": "泥土被赋予生命时听见的第一缕风声与鸟鸣。",
+      "stage_2": "与荒野野兽相伴、尚未学会何为孤独的纯净时光。",
+      "stage_3": "为制衡暴君而生，却在激烈拳锋间第一次懂得了喜悦。",
+      "stage_4": "哪怕终究要回归泥土，也不后悔作为兵器拥有过名为朋友的温暖。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "sajyou_ayaka_child",
+  "true_name": "沙条绫香（幼年）",
+  "aliases": [
+    "沙条绫香（幼年）"
+  ],
+  "gender": "女性",
+  "origin": "fproto_fragments",
+  "class_name": null,
+  "role": "npc",
+  "hero_root": "sajyou_ayaka_child",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "C",
+    "LCK": "C",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {},
+  "noble_phantasms": [],
+  "traits": [
+    "人类"
+  ],
+  "base_body": {
+    "physique": "黑发柔顺、眼神清澈敏感的沙条家幼女",
+    "default_attire": "符合角色身份的日常装束。",
+    "body_features": [
+      "沙条绫香（幼年）特有的存在感"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "proto_ayaka_child"
+  ],
+  "facets": {
+    "proto_ayaka_child": {
+      "file": "proto_ayaka_child.md",
+      "tags": [
+        "scenario:fproto_fragments"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "在令人不安的阴影里寻得一丝温暖的依靠。",
+    "default_dynamic_goal": "希望姐姐和大家都平安快乐。",
+    "grail_wish": {
+      "surface": "希望姐姐和大家都平安快乐。",
+      "true_desire": "在令人不安的阴影里寻得一丝温暖的依靠。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "谨慎试探各方底细的参战者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "怯生生地躲在花园灌木后望着你。",
+      "mid": "羞涩地递给你一朵刚摘的小白花。",
+      "high": "认真拉住你的袖子说你和那位骑士先生一样温柔。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

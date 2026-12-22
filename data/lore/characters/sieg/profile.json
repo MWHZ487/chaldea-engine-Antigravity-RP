@@ -1,0 +1,80 @@
+{
+    "id": "sieg",
+    "hero_root": "sieg",
+    "true_name": "齐格",
+    "class_name": "Caster",
+    "gender": "男性",
+    "alignment": "中立·善",
+    "attribute": "地",
+    "default_facets": [
+        "homunculus_dragon"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "E",
+        "END": "E",
+        "AGI": "C",
+        "MANA": "B",
+        "LCK": "B",
+        "NP": "EX"
+    },
+    "traits": [
+        "龙",
+        "人造人",
+        "人型",
+        "男性",
+        "善"
+    ],
+    "class_skills": {
+        "阵地作成": "B（残留着身为圣杯 war 异质龙种与人造人终端的魔力调谐能力）",
+        "道具作成": "D（能进行基础的魔术辅助与简单礼装整备）"
+    },
+    "personal_skills": {
+        "人造魔术（人工）": "C（以人造人简洁高效的魔术回路驱动基础火焰与魔力弹，虽不华丽却极其实用）",
+        "告死天使": "C（继承自弗兰肯斯坦临终遗留的生物电流异质特性，在危急时刻爆发雷电魔力涌动与高密度输出）",
+        "龙告令咒": "EX（源自大英雄齐格飞赐予的心脏与法夫纳之龙血，在体内凝聚令咒之力驱动短时间的全能力爆发与龙化变身）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "尘归尘，土归土",
+            "ruby": "Akafiloga Allgriese",
+            "rank": "EX",
+            "kind": "对军宝具",
+            "concept": "彻底解放体内沉睡的邪龙法夫纳之血与魔力，瞬间化身遮天蔽日的苍白银灰邪龙，喷吐足以将广域敌阵连同『龙』属性强敌一并吞噬焚毁的毁灭性龙息洪流"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 165cm，体重 53kg，纤细清瘦、神情纯净略带天然淡漠的黑发灰瞳少年体态",
+        "default_attire": "简约素雅的黑色长袖风衣与白衬衫、黑裤（最初为阿斯托尔福所赠的便服），右肩与胸口隐约残留着龙之心脏与令咒纹痕",
+        "body_features": [
+            "融合了多重奇迹的人造人终端（原本只是作为魔力电池培育的无名人造人，在获得齐格飞的龙之心、弗兰肯斯坦的雷电残响以及阿斯托尔福的拯救后，获得了独一无二的名字与灵魂）",
+            "平淡却无比执着的善意（平时表情很少、语调平淡如白开水，甚至有点生活常识缺乏，但面对压迫与不公时爆发出的勇气不输给任何大英雄）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.2,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "homunculus_dragon": {
+            "file": "homunculus_dragon.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

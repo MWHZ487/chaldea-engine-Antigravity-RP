@@ -1,0 +1,109 @@
+{
+  "id": "kinomi_housuke",
+  "hero_root": "kinomi_housuke",
+  "true_name": "木乃美芳助",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.6,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "E",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "普通学生",
+    "打工"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "市井社交": "B（熟悉三咲町各处打工门路与小道消息）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "笑容阳光、精力过剩的短发少年",
+    "default_attire": "三咲高中制服或打工店服",
+    "body_features": [
+      "说话语速极快，充满 1989 年泡沫时代的乐观劲头"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.15,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_kinomi_housuke"
+  ],
+  "facets": {
+    "mahoyo_kinomi_housuke": {
+      "file": "mahoyo_kinomi_housuke.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "老老实实打工攒钱买喜欢的唱片，别挂科就行",
+    "default_dynamic_goal": "在商业街与草十郎公寓间蹿来蹿去，是纯正的三咲表侧开心果",
+    "grail_wish": {
+      "surface": "今天打工顺顺利利发工资就好啦",
+      "true_desire": "哪怕一无所知，也永远真心替草十郎着想",
+      "obsession_level": "low",
+      "on_corruption_known": "捂着耳朵满脸懵圈——刚才那是打雷还是拆迁啊？！"
+    },
+    "master_stance": {
+      "default_role": "接地气的热心同班好友",
+      "loyalty_triggers": [
+        "请客吃饭、坦诚交心"
+      ],
+      "betrayal_redlines": [
+        "凶巴巴吓唬普通人"
+      ]
+    },
+    "likes": [
+      "流行音乐、美味便当与轻松打工"
+    ],
+    "dislikes": [
+      "恐怖怪谈与半夜加班"
+    ],
+    "special_ties": [
+      {
+        "target": "shizuki_soujuurou",
+        "relation": "打工死党",
+        "trigger": "热情教山里来的草十郎怎么适应城市生活"
+      }
+    ],
+    "bond_layers": {
+      "low": "吵闹乐观、毫无神秘负担的高中男生。",
+      "mid": "总能在不经意间吐露出昨晚街道上奇怪的目击闲话。",
+      "high": "朴实地盼着大家能永远像现在一样一起吃廉价拉面。"
+    },
+    "fallback_agenda": [
+      "留在表侧日常充当烟火气与目击情报来源。",
+      "危机逼近时作为普通市民被卷入警戒范围。"
+    ]
+  }
+}

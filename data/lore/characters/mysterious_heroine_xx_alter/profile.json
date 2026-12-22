@@ -1,0 +1,81 @@
+{
+  "id": "mysterious_heroine_xx_alter",
+  "hero_root": "artoria",
+  "true_name": "谜之女主角XX〔Alter〕",
+  "class_name": "Foreigner",
+  "gender": "女性",
+  "alignment": "中立·恶",
+  "attribute": "星",
+  "default_facets": [
+    "cosmic_worker_xx_alter"
+  ],
+  "tier": 5,
+  "stats": {
+    "STR": "B",
+    "END": "C",
+    "AGI": "A",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "A"
+  },
+  "traits": [
+    "亚瑟关联",
+    "阿尔托莉雅脸",
+    "呆毛",
+    "领域外生命",
+    "人型",
+    "女性"
+  ],
+  "class_skills": {
+    "领域外生命": "C（源自平行『从者宇宙』的社畜宇宙警察／暗黑执事灵基）",
+    "魔力炉心": "A（体内搭载着把甜食与咖啡因转化为星际打击能量的特殊炉心）"
+  },
+  "personal_skills": {
+    "宇宙社畜的怨念": "A（饱受加班、房租与低薪折磨后爆发出的恐怖工作狂／摸鱼反击爆发力）",
+    "糖分补给（紧急）": "EX（在面临崩溃的边缘靠吞下巨量甜食与和果子瞬间满血复活）",
+    "暗黑执勤": "A（以极度利落冷峻的宇宙兵器双刃快速解决掉眼前的一切『恶』与麻烦，只为了早点准点下班！）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "苍辉银河·暗黑加班终结",
+      "ruby": "Twinmyniad Alter",
+      "rank": "A",
+      "kind": "对人宝具",
+      "concept": "将从者宇宙的黑色光枪与暗黑原力压制至极限，伴随她充满怨气却帅气绝伦的“准点下班！”宣言，化作撕裂深空的漆黑与赤紫光束一击贯穿目标"
+    }
+  ],
+  "base_body": {
+    "physique": "身高约 154cm，体重约 42kg（依公开图鉴估算），娇小文静却在穿上暗黑宇宙社畜战衣时散发莫名帅气疲惫感的少女体态，银灰微紫短发配标志性呆毛，略带倦意却无比认真的琥珀金瞳",
+    "default_attire": "漆黑、深紫与银白交织的科幻宇宙巡警风泳装与修身装甲外套，手持散发出不祥红紫光芒的宇宙双刃长枪",
+    "body_features": [
+      "从者宇宙『黑化社畜版』的艾酱（Ecchan）（和 XX 一样是个被宇宙经济与加班逼到绝境的可怜打工人，一听见“今天不用加班而且有无限量甜点”就会瞬间两眼放光）",
+      "文静文学少女 × 疲惫冷面吐槽役的绝妙反差"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "cosmic_worker_xx_alter": {
+      "file": "cosmic_worker_xx_alter.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

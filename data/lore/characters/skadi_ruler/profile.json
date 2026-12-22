@@ -1,0 +1,81 @@
+{
+    "id": "skadi_ruler",
+    "hero_root": "skadi",
+    "true_name": "斯卡哈＝丝卡蒂〔Ruler〕",
+    "class_name": "Ruler",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "天",
+    "default_facets": [
+        "summer_ice_cream_skadi"
+    ],
+    "tier": 6,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "B",
+        "MANA": "EX",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "王",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "A（身为北欧冰雪女王兼裁定者，现代魔术几乎无法触及其身）",
+        "女神的神核": "A（虽以北极圈夏日泳装形态降临，依然保有高规格主神神格结晶）",
+        "阵地作成": "EX（能将北极冰原瞬间改造成洋溢着绚烂霓虹灯与顶级冰淇淋店的超级夏日冰雪乐园！）"
+    },
+    "personal_skills": {
+        "仲夏的冰川": "A（以极度温柔优雅的北欧冰霜之力清凉全场，大幅拔高己方迅捷与暴击输出）",
+        "盛夏之原初卢恩": "EX（将古老北欧原初卢恩融入冰棒与冷饮之中，瞬间为同伴注入堪称作弊级别的庞大魔力与攻防增幅）",
+        "冰雪女王的盛情": "A（满怀着“希望大家在北极也能尽情享受夏天、吃遍全天下最好吃的冰淇淋！”的纯粹愿望鼓舞全军）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "盛夏之门·冰雪乐园",
+            "ruby": "Gate of Skye · Summer",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "彻底解放北欧影之国与夏日北极圈乐园的绚烂幻门，召唤出无数闪耀着霓虹彩光的极地冰晶、巨大可爱雪人与漫天清凉刨冰浪潮，在欢快而庄严的冰雪狂欢中一举横扫整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 168cm，体重 55kg，高挑优雅、肌肤雪白无瑕且散发着高贵温柔成熟女神魅力的绝美体态，飘逸至脚踝的淡紫长发，温润柔和却又藏着淡淡天然呆光芒的红紫双瞳",
+        "default_attire": "蓝白、冰紫与金边交织的极其华美清凉冰雪女王泳装礼装与半透明冰晶长纱，手持一把造型华丽、缀满可爱冰晶与冰淇淋装饰的魔杖",
+        "body_features": [
+            "北极圈夏日乐园的『冰淇淋狂热女王』（在异闻带独自苦撑千年冰雪后的她，彻底爱上了“不用再害怕灭绝、可以开开心心和大家一起吃冰淇淋”的温暖日常）",
+            "超级温柔慈爱、略带可爱天然呆的『好女王』（总是一脸认真地操心“夏天的气温会不会太热了？要不要再给你多加十个冰淇淋球？”）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_ice_cream_skadi": {
+            "file": "summer_ice_cream_skadi.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

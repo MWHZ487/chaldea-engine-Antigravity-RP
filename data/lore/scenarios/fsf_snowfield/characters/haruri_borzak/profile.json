@@ -1,0 +1,123 @@
+{
+  "id": "haruri_borzak",
+  "true_name": "哈露莉·波尔扎克",
+  "aliases": [
+    "哈露莉",
+    "Haruri Borzak"
+  ],
+  "gender": "女性",
+  "origin": "fsf_snowfield",
+  "class_name": null,
+  "role": "master",
+  "hero_root": "haruri_borzak",
+  "alignment": "混沌·中庸",
+  "attribute": "人",
+  "tier": 1,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {
+    "反魔术执念": "B"
+  },
+  "noble_phantasms": [],
+  "traits": [
+    "人类",
+    "魔术师",
+    "女性"
+  ],
+  "base_body": {
+    "physique": "娇小纤瘦、双眸却藏着冰冷仇恨火苗的少女魔术师",
+    "default_attire": "深色调宽大长风衣与护身符饰。",
+    "body_features": [
+      "对传统魔术师傲慢的极端厌恶"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_haruri"
+  ],
+  "facets": {
+    "fsf_haruri": {
+      "file": "fsf_haruri.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "向摧毁家族与理想的老派魔术界复仇。",
+    "default_dynamic_goal": "借助芬巴巴的毁灭性力量碾碎那些高高在上的魔术师。",
+    "grail_wish": {
+      "surface": "借助芬巴巴的毁灭性力量碾碎那些高高在上的魔术师。",
+      "true_desire": "向摧毁家族与理想的老派魔术界复仇。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "心怀执念与怒火的孤僻少女",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "纯真不虚伪的生命",
+      "温柔陪伴自己的芬巴巴"
+    ],
+    "dislikes": [
+      "自命不凡的名门魔术师"
+    ],
+    "special_ties": [
+      {
+        "target": "humbaba",
+        "relation": "依赖的巨兽从者",
+        "trigger": "将芬巴巴视为唯一可靠的守护者。"
+      }
+    ],
+    "bond_layers": {
+      "low": "冷着脸把你和那些傲慢的魔术师划成一类。",
+      "mid": "惊讶于你毫无架子的态度，试探性地缓和语气。",
+      "high": "低声承认复仇尽头其实一片空洞，唯愿你别变成她最讨厌的人。"
+    },
+    "dream_tiers": {
+      "stage_1": "空荡冰冷的魔术工房里，孤寂地攥紧焦黑遗物。",
+      "stage_2": "被傲慢魔术界抛弃的痛楚一点点化作偏执的怒火。",
+      "stage_3": "召唤出远古巨兽的那一刻，以为终于拥有掀翻桌子的力量。",
+      "stage_4": "即便满身伤痕，心底仍藏着渴望被理解的一角。"
+    },
+    "fallback_agenda": [
+      "潜伏于森林神殿外围警戒",
+      "伺机驱使芬巴巴突袭魔术师据点"
+    ]
+  }
+}

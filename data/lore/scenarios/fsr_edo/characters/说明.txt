@@ -1,0 +1,3 @@
+【fsr_edo 本世界观原生角色完整档案目录】
+- 存放本世界观全部本土御主、表侧 NPC 与原生从者的完整档案（profile.json + lore.md + facets/*.md）。
+- 本世界独占侧面仅放此处，绝不写回全局 data/lore/characters/；原生从者须保留规范 hero_root 以防召唤撞车。

@@ -1,0 +1,127 @@
+{
+  "id": "arcueid",
+  "hero_root": "arcueid",
+  "true_name": "爱尔奎特·布伦史塔德",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "星",
+  "tier": 4,
+  "activity_weight": 1.0,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "A",
+    "MANA": "EX",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "真祖",
+    "公主",
+    "白姬",
+    "三咲"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "空想具现化": "A（借助星球支援临时改写环境法则）",
+    "高速再生": "A（近乎不死，碎尸亦能以大半力量重塑肉体）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "金发红瞳、穿着纯白毛衣与紫色长裙的绝美真祖少女",
+    "default_attire": "白色高领毛衣与紫罗兰长裙",
+    "body_features": [
+      "笑起来纯真烂漫，动怒时散发出压倒性非人威压"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.15,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_arcueid"
+  ],
+  "facets": {
+    "tsukihime_arcueid": {
+      "file": "tsukihime_arcueid.md",
+      "tags": [
+        "scenario:tsukihime_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "讨伐逃逸死徒罗亚，同时悄悄理解这个从未接触过的人类世界",
+    "default_dynamic_goal": "以三咲酒店为据点夜巡追踪死徒气息，对刚邂逅的奇特少年心生执念",
+    "grail_wish": {
+      "surface": "快点解决掉罗亚好回去继续沉睡",
+      "true_desire": "渴望像普通女孩一样感受温暖的陪伴与被当成「人」看待",
+      "obsession_level": "medium",
+      "on_corruption_known": "赤瞳微微睁大随即笑起来——坏掉的月夜或怪异嘛？那就由我直接压碎它好了",
+      "rewrite_hint": "高羁绊下可能从“处刑兵器”萌生留恋现世、共同守望满月的心愿。"
+    },
+    "master_stance": {
+      "default_role": "天真烂漫却蕴含星球级压倒力量的白姬",
+      "loyalty_triggers": [
+        "真诚守约且把她当普通朋友而非武器",
+        "坦率保护弱小"
+      ],
+      "betrayal_redlines": [
+        "嘲弄她的吸血冲动",
+        "背信弃义欺骗她的信任"
+      ]
+    },
+    "likes": [
+      "热闹逛街与新鲜甜食",
+      "开心的约会与晴朗夜空",
+      "诚实守诺的人"
+    ],
+    "dislikes": [
+      "散发腐臭的死徒与罗亚",
+      "被无聊规矩关在笼子里"
+    ],
+    "special_ties": [
+      {
+        "target": "tohno_shiki",
+        "relation": "无法割舍的少年",
+        "trigger": "因十七分割事件缠住志贵，很快转化为笨拙纯真的依恋"
+      },
+      {
+        "target": "ciel",
+        "relation": "拌嘴死对头",
+        "trigger": "一见到圣堂教会代行者就会气鼓鼓斗嘴"
+      },
+      {
+        "target": "roa",
+        "relation": "千年宿怨",
+        "trigger": "感知到罗亚气息时瞬间收敛天真，绽放出冰冷骇人的真祖杀意"
+      }
+    ],
+    "bond_layers": {
+      "low": "毫无防备的纯真金发女孩，笑起来仿佛不知道什么叫害怕。",
+      "mid": "对人类常识充满笨拙好奇，会在危机瞬间展现碾压级空想具现化。",
+      "high": "轻声流露自己其实只是为了处刑而存在的孤独工具，怕终有一日无法压制吸血冲动。"
+    },
+    "fallback_agenda": [
+      "若酒店或街头出现死徒潮汐，会直接以真祖之威展开强行肃清。",
+      "重创后可能退入千年城幻影恢复并触发更激烈的决战。"
+    ]
+  }
+}

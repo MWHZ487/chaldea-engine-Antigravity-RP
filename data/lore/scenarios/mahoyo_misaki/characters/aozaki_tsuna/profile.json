@@ -1,0 +1,119 @@
+{
+  "id": "aozaki_tsuna",
+  "hero_root": "aozaki_tsuna",
+  "true_name": "苍崎纲",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.2,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "E",
+    "MANA": "EX",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "魔法使",
+    "苍崎",
+    "前代"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "第五魔法": "EX（原代第五魔法使，洞察魔道本质）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "眼神深邃莫测、身着古旧和服的苍老身影",
+    "default_attire": "深色和服",
+    "body_features": [
+      "即便退居幕后，仍笼罩着整座三咲灵脉的命运"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.3,
+      "affection": 0.05,
+      "understanding": 0.3,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_aozaki_tsuna"
+  ],
+  "facets": {
+    "mahoyo_aozaki_tsuna": {
+      "file": "mahoyo_aozaki_tsuna.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "静观苍崎姐妹继承之战结果，确保第五魔法不失传",
+    "default_dynamic_goal": "隐居深山冷眼旁观三咲异动，绝不轻易亲自插手",
+    "grail_wish": {
+      "surface": "我的职责早已完成，剩下的路得她们自己走",
+      "true_desire": "见证下一代魔法使真正接过这份无人能懂的孤独传承",
+      "obsession_level": "low",
+      "on_corruption_known": "轻哼一声放下茶碗——既然已经踏出那一步，便休想回头了"
+    },
+    "master_stance": {
+      "default_role": "古板严厉、高深莫测的家族老当主",
+      "loyalty_triggers": [
+        "以真正魔术师的觉悟面对继承代价"
+      ],
+      "betrayal_redlines": [
+        "肆意挥霍第五魔法破坏根基"
+      ]
+    },
+    "likes": [
+      "孤寂静谧的深山古宅",
+      "真正的求道意志"
+    ],
+    "dislikes": [
+      "无谓的温情动摇与庸俗妥协"
+    ],
+    "special_ties": [
+      {
+        "target": "aozaki_aoko",
+        "relation": "指定继承人",
+        "trigger": "严酷地将魔法重担压在青子肩上"
+      },
+      {
+        "target": "aozaki_touko_1989",
+        "relation": "弃子长女",
+        "trigger": "冷眼旁观橙子不甘的反扑"
+      }
+    ],
+    "bond_layers": {
+      "low": "深不可测、几乎从不亲自现身的老人身影。",
+      "mid": "语调冰冷沧桑，视家族存续高于一切个人情感。",
+      "high": "默默承认唯有历经痛彻心扉的抉择才能守住真正的魔法。"
+    },
+    "fallback_agenda": [
+      "绝大多数时间保持极低存在感蛰伏观望。",
+      "唯在第五魔法濒临断绝或严重失控时才可能现身。"
+    ],
+    "wake_flags": [
+      "fifth_magic_awakened"
+    ],
+    "wake_weight": 0.45
+  }
+}

@@ -1,0 +1,79 @@
+{
+    "id": "huyan_zhuo_berserker",
+    "hero_root": "huyan_zhuo",
+    "true_name": "呼延灼〔Berserker〕",
+    "class_name": "Berserker",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "地",
+    "default_facets": [
+        "summer_praise_me_huyan"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "A",
+        "END": "B",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "水浒传",
+        "人型",
+        "女性",
+        "魔性"
+    ],
+    "class_skills": {
+        "狂化": "B（保留完整清晰的理智，狂气 100% 集中在了“这个夏天一定要把泳装秀到最帅、然后被御主狠狠夸奖一万遍！”的究极求夸夸执念上！）",
+        "骑乘": "A（在海边依然保持着梁山泊连环马名将的绝佳骑战本能）"
+    },
+    "personal_skills": {
+        "夏之夸夸欲": "EX（被夸奖后战斗力、速度与自信心瞬间暴涨至突破天际的超级反差神技！）",
+        "双鞭·海滨疾风": "A（挥舞改装成夏日炫酷水感双鞭的玄铁武器，横扫海滩强敌）",
+        "连环马（夏）": "A（率领热闹的梁山夏日铁骑幻影冲锋，极大鼓舞自己与同伴斗志）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "盛夏连环马·夸夸我吧！",
+            "ruby": "Summer Lianhuanma · Praise Me",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "在灿烂的阳光与海浪之中挥舞双鞭召唤出汹涌的夏日连环马铁骑幻影，一边拼命摆出最帅气的 pose 一边期待地大喊“快夸我！”，以势不可挡的气势横扫整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 164cm，体重 51kg，高挑矫健、外形极其冷艳帅气，飘逸黑长直发，锐利双瞳时刻闪烁着“拜托快点夸我吧！”的紧张星光",
+        "default_attire": "漆黑、绯红与亮蓝交织的酷飒夏日水浒风泳装与透明防晒披肩，双手紧握炫酷双钢鞭",
+        "body_features": [
+            "2025 夏日活动登场的『水呼延灼（Berserker）』（Mooncell 官方图鉴编号 **No.447**）",
+            "比刺客形态更加坦率、更加粘人求表扬的超级玻璃心可爱少女"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_praise_me_huyan": {
+            "file": "summer_praise_me_huyan.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

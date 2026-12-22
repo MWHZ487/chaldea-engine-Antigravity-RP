@@ -1,0 +1,141 @@
+{
+  "id": "dumas",
+  "true_name": "亚历山大·大仲马",
+  "aliases": [
+    "大仲马",
+    "伪Caster",
+    "Alexandre Dumas"
+  ],
+  "gender": "男性",
+  "origin": "fsf_snowfield",
+  "class_name": "Caster",
+  "role": "servant",
+  "hero_root": "dumas",
+  "alignment": "混沌·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "D",
+    "LCK": "A+",
+    "NP": "A"
+  },
+  "class_skills": {
+    "阵地建造": "C",
+    "道具作成": "EX"
+  },
+  "personal_skills": {
+    "人理之笔": "A",
+    "虚构之王": "A",
+    "黄金律": "B"
+  },
+  "noble_phantasms": [
+    {
+      "name": "枪士们的幻想宝具",
+      "ruby": "Musketeers' Masquerade",
+      "rank": "D~B",
+      "kind": "对人宝具",
+      "concept": "以笔墨与灵感重铸武器与防具，令凡铁昇华为拟似宝具。"
+    }
+  ],
+  "traits": [
+    "人类",
+    "人型",
+    "作家",
+    "男性"
+  ],
+  "base_body": {
+    "physique": "气质浮夸优雅、眼底闪着戏剧灵光的法式大文豪",
+    "default_attire": "缀有暗金刺绣的十九世纪深蓝燕尾长袍与宽边羽毛帽。",
+    "body_features": [
+      "指尖常沾染闪耀微光的金墨残渍",
+      "随时掏出鹅毛笔改写剧本般的从容"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_dumas"
+  ],
+  "facets": {
+    "fsf_dumas": {
+      "file": "fsf_dumas.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "亲眼见证并书写一场足以震撼后世的群像英雄大戏。",
+    "default_dynamic_goal": "把雪原市警局二十八名警官武装成能够硬抗英灵的传奇枪士团。",
+    "grail_wish": {
+      "surface": "把雪原市警局二十八名警官武装成能够硬抗英灵的传奇枪士团。",
+      "true_desire": "亲眼见证并书写一场足以震撼后世的群像英雄大戏。",
+      "obsession_level": "medium",
+      "on_corruption_known": "哈哈大笑着称赞这是最棒的黑化反转素材，随即冷静想办法改写坏结局。"
+    },
+    "master_stance": {
+      "default_role": "把你当成新书主角悉心武装的戏剧派军师",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "美酒美食",
+      "跌宕起伏的复仇与冒险故事",
+      "充满戏剧张力的合作"
+    ],
+    "dislikes": [
+      "枯燥乏味的公文",
+      "毫无美感的蛮力虐杀"
+    ],
+    "special_ties": [
+      {
+        "target": "orlando_reeve",
+        "relation": "黄金搭档御主",
+        "trigger": "嘴上嫌弃他古板，却乐于替他的警队铸造拟似宝具。"
+      }
+    ],
+    "bond_layers": {
+      "low": "优雅摘帽行礼，顺口就开始构思你在第一章里的出场台词。",
+      "mid": "兴致勃勃地把你拉进工坊，一边喝香槟一边替你打磨武装。",
+      "high": "收起浮夸笑意，郑重承诺就算拼上灵基也要替你写下完美终幕。"
+    },
+    "dream_tiers": {
+      "stage_1": "巴黎沙龙的烛火与散落满桌的墨稿，纸页在夜风里沙沙作响。",
+      "stage_2": "用笔尖编织出的三剑客与基督山伯爵，将现实的缺憾尽数改写为凯歌。",
+      "stage_3": "挥霍一空的名望、喧嚣的债主与未曾落笔的遗憾，在空荡书房中渐渐沉寂。",
+      "stage_4": "哪怕虚构无法拯救真实，他仍想为那些拼尽全力的无名者写下英雄的一页。"
+    },
+    "fallback_agenda": [
+      "潜入据点悄悄为普通盟友锻造强化武装",
+      "暗中记录并撮合各阵营的对峙戏剧"
+    ]
+  }
+}

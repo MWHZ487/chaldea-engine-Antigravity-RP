@@ -1,0 +1,122 @@
+{
+  "id": "ganesha_jinako",
+  "hero_root": "jinako",
+  "true_name": "大象神（吉娜可＝加里吉利）",
+  "class_name": "Moon Cancer",
+  "gender": "女性",
+  "alignment": "秩序·善",
+  "attribute": "天",
+  "default_facets": [
+    "hikikomori_goddess"
+  ],
+  "tier": 5,
+  "stats": {
+    "STR": "D",
+    "END": "A",
+    "AGI": "E",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "A"
+  },
+  "traits": [
+    "神性",
+    "人型",
+    "女性",
+    "善"
+  ],
+  "class_skills": {
+    "对魔力": "A（受印度象头神迦尼萨的厚重神格庇护，现代魔术几乎无法奏效）",
+    "阵地作成": "EX（能将自己待的房间瞬间改造成宛如绝对防御堡垒般的“终极家里蹲舒适结界”）",
+    "女神的神核": "B（源自印度智慧、财富与障碍消除之神『迦尼萨』的神格结晶）"
+  },
+  "personal_skills": {
+    "大象的庇护": "A（以大象神无与伦比的厚重防御力护佑同伴，抵御致命打击并带来极佳续航）",
+    "障碍消除": "B（迦尼萨身为“排除障碍之神”的权能，在关键时刻替队伍化险为夷并削弱敌方阻碍）",
+    "家里蹲的执念": "EX（将吉娜可“绝对不想出门、只想躺在屋里打游戏”的钢铁宅女意志升华成坚不可摧的防御结界，甚至曾独自在空虚石像中枯等数千年不崩溃）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "象鼻一击",
+      "ruby": "Vinayaka Ganesha",
+      "rank": "A",
+      "kind": "对军宝具",
+      "concept": "召唤出巨大的黄金象头神巨像虚影轰然砸落敌阵，以排山倒海的重量与神圣金光碾碎一切障碍与强敌，同时为己方构筑坚不可摧的庇护"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 156cm，体重略显丰腴圆润的可爱微胖宅女体态，柔软浅棕/亚麻色长发，眼神总是略带困倦、自卑却无比善良清澈的琥珀双瞳",
+    "default_attire": "宽松舒适的居家风蓝白长袍配印度象头神黄金饰品与飘逸披肩（初期再临甚至直接缩在一尊巨大的石制大象神像内部）",
+    "body_features": [
+      "印度象头神迦尼萨凭依的『家里蹲少女』（出自《Fate/EXTRA CCC》，本是极度自卑、沉迷网游不敢出门的现代少女吉娜可，后在挚友迦尔纳的拯救与鼓励下逐渐找回勇气）",
+      "惊人的精神韧性与温柔担当（虽然嘴上整天喊着“我就是个没用的肥宅、好想回房间打游戏”，却在印度异闻带中为了拯救世界甘愿独自一人在漆黑石像里孤独枯坐了数千年而不曾动摇）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.2,
+      "affection": 0.3,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 10,
+      "affection": 20,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "hikikomori_goddess": {
+      "file": "hikikomori_goddess.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "舒舒服服地宅在安全窝里打游戏，同时悄悄保护在意的朋友",
+    "default_dynamic_goal": "能摸鱼绝不硬拼，但真到朋友遇险时绝对顶在最前面",
+    "grail_wish": {
+      "surface": "拜托给我永远不会断电的Wi-Fi和限量版游戏机吧！",
+      "true_desire": "害怕再次沦为无人理会的孤独废柴，却更想在关键时刻证明自己也能保护别人。",
+      "obsession_level": "low",
+      "on_corruption_known": "吓得缩回石像壳里直喊“好恶心好吓人！快想办法关掉啦！”，旋即硬着头皮开守护结界。",
+      "rewrite_hint": "高羁绊下会认真放下手柄，红着脸说“要是真到了非拼命不可的时候，我会好好挡在你前面的”。"
+    },
+    "master_stance": {
+      "default_role": "嘴上不停喊累想躺平、关键时刻却超能扛伤的宅女守护神",
+      "loyalty_triggers": [
+        "陪她打游戏、分她零食且不嘲笑她怕麻烦",
+        "在她鼓起勇气时真心夸奖她"
+      ],
+      "betrayal_redlines": [
+        "恶意把她当一次性肉盾扔掉",
+        "冷酷无情地否定她的存在价值"
+      ]
+    },
+    "likes": [
+      "通宵打游戏、甜食与柔软被窝",
+      "不需要社交压力的安心陪伴"
+    ],
+    "dislikes": [
+      "早起出外勤与恐怖黑泥",
+      "高高在上的说教狂"
+    ],
+    "special_ties": [
+      {
+        "target": "karna",
+        "relation": "最信赖也最怕拖累的恩人",
+        "trigger": "一提到他便立刻精神振作、努力摆出靠谱模样。"
+      }
+    ],
+    "fallback_agenda": [
+      "找一处结界稳固又安静的据点窝着警戒四周"
+    ]
+  }
+}

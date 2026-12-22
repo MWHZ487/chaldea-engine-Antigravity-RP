@@ -1,0 +1,81 @@
+{
+    "id": "ortlinde",
+    "hero_root": "valkyrie",
+    "true_name": "奥特琳德（瓦尔基里〔Assassin〕）",
+    "class_name": "Assassin",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "天",
+    "default_facets": [
+        "summer_ortlinde"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "女武神",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "气息遮断": "B（擅长在北极圈夏日乐园中安静细致地执行巡逻警戒与暗中护卫任务）",
+        "对魔力": "B（源自北欧女武神的神代抗魔加护）",
+        "神性": "B（主神奥丁所创的北欧神灵战斗终端血脉）"
+    },
+    "personal_skills": {
+        "原初卢恩（夏）": "B（以北欧符文护佑自身与同伴，带来稳健的魔力运转与爆发支持）",
+        "女武神的假期": "A（虽性格内向害羞、总是担心自己不够称职，但在姐妹与御主的鼓励下依然认真享受夏日时光）",
+        "北欧的雪莲": "A（以文静细腻的观察力照看团队细节，在关键时刻为同伴提供可靠的隐匿与掩护）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "终末幻想·夏日之光（奥特琳德）",
+            "ruby": "Ragnarök Lífþrasir · Ortlinde",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "奥特琳德展开纯净的暗蓝光之羽翼冲向晴空，在原初卢恩与北极极光的辉光中化作迅捷凌厉的飞光横扫并净化整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高约 163cm，体态轻盈纤细、散发着文静羞怯又纯洁神圣气质的北欧少女，柔顺乌黑长发，清澈柔和、常带着一丝忐忑却无比真诚的蓝瞳",
+        "default_attire": "蓝白、冰紫与金边交织的北极圈夏日警备队风清凉泳装与轻盈半透明小披肩，背生闪耀淡蓝微光的精致能量羽翼",
+        "body_features": [
+            "瓦尔基里三姐妹中的『文静害羞小妹』（斯露德严谨端庄、希露德元气活泼，奥特琳德则是最容易害羞脸红、细心体贴又极度依赖御主鼓励的乖巧妹妹）",
+            "独立灵基的『夏季警备员』（虽然在北极圈夏日活动里常和姐妹们一同行动，但拥有独立的个人灵基记录，认真珍惜着每一份属于自己的夏日回忆）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.3,
+            "understanding": 0.1,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_ortlinde": {
+            "file": "summer_ortlinde.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

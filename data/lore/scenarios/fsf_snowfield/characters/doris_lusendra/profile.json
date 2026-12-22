@@ -1,0 +1,123 @@
+{
+  "id": "doris_lusendra",
+  "true_name": "多里斯·卢森德拉",
+  "aliases": [
+    "多里斯",
+    "Doris Lusendra"
+  ],
+  "gender": "女性",
+  "origin": "fsf_snowfield",
+  "class_name": null,
+  "role": "master",
+  "hero_root": "doris_lusendra",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "C",
+    "LCK": "B",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {
+    "战意支援": "C"
+  },
+  "noble_phantasms": [],
+  "traits": [
+    "人类",
+    "魔术师",
+    "女性"
+  ],
+  "base_body": {
+    "physique": "沉静坚毅、眉宇间带着几分忐忑却绝不退缩的年轻女性魔术师",
+    "default_attire": "简洁干练的旅行夹克与实用长裤。",
+    "body_features": [
+      "在危急时刻仍紧咬牙关坚持站在希波吕忒身旁"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_doris"
+  ],
+  "facets": {
+    "fsf_doris": {
+      "file": "fsf_doris.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "与希波吕忒一同活着走出这场失控的战争。",
+    "default_dynamic_goal": "协助真Rider警戒敌踪，尽量避免无辜平民卷入战火。",
+    "grail_wish": {
+      "surface": "协助真Rider警戒敌踪，尽量避免无辜平民卷入战火。",
+      "true_desire": "与希波吕忒一同活着走出这场失控的战争。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "善良坚毅的真Rider御主",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "诚实可靠的人",
+      "和平安宁的日常"
+    ],
+    "dislikes": [
+      "残忍的牺牲手段"
+    ],
+    "special_ties": [
+      {
+        "target": "hippolyta",
+        "relation": "信赖的女王从者",
+        "trigger": "无条件信任并竭力供魔支援希波吕忒。"
+      }
+    ],
+    "bond_layers": {
+      "low": "礼貌而谨慎地保持距离，避免暴露据点情报。",
+      "mid": "放下戒心与你交换情报，真诚希望你能活到最后。",
+      "high": "轻声道出对家族命运的惶恐，却因有你同行而重新燃起勇气。"
+    },
+    "dream_tiers": {
+      "stage_1": "荒漠夜风里紧握着微弱发光的令咒。",
+      "stage_2": "原以为只是普通的圣杯战争，却卷入超越想象的神话混战。",
+      "stage_3": "在绝望面前学会挺直脊背，不再逃避自己的选择。",
+      "stage_4": "哪怕力量微薄，也要和信赖的从者一同迎接拂晓。"
+    },
+    "fallback_agenda": [
+      "维持据点隐蔽并照料伤者",
+      "配合希波吕忒介入阻击恶徒"
+    ]
+  }
+}

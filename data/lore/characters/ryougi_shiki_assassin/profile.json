@@ -1,0 +1,78 @@
+{
+    "id": "ryougi_shiki_assassin",
+    "hero_root": "ryougi_shiki",
+    "true_name": "两仪式〔Assassin〕",
+    "class_name": "Assassin",
+    "gender": "女性",
+    "alignment": "混沌·中庸",
+    "attribute": "人",
+    "default_facets": [
+        "shiki_killer"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "E",
+        "END": "D",
+        "AGI": "A+",
+        "MANA": "C",
+        "LCK": "A+",
+        "NP": "EX"
+    },
+    "traits": [
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "气息遮断": "C（作为特异点/联动现界的特例暗杀者，隐匿能力并不算顶尖，更擅长凭借敏锐体术与直觉在夜色中突袭）",
+        "单独行动": "A（具备极强的独自调查、潜行与应对异变的能力，不依赖御主随时贴身指挥）"
+    },
+    "personal_skills": {
+        "直死之魔眼": "A（两仪式最核心的异能，能清晰视认生物、死物、魔术乃至抽象概念的『死之线』与『死之点』，只要短刀划过便能无视防御彻底杀死对象）",
+        "心眼（伪）": "A（依托退魔家族历练出的直觉与身体本能，在生死一线的近身搏杀中精准闪避致命攻击）",
+        "阴阳鱼": "B（通过调节呼吸与自我暗示调整精神与肉体状态，在实战中迅速恢复专注与行动力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "唯识·直死之魔眼",
+            "ruby": "Yuishiki · Chokushi no Magan",
+            "rank": "EX",
+            "kind": "对人宝具",
+            "concept": "将直死之魔眼与极致敏捷体术发挥到巅峰，在月夜下如鬼魅般贴近敌方要害，以短刀精准刺穿或切开对象最核心的『死之点』，令一切“活着的东西——哪怕是神”在概念层面彻底终结"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 160cm，体重 47kg，身形矫健纤瘦，黑色短发，冷冽锐利的深色眼瞳（开启魔眼时呈现清冷的虹蓝光环）",
+        "default_attire": "水蓝色和服外披标志性的深红皮革夹克，脚穿短靴，右手常握一柄锋利短刀（九字兼定或制式匕首）",
+        "body_features": [
+            "直死之魔眼（长时间过度视认高阶概念或超越自身认知上限的存在会引发剧烈头痛与精神负荷）",
+            "义手关联特质（原作左臂曾为苍崎橙子制作的魔术义手，具备捕捉灵体等特殊适应性）",
+            "轻盈迅捷的近战体术（筋力与耐久偏低，绝不硬扛重击，全靠速度与切线定胜负）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.15,
+            "understanding": 0.2,
+            "awe": 0.1
+        },
+        "init": {
+            "trust": 10,
+            "respect": 10,
+            "affection": 0,
+            "understanding": 5,
+            "awe": 0,
+            "betrayal_risk": 25
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "shiki_killer": {
+            "file": "shiki_killer.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

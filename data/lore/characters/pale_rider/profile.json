@@ -1,0 +1,126 @@
+{
+  "id": "pale_rider",
+  "true_name": "苍白骑士",
+  "aliases": [
+    "苍白骑士"
+  ],
+  "gender": "不明",
+  "origin": "fsf_snowfield",
+  "class_name": "Rider",
+  "hero_root": "pale_rider",
+  "alignment": "中立·中庸",
+  "attribute": "地",
+  "tier": 5,
+  "stats": {
+    "STR": "D",
+    "END": "C",
+    "AGI": "B",
+    "MANA": "A+",
+    "LCK": "C",
+    "NP": "A+"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "疫病化身": "A",
+    "梦境干涉": "EX"
+  },
+  "noble_phantasms": [
+    {
+      "name": "死之苍白骑士",
+      "ruby": "Doomsday Come",
+      "rank": "A+",
+      "kind": "对军宝具",
+      "concept": "以疫病、阴影与梦境结界吞没整座城市，响应缲丘椿的愿望。"
+    }
+  ],
+  "traits": [
+    "概念存在",
+    "灾厄"
+  ],
+  "base_body": {
+    "physique": "弥漫在阴影与白雾里的苍白病骸剪影",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "沉寂而令人莫名窒息的病痛气息"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "apocalypse_plague_rider"
+  ],
+  "facets": {
+    "apocalypse_plague_rider": {
+      "file": "apocalypse_plague_rider.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "只是作为少女唯一的守护者与噩梦实体忠实守候。",
+    "default_dynamic_goal": "实现小椿心中「永远不再孤单／永远孤独一人」的矛盾祈愿。",
+    "grail_wish": {
+      "surface": "实现小椿心中「永远不再孤单／永远孤独一人」的矛盾祈愿。",
+      "true_desire": "只是作为少女唯一的守护者与噩梦实体忠实守候。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "沉默顺从、只回应小椿愿望的异形从者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "毫无情绪起伏的雾影，唯独护在小椿身前。",
+      "mid": "对真心善待小椿之人收起部分敌意与疫病。",
+      "high": "在白雾深处轻轻垂首，承认你也是小椿愿意相信的光。"
+    },
+    "dream_tiers": {
+      "stage_1": "寂静病房里滴答作响的点滴声与窗外枯黄树影。",
+      "stage_2": "少女渴望拥抱却害怕触碰伤害他人的细微啜泣。",
+      "stage_3": "蔓延整座城市却寂静无声的苍白梦境结界。",
+      "stage_4": "无论被称为灾厄还是死神，始终只是为了守住那个孩子的笑容。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  },
+  "catalog_no": 1007
+}

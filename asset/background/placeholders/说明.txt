@@ -1,0 +1,1 @@
+本目录存放待补背景图的高质感 SVG 占位图；生成真实 jpg/png 并运行 sync_backgrounds_v2.py 后将自动以真图替代。

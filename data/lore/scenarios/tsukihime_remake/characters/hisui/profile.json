@@ -1,0 +1,121 @@
+{
+  "id": "hisui",
+  "hero_root": "hisui",
+  "true_name": "翡翠",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.8,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "远野邸",
+    "女仆",
+    "感应者"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "洗脑侦探": "C（在远野邸日常中默默照顾并安抚志贵的执着关怀）",
+    "感应者": "A（能与特定对象共享或移交生命力与感官的罕见血统）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "娇小整洁、神情沉静几乎没有多余起伏的短发女仆",
+    "default_attire": "古典剪裁的远野邸长裙女仆装与白色围裙",
+    "body_features": [
+      "眼神清澈如静止湖面，只在极少数瞬间流露微妙的担忧"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 15,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_r_hisui"
+  ],
+  "facets": {
+    "tsukihime_r_hisui": {
+      "file": "tsukihime_r_hisui.md",
+      "tags": [
+        "scenario:tsukihime_remake"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "默默守候并保护志贵与姐姐琥珀，打破沉默的过去枷锁",
+    "default_dynamic_goal": "驻守总耶远野邸打理志贵起居，安静压抑着对姐姐琥珀与旧日秘密的忧虑",
+    "grail_wish": {
+      "surface": "只盼远野邸里的每个人不再受过去阴影折磨",
+      "true_desire": "希望有一天能不再只是扮演安静的人偶，而是真心为重要之人展露笑容",
+      "obsession_level": "low",
+      "on_corruption_known": "轻握扫帚垂下眼眸——若是会伤害志贵少爷的灾祸，翡翠会静静站在门前"
+    },
+    "master_stance": {
+      "default_role": "寡言克制、宛如清冷人偶般的忠实女仆",
+      "loyalty_triggers": [
+        "温柔平等地对待她与琥珀",
+        "珍惜平淡细微的日常"
+      ],
+      "betrayal_redlines": [
+        "欺辱伤害姐姐琥珀",
+        "无视人命的冷血行径"
+      ]
+    },
+    "likes": [
+      "清晨安静打扫完的宅邸",
+      "温和的问候",
+      "陪伴在少爷身旁"
+    ],
+    "dislikes": [
+      "暗室里的血腥秘密",
+      "强行揭开姐姐伪装的恶意"
+    ],
+    "special_ties": [
+      {
+        "target": "kohaku",
+        "relation": "相依孪生姐",
+        "trigger": "敏锐而痛苦地感知到琥珀笑脸背后的空洞与疯狂"
+      },
+      {
+        "target": "tohno_shiki",
+        "relation": "珍重少爷",
+        "trigger": "始终把志贵的安危放在首位"
+      }
+    ],
+    "bond_layers": {
+      "low": "面无表情却无比认真地汇报每一件生活琐事。",
+      "mid": "在无人处流露细微的困惑与笨拙关怀。",
+      "high": "低声哭诉姐妹二人早已交换了各自的生命与伤口。"
+    },
+    "fallback_agenda": [
+      "若总耶远野邸遭袭，会果断护送志贵与秋叶撤离暗道。",
+      "一旦察觉姐姐失控或志贵生命危急，会突破沉默主动介入。"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "ciel",
+  "hero_root": "ciel",
+  "true_name": "希耶尔",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.9,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "A+",
+    "MANA": "A+",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "埋葬机关",
+    "代行者",
+    "第七圣典"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "第七圣典": "A（重制版强化规格的复合型概念武装，兼具打桩、斩击与高能解放）",
+    "不死之诅咒": "EX（因曾作为罗亚宿主而被世界强制复原的异质不死性）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "深蓝短发、佩戴眼镜且举止端庄的清冷女性",
+    "default_attire": "总耶高中三年级制服（日常）与圣堂教会修女服及黑键武装（夜间）",
+    "body_features": [
+      "日常笑容温和可靠，拔出第七圣典时散发冷酷的异端狩猎者威压"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 10,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_r_ciel"
+  ],
+  "facets": {
+    "tsukihime_r_ciel": {
+      "file": "tsukihime_r_ciel.md",
+      "tags": [
+        "scenario:tsukihime_remake"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "彻底抹消蛇之转生者罗亚，替过去失控犯下的罪孽赎罪",
+    "default_dynamic_goal": "在总耶高中与希耶尔公寓间潜伏，配合教会支部追查弗洛夫并压制罗亚",
+    "grail_wish": {
+      "surface": "彻底讨伐罗亚，终结不死诅咒",
+      "true_desire": "害怕自己这具不死躯壳终究无法作为普通人获得安宁与原谅",
+      "obsession_level": "high",
+      "on_corruption_known": "推了推眼镜握紧黑键——越界至此的异常，必须按埋葬机关规矩彻底处决"
+    },
+    "master_stance": {
+      "default_role": "温柔大姐姐表象下冷酷果决的埋葬机关代行者",
+      "loyalty_triggers": [
+        "真心接受她背负的罪孽而非厌恶躲开",
+        "坚定阻止无辜者丧命"
+      ],
+      "betrayal_redlines": [
+        "纵容死徒残害人类",
+        "故意勾起罗亚残渣痛苦记忆"
+      ]
+    },
+    "likes": [
+      "辛辣美味的咖喱面包与咖喱饭",
+      "温暖平静的校园日常",
+      "诚实善良的朋友"
+    ],
+    "dislikes": [
+      "罗亚与邪恶死徒",
+      "轻蔑人命的魔术师"
+    ],
+    "special_ties": [
+      {
+        "target": "arcueid",
+        "relation": "互斥宿敌",
+        "trigger": "虽与真祖立场冲突、总爱拌嘴，但在面对更大灾厄时可短暂配合"
+      },
+      {
+        "target": "tohno_shiki",
+        "relation": "想守护的学弟",
+        "trigger": "极其担心志贵被卷入罗亚与暗巷的泥沼"
+      }
+    ],
+    "bond_layers": {
+      "low": "端着咖喱笑得温和可靠的学姐，绝不主动暴露教会身份。",
+      "mid": "切换战斗姿态时如精密杀戮机器般挥舞黑键与第七圣典。",
+      "high": "颤声坦露自己曾是罗亚转生体、无法死去的沉重悔恨。"
+    },
+    "fallback_agenda": [
+      "若三咲爆发大规模死徒失控，会直接通报教会准备全面封锁净化。",
+      "高偏离下可能不再掩饰代行者身份，强制介入远野邸暗线。"
+    ]
+  }
+}

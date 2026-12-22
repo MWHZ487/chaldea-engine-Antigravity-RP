@@ -1,0 +1,80 @@
+{
+    "id": "chloe_von_einzbern_avenger",
+    "hero_root": "chloe_von_einzbern",
+    "true_name": "克洛伊·冯·爱因兹贝伦〔Avenger〕",
+    "class_name": "Avenger",
+    "gender": "女性",
+    "alignment": "混沌·恶",
+    "attribute": "天",
+    "default_facets": [
+        "summer_editor_chloe"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "A+",
+        "MANA": "B",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "孩童",
+        "复仇者"
+    ],
+    "class_skills": {
+        "复仇者": "B（将“为了把夏季同人展稿件在截稿日前画完、彻底消灭拖延症与坏编辑！”的悲愤执念化作复仇者动力）",
+        "忘却补正": "B（永远牢记每一个令人崩溃的截稿日修罗场）",
+        "自我回复（魔力）": "C（只要一想到能帮到伊莉雅和大家，就能立刻重新打起精神）"
+    },
+    "personal_skills": {
+        "魔鬼编辑（夏）": "A（以极其严厉专业、甚至有点吓人的出版编辑气魄催促同伴爆发极限战力与魔力充盈！）",
+        "接吻魔（夏）": "EX（依旧爱开小恶魔玩笑逗弄御主和女孩子们，借由俏皮互动迅速恢复自身活力）",
+        "原稿死守": "A（在濒临截稿崩盘的绝境中爆发出令所有神明都退避三舍的绝对专注与辅助切换能力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "鹤翼三连·夏日截稿地狱",
+            "ruby": "Kakuyoku Sanren · Deadline Hell",
+            "rank": "A",
+            "kind": "对人宝具",
+            "concept": "以无比飒爽凌厉的小恶魔姿态投影出燃起炽烈夏日星光的双剑与无数稿纸笔墨，伴随着她毫不留情的“不准拖稿！”宣言，以迅雷不及掩耳的『鹤翼三连』绝杀连斩将目标彻底贯穿"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 133cm，体重 29kg，娇小健康的小麦色肌肤少女体态（《魔伊》伊莉雅之暗面半身），银白柔顺短发，闪烁着狡黠坏笑与满满姐姐宠溺感的琥珀金瞳",
+        "default_attire": "漆黑、绯红与白金交织的极其酷炫时尚的夏日泳装编辑短装与透明罩衫，手持投影而出的修长黑白双剑与编辑文件夹",
+        "body_features": [
+            "化身『魔鬼同人编辑』的小黑（在 2023 夏日庆典里为了帮伊莉雅和术呆她们按时出本，摇身一变成了既严格又极其靠谱的 Avenger 魔鬼总编！）",
+            "极致的小恶魔嘴硬与姐姐温柔（嘴上爱开玩笑逗大家脸红，背地里却比谁都更细心地熬夜替所有人兜底善后）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_editor_chloe": {
+            "file": "summer_editor_chloe.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

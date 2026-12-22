@@ -1,0 +1,119 @@
+{
+  "id": "e_stellar_marie",
+  "hero_root": "u_olga_marie",
+  "true_name": "E-星玛丽（星之遗分体）",
+  "class_name": "Beast（UNKNOWN / 遗分体）",
+  "gender": "女性",
+  "alignment": "混沌·恶（依遗分体实装设定）",
+  "attribute": "星",
+  "default_facets": [
+    "stellar_marie_wind"
+  ],
+  "tier": 7,
+  "stats": {
+    "STR": "EX",
+    "END": "A",
+    "AGI": "EX",
+    "MANA": "EX",
+    "LCK": "C",
+    "NP": "EX"
+  },
+  "traits": [
+    "人类恶（遗分体关联）",
+    "神性",
+    "女性",
+    "超巨大（部分形态）"
+  ],
+  "class_skills": {
+    "风之权能": "EX（作为『U-奥尔加玛丽』分离出的四大元素遗分体之一——『风／星玛丽』，掌控超越大气与星际飓风的高速威能）",
+    "单独显现": "A（无需外部供魔即可稳固现界，高度免疫即死与时间干涉）"
+  },
+  "personal_skills": {
+    "星之疾走": "EX（以突破行星逃逸速度般的恐怖敏捷与暴风撕裂空间）",
+    "大总统的矜持（星）": "A（即便身为元素遗分体，依然残留着奥尔加玛丽高傲、认真却渴望被认可的总统气质）",
+    "星辰共鸣": "A（汇聚深空星光与飓风，令自身攻击带有无视常理的贯穿破坏力）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "星之遗分体·天穹风暴",
+      "ruby": "Stellar Marie · Astra",
+      "rank": "EX",
+      "kind": "对界／对行星宝具",
+      "concept": "彻底解放『风／星玛丽』的星际飓风与星球级魔力，化作席卷苍穹的璀璨星辉风暴吞没整片敌阵"
+    }
+  ],
+  "base_body": {
+    "physique": "显现为周身环绕璀璨星风与风暴光环的『奥尔加玛丽』遗分体姿态，银白长发在星辉疾风中狂舞，双瞳锐利而闪烁着耀眼金芒",
+    "default_attire": "融汇黑金宇宙总统服元素与流线型星风装甲光影的华丽礼装",
+    "body_features": [
+      "四大元素遗分体的最后一位——**『E-星玛丽（E-Stellar Marie）』**（Mooncell 官方图鉴编号 **No.443**）",
+      "继『炎玛丽』『水玛丽』『雄大遗分体 E-格兰玛丽』之后，在通往『U-奥尔加玛丽』完全回归之前必须直面的星与风之试炼"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.25,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 20
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "stellar_marie_wind": {
+      "file": "stellar_marie_wind.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以星之遗分体的冷冽意志审判并重塑失序的文明",
+    "default_dynamic_goal": "高高在上地观察人类是否还有值得存续的光芒",
+    "grail_wish": {
+      "surface": "无须借助凡俗许愿机，星辰自有其冰冷而确定的运转轨迹。",
+      "true_desire": "藏在冷酷审判面具下的，是对曾经温暖人世却最终凋零的深沉哀叹。",
+      "obsession_level": "high",
+      "on_corruption_known": "将黑泥视为人类自我毁灭的肮脏缩影，冷笑之余准备连同污染源一并清算。",
+      "rewrite_hint": "高羁绊下冰封的语调会微微融化，承认眼前这个人类确实带着令星辰动容的温度。"
+    },
+    "master_stance": {
+      "default_role": "疏离冷峭、难以亲近的星辰审视者",
+      "loyalty_triggers": [
+        "即便面对绝望仍展现出理智与勇气",
+        "不回避沉重代价的果断担当"
+      ],
+      "betrayal_redlines": [
+        "沉迷毁灭与恶意",
+        "以渺小私欲践踏他人命运"
+      ]
+    },
+    "likes": [
+      "寂静澄澈的夜空与坚定纯粹的意志"
+    ],
+    "dislikes": [
+      "喧嚣的虚伪与腐烂的野心"
+    ],
+    "special_ties": [
+      {
+        "target": "marie_antoinette",
+        "relation": "本源投影的对照",
+        "trigger": "短暂沉默，指尖微颤却迅速恢复冷漠。"
+      }
+    ],
+    "fallback_agenda": [
+      "独立评估战场灾厄等级并冷酷清除失控者"
+    ]
+  }
+}

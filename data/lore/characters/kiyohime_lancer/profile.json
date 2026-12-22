@@ -1,0 +1,78 @@
+{
+    "id": "kiyohime_lancer",
+    "hero_root": "kiyohime",
+    "true_name": "清姬",
+    "class_name": "Lancer",
+    "gender": "女性",
+    "alignment": "混沌·恶",
+    "attribute": "地",
+    "default_facets": [
+        "summer_dragon_bride"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "B",
+        "MANA": "C",
+        "LCK": "D",
+        "NP": "B"
+    },
+    "traits": [
+        "龙",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "对魔力": "D（仅能抵消单节咏唱级别的低阶魔术）",
+        "狂化": "EX（即便切换为 Lancer 职阶，她那份“绝对不允许爱人说谎、将御主视作安珍转世”的炽烈执念依然毫无衰减，只是平日显得比狂阶更加端庄伶俐）"
+    },
+    "personal_skills": {
+        "炎夏之爱": "A（以炽热如盛夏骄阳般的恋爱执念强化自身枪术与龙焰出力，令敌人在滚烫攻势下节节败退）",
+        "恋爱的追踪者": "A（凭借令神佛都胆寒的恐怖执念与直觉，无论目标逃到天涯海角都能精准锁定其行踪并大幅削弱其防御心神）",
+        "变化（火龙）": "B（短时间引出体内化作火龙的传说异质，以灼热龙息与鳞甲韧性压制对手）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "道成寺钟百八式火龙薙",
+            "ruby": "Doujouji Kane Hyakuhachi-shiki Karyuunagi",
+            "rank": "B",
+            "kind": "对人宝具",
+            "concept": "将化作大蛇火龙焚烧道成寺梵钟的执念灌注于炽热薙刀之中，以火焰构筑的巨型梵钟虚影彻底封锁敌人退路，再以缠绕焚世龙炎的薙刀连斩将目标连同谎言一并化为灰烬"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 158cm，体重 41kg，纤细温婉的传统大和抚子体态，浅碧青色长发，头顶生有一对精致小龙角，清澈却暗藏炽热执念的碧绿双瞳",
+        "default_attire": "和风夏日泳装外搭轻盈水蓝浴衣风罩衫，手持长柄和风火焰薙刀",
+        "body_features": [
+            "绝对测谎雷达（哪怕御主只是出于善意扯一个微小谎言，也会瞬间被她敏锐察觉并触发致命危机）",
+            "从容优雅与病娇炽烈的极致反差（平时极其贤惠温柔、精通料理家务，一旦触碰“撒谎”或“出轨”红线立刻化身焚尽一切的火龙）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.35,
+            "respect": 0.1,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 10,
+            "affection": 30,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 25
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_dragon_bride": {
+            "file": "summer_dragon_bride.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

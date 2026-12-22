@@ -1,0 +1,78 @@
+{
+    "id": "ushiwakamaru_assassin",
+    "hero_root": "ushiwakamaru",
+    "true_name": "牛若丸",
+    "class_name": "Assassin",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "人",
+    "default_facets": [
+        "summer_tengu_assassin"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "A+",
+        "MANA": "C",
+        "LCK": "A",
+        "NP": "B"
+    },
+    "traits": [
+        "源氏",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "气息遮断": "C（作为鞍马山天狗秘传弟子，更擅长依托超绝轻功与高速幻影闪避在光天化日下戏耍强敌，而非纯粹潜伏暗算）"
+    },
+    "personal_skills": {
+        "动物会话": "D（在盛夏海滩上展现出的奇妙野性亲和力，甚至能与林间野兽及海鸟简单交流并借此迅速凝聚斗志）",
+        "天狗的游法（夏）": "EX（将鞍马山鬼一法眼所授的天狗步法与盛夏嬉水冲浪融为一体，身法轻盈如燕、极难被敌人捕捉，并在高速连击中爆发惊人锋芒）",
+        "鞍马的律动": "A（以疾风骤雨般的剑舞韵律强化自身与回避感知，在刀光剑影中游刃有余地规避致命打击并稳固心神）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "坛之浦·八艘跳（天狗幻影）",
+            "ruby": "Tengu no Hane · Dan-no-Ura Hassoutobi",
+            "rank": "B",
+            "kind": "对军宝具",
+            "concept": "将传说中在坛之浦海战连跃八艘战船的绝世轻功与鞍马山天狗分身秘术结合，化作数十道踏浪疾驰的幻影分身自四面八方同时挥出名刀『薄绿』的疾风斩击，在劈碎敌军防线的同时瞬间剥离敌方一切攻击加护"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 168cm，体重 55kg，修长矫健、充满东瀛武者爆发力与少女轻盈美感的体态，乌黑长马尾飘逸，清澈明亮如忠犬般炽热的黑紫双瞳",
+        "default_attire": "漆黑与深红点缀的忍者/天狗风清凉夏日泳装搭配精致日式短外褂与木屐凉鞋，腰间佩挂源氏重宝名刀“薄绿”",
+        "body_features": [
+            "忠犬系『摸头狂魔』武士少女（换上夏日泳装后活泼度翻倍，一心只想着在战场上漂亮地砍下敌将首级回来献给御主，然后开心地把脑袋凑过去求摸头表扬）",
+            "超越常理的踏浪轻功（敏捷高达 A+，在水面与海滩上如履平地，甚至能凭空踩着浪花连跃百米突袭敌阵）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.3,
+            "understanding": 0.1,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_tengu_assassin": {
+            "file": "summer_tengu_assassin.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "space_ishtar",
+  "hero_root": "space_ishtar",
+  "true_name": "太空伊什塔尔",
+  "class_name": "Avenger",
+  "gender": "女性",
+  "alignment": "秩序·善 / 混沌·恶（依双魂与原生神格切换）",
+  "attribute": "星",
+  "default_facets": [
+    "bounty_hunter_ishtar",
+    "dark_empire_astarte",
+    "ashtart_origin_galaxy"
+  ],
+  "tier": 5,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "B",
+    "MANA": "A+",
+    "LCK": "C",
+    "NP": "EX"
+  },
+  "traits": [
+    "女性",
+    "人型",
+    "神性",
+    "女神",
+    "从者宇宙",
+    "恶（双魂特定状态）"
+  ],
+  "class_skills": {
+    "复仇者": "A（作为承受帝国覆灭或自我撕裂之宿命的宇宙复仇者，将外界敌意与创伤源源不断转化为炽烈滚烫的星海魔力，却令普通旁人本能心生敬畏）",
+    "忘却补正": "A（纵使跨越星河岁月与次元裂隙，源自原始宇宙女神的刻骨记忆与执念亦永不褪色）",
+    "自我回复（魔力）": "EX（本质连结着足以孕育星系的庞大原始银河炉心，体内的宇宙以太魔力几乎取之不尽、源源不断）",
+    "女神的神核": "B（源自“从者宇宙”创世之初的原始女神阿斯塔蒂神核，对精神污染与常规畸变具备极其强悍的豁免力）"
+  },
+  "personal_skills": {
+    "恶魔的糖浆": "B（散发着宇宙级女神既危险又迷人的统治威仪，大幅激发己方全员破坏锐气并在绝境之际迅速重铸防线）",
+    "金星驾驶员": "B（驾驭宇宙神代战舟《玛安娜号》穿梭银河、于星际炮火中灵巧闪避致命重击并蓄积杀招威力的绝佳航行才华）",
+    "多重的星际之冠": "A（同时兼有“善之赏金猎人伊什塔尔”“恶之星际女帝阿斯塔蒂”以及“创世原始神阿斯塔蒂·Origin”三重灵基频率的奇迹权能，能迅速倾注宇宙以太能量启动破格主炮）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "原始宇宙·星云崩落",
+      "ruby": "Edin Shugurra Quasar",
+      "rank": "EX",
+      "kind": "对星宝具（概念压缩型）",
+      "concept": "将沉眠于“从者宇宙”远古神殿深处的原始银河女神《阿斯塔蒂·Origin》之创世力量瞬间投影解放；太空伊什塔尔打开连接整片古老星云的宇宙之门，凝缩数以亿计恒星的生灭光芒化作足以撕裂星系与概念障壁的毁灭类星体光炮轰然倾泻，将整片敌军连同其引以为傲的异空间防御彻底化作星尘"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 159cm，体重 47kg，黑发/金银长发交织的绝美赤瞳宇宙少女（善态为活泼俏丽的牛仔风金瞳/红瞳双马尾，恶态为冷艳高傲的黑紫披风暗黑女帝，原始态则化作流淌璀璨星海光辉的创世女神）",
+    "default_attire": "依激活灵基切换：西部星际赏金猎人皮夹克与双枪马安娜 / 暗黑帝国紫金重华礼服与漆黑剑翼 / 宛如宇宙银河星云编织而成的神圣苍紫飘逸女神长袍",
+    "body_features": [
+      "从者界极具压迫力的 5 阶顶峰宇宙级炮台（《自我回复（魔力）EX》+ EX 级对星宝具《Edin Shugurra Quasar》，且 Avenger 职阶赋予极其骇人的复仇爆发上限）",
+      "三位一体极其鲜明的灵魂撕裂魅力（同一具灵基中并存着被养父远坂时臣温暖抚养长大的善良骄傲女孩「伊什塔尔」、在暗黑神殿冷酷统治的「阿斯塔蒂」、以及化作宇宙星海本身俯瞰众生的「原始女神阿斯塔蒂·Origin」）",
+      "纯物理近战硬度并非铁壁（耐久 C，在常规从者容器限制下绝不能无视地球法则强行发挥“真·银河本体”无敌外挂，需恪守跑团平衡）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 20
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "bounty_hunter_ishtar": {
+      "file": "bounty_hunter_ishtar.md",
+      "tags": [],
+      "default": true
+    },
+    "dark_empire_astarte": {
+      "file": "dark_empire_astarte.md",
+      "tags": [],
+      "default": false
+    },
+    "ashtart_origin_galaxy": {
+      "file": "ashtart_origin_galaxy.md",
+      "tags": [],
+      "default": false
+    }
+  }
+}

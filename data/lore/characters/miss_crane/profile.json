@@ -1,0 +1,112 @@
+{
+  "id": "miss_crane",
+  "hero_root": "miss_crane",
+  "true_name": "克莱恩小姐",
+  "class_name": "Caster",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "天",
+  "default_facets": [
+    "idol_costume_designer"
+  ],
+  "tier": 3,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "A"
+  },
+  "traits": [
+    "人型",
+    "女性",
+    "善"
+  ],
+  "class_skills": {
+    "阵地作成": "B（能迅速将营地改造成挂满华丽偶像演出服、缝纫机与布料的梦幻裁缝工作室）",
+    "道具作成": "EX（作为《白鹤报恩》传说升华而成的顶级『灵衣裁缝师』，能用自身羽毛与魔力织就令从者焕然一新、战力飙升的梦幻演出服）"
+  },
+  "personal_skills": {
+    "千羽织": "A（以仿佛燃尽自身羽毛般的极致热情为同伴缝制华丽战衣，大幅提升同伴的爆发力与魔力充盈度）",
+    "绝对不可偷看！": "B（源自《白鹤报恩》“织布时绝对不许偷看房间”的古老禁忌，保护自己与同伴免受外界窥探与弱化干扰）",
+    "偶像的星光": "EX（对“在舞台上闪耀的少女偶像们”怀有极其疯狂纯粹的推活狂热，不惜一切代价要把最棒的服装与应援献给她们）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "天衣无缝·鹤之报恩",
+      "ruby": "Teni Muhou · Tsuru no Ongaeshi",
+      "rank": "A",
+      "kind": "对人宝具",
+      "concept": "以自己最珍贵的白鹤羽毛化作璀璨夺目的灵衣礼装，强行披挂在指定前锋同伴身上赋予其破格的爆发、魔力与守护加成，同时自己则会如《白鹤报恩》结局般化作漫天白羽悄然退回后方"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 161cm，体重 49kg，优雅纤细、散发着温柔成熟设计师气质的美丽女性体态，如雪般柔顺的白灰长发（偶有鹤羽发饰），温柔闪烁着“疯狂推活狂热”光芒的青蓝/金色双瞳",
+    "default_attire": "融合了现代顶级时尚裁缝师长风衣、皮尺挂饰与古朴白鹤羽衣元素的华丽礼装，随身携带着巨大发光裁剪剪刀与缝纫礼装",
+    "body_features": [
+      "日本童话《白鹤报恩》的现代狂热化身（虽然本性极度温柔、端庄、重恩情，却是一个彻底沦陷在“偶像宅／灵衣制作狂”世界里的超级阿宅制作人）",
+      "自我退场奉献型顶级辅助（只要亲手替最喜欢的同伴穿上最美的灵衣并把他们推上舞台C位，哪怕自己瞬间耗尽力气化羽退场也笑得无比满足）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "idol_costume_designer": {
+      "file": "idol_costume_designer.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "亲手缝制出能令所有闪耀之星都绽放笑容的梦幻礼服",
+    "default_dynamic_goal": "兴奋地观察众人的穿搭与气质，随时掏出针线灵感迸发",
+    "grail_wish": {
+      "surface": "想要数不尽的顶级丝绸与绝无仅有的灵感布料！",
+      "true_desire": "铭记曾真心待她好的恩情，想用自己的双手把这份温柔回报给每一个努力发光的人。",
+      "obsession_level": "medium",
+      "on_corruption_known": "发出崩溃的悲鸣“天哪这黑泥弄脏了最棒的缎面！！”，随即抄起剪刀气势汹汹地扑上去。",
+      "rewrite_hint": "高羁绊下会害羞地递上一件只为你量身定制的礼装，轻声说“谢谢你让我一直这么开心”。"
+    },
+    "master_stance": {
+      "default_role": "热情洋溢、满脑子审美与裁缝灵感的元气工匠伙伴",
+      "loyalty_triggers": [
+        "真诚夸赞她的设计并认真试穿",
+        "温暖体贴、懂得尊重他人的心血"
+      ],
+      "betrayal_redlines": [
+        "恶意撕毁他人用心制作的物品",
+        "冷漠踩踏别人的梦想与热爱"
+      ]
+    },
+    "likes": [
+      "华丽丝绸、闪闪发光的偶像与熬夜赶制的杰作"
+    ],
+    "dislikes": [
+      "污渍泥浆与粗鄙无礼的审美观"
+    ],
+    "special_ties": [],
+    "fallback_agenda": [
+      "寻找采光极佳的静谧工坊构思下一套绝美衣装"
+    ]
+  }
+}

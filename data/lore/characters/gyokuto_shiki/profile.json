@@ -1,0 +1,79 @@
+{
+    "id": "gyokuto_shiki",
+    "hero_root": "ryougi_shiki",
+    "true_name": "玉兔（两仪式〔Moon Cancer〕）",
+    "class_name": "Moon Cancer",
+    "gender": "女性",
+    "alignment": "中立·夏",
+    "attribute": "天",
+    "default_facets": [
+        "summer_moon_rabbit_shiki"
+    ],
+    "tier": 6,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "A+",
+        "MANA": "A",
+        "LCK": "A",
+        "NP": "EX"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "根源关联"
+    ],
+    "class_skills": {
+        "直死之魔眼": "A（保留看穿万物『死线』的绝世魔眼，哪怕换上了俏皮的玉兔泳装亦锋利无匹）",
+        "对魔力": "A（源自『两仪式』根源连接之高格抗性，常规魔术难以伤及）",
+        "单独行动": "A（在月夜与海滩间自由穿梭、随心所欲）"
+    },
+    "personal_skills": {
+        "月兔的直死": "A（以极度洒脱优雅的姿态在月光下挥刀斩断目标的『死线』）",
+        "根源的夏日休暇": "EX（难得放下所有沉重日常、以『玉兔』名义体验海边月夜与捣年糕（？）的从容心态）",
+        "阴阳螺旋（夏）": "A（将两仪之『阴／阳』与明月之辉融为一体，赋予极高的魔力流转与爆发）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "唯识·玉兔望月",
+            "ruby": "Yuishiki · Gyokuto",
+            "rank": "EX",
+            "kind": "对界／对人宝具",
+            "concept": "在宛如《空之境界》般清冷绝美的巨大满月之下，两仪式以『玉兔』之姿化作掠过月面的银白流光，挥动名刀精准斩断一切存在之死线与混沌"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 160cm，体重 47kg，匀称修长、清冷飒爽的少女体态，乌黑利落短发搭配可爱却酷劲十足的白色兔耳发饰，闪烁着直死虹光与淡淡慵懒笑意的眼瞳",
+        "default_attire": "漆黑、纯白与赤红交织的和风兔女郎／夏日泳装改造礼装，外披轻便酷飒的短羽织，手持寒光闪烁的日本名刀",
+        "body_features": [
+            "《空之境界》女主角『两仪式』的 2025 夏日 **Moon Cancer** 特别灵基（Official 登记名：**玉兔**，Mooncell 编号 **No.448**）",
+            "冷淡帅气 × 偶尔呆萌反差（明明头顶戴着超可爱的白兔耳朵，语气依然是那个爽利酷飒、淡定吐槽的『式』）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.3,
+            "affection": 0.25,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_moon_rabbit_shiki": {
+            "file": "summer_moon_rabbit_shiki.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

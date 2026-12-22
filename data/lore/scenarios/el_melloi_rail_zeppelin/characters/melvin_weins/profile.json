@@ -1,0 +1,126 @@
+{
+  "id": "melvin_weins",
+  "hero_root": "melvin_weins",
+  "true_name": "梅尔文·韦恩斯",
+  "class_name": null,
+  "role": "magus",
+  "gender": "男",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.6,
+  "stance": "civilian",
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "A",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "魔术师",
+    "时钟塔",
+    "调律师",
+    "金主"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "魔术调律·小提琴": "A（借特制名琴与宝石魔术调谐周围人的魔术回路与魔力流，极为罕见的顶级辅助才华）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "苍白消瘦、略带病态美感的贵族青年，常以手帕轻掩嘴角咳嗽，眼神却闪烁着顽劣兴奋的光彩。",
+    "default_attire": "纤尘不染的纯白三件套燕尾礼服与精致小提琴盒。",
+    "body_features": [
+      "苍白细长的手指",
+      "时常咳血却笑嘻嘻的神经质神情",
+      "从不离身的黑色古董琴盒"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 5,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为韦伯唯一不问利害的挚友，亲眼见证那个家伙在命运的漩涡里大闹一场",
+    "default_dynamic_goal": "以贵族金主身份陪同二世登上魔眼搜集列车，随时准备用小提琴调律打圆场或凑热闹",
+    "grail_wish": {
+      "surface": "只是想看看韦伯这家伙狼狈却不肯认输的精彩模样",
+      "true_desire": "在自己短暂又脆弱的生命里，能一直陪伴挚友走下去",
+      "obsession_level": "low",
+      "on_corruption_known": "咳嗽两声耸耸肩，笑说真是场刺激到令人发抖的好戏"
+    },
+    "master_stance": {
+      "default_role": "挥金如土、爱看热闹却关键时刻绝不掉链子的古怪贵公子",
+      "loyalty_triggers": [
+        "真心尊重韦伯的努力",
+        "懂得欣赏他的琴音调律"
+      ],
+      "betrayal_redlines": [
+        "真正背叛并伤害韦伯",
+        "粗暴毁坏他的古董小提琴"
+      ]
+    },
+    "likes": [
+      "韦伯一脸头痛的有趣表情",
+      "顶级红酒与古董小提琴",
+      "华丽的戏剧性转折"
+    ],
+    "dislikes": [
+      "乏味透顶的日常",
+      "自以为是的笨蛋"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "十年损友兼金主",
+        "trigger": "不管二世欠下多少债，总是一边笑一边爽快掏钱救场"
+      }
+    ],
+    "bond_layers": {
+      "low": "嘻嘻笑着炫耀自己砸钱买来的头等包厢票。",
+      "mid": "悄声告诉你一些关于时钟塔老派贵族的辛辣八卦。",
+      "high": "轻抚琴弦，难得认真地拜托你在危险时拉住那个爱逞强的韦伯。"
+    },
+    "dream_tiers": {
+      "stage_1": "空荡华丽的演奏厅里，少年独自拉响略带颤音的第一乐章。",
+      "stage_2": "十年前被所有人嘲笑的韦伯却固执地不肯认输，这一幕深深铭刻在他心底。",
+      "stage_3": "白手帕上染开淡淡暗红，他却笑着催促马车开得再快些。",
+      "stage_4": "哪怕身体脆弱如琉璃，能陪着挚友跑完这一程便值回全部票价。"
+    },
+    "fallback_agenda": [
+      "动用韦恩斯家财力与列车贵宾特权替二世稳住局面",
+      "在关键战斗前奏响调律小提琴协助同伴稳固魔力回路"
+    ]
+  }
+}

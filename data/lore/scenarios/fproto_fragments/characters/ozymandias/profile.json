@@ -1,0 +1,130 @@
+{
+  "id": "ozymandias",
+  "true_name": "奥斯曼狄斯",
+  "aliases": [
+    "奥斯曼狄斯"
+  ],
+  "gender": "男性",
+  "origin": "fproto_fragments",
+  "class_name": "Rider",
+  "role": "servant",
+  "hero_root": "ozymandias",
+  "alignment": "混沌·中庸",
+  "attribute": "天",
+  "tier": 5,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "B",
+    "MANA": "A",
+    "LCK": "A+",
+    "NP": "EX"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "皇帝特权": "A",
+    "太阳神的加护": "A",
+    "统御力": "B"
+  },
+  "noble_phantasms": [
+    {
+      "name": "光辉的大复合神殿",
+      "ruby": "Ramesseum Tentyris",
+      "rank": "EX",
+      "kind": "对城宝具",
+      "concept": "召唤笼罩东京湾的巨大太阳神殿与丹德拉大电球。"
+    }
+  ],
+  "traits": [
+    "王",
+    "神性",
+    "法老",
+    "埃及"
+  ],
+  "base_body": {
+    "physique": "俊美傲岸、目光炽烈如正午太阳的古埃及法老",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "不容任何人直视的压倒性太阳威光"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "proto_rider"
+  ],
+  "facets": {
+    "proto_rider": {
+      "file": "proto_rider.md",
+      "tags": [
+        "scenario:fproto_fragments"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "见证真正值得托付人间未来的耀眼英雄。",
+    "default_dynamic_goal": "向现代世界宣告神王拉美西斯二世的至高威严。",
+    "grail_wish": {
+      "surface": "向现代世界宣告神王拉美西斯二世的至高威严。",
+      "true_desire": "见证真正值得托付人间未来的耀眼英雄。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "仰天发出张扬大笑，喝令凡人跪伏在法老之威下。",
+      "mid": "承认你尚具几分胆魄，允诺让你一睹太阳神殿的荣光。",
+      "high": "收敛狂笑，郑重将守护人类的意志托付予你。"
+    },
+    "dream_tiers": {
+      "stage_1": "尼罗河畔金色骄阳与宏伟石柱的无穷倒影。",
+      "stage_2": "亲手铸就埃及最鼎盛时代的荣耀与挚友并肩。",
+      "stage_3": "神王亦无法挽留挚友离去时的短暂沉默。",
+      "stage_4": "骄傲于自己曾照耀人世，也欣然见证新的英雄崛起。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

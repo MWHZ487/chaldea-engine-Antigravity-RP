@@ -1,0 +1,81 @@
+{
+    "id": "abigail_williams_summer",
+    "hero_root": "abigail_williams",
+    "true_name": "阿比盖尔·威廉姆斯〔夏〕",
+    "class_name": "Foreigner",
+    "gender": "女性",
+    "alignment": "混沌·恶",
+    "attribute": "星",
+    "default_facets": [
+        "summer_dreamland_abby"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "B",
+        "END": "A",
+        "AGI": "D",
+        "MANA": "A",
+        "LCK": "A",
+        "NP": "EX"
+    },
+    "traits": [
+        "人类威胁",
+        "领域外生命",
+        "人型",
+        "女性",
+        "孩童"
+    ],
+    "class_skills": {
+        "领域外生命": "EX（作为连接宇宙外神『犹格·索托斯』的“银之匙”，在盛夏梦境之中更加随心所欲地操纵着超越时空与理智的异界星辰之力）",
+        "狂气": "A（比起常态，夏日灵基下她那份“想把御主永远拉进甜蜜美梦、彻底忘掉现实烦恼”的温柔疯狂变得愈发浓郁）",
+        "神性": "B（源自所连接之宇宙外神『万物归一者』的异质神格投影）"
+    },
+    "personal_skills": {
+        "梦游症（夏）": "A（令敌方全体沉入无法醒来的甜美夏夜梦魇之中，彻底丧失防备与清醒判断）",
+        "玫瑰之眠": "B（以绽放着诡异紫黑玫瑰的异界微风剥夺敌方的防御与加护，同时令对手陷入深沉的虚弱与失神）",
+        "指导者（夏）": "A（以天真可爱的『夏日黑猫向导』姿态指引同伴，却在言语间不经意流露出令人毛骨悚然的深空真理与支配力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "光壳宇宙树·夏之梦",
+            "ruby": "Qliphoth Rhizome · Summer Dream",
+            "rank": "EX",
+            "kind": "对军宝具",
+            "concept": "将额头钥匙孔后的宇宙深空与夏日惊悚梦境彻底融合，展开无数漂浮着黑猫、星辰与漆黑气球的扭曲游乐园幻界，先剥离敌方一切防卫加护，再降下吞噬理智与记忆的虚数星光洪流"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 152cm，体重 44kg，娇小精致的十二岁少女体态，浅金长发搭配可爱黑猫耳朵发饰，清澈碧蓝双瞳中隐约倒映着漆黑神秘的星辰微光",
+        "default_attire": "初始为可爱清纯的蓝白条纹连衣裙泳装与毛绒黑猫挎包；三破则化作身披漆黑星辉羽纱、手持发光宇宙星匙的华丽暗黑夏夜小魔女礼装",
+        "body_features": [
+            "更加坦率直白的『坏孩子（Bad Girl）』向导态（相比常态一破的胆怯压抑，夏日灵基下的阿比更加放松活泼、爱撒娇、爱搞危险的小恶作剧，喜欢自称“黑猫阿比”）",
+            "温柔得令人窒息的『永恒夏夜梦境』（她真心希望御主能一直留在没有痛苦、没有作业与战斗的温暖夏日假期里，甚至愿意为此偷偷动用外神之力篡改一点点现实）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 10,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 20
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_dreamland_abby": {
+            "file": "summer_dreamland_abby.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "yui_shousetsu",
+  "hero_root": "yui_shousetsu",
+  "true_name": "由井正雪",
+  "class_name": null,
+  "role": "master",
+  "gender": "女性",
+  "alignment": "秩序·中庸",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.9,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "军学者",
+    "御主",
+    "江户",
+    "人造人"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "军学布局": "A（擅长统筹浪人网络、布设街区防线与阵法）",
+    "魔术素体": "B（具备远超常人的魔力容量与术式适应性）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身形清瘦挺拔、神情凛冽的年轻军学者",
+    "default_attire": "素净靛蓝和服配袴与长剑",
+    "body_features": [
+      "眼神坚毅如铁，几乎不流露个人享乐情绪"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.3,
+      "affection": 0.1,
+      "understanding": 0.3,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsr_master_shousetsu"
+  ],
+  "facets": {
+    "fsr_master_shousetsu": {
+      "file": "fsr_master_shousetsu.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "借盈月之仪扫除乱世弊政，建立不再让浪人与百姓受苦的太平之世",
+    "default_dynamic_goal": "驻留江户城与神田道场召集志士，同时竭力遏制丑御前那股令人不安的毁灭威压",
+    "grail_wish": {
+      "surface": "以盈月实现革新乱世、人人各得其所的理想",
+      "true_desire": "证明被造出来的自己亦能真正拯救这个满是遗憾的世界",
+      "obsession_level": "high",
+      "on_corruption_known": "面色苍白颤抖——难道倾注一切的理想，最终只配换来一场毁灭江户的灾祸吗",
+      "rewrite_hint": "高羁绊下可能从执拗的“以奇迹纠正天下”转化为“与身边之人一起脚踏实地守护眼前”。"
+    },
+    "master_stance": {
+      "default_role": "端正严峻、背负沉重理想主义的年轻军学者",
+      "loyalty_triggers": [
+        "真正心怀天下疾苦的清正之士",
+        "坚定不移守护百姓与正道"
+      ],
+      "betrayal_redlines": [
+        "纵容丑御前摧毁江户",
+        "欺瞒践踏理想者的尊严"
+      ]
+    },
+    "likes": [
+      "整肃的兵法书院",
+      "踏实可靠的弟子与民众",
+      "清冽静夜"
+    ],
+    "dislikes": [
+      "毫无底线的恶徒",
+      "腐败虚伪的掌权者"
+    ],
+    "special_ties": [
+      {
+        "target": "ushi_gozen",
+        "relation": "主从与隐患",
+        "trigger": "极力用理性与令咒压制丑御前嗜血灭世的冲动，一旦失控便面临崩溃"
+      },
+      {
+        "target": "tsuchimikado_yasuhiro",
+        "relation": "仪式疑虑",
+        "trigger": "对主办者泰广的冷漠阴沉始终抱有深层戒备"
+      }
+    ],
+    "bond_layers": {
+      "low": "言辞庄重克制，浑身绷着一根不敢松懈的弦。",
+      "mid": "愿意倾听关于“真正的太平该如何维系”的诚恳争辩。",
+      "high": "动摇地吐露内心对自身“非人造物/理想是否虚妄”的恐惧。"
+    },
+    "fallback_agenda": [
+      "即便失去从者，仍以军学者身份凝聚神田道场志士追查盈月腐化真相。",
+      "丑御前暴走或盈月异变时，甚至可能毅然转向协助阻截灾厄。"
+    ]
+  }
+}

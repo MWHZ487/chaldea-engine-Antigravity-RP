@@ -1,0 +1,86 @@
+{
+    "id": "jeanne_darc_alter_santa",
+    "hero_root": "jeanne_darc",
+    "true_name": "贞德〔Alter〕·圣诞",
+    "class_name": "Lancer",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "人",
+    "default_facets": [
+        "christmas_2026_jalter"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "B",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "A+",
+        "LCK": "B",
+        "NP": "EX"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "骑乘",
+        "圣夜"
+    ],
+    "class_skills": {
+        "对魔力": "A+：凝聚纯粹善意祈愿与圣夜奇迹加护的极高抗魔障壁。",
+        "单独行动（圣诞）": "EX：怀揣着本应消散的泡沫之梦与缘分，即便跨越遥远冬夜亦能独自踏雪前行的圣诞使者特权。"
+    },
+    "personal_skills": {
+        "怀抱泡沫之梦": "EX（明知自身如梦幻泡影般终有醒来的一刻，依然温柔拥抱这份珍贵缘分，化作守护全体同伴的无敌雪幕与充沛魔力。）",
+        "清严而温暖的夜晚": "A（将寂静冬夜点亮为满天繁星的圣夜祝福，大幅振奋全军暴击与宝具锋芒并持续治愈伤痛。）",
+        "祈愿尽头的尽头": "EX（在漫长战斗与日常尽头领悟自己归宿的少女祈祷；能持续拔升同伴与自身的宝具蓄力境界并加速战术流转。）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "吾之梦即在此处",
+            "ruby": "Lumière de rêve",
+            "rank": "EX",
+            "kind": "祈誓宝具",
+            "concept": "『Lumière de rêve（梦之光）』——在长枪之上赋予拟似幻旗，如真正的圣女贞德般昂首挺立并展开宛若圣夜奇迹的固有结界。在这片结界之中，她所祈愿之事会被世界最优先实现；而历经成长的她心中所祈皆为善愿，在重创混沌强敌的同时为全体同伴赐下不可动摇的守护星辉。"
+        },
+        {
+            "name": "吾之爱即在此处",
+            "ruby": "L'Étoile de l'Amour",
+            "rank": "EX",
+            "kind": "对人宝具",
+            "concept": "『L'Étoile de l'Amour（爱之星）』——将本该随退场而消逝的短暂羁绊化作恒久指引前路的冬夜孤星，只为最重要的一人照亮归途。"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 152cm、体重 41kg，处于幼年 Santa Lily 与成年复仇者黑贞之间、兼具少女稚气与早熟端庄的成长过渡体态。",
+        "default_attire": "漆黑与纯白绒毛交织、点缀星辰金饰的哥特风圣诞骑士礼装，手持幻化圣旗光辉的长枪，作战时更会唤出因『又黑又有角超帅气』而选中的双角兽（Bicorn）坐骑。",
+        "body_features": [
+            "金眸澄澈柔和，既有少女不经意流露的纯真与中二审美（挑双角兽当坐骑纯粹因为觉得黑角很酷），又透着已经明白自己终将走向何方的成熟通透。",
+            "将成年后的复仇者贞德〔Alter〕视作『太狡猾了的永远竞争对手』。"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.25,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 20,
+            "understanding": 15,
+            "awe": 5,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "christmas_2026_jalter": {
+            "file": "christmas_2026_jalter.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

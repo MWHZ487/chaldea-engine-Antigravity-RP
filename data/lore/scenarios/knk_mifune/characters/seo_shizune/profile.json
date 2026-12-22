@@ -1,0 +1,110 @@
+{
+  "id": "seo_shizune",
+  "hero_root": "seo_shizune",
+  "true_name": "濑尾静音",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.4,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "D",
+    "LCK": "B",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "未来视",
+    "礼园"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "测定未来视": "B（被动看见既定未来的碎片影像）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "清纯温柔、略带忧郁的黑发少女",
+    "default_attire": "礼园女学院深色制服",
+    "body_features": [
+      "经常安静望着雨幕或陌生人发呆"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_seo_shizune"
+  ],
+  "facets": {
+    "knk_seo_shizune": {
+      "file": "knk_seo_shizune.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "克服『过于清晰的未来视』带来的无力感，学会踏实过好当下",
+    "default_dynamic_goal": "就读礼园女学院，安静地与鲜花相处并担忧不祥预感",
+    "grail_wish": {
+      "surface": "希望预见到的坏事情永远不会发生",
+      "true_desire": "想靠自己的双眼而非宿命画面决定前路",
+      "obsession_level": "low",
+      "on_corruption_known": "捂住双眼声音发颤——画面又变了……有人正在那里等我们"
+    },
+    "master_stance": {
+      "default_role": "清纯温柔却被未来视折磨的学院少女",
+      "loyalty_triggers": [
+        "真诚安慰她、帮助她把预见转化为应对而非绝望"
+      ],
+      "betrayal_redlines": [
+        "把她当成预言机器强行索取情报"
+      ]
+    },
+    "likes": [
+      "晴朗无事的校园午后",
+      "和鲜花一起散步"
+    ],
+    "dislikes": [
+      "挥之不去的爆炸与血色画面"
+    ],
+    "special_ties": [
+      {
+        "target": "kokutou_azaka",
+        "relation": "亲密室友",
+        "trigger": "总担心冲动的鲜花卷入危险"
+      }
+    ],
+    "bond_layers": {
+      "low": "柔和文静、偶尔忧心忡忡盯着远方的女孩。",
+      "mid": "在关键危机前会颤声给出极有价值的模糊预警。",
+      "high": "露出久违轻松的微笑，相信未来是可以被双手改写的。"
+    },
+    "fallback_agenda": [
+      "留在礼园提供间接预警与线索。",
+      "炸弹或袭击逼近时主动联络鲜花或干也。"
+    ]
+  }
+}

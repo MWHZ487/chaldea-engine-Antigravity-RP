@@ -1,0 +1,77 @@
+{
+    "id": "paul_bunyan",
+    "hero_root": "paul_bunyan",
+    "true_name": "保罗·班扬",
+    "class_name": "Berserker",
+    "gender": "女性（传说原典为巨汉男性，在 FGO 漫画世界观中因诡异炼成以少女姿态现界）",
+    "alignment": "中立·中庸",
+    "attribute": "地",
+    "default_facets": [
+        "giant_lumberjack_girl"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "A",
+        "AGI": "C",
+        "MANA": "E",
+        "LCK": "E",
+        "NP": "C"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "孩童"
+    ],
+    "class_skills": {
+        "狂化": "D（保留完全清晰的日常对话能力与天真性格，唯独在“开拓森林、挥斧砍树”与吃松饼时会展现出毫无顾忌的巨人式蛮干）"
+    },
+    "personal_skills": {
+        "愉快的伙伴们": "A（以美国开拓期伐木营地的欢快氛围鼓舞同伴，极大提升全队的干劲与爆发破坏力）",
+        "豆子汤": "A（以伐木营地热腾腾的传统豆子汤迅速恢复全员的体力与元气）",
+        "爆米花暴风雪": "A（源自北美民俗传说中“炎热到玉米自己炸成漫天爆米花大雪”的荒诞奇谈，瞬间扰乱敌阵防御并极大削弱对手的恢复能力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "令人惊叹的伟业",
+            "ruby": "Marvelous Exploits",
+            "rank": "C",
+            "kind": "对军宝具",
+            "concept": "将北美巨人伐木工开山辟地、脚印化作五大湖的传奇具现化，身躯瞬间膨胀至顶天立地的超巨型巨人形态，一脚踏碎大地、以巨斧横扫出足以改变地貌的恐怖冲击波"
+        }
+    ],
+    "base_body": {
+        "physique": "常态身高可随心在约 130cm 的娇小少女到数十米超巨大巨人之间自由伸缩变化，浅棕短发，呆萌清澈的黑褐眼瞳",
+        "default_attire": "北美开拓风红黑格子法兰绒衬衫、牛仔背带短裤与厚实伐木靴，肩扛一把沉重的大双刃伐木斧，身边常跟着传说中的蓝色巨牛“贝比”",
+        "body_features": [
+            "自由巨大化体质（虽平时是个爱吃松饼、乖巧软萌的小女孩，一旦认真起来瞬间就能变成踩塌山脉的超巨大巨人）",
+            "拓荒时代的单纯与残酷并存（她的本性既充满开拓新天地的纯真喜悦，也无意识地带着工业文明砍伐森林、改造自然的冷酷无感——这正是她偶尔令人微微发怵的深层反差）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 10,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "giant_lumberjack_girl": {
+            "file": "giant_lumberjack_girl.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

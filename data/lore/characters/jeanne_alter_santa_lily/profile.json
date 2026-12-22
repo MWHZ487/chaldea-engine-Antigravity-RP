@@ -1,0 +1,81 @@
+{
+    "id": "jeanne_alter_santa_lily",
+    "hero_root": "jeanne_alter",
+    "true_name": "贞德·Alter·Santa·Lily",
+    "class_name": "Lancer",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "人",
+    "default_facets": [
+        "santa_lily"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "A++",
+        "NP": "A+"
+    },
+    "traits": [
+        "阿尔托莉雅脸",
+        "贞德脸",
+        "龙",
+        "人型",
+        "女性",
+        "善",
+        "孩童"
+    ],
+    "class_skills": {
+        "对魔力": "A+（即便灵基幼年化，仍保有圣女与黑贞德同源的极高抗魔体质，现代魔术几乎无法奏效）"
+    },
+    "personal_skills": {
+        "圣者的礼物": "C（身为圣诞老人的职责具现，将装满祝福与礼物的袋子化作激励同伴、抚平疲惫的温暖奇迹）",
+        "自我变革": "A（为了努力成为“合格的圣诞老人”而不断逼迫自己成长的纯粹意志，令其魔力与斗志迅速凝聚）",
+        "泡沫的梦幻": "EX（因知晓自己源于饮下返老还童药而诞生的短暂灵基，随时可能如泡沫般消散，反而在刹那间激发出耀眼如烟花般的火焰爆发与守护之力，代价是自身承受微弱反噬）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "优雅地高歌吧，那个圣诞节",
+            "ruby": "La Grâce Fille Noël",
+            "rank": "A+",
+            "kind": "对军宝具",
+            "concept": "以圣诞夜的星光与纯洁高歌驱散冬夜寒意，将圣枪化作承载礼物与祝愿的灿烂光流冲刷敌阵，在击退敌人的同时为己方同伴带来温暖鼓舞与治愈"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 141cm，体重 39kg，纤细娇小的幼女体态，及肩银白短发，清澈倔强的琥珀金瞳",
+        "default_attire": "红白毛绒镶边的圣诞老人风格短披风与轻便裙装，手持饰有铃铛与驯鹿纹饰的长柄圣诞枪",
+        "body_features": [
+            "幼年化灵基（由贞德〔Alter〕误饮吉尔伽美什的返老还童药后分离诞生，既有黑贞德的倔强傲娇，又保留了贞德原本的纯真善良）",
+            "随时可能消逝的脆弱感（内心深处藏着对“自己只是虚假圣诞老人、圣诞节结束就会消失”的隐秘不安）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "santa_lily": {
+            "file": "santa_lily.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

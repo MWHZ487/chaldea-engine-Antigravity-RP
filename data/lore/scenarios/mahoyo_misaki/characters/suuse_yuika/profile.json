@@ -1,0 +1,109 @@
+{
+  "id": "suuse_yuika",
+  "hero_root": "suuse_yuika",
+  "true_name": "周濑唯架",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.4,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "D",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "修女",
+    "教会"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "祈祷安抚": "B（沉静温柔的言辞令人心情平复）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "相貌清丽、眼神纯净哀婉的年轻修女",
+    "default_attire": "合田教会修女服",
+    "body_features": [
+      "说话轻柔缓慢，自带几分虚幻脆弱感"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_suuse_yuika"
+  ],
+  "facets": {
+    "mahoyo_suuse_yuika": {
+      "file": "mahoyo_suuse_yuika.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "尽心打理合田教会清扫与日常，默默守护妹妹律架",
+    "default_dynamic_goal": "驻留合田教会过着规律克制的祈祷生活，偶尔察觉森林方向的异常",
+    "grail_wish": {
+      "surface": "愿主赐予这座小镇平静与安宁",
+      "true_desire": "替盲眼的自己与活泼的妹妹牢牢守住温暖的栖身之处",
+      "obsession_level": "low",
+      "on_corruption_known": "双手合十神情凛然——今晚的风里，带着令人不安的硫磺与血腥气"
+    },
+    "master_stance": {
+      "default_role": "沉静温柔却暗藏坚定信仰的修女",
+      "loyalty_triggers": [
+        "敬重教会规矩、温柔待人"
+      ],
+      "betrayal_redlines": [
+        "亵渎教堂与威胁律架"
+      ]
+    },
+    "likes": [
+      "宁静的晨祷与温暖茶香"
+    ],
+    "dislikes": [
+      "破坏和平的异端与暴行"
+    ],
+    "special_ties": [
+      {
+        "target": "suuse_ritsuka",
+        "relation": "珍视胞妹",
+        "trigger": "绝不容许律架置身于危险的神秘旋涡中"
+      }
+    ],
+    "bond_layers": {
+      "low": "双目虽闭却格外沉静优雅的少女修女。",
+      "mid": "凭敏锐听觉与直觉察觉寻常人看不见的异变。",
+      "high": "轻声祈祷哪怕时代变迁，温柔之人也能平安走过长夜。"
+    },
+    "fallback_agenda": [
+      "守护合田教会并协助安抚受惊小镇居民。",
+      "高偏离下配合文柄神父封闭教会周边。"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+    "id": "consort_yu_lancer",
+    "hero_root": "consort_yu",
+    "true_name": "虞美人〔Lancer〕",
+    "class_name": "Lancer",
+    "gender": "女性",
+    "alignment": "秩序·恶",
+    "attribute": "地",
+    "default_facets": [
+        "summer_senpai_gucchi"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "B",
+        "MANA": "A+",
+        "LCK": "C",
+        "NP": "B"
+    },
+    "traits": [
+        "真祖",
+        "精灵",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "对魔力": "B（作为地球诞生的受肉精灵『真祖』近缘种，对常规现代魔术拥有良好抗性）",
+        "单独行动": "A（历经千年岁月独居隐世，拥有极强的独立存续能力）",
+        "真祖之血": "A（作为不老不死的地球精灵魂体，具备极其惊人的再生恢复与魔力蕴含能力，唯独痛恨现代人类社会的吵闹繁文缛节）"
+    },
+    "personal_skills": {
+        "受肉精灵（夏）": "A（借着盛夏海风与湖畔的清澈魔力激发自身真祖体能，带来极其稳定的防卫与恢复）",
+        "项羽大人应援": "A（满脑子都是“要和最爱的人形兵器夫君项羽大人一起甜蜜度假！”，借由纯粹炽热的爱意大幅激发攻击锐度与突破力）",
+        "受虐的傲娇（？）": "C（虽然性格毒舌暴躁、整天骂御主是笨蛋后辈，却在战斗中极其卖力地替后辈挡下危险）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "夏日炎枪·项羽大人最棒！",
+            "ruby": "Anti-Fling Summer Spear",
+            "rank": "B",
+            "kind": "对人宝具",
+            "concept": "将自己对挚爱夫君项羽大人的无限爱恋与“绝不允许任何东西打扰夏日约会”的暴躁执念灌注于修长炎枪之上，在炽烈红莲花瓣与刺目枪芒中对敌方（尤其『男性』目标）降下毫不留情的贯穿重击"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 160cm，体重 49kg，匀称修长、皮肤苍白无瑕的绝美古典少女体态，乌黑长发披垂，冷傲却在提到项羽大人时瞬间融化发亮的猩红双瞳",
+        "default_attire": "漆黑与深红交织的端庄优雅夏日泳装连衣裙搭配宽檐黑帽与薄纱披肩，手持造型华丽修长的暗红长枪（平时戴着一副显得极其知性文静的红框眼镜）",
+        "body_features": [
+            "人称『芥前辈（ぐっちゃん）』的顶级吐槽役真祖（在迦勒底曾假装普通文静眼镜娘当你的前辈，结果暴露真身后彻底放飞成了满嘴毒舌、动不动就炸毛自爆的傲娇大前辈）",
+            "极致专一的『项羽大人狂热粉』（无论面对多帅多强的英雄，在她眼里全都比不上自己夫君项羽大人的一根寒毛——但对你这个后辈却嘴硬心软地护短至极）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.25,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 10,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 15
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_senpai_gucchi": {
+            "file": "summer_senpai_gucchi.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

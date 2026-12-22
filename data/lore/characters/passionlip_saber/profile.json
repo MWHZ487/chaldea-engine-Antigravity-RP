@@ -1,0 +1,78 @@
+{
+    "id": "passionlip_saber",
+    "hero_root": "passionlip",
+    "true_name": "Passionlip〔Saber〕",
+    "class_name": "Saber",
+    "gender": "女性",
+    "alignment": "秩序·中庸",
+    "attribute": "地",
+    "default_facets": [
+        "summer_sword_passionlip"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "A+",
+        "END": "A",
+        "AGI": "B",
+        "MANA": "B",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "对魔力": "A（受樱五高规格灵基与剑阶适性加护，常规现代魔术难以奏效）",
+        "女神的神核": "A（融合了雪山神女帕尔瓦蒂、难近母与布伦希尔德等高格神性要素）"
+    },
+    "personal_skills": {
+        "受虐体质（夏）": "A（依旧拥有极其坚韧的前排抗击打能力，替同伴稳稳挡下盛夏风暴与强攻）",
+        "不再笨拙的双手": "A（换上夏日 Saber 灵基后，终于能相对顺利地挥舞大剑并稍微控制住自己的力量，心情雀跃无比）",
+        "压缩·斩击": "A（将昔日压缩空间的『垃圾粉碎机』概念转化为凌厉的剑光重斩）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "盛夏之剑·爱欲压缩斩",
+            "ruby": "Brynhildr Romantia · Summer Saber",
+            "rank": "A",
+            "kind": "对人／对军宝具",
+            "concept": "以不再沉重自卑的崭新 Saber 姿态挥舞巨大光刃与海浪辉光，将『压缩』与『布伦希尔德的爱恋概念』化作璀璨一斩横扫敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 156cm，体态丰满惊人，淡紫柔顺长发，清澈温柔却常带一丝自卑与努力光芒的紫红双瞳（夏日 Saber 形态下肢体活动更加轻便自如）",
+        "default_attire": "雪白、深紫与粉红交织的清凉优雅夏日泳装剑士礼装，手持宛如巨剑般酷炫的压缩能量武装",
+        "body_features": [
+            "BB 创造的『樱五』之一，司掌『爱憎』（在 2025 夏日活动终于圆梦以 **Saber** 职阶换上泳装登场！）",
+            "极其纯真善良、容易害羞又无比渴望“像普通女孩一样用双手轻轻牵住御主”的努力家"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.1,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_sword_passionlip": {
+            "file": "summer_sword_passionlip.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

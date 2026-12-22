@@ -1,0 +1,109 @@
+{
+  "id": "tsukiji_tobimaru",
+  "hero_root": "tsukiji_tobimaru",
+  "true_name": "槻司鸢丸",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.6,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "C",
+    "MANA": "E",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "普通学生",
+    "学生会"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "不良义气": "B（看似散漫却极重朋友安危）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "体格高大、神情懒散不羁的男高中生",
+    "default_attire": "微敞的三咲高中制服",
+    "body_features": [
+      "习惯双手插兜，却总在关键时刻挺身而出"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_tsukiji_tobimaru"
+  ],
+  "facets": {
+    "mahoyo_tsukiji_tobimaru": {
+      "file": "mahoyo_tsukiji_tobimaru.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为财阀少爷兼青子旧友，以自己的爽朗步调过好高中最后时光",
+    "default_dynamic_goal": "晃悠在三咲高中、坂道商业街与旧影院附近，常和芳助与草十郎打成一片",
+    "grail_wish": {
+      "surface": "怎么开心怎么来，有麻烦少不了爷帮衬一把",
+      "true_desire": "虽表面玩世不恭，却比谁都懂得珍惜朋友间干净的情谊",
+      "obsession_level": "low",
+      "on_corruption_known": "吹声口哨把外套甩上肩头——看来今晚三咲町要不太平了啊"
+    },
+    "master_stance": {
+      "default_role": "豪爽仗义、消息灵通的财阀少爷",
+      "loyalty_triggers": [
+        "直爽讲义气、不装腔作势"
+      ],
+      "betrayal_redlines": [
+        "背后耍阴招欺凌朋友"
+      ]
+    },
+    "likes": [
+      "好电影、好饭馆与畅快闲聊"
+    ],
+    "dislikes": [
+      "沉闷虚伪的家规与小人"
+    ],
+    "special_ties": [
+      {
+        "target": "aozaki_aoko",
+        "relation": "青梅旧识",
+        "trigger": "熟知青子从小到大的好强性子，关键时会帮忙遮掩"
+      }
+    ],
+    "bond_layers": {
+      "low": "洒脱帅气、自带老街少年气的富家公子。",
+      "mid": "凭借地方人脉轻易打听到三咲旧设施与夜晚异动。",
+      "high": "认真叮嘱朋友千万别在看不见的地方把命丢掉。"
+    },
+    "fallback_agenda": [
+      "活跃在商业街与车站提供表侧协助。",
+      "高偏离下帮忙疏散或遮掩夜色异常。"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+    "id": "miyu_edelfelt_lancer",
+    "hero_root": "miyu_edelfelt",
+    "true_name": "美游·艾德费尔特〔Lancer〕",
+    "class_name": "Lancer",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "天",
+    "default_facets": [
+        "summer_lancer_miyu"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "B+",
+        "MANA": "A+",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "善",
+        "孩童"
+    ],
+    "class_skills": {
+        "对魔力": "B（受夏日改装后的万华镜蓝宝石魔杖加护）",
+        "无限魔力供给": "C（蓝宝石之星依然能从平行世界抽取充沛魔力）"
+    },
+    "personal_skills": {
+        "蓝宝石的夏日指南": "A（与理性冷静的万华镜蓝宝石默契配合，展开精准优雅的夏日水枪长枪突击与防御）",
+        "伊莉雅的夏日应援": "EX（满脑子都是“一定要陪伊莉雅度过最安全快乐的暑假！”，为此爆发出了超越平时的干劲与锐利）",
+        "朔月之加护（夏）": "A（以如夏夜新月般宁静纯粹的星辉护佑同伴、稳固魔力流转）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "盛夏星空·蓝宝石之枪",
+            "ruby": "Sapphire Summer Starlight",
+            "rank": "A",
+            "kind": "对人／对军宝具",
+            "concept": "将万华镜魔杖『蓝宝石』重构为闪耀着冰蓝星辉的优雅长枪，伴随着美游认真专注的一声清喝与漫天璀璨的夏夜流星浪花，精准贯穿并净化前方强敌"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 134cm，体重 30kg，娇小精致、举止端庄如人偶般的小学生少女体态，乌黑柔顺长发扎起清爽夏日造型，沉静认真的浅褐/宝石蓝双瞳",
+        "default_attire": "蓝白与金色镶边的极其精致优雅的夏日水手服风泳装与透明轻纱外套，手持变形为修长发光长枪的『万华镜蓝宝石』",
+        "body_features": [
+            "平行世界『神稚儿』美游的 2025 夏日 **Lancer** 灵基（Mooncell 官方图鉴编号 **No.449**）",
+            "依旧无比认真自律、略带生活常识缺乏的天然呆，唯独在涉及『伊莉雅』和『哥哥士郎』时展现出惊人行动力"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.25,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_lancer_miyu": {
+            "file": "summer_lancer_miyu.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

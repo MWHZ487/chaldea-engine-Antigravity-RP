@@ -1,0 +1,121 @@
+{
+  "id": "zheng_chenggong",
+  "hero_root": "zheng_chenggong",
+  "true_name": "郑成功",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.9,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "C",
+    "MANA": "D",
+    "LCK": "B",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "统帅",
+    "御主",
+    "海商"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "将星统率": "B（擅长组织海上补给、舰队协防与多兵种合击）",
+    "武艺": "C（兼修文韬武略与实用刀剑防身）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "气宇轩昂的青年将领，身姿挺拔沉稳",
+    "default_attire": "明式改良武袍与深色披风",
+    "body_features": [
+      "目光锐利如鹰，自带久居上位统帅的气度"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.1,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsr_master_zheng"
+  ],
+  "facets": {
+    "fsr_master_zheng": {
+      "file": "fsr_master_zheng.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "夺得盈月之仪达成光复故国与拯救黎民的宏大夙愿",
+    "default_dynamic_goal": "以品川港商船据点统筹人力与海上补给，和周瑜权衡江户各派局势",
+    "grail_wish": {
+      "surface": "以正当光明之势赢下盈月之仪，挽救摇摇欲坠的故土与苍生",
+      "true_desire": "纵使倾尽心血与生命，也要为苦难故人争出一线光明生路",
+      "obsession_level": "high",
+      "on_corruption_known": "神色骤凛陷入漫长沉默——若盈月会带来新的灾祸，即便舍弃自身夙愿也绝不容许祸及江户"
+    },
+    "master_stance": {
+      "default_role": "光明磊落、注重信义与大局的统帅御主",
+      "loyalty_triggers": [
+        "仁义重诺、体恤苍生",
+        "有胆略共商大计的可靠盟友"
+      ],
+      "betrayal_redlines": [
+        "背信弃义或虐杀无辜",
+        "投机取巧玷污将帅道义"
+      ]
+    },
+    "likes": [
+      "海风与战船部署",
+      "真诚豪爽的志士",
+      "棋局兵法推演"
+    ],
+    "dislikes": [
+      "小人奸计",
+      "视百姓为草芥的暴政"
+    ],
+    "special_ties": [
+      {
+        "target": "zhou_yu",
+        "relation": "主从知音",
+        "trigger": "完全信赖周瑜的火计与格局眼光"
+      },
+      {
+        "target": "dorothea_coyett",
+        "relation": "海权对立",
+        "trigger": "与荷兰东印度公司血统的多罗蒂娅在港口航路与立场上有微妙张力"
+      }
+    ],
+    "bond_layers": {
+      "low": "气质沉稳威严，礼节周全而自带将军气场。",
+      "mid": "坦率认可有担当的豪杰，乐于结下互不背叛的盟约。",
+      "high": "轻叹故土烽烟未歇，肩上承载着太多人的期盼不敢倒下。"
+    },
+    "fallback_agenda": [
+      "即便失去 Archer 席位，仍凭品川航路与旧部情报网在江户斡旋求存。",
+      "高偏离下优先率部筑防保护港口民众与盟友撤离。"
+    ]
+  }
+}

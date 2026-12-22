@@ -1,0 +1,78 @@
+{
+  "id": "van_gogh_miner",
+  "hero_root": "van_gogh",
+  "true_name": "梵高〔Miner〕",
+  "class_name": "Lancer",
+  "gender": "女性（融合克吕提厄水仙花精灵之梵高拟似体）",
+  "alignment": "混沌·恶",
+  "attribute": "地",
+  "default_facets": [
+    "miner_artist_gogh"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "B",
+    "MANA": "A",
+    "LCK": "E",
+    "NP": "A"
+  },
+  "traits": [
+    "领域外生命",
+    "人型",
+    "女性"
+  ],
+  "class_skills": {
+    "领域外生命": "C（虽仍留有外神星辉的微弱痕迹，但在矿工装束下显得更加脚踏实地）",
+    "道具作成": "B（擅长使用十字镐挖掘矿石、调配颜料并制作奇趣可爱的小道具）"
+  },
+  "personal_skills": {
+    "矿工的执着": "A（重现梵高生前曾深入比利时博里纳日煤矿传教、与底层矿工同甘共苦的悲悯过往，激发极强的团队鼓舞与抗压韧性）",
+    "向日葵的微光": "B（以如火焰般炽热的艺术灵感鼓舞同伴，带来暴击与魔力涌动）",
+    "星月夜的祈祷": "A（在漆黑压抑的矿洞深处依然仰望星空、誓要画下希望之光的纯粹执念）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "于矿井深渊，掘出星辰之火",
+      "ruby": "Borinage Starlight",
+      "rank": "A",
+      "kind": "对人／结界宝具",
+      "concept": "高举散发着璀璨向日葵金光的矿工十字镐狠狠挥击大地，在漆黑矿洞幻影中迸发出无数如《星月夜》般流动旋转的灿烂星光与矿火，既给予目标强力痛击，又温暖照亮并鼓舞己方全体"
+    }
+  ],
+  "base_body": {
+    "physique": "身高约 155cm，体重约 44kg（与常态梵高相同），纤细略带柔弱神经质却充满生命张力的少女体态，浅金微绿挑染蓬松短发，闪烁着敏锐狂热又温柔不安光芒的碧蓝双瞳",
+    "default_attire": "略显宽大可爱、沾着点点炭灰与向日葵涂鸦的复古矿工背带裤工装、探照头灯安全帽，手里紧握着一把炫酷发光的巨大十字镐长枪",
+    "body_features": [
+      "重现梵高生前『博里纳日煤矿时期』的特别矿工灵基（不同于 Foreigner 时期随时怕自己发疯的紧绷，Miner 梵高多了几分干劲十足、爱笑爱吐槽的接地气活力）",
+      "依旧无比可爱的『诶嘿嘿~』冷笑话与对御主的重度依赖"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "miner_artist_gogh": {
+      "file": "miner_artist_gogh.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+    "id": "illyasviel",
+    "hero_root": "illyasviel_prisma",
+    "true_name": "伊莉雅丝菲尔·冯·爱因兹贝伦",
+    "class_name": "Caster",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "人",
+    "default_facets": [
+        "prisma_magical_girl"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "E",
+        "END": "C",
+        "AGI": "C",
+        "MANA": "B",
+        "LCK": "A",
+        "NP": "A+"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "善",
+        "孩童"
+    ],
+    "class_skills": {
+        "对魔力": "B（受万华镜魔杖红宝石加护，对常规低中阶现代魔术拥有极高抗性）",
+        "无限魔力供给": "C（红宝石之星可从平行世界源源不断抽取魔力，极大缓解自身与御主的供魔压力）"
+    },
+    "personal_skills": {
+        "愉快型魔术礼装": "A（与爱吐槽、性格恶劣却极度可靠的万华镜魔杖『红宝石之星』配合，瞬间展开飞行、防护与高火力魔力炮击）",
+        "自然之婴": "B（天真烂漫却蕴含圣杯容器潜质的纯真灵魂，赋予她在绝境中化险为夷的坚韧与抵抗异常的守护）",
+        "可疑的药": "A（红宝石偷偷调配的奇异秘药，能迅速恢复体力与伤势，偶尔附带令人哭笑不得的副作用）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "多元重奏饱和炮击",
+            "ruby": "Quintett Feuer",
+            "rank": "A+",
+            "kind": "对人宝具",
+            "concept": "将红宝石魔杖抽取的庞大平行世界魔力与伊莉雅自身『想象力具现』的奇迹完全解放，以五重光翼与极致魔力炮击轰碎敌阵，但超负荷爆发后会令娇小身躯陷入短暂的脱力与虚弱"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 133cm，体重 29.5kg，娇小可爱的小学生少女体态，柔顺银白长发，清澈明亮的绯红双瞳",
+        "default_attire": "粉白相间、带有缎带与蕾丝花边的华丽魔法少女礼装（变身形态），手持会说话的星形魔杖“万华镜红宝石”",
+        "body_features": [
+            "平行世界『魔法少女☆伊莉雅』出身（并非冬木圣杯战争中背负残酷命运的爱因兹贝伦人造人，而是成长在温暖家庭里的普通元气小学生）",
+            "与魔杖红宝石的相声搭档（红宝石经常毒舌捉弄伊莉雅，但在生死关头绝不掉链子）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 10,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "prisma_magical_girl": {
+            "file": "prisma_magical_girl.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

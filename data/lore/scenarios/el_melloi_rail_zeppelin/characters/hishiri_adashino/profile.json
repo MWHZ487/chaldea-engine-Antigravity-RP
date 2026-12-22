@@ -1,0 +1,131 @@
+{
+  "id": "hishiri_adashino",
+  "hero_root": "hishiri_adashino",
+  "true_name": "化野菱理",
+  "class_name": null,
+  "role": "magus",
+  "gender": "女",
+  "alignment": "秩序·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.78,
+  "stance": "territorial_neutral",
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "B+",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "魔术师",
+    "时钟塔",
+    "法政科"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "法政科情报网与封口术": "A（掌管时钟塔内部监察与隐匿，擅于借规则与人情将对手逼入死角）",
+    "蛇骨使魔·暗线侦察": "B（饲养以蛇为意象的微细使魔，悄无声息监听车厢异动）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "优雅端庄却自带蛇类般危险寒意的东方女性，黑发低盘，唇角常挂着令人看不透真意的柔婉微笑。",
+    "default_attire": "简洁干练的墨黑英伦大衣与深色和风细节配饰，举手投足无懈可击。",
+    "body_features": [
+      "细长而锐利的丹凤眼",
+      "从容优雅的执扇/扣指动作",
+      "永远先人一步出现在关键现场的神秘感"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 10,
+      "respect": 20,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 20
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "借法政科职权清扫时钟塔潜在祸端，同时暗中达成自身与蛇系魔术/过往有关的隐秘目的",
+    "default_dynamic_goal": "借魔眼搜集列车事件近距离监视埃尔梅罗二世与哈特雷斯动向，顺手回收关键情报",
+    "grail_wish": {
+      "surface": "只是恪尽职守维护魔术世界的神秘隐匿与时钟塔秩序",
+      "true_desire": "在所有棋手之间始终立于执子者的高位，绝不容许自己沦为被牺牲的棋子",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷静记录情报并考虑如何趁机向对手施压"
+    },
+    "master_stance": {
+      "default_role": "笑里藏刀、亦敌亦友的法政科情报官",
+      "loyalty_triggers": [
+        "懂得等价交换且守口如瓶",
+        "展现出值得法政科投资的手腕"
+      ],
+      "betrayal_redlines": [
+        "在公共面前暴露重大神秘",
+        "愚蠢地掀翻她苦心经营的棋盘"
+      ]
+    },
+    "likes": [
+      "干净利落的情报交易",
+      "有趣的心理博弈",
+      "醇厚抹茶"
+    ],
+    "dislikes": [
+      "不守规矩的鲁莽蠢货",
+      "毫无保留的情感宣泄"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "最有趣的合作兼敲诈对象",
+        "trigger": "总爱在二世缺情报时笑眯眯抛出带毒刺的交换条件"
+      },
+      {
+        "target": "doctor_heartless",
+        "relation": "曾暗通款曲的危险人物",
+        "trigger": "若哈特雷斯失控过界，会毫不犹豫抽身乃至反戈"
+      }
+    ],
+    "bond_layers": {
+      "low": "柔声细语滴水不漏，句句都在试探你的筹码。",
+      "mid": "偶尔分享一条足以扭转推理走向的隐秘情报作为『投资』。",
+      "high": "轻笑一声承认对你刮目相看，愿意在法政科档案里替你抹掉麻烦的尾迹。"
+    },
+    "dream_tiers": {
+      "stage_1": "雾气缭绕的伦敦石廊，无数看不见的细丝在权柄指尖悄然收紧。",
+      "stage_2": "微小的白蛇悄然滑过法政科密档，带回尘封已久的君主名录。",
+      "stage_3": "列车窗玻璃映出她冷静旁观的侧颜，仿佛早已算尽众生抉择。",
+      "stage_4": "即便在最阴暗的算计里，她也会为真正敬重之人留出最后一道退路。"
+    },
+    "fallback_agenda": [
+      "趁列车混乱悄悄锁定哈特雷斯的伪仪式证据，视局势决定倒向哪一方",
+      "在艾因纳什之森危机后负责封锁神秘并收编关键证人"
+    ]
+  }
+}

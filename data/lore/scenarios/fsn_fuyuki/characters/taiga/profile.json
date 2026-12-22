@@ -1,0 +1,62 @@
+{
+  "id": "taiga",
+  "hero_root": "taiga",
+  "true_name": "藤村大河",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.6,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "-",
+    "LCK": "EX",
+    "NP": "-"
+  },
+  "traits": ["人类", "普通人", "冬木"],
+  "class_skills": {},
+  "personal_skills": {
+    "剑道": "B（全国级剑道好手，但完全属于表侧体育范畴）",
+    "强运": "A（莫名其妙避开无数暗流与危机的天然直觉）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约165cm，浅棕色短发、神采飞扬、动作风风火火的年轻女教师",
+    "default_attire": "休闲外套与长裤，或学校教师日常装",
+    "body_features": [
+      "性格豪爽热情，对魔术与圣杯战争一无所知",
+      "常把卫宫邸当自家食堂蹭饭，极其关心士郎的安危"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.2,
+      "affection": 0.3,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 25,
+      "respect": 10,
+      "affection": 25,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 0
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": ["fsn_npc_taiga"],
+  "facets": {
+    "fsn_npc_taiga": {
+      "file": "fsn_npc_taiga.md",
+      "tags": ["scenario:fsn_fuyuki"],
+      "default": true
+    }
+  }
+}

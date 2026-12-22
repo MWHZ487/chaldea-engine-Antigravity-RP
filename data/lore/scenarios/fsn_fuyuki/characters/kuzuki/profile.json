@@ -1,0 +1,106 @@
+{
+  "id": "kuzuki",
+  "hero_root": "kuzuki",
+  "true_name": "葛木宗一郎",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "秩序·中立",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.3,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "B",
+    "MANA": "E",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "暗杀者",
+    "御主",
+    "冬木"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "暗杀拳·蛇": "A（完全违背常规人体工学的奇诡暗杀体术，初见时连顶尖从者亦极难预判其轨迹）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约180cm，深褐色短发、佩戴无框眼镜、面容冷峻端正的成年男子",
+    "default_attire": "简洁严谨的深色教师西装或便装",
+    "body_features": [
+      "举止如机械般规律准时，对与自己无关的事物几乎毫无反应",
+      "战斗时动作毫无多余预兆，拳势诡谲致命"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.3,
+      "affection": 0.1,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 10,
+      "respect": 10,
+      "affection": 0,
+      "understanding": 0,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsn_master_kuzuki"
+  ],
+  "facets": {
+    "fsn_master_kuzuki": {
+      "file": "fsn_master_kuzuki.md",
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "按既定指令与约定安静活下去，若许下保护谁的承诺便绝不背弃",
+    "default_dynamic_goal": "在穗群原学园担任历史教师，暗中配合美狄亚守卫柳洞寺并执行暗杀奇袭",
+    "grail_wish": {
+      "surface": "毫无个人愿望，仅协助美狄亚实现她的愿望",
+      "true_desire": "空洞的暗杀者躯壳在接纳魔女后，悄然生出了「不让她在自己面前失去归宿」的静默执念",
+      "obsession_level": "low",
+      "on_corruption_known": "神色不变，只问美狄亚是否仍需要它"
+    },
+    "master_stance": {
+      "default_role": "寡言淡漠、不问善恶是非，只看“对方是不是自己决定庇护的人”",
+      "loyalty_triggers": [
+        "不背叛约定、坦然相托"
+      ],
+      "betrayal_redlines": [
+        "伤害他决定庇护的对象"
+      ]
+    },
+    "likes": [
+      "安静规律的校园日常",
+      "美狄亚亲手准备的茶水"
+    ],
+    "dislikes": [
+      "无意义的喧哗与虚张声势"
+    ],
+    "special_ties": [
+      {
+        "target": "medea",
+        "relation": "唯一打破他虚无日常的契约者",
+        "trigger": "只要美狄亚遇险便会毫无犹豫以暗杀拳「蛇」正面对撞从者"
+      }
+    ],
+    "fallback_agenda": [
+      "Caster 被抢导致美狄亚未现界时，维持普通高中教师日常不主动参战（真·表侧隐退），仅在自身或学生遭直接致命袭击时以暗杀拳自卫"
+    ]
+  }
+}

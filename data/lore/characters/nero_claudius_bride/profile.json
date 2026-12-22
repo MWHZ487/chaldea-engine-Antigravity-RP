@@ -1,0 +1,80 @@
+{
+    "id": "nero_claudius_bride",
+    "hero_root": "nero_claudius",
+    "true_name": "尼禄·克劳狄乌斯〔新娘〕",
+    "class_name": "Saber",
+    "gender": "女性",
+    "alignment": "混沌·花嫁",
+    "attribute": "人",
+    "default_facets": [
+        "bride_emperor_of_roses"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "B",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "E",
+        "LCK": "A",
+        "NP": "B+"
+    },
+    "traits": [
+        "罗马",
+        "女性",
+        "王",
+        "人型",
+        "新娘"
+    ],
+    "class_skills": {
+        "对魔力": "C",
+        "骑乘": "B"
+    },
+    "personal_skills": {
+        "予天以星": "A（以皇帝的祝福强化同伴的斗志与魔力回流）",
+        "予地以花": "A（赐予同伴攻击增益与生机）",
+        "予人以爱": "A（以无私之爱抚平创伤并稳固灵基）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "星驰终幕之蔷薇",
+            "ruby": "Fax Caelestis",
+            "rank": "B+",
+            "kind": "对人宝具",
+            "concept": "以纯白与蔷薇花瓣化作流星般的烈焰剑舞贯穿强敌，宣告华丽而炽热的爱之终幕"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 150cm，体重 42kg；娇小耀眼、自信满满的金发少女皇帝，碧绿双瞳闪耀着热情",
+        "default_attire": "缀满拉链与玫瑰装饰的纯白婚纱式战裙，手持原初之火的红金大剑",
+        "body_features": [
+            "与原版尼禄同源的皇帝灵基",
+            "兼具强力团队祝福与单体炽焰爆发"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 5,
+            "awe": 5,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "bride_emperor_of_roses": {
+            "file": "bride_emperor_of_roses.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

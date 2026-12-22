@@ -1,0 +1,145 @@
+{
+  "id": "samson",
+  "hero_root": "samson",
+  "true_name": "参孙",
+  "class_name": "Berserker",
+  "slot": "rogue_berserker",
+  "master_id": null,
+  "gender": "男性",
+  "alignment": "中立·善",
+  "attribute": "地",
+  "tier": 4,
+  "stats": {
+    "STR": "A+",
+    "END": "A+",
+    "AGI": "E",
+    "MANA": "B",
+    "LCK": "D",
+    "NP": "A"
+  },
+  "traits": [
+    "人型",
+    "神性",
+    "Berserker",
+    "无主从者",
+    "江户"
+  ],
+  "class_skills": {
+    "狂化": "B（拥有骇人怪力与冲动，但尚存清晰是非感与守诺之心）"
+  },
+  "personal_skills": {
+    "神赐怪力": "A+（长发存留时拥有徒手震塌石柱与巨兽的绝对神力）",
+    "不屈的誓约": "B（绝不背弃已许下的守护诺言）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "坍塌神殿之柱",
+      "ruby": "Samson",
+      "rank": "A",
+      "kind": "对城/对军宝具",
+      "concept": "以压倒性神赐怪力撼动并崩毁敌方阵地与厚重堡垒。"
+    }
+  ],
+  "base_body": {
+    "physique": "高大魁梧、披着蓬乱绿发、肌肉如岩石般隆起的沉默巨汉",
+    "default_attire": "破旧简洁的暗褐色布甲与麻绳腰带，徒手便可劈裂巨木",
+    "body_features": [
+      "外表粗犷骇人，实则在吉原三浦屋前像忠诚沉稳的守护门神"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "judge_of_israel"
+  ],
+  "facets": {
+    "judge_of_israel": {
+      "file": "judge_of_israel.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "守护高尾太夫与吉原三浦屋的安宁，不再重演遭背叛后毁灭一切的悲剧",
+    "default_dynamic_goal": "静默镇守吉原三浦屋守卫结界，非侵入据点或主动挑衅绝不发动攻击",
+    "grail_wish": {
+      "surface": "不求盈月之愿，只盼太夫与这里的人能够笑到最后",
+      "true_desire": "这次要以守护者的身份撑住屋檐，而不是亲手拉塌神殿",
+      "obsession_level": "low",
+      "on_corruption_known": "闷声摇头握紧拳头——坏东西若敢伤到太夫，砸烂便是"
+    },
+    "master_stance": {
+      "default_role": "沉默厚重的护卫巨汉",
+      "loyalty_triggers": [
+        "真诚善待吉原诸人",
+        "坦荡诚实、从不欺骗"
+      ],
+      "betrayal_redlines": [
+        "伤害或挟持高尾太夫",
+        "趁人不备使诈背叛信任"
+      ]
+    },
+    "likes": [
+      "安静温暖的灯火",
+      "丰盛的肉食与烈酒",
+      "守信用的人"
+    ],
+    "dislikes": [
+      "虚伪的诱惑与出卖",
+      "强迫弱者卖命的恶徒"
+    ],
+    "special_ties": [
+      {
+        "target": "takao_dayu",
+        "relation": "守护誓约",
+        "trigger": "高尾太夫遭遇危险时会瞬间爆发出毫不妥协的狂战士怪力"
+      },
+      {
+        "target": "miyamoto_musashi",
+        "relation": "同屋熟人",
+        "trigger": "与常来蹭饭的武藏相谈甚欢"
+      }
+    ],
+    "bond_layers": {
+      "low": "沉默如山岳般矗立，声线低沉朴拙。",
+      "mid": "对诚挚善良的访客露出笨拙的温和。",
+      "high": "低声承认自己依然害怕这份怪力会失控伤及珍视之人。"
+    },
+    "fallback_agenda": [
+      "继续独立守护吉原三浦屋。",
+      "局势剧变时优先护送高尾太夫与吉原百姓逃离战火。"
+    ],
+    "dream_tiers": {
+      "stage_1": "沉重石柱微不可察的颤动与干燥沙尘气味，宽厚身影如山岳般静立暗处。",
+      "stage_2": "自幼被赋予压倒性神赐怪力的孤独之人，从未真正懂得如何收敛自己的力量。",
+      "stage_3": "被背叛、被夺去双目与力量，最终在绝望中亲手拉塌神殿与敌偕亡的震天轰鸣。",
+      "stage_4": "害怕怪力失控伤及珍视之人，这一次不再想摧毁一切，只愿以守护者之姿稳稳撑住屋檐。"
+    }
+  },
+  "home_base": "yoshiwara_miuraya",
+  "patrol_zone": [
+    "yoshiwara_miuraya"
+  ],
+  "roam_mode": "bound",
+  "catalog_no": 1002
+}

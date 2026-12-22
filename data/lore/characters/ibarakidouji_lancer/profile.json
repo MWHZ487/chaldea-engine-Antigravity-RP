@@ -1,0 +1,79 @@
+{
+    "id": "ibarakidouji_lancer",
+    "hero_root": "ibarakidouji",
+    "true_name": "茨木童子",
+    "class_name": "Lancer",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "地",
+    "default_facets": [
+        "summer_festival_oni"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "A",
+        "END": "B",
+        "AGI": "B",
+        "MANA": "C",
+        "LCK": "C",
+        "NP": "B"
+    },
+    "traits": [
+        "魔性",
+        "鬼",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "对魔力": "C（换装枪阶灵基后保留基础抗魔能力，能抵消低阶咏唱魔术）",
+        "狂化": "E（大幅收敛了狂阶时的暴躁乱咬，满脑子都是“夏日祭典、烟花、刨冰和向酒吞炫耀！”的欢快鬼族本能）"
+    },
+    "personal_skills": {
+        "鬼种之魔（夏）": "A（将大江山鬼族天生的强悍魔力与怪力融入夏日祭典热情之中，大幅提升己方全员的攻势与爆发威力）",
+        "盛夏的烟花": "A（源自对人类夏日祭典璀璨烟花的狂热喜爱，在战场上以绚烂爆裂的火光吸引视线并凝聚致命一击的破绽锁定）",
+        "大江山之夏": "B（在酷暑与喧闹祭典中如鱼得水，不仅极大强化自身火炎枪术与爆发力，更能有效抵御敌方异常干扰）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "愚神礼赞·一条戾桥",
+            "ruby": "Gushin Reisan · Ichijou Modoribashi",
+            "rank": "B+",
+            "kind": "对人宝具",
+            "concept": "将生前在京都一条戾桥遭渡边纲斩断手臂的惨痛执念，在夏威夷海滩与祭典烟花的奇妙催化下彻底爆裂重构——化作手持巨大火焰长枪（及飞弹般射出的燃烧鬼手）冲天而起、如特大号夏日烟花般将单体强敌轰上夜空炸裂的狂野绝杀"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 147cm，体重 50kg（含鬼族极高密度肌肉骨骼），娇小玲珑却蕴含惊人怪力，亮金橘色炸毛长发，额生鲜红鬼角，野性骄傲却极易被甜食收买的赤金双瞳",
+        "default_attire": "色彩艳丽的夏日祭典和风比基尼泳装搭配轻薄浴衣短罩衫与鬼面饰物，手持一把装饰着夏日烟花与祭典元素、燃烧着鬼火的长柄大枪（及巨型鬼爪）",
+        "body_features": [
+            "大江山头号『甜食党』小鬼头（只要塞给她一根夏威夷彩虹刨冰、巧克力香蕉或苹果糖，刚才还张牙舞爪喊着“人类休想命令吾！”的小鬼立刻就会乖乖蹲在一边幸福地舔冰激凌）",
+            "极其好哄又极其护短（虽然整天摆出大江山鬼王二把手的傲慢架子，实际上单纯直白到极点，连被夸一句都会得意地把鬼角翘上天）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 10,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 20
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_festival_oni": {
+            "file": "summer_festival_oni.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

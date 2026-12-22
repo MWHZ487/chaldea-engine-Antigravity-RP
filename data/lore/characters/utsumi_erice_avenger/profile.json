@@ -1,0 +1,80 @@
+{
+  "id": "utsumi_erice_avenger",
+  "hero_root": "utsumi_erice",
+  "true_name": "宇津见绘里濑〔Avenger〕",
+  "class_name": "Avenger",
+  "gender": "女性",
+  "alignment": "混沌·中庸",
+  "attribute": "人",
+  "default_facets": [
+    "summer_avenger_erice"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "C",
+    "END": "D",
+    "AGI": "A",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "A"
+  },
+  "traits": [
+    "神性（与死神血脉关联）",
+    "人型",
+    "女性",
+    "复仇者"
+  ],
+  "class_skills": {
+    "复仇者": "B（将“为什么大家都能轻松开心玩水、只有我还是这么怕生别扭”的小小怨念化作夏夜动力）",
+    "忘却补正": "B（依然清晰铭记着自己身为死神狩猎违规从者的过往）",
+    "自我回复（魔力）": "B（借助夏日夜风与恶灵共鸣维持充沛魔力）"
+  },
+  "personal_skills": {
+    "夏夜的死神": "A（在漆黑夜晚与海滨氛围下爆发极强的恶灵侵蚀与对『诅咒』目标的恐怖暴击压制力）",
+    "恶灵的玩笑": "B（指挥体内温顺下来的小恶灵们布置出其不意的夏夜束缚陷阱，封锁敌方行动）",
+    "苍蓝之海的誓言": "A（克服内心的害羞与自卑，为了守护珍贵的旅行者与御主而挥出更加致命的斩击）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "天沼矛·夏之暗潮",
+      "ruby": "Amenonuhoko · Summer",
+      "rank": "A",
+      "kind": "对人宝具",
+      "concept": "将寄宿于体内的恶灵化作沸腾的漆黑夏夜海潮与无数咒缚印记，伴随着少女倔强却耀眼的挥击，对身负『诅咒』的强敌降下足以贯穿灵魂的绝命打击"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 159cm，体重 46kg，纤细匀称、带着十四岁酷少女独有的青涩与傲娇魅力，深黑长发挑染一缕亮蓝绿，双瞳清澈如夏夜深海",
+    "default_attire": "漆黑与深蓝交织、带有酷飒街头连帽衫与沙滩泳衣设计的时尚夏夜泳装，手里握着散发出不祥蓝光的改造神代武器与海滩球（？）",
+    "body_features": [
+      "比枪阶更加坦率一点点的『夏夜傲娇小酷妹』（换上泳装参加夏日活动，虽然嘴上依然抱怨人太多好烦，其实早就偷偷期待着和御主一起玩烟花很久了）",
+      "极其恐怖的『对咒诅单体核弹』（一旦给敌方挂满诅咒印记，爆发出的单点杀伤力足以令顶级大boss胆寒）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "summer_avenger_erice": {
+      "file": "summer_avenger_erice.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

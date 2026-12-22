@@ -1,0 +1,79 @@
+{
+    "id": "helena_archer",
+    "hero_root": "helena_blavatsky",
+    "true_name": "海伦娜·布拉瓦茨基",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "人",
+    "default_facets": [
+        "summer_nyarf_grandma"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "E",
+        "END": "D",
+        "AGI": "C",
+        "MANA": "A",
+        "LCK": "A",
+        "NP": "A"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "C（换装夏日弓兵灵基后具备基础抗魔体质，能抵消低阶咏唱魔术）",
+        "单独行动": "A（在盛夏海滩与夏日竞速赛场上活力全开，即便脱离御主魔力供给亦能独自操纵浮空魔导装置自由行动）",
+        "道具作成": "B（保留神智学大魔术师的精湛造诣，亲手打造出极其炫酷的科幻风浮空魔导手枪『尼阿尔夫（Nyarf）』与飞行滑板）"
+    },
+    "personal_skills": {
+        "夏之假期！": "A+（在盛夏阳光下彻底享受假期的惬意心情，源源不断地为自己与同伴带来魔力涌动与精神振奋）",
+        "上校的夏季假期": "B（以忠心耿耿的神秘学魔导人偶『上校』展开防护屏障并抵御敌方异常干扰）",
+        "尼阿尔夫！": "B+（启用融合了亚特兰蒂斯与利莫里亚超古代科技想象的神秘水枪/魔导步枪，精准压制敌方魔术防线并大幅提升自身射击出力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "金星神·白银圆盘",
+            "ruby": "Sanat Kumara Wheel",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "将原本召唤巨型飞碟的神秘学宝具进一步轻量化、科幻化，召唤闪耀璀璨星辉的浮空银白飞轮与超古代利莫里亚光束阵列，在盛夏碧空下倾泻如激光嘉年华般的广域光弹轰击并瓦解敌军防线"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 145cm，体重 38kg，娇小活泼的少女外表（内里依然是慈祥热心的“海伦娜奶奶”），浅紫银白双马尾长发，满眼好奇与活力的碧蓝双瞳",
+        "default_attire": "蓝白与金色镶边的科幻感清凉夏日泳装搭配防晒短外套与墨镜，脚踏浮空魔导滑板，手持造型酷炫的魔导水枪“尼阿尔夫”",
+        "body_features": [
+            "超古代科幻浪漫魂（在盛夏彻底释放了自己对“飞碟、利莫里亚、浮空滑板、激光水枪”的狂热中二浪漫，玩得比年轻人还起劲）",
+            "永远操心的热心老奶奶（一边踩着浮空滑板飙速，一边还不忘叮嘱御主和爱迪生、特斯拉他们多喝水防中暑）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.25,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_nyarf_grandma": {
+            "file": "summer_nyarf_grandma.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

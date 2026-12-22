@@ -1,0 +1,80 @@
+{
+    "id": "quetzalcoatl_samba",
+    "hero_root": "quetzalcoatl",
+    "true_name": "魁札尔·科亚特尔〔桑巴/圣诞〕",
+    "class_name": "Ruler",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "天",
+    "default_facets": [
+        "samba_santa_ruler"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "B+",
+        "END": "B",
+        "AGI": "A",
+        "MANA": "B+",
+        "LCK": "A+",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "王",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "A（作为中南美顶级太阳主神分灵兼裁定者，现代魔术几乎无法奏效）",
+        "女神的神核": "EX（阿兹特克/玛雅最高善神之一的神格结晶，哪怕换上热情的桑巴圣诞装束依然威能不减）"
+    },
+    "personal_skills": {
+        "桑巴的圣诞节": "EX（将巴西狂欢节桑巴舞与圣诞祝福融为一体，以炽热的南美热情瞬间点燃己方全军的斗志与爆发力）",
+        "黄金的摔角手": "A（将原本神代太阳神的权能尽数倾注于华丽的摔角绝技与舞蹈步法之中，令敌方目眩神迷并承受刚猛重击）",
+        "裁定者的羽翼": "A（以太阳神的公正威仪维持圣诞擂台的公平秩序，消除战局中的卑鄙干扰并护佑弱者）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "炎，神亦桑巴",
+            "ruby": "Xiuhcoatl Samba",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "伴随欢快炸裂的巴西桑巴鼓点与漫天彩带，展开绚烂华丽的圣诞狂欢节擂台，挥舞燃烧着烈焰的太阳羽毛与连环摔角飞踢，化作席卷整片战场的赤金火焰桑巴旋风"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 181cm，体重 64kg，高挑健美、小麦色健康肌肤与极具爆发力的线条，金色长发编成热情发辫，明亮炽热的翠绿双瞳",
+        "default_attire": "鲜红与纯白毛绒镶边、点缀着绚烂彩羽与黄金流苏的拉美桑巴风格圣诞狂欢节礼装",
+        "body_features": [
+            "热情过头的四代圣诞老人（坚称“南半球的圣诞节就是大夏天，当然要穿桑巴跳着热舞派礼物啦！”，走到哪里都能把气氛点燃成狂欢节）",
+            "善神大姐姐的公正裁决（在欢笑与热舞之外，依然保有 Ruler 职阶与至高善神的绝对底线）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.3,
+            "affection": 0.25,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "samba_santa_ruler": {
+            "file": "samba_santa_ruler.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

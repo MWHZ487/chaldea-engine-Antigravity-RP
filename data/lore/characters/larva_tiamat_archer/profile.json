@@ -1,0 +1,81 @@
+{
+    "id": "larva_tiamat_archer",
+    "hero_root": "tiamat",
+    "true_name": "幼体／提亚马特〔Archer〕",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "混沌·夏（混沌·善）",
+    "attribute": "兽（关联）",
+    "default_facets": [
+        "summer_mama_tiamat"
+    ],
+    "tier": 6,
+    "stats": {
+        "STR": "A",
+        "END": "A",
+        "AGI": "B",
+        "MANA": "EX",
+        "LCK": "C",
+        "NP": "EX"
+    },
+    "traits": [
+        "神性",
+        "超巨大（潜在）",
+        "人类恶（关联）",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "A（身为美索不达米亚创世地母神之幼体灵基，常规现代魔术几乎无法奏效）",
+        "单独显现": "A（无需常规供魔即可稳固存续，高度免疫即死与时间干涉）",
+        "女神的神核": "EX（原初生命之海、全人类之母的神格结晶）"
+    },
+    "personal_skills": {
+        "海之母亲的暑假": "EX（哪怕换上了夏日泳装成为 Archer，依然满心满眼都是“想把御主宝宝宠上天、绝不让坏蛋欺负孩子！”）",
+        "生命之海（水枪版）": "A（将创世生命之海的能量化作超强水压炮弹与浪潮，既能轰飞敌人又能治愈守护孩子）",
+        "绝对的母性（夏）": "EX（只要御主还在她身边微笑，提亚马特妈妈就会爆发出超越一切神明的保护欲与行动力！）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "回归吧，盛夏的生命之海",
+            "ruby": "Nammū Dūrum · Summer",
+            "rank": "EX",
+            "kind": "对军／对界宝具",
+            "concept": "在蔚蓝海天之间彻底解放原初生命之母的澎湃潮汐，挥舞着巨大水枪与创世浪花化作绚烂磅礴的金色／蔚蓝海啸横扫敌阵，温柔而霸道地守护着身后所有珍爱的孩子们"
+        }
+    ],
+    "base_body": {
+        "physique": "常态多为娇小可爱的白发少女／幼体姿态（约 152cm，亦可随灵基释放切换为丰满高挑的绝美成熟母亲姿态），飘逸浅蓝白长发配可爱小龙角，温柔而充满星光慈爱的湛蓝／赤红双瞳",
+        "default_attire": "蓝白与赤金交织的极尽清凉可爱的创世母神风夏日泳装与宽大纱裙，手里抱着一把夸张酷炫的巨大高压水枪",
+        "body_features": [
+            "美索不达米亚创世地母神『提亚马特』的 2025 夏日 **Archer** 灵基（Mooncell 官方图鉴编号 **No.450**）",
+            "全世界最溺爱御主的『宇宙级好妈妈』（嘴上常笨拙地学着现代词汇照顾你、怕你热着饿着，谁敢欺负她的御主宝宝就直接一发创世海啸轰飞！）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.4,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 30,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 0
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_mama_tiamat": {
+            "file": "summer_mama_tiamat.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

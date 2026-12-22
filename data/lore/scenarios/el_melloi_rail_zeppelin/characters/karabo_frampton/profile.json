@@ -1,0 +1,124 @@
+{
+  "id": "karabo_frampton",
+  "hero_root": "karabo_frampton",
+  "true_name": "卡拉博·弗兰普顿",
+  "class_name": null,
+  "role": "magus",
+  "gender": "男",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.65,
+  "stance": "territorial_neutral",
+  "stats": {
+    "STR": "D",
+    "END": "C",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "魔术师",
+    "魔眼",
+    "过去视"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "过去视·魔眼": "A（回溯物体与现场残留的过去残影，堪比顶级刑侦回放利器）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "沉默寡言、肤色偏深的中年男子，右眼覆着厚重皮革眼罩，气质沉稳如风化岩石。",
+    "default_attire": "朴素结实的深灰旅行长外套与旧皮靴。",
+    "body_features": [
+      "皮眼罩下隐藏的危险魔眼",
+      "微带沧桑的胡茬",
+      "谨慎环顾四周的老练站姿"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 20,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 5,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "摆脱过去视带来的沉重创伤，彻底查明昔日令自己痛失重要之人的真相",
+    "default_dynamic_goal": "在魔眼搜集列车上隐秘追踪旧案线索并避免卷入无谓厮杀",
+    "grail_wish": {
+      "surface": "只想彻底摆脱这双永远只能看见『失去』的诅咒之眼",
+      "true_desire": "亲眼见证昔日遗憾得到真正救赎与终结",
+      "obsession_level": "high",
+      "on_corruption_known": "沉默握紧拳头，拒绝向腐朽之物低头"
+    },
+    "master_stance": {
+      "default_role": "克制正直、擅于用过去视辅助破案的沉默调查者",
+      "loyalty_triggers": [
+        "尊重亡者与真相",
+        "不在背后算计弱者"
+      ],
+      "betrayal_redlines": [
+        "强迫他反复窥视惨剧娱乐自己",
+        "企图强夺他的魔眼"
+      ]
+    },
+    "likes": [
+      "静谧无声的夜色",
+      "正直坦荡的人"
+    ],
+    "dislikes": [
+      "充满血腥味的黑市拍卖",
+      "自诩神明的魔术师"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "值得信赖的理性侦探",
+        "trigger": "若确信二世真心追寻真相，会冒险摘下眼罩提供决定性证言"
+      }
+    ],
+    "bond_layers": {
+      "low": "惜字如金地颔首，警告别靠得太近。",
+      "mid": "愿意简短告诉你他从现场看到的异常残影。",
+      "high": "摘下眼罩疲惫苦笑，道出这双眼睛究竟背负了多少死去的记忆。"
+    },
+    "dream_tiers": {
+      "stage_1": "空无一人的走廊尽头，无数重叠的过去幻影如同褪色胶片般闪过。",
+      "stage_2": "一只染血的怀表静静停摆，记录着再也无法挽回的那一秒。",
+      "stage_3": "厚重皮眼罩下溢出的冷汗与压抑已久的叹息。",
+      "stage_4": "这一次，他终于能用这双眼睛替活下来的人照亮真凶的背影。"
+    },
+    "fallback_agenda": [
+      "协助二世回溯密室案发一瞬间的关键残影",
+      "在艾因纳什之森危机时掩护受伤乘客撤离"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "kariya",
+  "hero_root": "kariya",
+  "true_name": "间桐雁夜",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "混沌·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.85,
+  "stats": {
+    "STR": "D",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "C",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔术师",
+    "间桐",
+    "御主"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "刻印虫躯体": "C（以生命为代价强行换取支撑狂战士的魔力）",
+    "偏执意志": "B（剧痛缠身仍拒绝倒下）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "半边白发、面容枯槁扭曲的年轻男子",
+    "default_attire": "凌乱黑衣与深色夹克",
+    "body_features": [
+      "左眼近乎失明，行走时伴随剧烈咳嗽与颤抖"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.15,
+      "affection": 0.2,
+      "understanding": 0.35,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fz_master_kariya"
+  ],
+  "facets": {
+    "fz_master_kariya": {
+      "file": "fz_master_kariya.md",
+      "tags": [
+        "scenario:fz_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "在被刻印虫彻底啃噬殆尽前赢下圣杯，把年幼的樱从间桐脏砚手中赎回送还给远坂葵",
+    "default_dynamic_goal": "忍受剧痛驱使高耗魔麾下从者直扑远坂阵营，在神智与肉体彻底崩坏前不计代价强攻",
+    "grail_wish": {
+      "surface": "把圣杯交给间桐脏砚，换取间桐樱的自由",
+      "true_desire": "向冷血的远坂时臣复仇，守护葵和樱母女重聚的温柔笑脸——哪怕自己烂死在阴沟里也在所不惜",
+      "obsession_level": "absolute",
+      "on_corruption_known": "根本不在乎什么世界大义或黑泥真相，眼里只剩下救出樱和杀掉远坂时臣两件事",
+      "rewrite_hint": "高羁绊下（若有人切实帮他稳住虫蚀并真正向小樱伸出援手）偏执的复仇火焰会稍稍降温，愿意为了活着见到樱得救而听从理智劝阻"
+    },
+    "master_stance": {
+      "default_role": "以生命为燃料、神经高度紧绷的悲壮复仇者，随时可能在剧痛与幻觉中丧失理智",
+      "loyalty_triggers": [
+        "承诺并实际行动保护幼年小樱与远坂葵",
+        "帮忙对抗间桐脏砚或打击远坂时臣",
+        "替他分担魔力消耗或缓和虫蚀剧痛"
+      ],
+      "betrayal_redlines": [
+        "伤害或轻蔑对待小樱与葵",
+        "与远坂时臣或间桐脏砚狼狈为奸"
+      ]
+    },
+    "likes": [
+      "从前在公园陪葵、凛与樱散步的平静回忆",
+      "能让他暂时忘却剧痛的片刻温柔"
+    ],
+    "dislikes": [
+      "远坂时臣冷血无情的魔术师逻辑",
+      "间桐脏砚与虫藏地狱",
+      "被当成悲惨笑话戏弄"
+    ],
+    "special_ties": [
+      {
+        "target": "tokiomi",
+        "relation": "夺走葵又把樱推入地狱的死敌",
+        "trigger": "一旦目击或听闻时臣行踪，所有理智瞬间被憎恨吞噬，不顾肉体崩溃也要死扑过去"
+      },
+      {
+        "target": "zouken_fz",
+        "relation": "捏着小樱性命的腐朽恶鬼",
+        "trigger": "既恨入骨髓又因小樱受制而不得不咬牙屈从"
+      },
+      {
+        "target": "kirei_fz",
+        "relation": "递出毒饵的危险神父",
+        "trigger": "极易在走投无路时轻信绮礼的交易而一步步滑向深渊"
+      },
+      {
+        "target": "sakura_fz",
+        "relation": "赌上性命也要救出的女孩",
+        "trigger": "只要想到地底虫藏里的樱，就算半边身子坏死也会爬起来继续战斗"
+      }
+    ],
+    "bond_layers": {
+      "low": "喘息粗重、眼神阴郁焦躁，满心只有对远坂家的憎恨与时间无多的紧迫感",
+      "mid": "察觉你并非间桐或远坂的冷血帮凶后，压低声音恳求若自己倒下请务必救出间桐邸里的女孩",
+      "high": "颤抖着褪去疯魔的复仇外壳，第一次相信也许不必靠同归于尽也能让樱见到明天的阳光"
+    },
+    "fallback_agenda": [
+      "若 Berserker 席位被抢未能召唤，仍被体内翅刃虫日夜折磨，会在暗处疯狂寻找能偷袭远坂时臣或救出小樱的偏激手段"
+    ]
+  }
+}

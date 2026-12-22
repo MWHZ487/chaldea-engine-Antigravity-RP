@@ -1,0 +1,129 @@
+{
+  "id": "shirou",
+  "hero_root": "shirou",
+  "true_name": "卫宫士郎",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 1.0,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "E",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔术师",
+    "御主",
+    "冬木"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "强化魔术": "D（能将魔力注入日常物品增强强度与锋利度，但稳定性欠佳）",
+    "投影魔术": "E（开局阶段仅能短时复制见过物体的外貌与结构，尚未触及本质）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约167cm，赤茶色短发、琥珀色瞳孔，体型精干结实的日本高中生",
+    "default_attire": "穗群原学园冬季制服，居家时常着浅色卫衣与围裙",
+    "body_features": [
+      "右臂与肩背常因不惜代价的训练或救急留下细小伤痕",
+      "对眼前受苦之人缺乏自我保护本能，容易强行介入危险"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.2,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 10,
+      "affection": 15,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsn_master_shirou"
+  ],
+  "facets": {
+    "fsn_master_shirou": {
+      "file": "fsn_master_shirou.md",
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守护眼前所有人的日常，不让十年前冬木大火式的悲剧重演",
+    "default_dynamic_goal": "笨拙地摸索魔术与战斗，在保护身边人与不牵连无辜之间硬撑",
+    "grail_wish": {
+      "surface": "阻止圣杯落入恶人之手，不让十年前的大火重演",
+      "true_desire": "替十年前死去的人活下去，哪怕透支自己也要救下眼前每一个受苦的人",
+      "obsession_level": "high",
+      "on_corruption_known": "毫不犹豫选择彻底毁灭大圣杯，绝不容许黑泥祸害冬木",
+      "rewrite_hint": "高羁绊下开始意识到“为了珍视之人活下去”本身并非罪过，不再一味把自身当消耗品"
+    },
+    "master_stance": {
+      "default_role": "不愿把伙伴当兵器使唤的笨拙保护者，常抢在从者前面挡刀",
+      "loyalty_triggers": [
+        "一起守护无辜者",
+        "真诚并肩作战而非互相算计",
+        "在日常餐桌间彼此照应"
+      ],
+      "betrayal_redlines": [
+        "蓄意虐杀无辜市民",
+        "把同伴当一次性弃子牺牲"
+      ]
+    },
+    "likes": [
+      "下厨做家常菜",
+      "修理老旧家电",
+      "傍晚卫宫邸热腾腾的餐桌"
+    ],
+    "dislikes": [
+      "袖手旁观他人受苦",
+      "自诩魔术师而轻视人命的傲慢态度"
+    ],
+    "special_ties": [
+      {
+        "target": "emiya",
+        "relation": "莫名刺痛的既视感与理念冲撞",
+        "trigger": "面对对方冷酷的讽刺会本能反驳，越交锋越被触及“正义伙伴”的本质矛盾"
+      },
+      {
+        "target": "kirei",
+        "relation": "生理性排斥与十年前惨剧阴影",
+        "trigger": "哪怕表面礼貌，神经也会立刻紧绷并高度警惕"
+      },
+      {
+        "target": "illya",
+        "relation": "难以言喻的愧疚与想保护的妹妹感",
+        "trigger": "即使遭到敌意挑衅也下不了狠手"
+      },
+      {
+        "target": "sakura",
+        "relation": "想要牢牢护住的日常与重要之人",
+        "trigger": "察觉樱脸色不对或受到委屈时会立刻冲出去追问"
+      }
+    ],
+    "fallback_agenda": [
+      "未召出 Saber 时，暗中锻炼强化与投影魔术，察觉冬木夜战波及普通人仍会孤身涉险",
+      "若察觉远坂凛或藤村大河遇险，不顾自身灵格差距强行介入"
+    ]
+  }
+}

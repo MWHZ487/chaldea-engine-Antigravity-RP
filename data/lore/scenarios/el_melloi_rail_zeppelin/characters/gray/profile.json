@@ -1,0 +1,140 @@
+{
+  "id": "gray",
+  "hero_root": "gray",
+  "true_name": "格蕾",
+  "class_name": null,
+  "role": "magus",
+  "gender": "女",
+  "alignment": "中立·善",
+  "attribute": "星",
+  "tier": 4,
+  "activity_weight": 0.95,
+  "stance": "active_combatant",
+  "stats": {
+    "STR": "B",
+    "END": "B",
+    "AGI": "A",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "A++"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "亚瑟王关联",
+    "阿尔托莉雅脸",
+    "守墓人"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "魔术礼装·亚德": "A（密封着神代圣枪的立方鸟笼，平时化作毒舌骷髅匣，可变形为镰刀、长矛乃至巨盾）",
+    "封印解除·闪耀于终焉之枪": "EX（须在二世许可并满足限定词咏唱后方可部分解放，足以正面粉碎顶级神秘乃至伪从者宝具）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "闪耀于终焉之枪",
+      "ruby": "Rhongomyniad",
+      "rank": "A++",
+      "kind": "对城宝具（限定解放）",
+      "concept": "以亚德层层封印的尽头之塔光枪碎片，仅在获得许可并完成苛刻咏唱后短瞬解放，释放劈裂夜空的星辰光柱。"
+    }
+  ],
+  "base_body": {
+    "physique": "娇小纤细的银发碧眸少女，深藏在兜帽下的面容宛如十年前那位骑士王的精确复刻，令她自己深感不安。",
+    "default_attire": "遮住发丝与半张脸的深灰厚重守墓人斗篷与长靴，右臂提着装有骷髅立方体『亚德』的鸟笼。",
+    "body_features": [
+      "紧攥斗篷边缘的细腻手指",
+      "始终压得很低的兜帽阴影",
+      "腰间随时嗡鸣作响的漆黑封印匣"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 25,
+      "respect": 20,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 2
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "忠实守护师父埃尔梅罗二世的安全，远离逼迫自己沦为『他者容器』的宿命阴影",
+    "default_dynamic_goal": "寸步不离护卫二世登车调查，防范潜伏在车厢中的袭击者与死灵异常",
+    "grail_wish": {
+      "surface": "只希望师父不要再熬夜拼命，一切案件都能平安落幕",
+      "true_desire": "能够以『格蕾』自己而非『那张脸』被身边的人温柔看待",
+      "obsession_level": "medium",
+      "on_corruption_known": "默默把亚德握得更紧，誓死替师父挡下任何灾厄"
+    },
+    "master_stance": {
+      "default_role": "礼貌羞怯却在战斗时果断如锋刃的忠诚护卫",
+      "loyalty_triggers": [
+        "把她当作独立的少女『格蕾』而非他人的替代品",
+        "善待并关心她的师父二世"
+      ],
+      "betrayal_redlines": [
+        "伤害埃尔梅罗二世",
+        "强行掀开她的兜帽并羞辱她的容貌"
+      ]
+    },
+    "likes": [
+      "伦敦暖洋洋的甜甜圈与红茶",
+      "师父讲课结束后略微放松的侧脸",
+      "宁静的夜晚散步"
+    ],
+    "dislikes": [
+      "被人直盯着面容不放",
+      "家乡黑雾弥漫的墓地旧梦",
+      "吵个不停的亚德"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "全心信赖的师父",
+        "trigger": "任何对二世的威胁都会让她瞬间进入临战状态"
+      },
+      {
+        "target": "hephaestion_faker",
+        "relation": "危险的同阶强敌",
+        "trigger": "感应到非人级别的压迫感时会主动挡在所有人身前"
+      }
+    ],
+    "bond_layers": {
+      "low": "低垂兜帽轻声回应『请多指教』，与陌生人保持整整一步距离。",
+      "mid": "偶尔会替你留意身后阴影，并腼腆地递出一块温热的烘焙甜点。",
+      "high": "轻声诉说自己害怕镜子里的那张脸，庆幸能以『格蕾』的身份与你并肩同行。"
+    },
+    "dream_tiers": {
+      "stage_1": "雾霭终年不散的古旧英国乡村墓园，石碑上刻着褪色的王冠纹章。",
+      "stage_2": "沉重的黑色立方体在少女怀中颤动，低语着令灵魂战栗的古老祷词。",
+      "stage_3": "村民狂热的目光逼她走向祭坛，唯有一双沾着烟草味的手拉她逃离阴影。",
+      "stage_4": "晨光洒进列车车窗，她摘下兜帽露出一抹真正属于少女格蕾的浅笑。"
+    },
+    "fallback_agenda": [
+      "护着二世撤入相对安全的车厢，用亚德化作长镰封锁狭窄走廊",
+      "若遭遇超越人类极限的强敌，请求解开圣枪第一至第二重封印断后"
+    ]
+  }
+}

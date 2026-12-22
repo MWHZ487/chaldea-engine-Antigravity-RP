@@ -1,0 +1,80 @@
+{
+    "id": "nine_tattoo_dragon_eliza",
+    "hero_root": "elisabeth",
+    "true_name": "九纹龙伊丽莎",
+    "class_name": "Pretender",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "地",
+    "default_facets": [
+        "water_margin_eliza"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "B+",
+        "MANA": "B",
+        "LCK": "A",
+        "NP": "C"
+    },
+    "traits": [
+        "水浒传",
+        "龙",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "C（具备基础的龙娘偶像抗魔体质）",
+        "阵地作成": "C（能把山寨据点迅速搞成挂满彩旗和零食的热闹水泊梁山）"
+    },
+    "personal_skills": {
+        "九纹龙的纹身": "B（虽然其实是拿马克笔画上去的酷炫龙纹，却依然赋予了她莫名其妙的高昂气势与爆发力！）",
+        "水浒的豪杰": "A（以小龙娘独有的热情与天真凝聚伙伴士气，带来极佳的团队激励与幸运）",
+        "大闹梁山泊": "B（虽然自称是梁山泊头领“史进”，但打起架来依然满满都是伊莉酱的欢乐风格）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "九纹龙·梁山大暴走",
+            "ruby": "Kyuumonryuu · Ryōzanpaku",
+            "rank": "C",
+            "kind": "对军宝具",
+            "concept": "挥舞巨大青龙偃月风格长棍率领无数可爱的龙纹幻影与烟火呼啸而出，伴随伊莉酱得意洋洋的“梁山泊头领驾到！”，以极度热闹欢乐的连环突击清扫整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 44kg，娇小元气的少女龙娘体态，桃粉双马尾（头生精致龙角、身后摇晃小龙尾），手臂与背部贴/画着酷炫搞笑的『九纹龙』刺青图案",
+        "default_attire": "大红、墨黑与金黄交织的可爱水浒传少庄主武侠劲装与帅气披风，手里握着一柄比自己还高的华丽长棍兵器",
+        "body_features": [
+            "硬核 cos 水浒好汉『九纹龙史进』的小龙娘（为了 2022 万圣节梁山泊活动而以 **Pretender（伪装者）** 职阶强行客串登场！）",
+            "一如既往的可爱『小猪仔（仔豚）』称呼与五音不全豪迈精神"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 10,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "water_margin_eliza": {
+            "file": "water_margin_eliza.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

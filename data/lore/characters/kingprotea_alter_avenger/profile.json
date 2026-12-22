@@ -1,0 +1,87 @@
+{
+    "id": "kingprotea_alter_avenger",
+    "hero_root": "kingprotea",
+    "true_name": "帝王花〔Alter〕（Avenger）",
+    "class_name": "Avenger",
+    "gender": "女性",
+    "alignment": "混沌·恶",
+    "attribute": "地",
+    "default_facets": [
+        "fallen_flower_avenger"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "A+",
+        "END": "A",
+        "AGI": "C",
+        "MANA": "A+",
+        "LCK": "D",
+        "NP": "A+"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "神性",
+        "超巨大",
+        "巨人",
+        "机械",
+        "非人科",
+        "兽科",
+        "夏模式",
+        "樱系列"
+    ],
+    "class_skills": {
+        "复仇者": "B：将原本『害怕被嫌弃体积太大而小心蜷缩』的渴爱自卑彻底反转为『既然如此就堂堂正正以巨体碾压一切迫使他人注视自己』的傲慢怨火。",
+        "忘却补正": "A：哪怕在盛夏海岛度假，被冷落或爽约（比如没按约定吃她做的蛋糕）的账也记得一清二楚。",
+        "自我回复（魔力）": "A：庞大魔力炉心在夏夜海风中源源不断奔涌。",
+        "女神的神核": "A：承袭古老地母神与冥界神灵复合灵格的高阶神核。"
+    },
+    "personal_skills": {
+        "压制菜单！（Mounting Menu!）": "A（带着居高临下的坏笑端出超特大号夏日招待并强行接管战场牌面，令接下来的猛攻彻底由她一人包办。）",
+        "捕虫抢夺（Insect Steal）": "A（毫不客气地夺取猎物优势并叠加凌厉暴击攻势，展露坏孩子怪兽般的霸道占有欲。）",
+        "暴君宝贝（Tyrant Baby）": "A（张开唯有三十米至六十米超巨躯才能做到的〔巨人庇护〕——哪怕嘴上毒舌嫌弃同伴碍事，真到紧要关头还是会用自己的无敌巨躯把全体队友严严实实护在身后。）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "巨影，驰骋于矮小之夜",
+            "ruby": "Rakshasa King Pit",
+            "rank": "A",
+            "kind": "对人/对城宝具",
+            "concept": "水着帝王花〔Alter〕（索奇纳特尔系黑化夏日灵基）在夏夜都市与海滨解放的狂暴一击！甚至会恶作剧般直接『偷走』御主尚未使用的魔术礼装技能充作自己的燃料（偷得越多威力越恐怖），化作高达六十米、重达十万吨的暗夜巨神踏碎一切防御护甲直轰强敌。"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 30m～60m、体重 90t～100,000t 的超巨大暗色少女巨神体格（亦可适度收敛体型在海滨活动）。",
+        "default_attire": "兼具南美冥界亡灵花饰与大胆黑金时尚剪裁的夏日冷艳泳装礼装，举手投足散发着不良大小姐般的骄矜压迫感。",
+        "body_features": [
+            "褐色肌肤、耀眼浅发与充满侵略性的绯红双瞳，一改常态帝王花小心翼翼的怯懦，反而昂首挺胸以巨大身姿为傲。",
+            "明明努力想用十多岁名门少女的优雅敬语说话，骨子里藏不住的毒舌坏心眼却让她句句带刺，偏偏本人对此毫不脸红。"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.2,
+            "respect": 0.25,
+            "affection": 0.3,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 10,
+            "betrayal_risk": 15
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "fallen_flower_avenger": {
+            "file": "fallen_flower_avenger.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

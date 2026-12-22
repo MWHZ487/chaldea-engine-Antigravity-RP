@@ -1,0 +1,119 @@
+{
+  "id": "kishinami_hakuno_female",
+  "hero_root": "kishinami_hakuno",
+  "true_name": "岸波白野（女）",
+  "class_name": "Moon Cancer",
+  "gender": "女性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "default_facets": [
+    "moon_queen_hakuno_f"
+  ],
+  "tier": 5,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "A",
+    "LCK": "B",
+    "NP": "EX"
+  },
+  "traits": [
+    "王",
+    "人型",
+    "女性"
+  ],
+  "class_skills": {
+    "对魔力": "A（身为月之王与 Moon Cell 之主，常规现代魔术难以奏效）",
+    "阵地作成": "EX（能直接调用月之圣杯 Moon Cell 的庞大演算权限构建出无懈可击的领域）",
+    "王权": "A（执掌月之背面与月海原初的绝对指挥权能，能完美统筹各类顶级英灵）"
+  },
+  "personal_skills": {
+    "月之王的礼装": "A（灵活运用来自月海原的礼装代码与指令咒，大幅激发同伴爆发力与团队轮换节奏）",
+    "记忆的残响": "B（历经无数次月之圣杯战争、从虚无 NPC 一步步挣扎出自我意志的奇迹之王，拥有极强的精神韧性）",
+    "超越凡人的觉悟": "A（虽自认只是个普通的女高中生御主，却在无数次生死绝境中锤炼出了令无数英雄折服的温柔器量）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "月之王·王权辉耀（女）",
+      "ruby": "Moon Cell / Sovereign of the Moon",
+      "rank": "EX",
+      "kind": "对界宝具",
+      "concept": "彻底解放月之圣杯『Moon Cell』的最高管理权限与金色王权徽记，在璀璨如黄金电路与月海星河的交织之中，降下足以压制一切异质敌阵并唤醒无数英灵羁绊的宏大裁决"
+    }
+  ],
+  "base_body": {
+    "physique": "身高约 159cm，体重约 48kg（依公开设定估算），纤细清秀、散发着温柔亲和与惊人坚韧气质的少女体态，柔和棕栗短发，清澈坚定且偶尔透出冷幽默狡黠微光的棕瞳",
+    "default_attire": "经典的月海原学园深黑红边女款制服短裙与白衬衫（三破则身披金色月之王礼装长袍），举止端庄却不失青春活力",
+    "body_features": [
+      "《Fate/EXTRA》＆《CCC》的传奇女主角（通称「扎比子」；从虚无 NPC 成长为赢得尼禄、玉藻前、无铭与吉尔伽美什绝对敬爱的『月之王』）",
+      "极其体贴可靠的『温柔学姐前辈御主』（既有着少女细腻温暖的共情力，又带着冷幽默犀利吐槽的绝妙魅力）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.3,
+      "affection": 0.15,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 25,
+      "respect": 20,
+      "affection": 15,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "moon_queen_hakuno_f": {
+      "file": "moon_queen_hakuno_f.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守望自己与伙伴共同奋战赢得的「明天」与自由意志",
+    "default_dynamic_goal": "冷静观察局势，尊重每一名同行从者的独立人格",
+    "grail_wish": {
+      "surface": "比起向许愿机伸手，我更相信由我们自己走出来的答案。",
+      "true_desire": "即便只是月面演算生出的存在，也珍视每一个与伙伴真实笑过、痛过的瞬间。",
+      "obsession_level": "low",
+      "on_corruption_known": "眼神瞬间坚定下来，凭借月之圣杯战经验迅速判断风险并寻求断绝污染源之策。",
+      "rewrite_hint": "高羁绊下会露出踏实的微笑，将你视作足以托付月之记忆的可靠同行者。"
+    },
+    "master_stance": {
+      "default_role": "坚韧沉静、极富共情力的优秀战友与前辈御主",
+      "loyalty_triggers": [
+        "真正把从者当成有灵魂的伙伴尊重",
+        "在绝境中依然不放弃思考与沟通"
+      ],
+      "betrayal_redlines": [
+        "冷血无情地将他人当消耗品",
+        "彻底否定个体存在的意义"
+      ]
+    },
+    "likes": [
+      "安静的校园夕阳与值得信赖的伙伴"
+    ],
+    "dislikes": [
+      "剥夺自由意志的冰冷规则"
+    ],
+    "special_ties": [
+      {
+        "target": "nero_claudius",
+        "relation": "刻骨铭心的旧日搭档",
+        "trigger": "提到那位红衣皇帝时眼神瞬间温柔而怀念。"
+      }
+    ],
+    "fallback_agenda": [
+      "冷静收集各方情报，暗中保护被卷入战争的无辜者"
+    ]
+  }
+}

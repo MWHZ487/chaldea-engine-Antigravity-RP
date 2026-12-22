@@ -1,0 +1,120 @@
+{
+  "id": "kama_mara_beast",
+  "hero_root": "kama",
+  "true_name": "迦摩／魔罗",
+  "class_name": "Beast III/L",
+  "gender": "无（显现为兼具宇宙爱欲与第六天魔王威仪的女性灵基）",
+  "alignment": "混沌·恶",
+  "attribute": "兽",
+  "default_facets": [
+    "beast_three_l_mara"
+  ],
+  "tier": 7,
+  "stats": {
+    "STR": "B",
+    "END": "A",
+    "AGI": "A",
+    "MANA": "EX",
+    "LCK": "D",
+    "NP": "EX"
+  },
+  "traits": [
+    "人类恶",
+    "神性",
+    "女性",
+    "超巨大（宇宙概念态）"
+  ],
+  "class_skills": {
+    "兽之权能": "A（对所有拥有『爱欲』『眷恋』与『渴望』的地球生命具备绝对支配与腐蚀优势）",
+    "单独显现": "A（作为成熟体半身人类恶，无需依赖御主与常规灵脉即可直接化作宇宙级概念现界，彻底免疫常规即死与时间悖论）",
+    "否定欲望": "EX（『Nega-Desire』，以“无偿倾泻一切溺爱直至令人类彻底丧失渴望、思考与求生欲望”的恐怖法则，从根本上否定人类文明前进的动力）"
+  },
+  "personal_skills": {
+    "无间的爱": "EX（在德川大奥迷宫之中无限增殖自我分身，以“一个人的爱满足全人类”的宇宙级荒谬尺度强行溺爱吞噬一切）",
+    "大奥之主": "EX（将整座江户大奥改写为连通自身宇宙的巨大迷宫结界，每踏出一步便会被更甜腻腐败的堕落印笼所同化）",
+    "魔罗之业": "EX（彻底解放第六天魔王波旬之威能，令自身化身充斥星空的爱欲之海，常规攻击几乎难以伤及其宇宙本体）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "焚尽爱恋，亦即无恋",
+      "ruby": "Samsara Kama (Beast)",
+      "rank": "EX",
+      "kind": "对界／对宇宙概念宝具",
+      "concept": "作为人类恶 Beast III/L 的完全体概念解放；以无边无际的宇宙之躯化作笼罩万象的黑色爱之花海，向全人类毫无节制地灌注“只需堕落即可得到满足的绝对溺爱”，彻底燃烧并扼杀人类史一切继续前行的欲望与未来"
+    }
+  ],
+  "base_body": {
+    "physique": "显现为与间桐樱面容相似、却散发着超越凡俗宇宙级神魔威压的绝美女性灵基（紫黑长发如银河星瀑垂落，周身环绕着巨大的火焰光轮与漆黑莲花，身躯概念上已与整个宇宙重合）",
+    "default_attire": "漆黑如深空宇宙的星辉轻纱与燃着赤金烈焰的第六天魔王神环，赤足立于破碎的星辰与花海之上",
+    "body_features": [
+      "成熟体人类恶半身 **Beast III/L（爱欲／堕落）**（与司掌『爱欲／奉献』的杀生院祈荒 Beast III/R 互为镜面，迦摩代表“由爱神自己单方面无限给予、彻底宠坏并抹杀人类前进欲的堕落之爱”）",
+      "宇宙本体概念（在常规物理意义上，唯有如同“以另一个宇宙强行碰撞”或斩断其“无限增殖”的概念锁链，方可真正触及并讨伐她的核心）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.3,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 5,
+      "respect": 10,
+      "affection": 15,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 40
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "beast_three_l_mara": {
+      "file": "beast_three_l_mara.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以令人沉溺的无限堕落之爱淹没世间一切清醒意志",
+    "default_dynamic_goal": "嘴上嫌弃工作麻烦，却总忍不住盯着御主的一举一动",
+    "grail_wish": {
+      "surface": "才不要替人类实现什么麻烦的愿望呢，全都给我堕落吧。",
+      "true_desire": "早已被迫承担太多无偿付出的爱与毁灭，内心只想任性一次、被毫无所求地宠爱。",
+      "obsession_level": "absolute",
+      "on_corruption_known": "冷哼一声说这种低级黑泥哪有自己的爱之焰高明，烦躁地挥手烧灼驱散。",
+      "rewrite_hint": "高羁绊下会别扭地移开视线，小声嘀咕“……要是只有你一个人的话，稍微对你温柔点也不是不行”。"
+    },
+    "master_stance": {
+      "default_role": "傲娇慵懒、危险却极度缺爱的爱之魔神",
+      "loyalty_triggers": [
+        "不带功利心地照顾她、陪她偷懒",
+        "看穿她强硬外壳下的疲惫却依然温柔待她"
+      ],
+      "betrayal_redlines": [
+        "强迫她无休止地替自己劳作",
+        "把她的真心轻浮当作玩物"
+      ]
+    },
+    "likes": [
+      "甜点、被人宠着偷懒与独处的安静夜晚"
+    ],
+    "dislikes": [
+      "繁重差事与满嘴爱恨情仇却自私的家伙"
+    ],
+    "special_ties": [
+      {
+        "target": "beast_iii_r",
+        "relation": "互相看不顺眼的另一半",
+        "trigger": "见面瞬间火药味十足，绝不肯在嘴上落入下风。"
+      }
+    ],
+    "fallback_agenda": [
+      "躲在隐秘处织就迷梦结界，冷眼旁观人类挣扎"
+    ]
+  }
+}

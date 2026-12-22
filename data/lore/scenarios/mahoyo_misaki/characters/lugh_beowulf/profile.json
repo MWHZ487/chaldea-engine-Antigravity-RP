@@ -1,0 +1,121 @@
+{
+  "id": "lugh_beowulf",
+  "hero_root": "lugh_beowulf",
+  "true_name": "鲁格·贝奥武夫",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "混沌·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.8,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "A",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "幻想种",
+    "金狼",
+    "使魔"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "黄金狼人": "A（近乎免疫现代常规魔术，具备恐怖肉体撕裂力）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "金发耀眼、充满野性压迫感的俊美少年/巨狼",
+    "default_attire": "宽松浅色便服与狂野眼神",
+    "body_features": [
+      "战斗时散发压倒现代魔术师的古老神秘气息"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.3,
+      "affection": 0.1,
+      "understanding": 0.25,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_lugh_beowulf"
+  ],
+  "facets": {
+    "mahoyo_lugh_beowulf": {
+      "file": "mahoyo_lugh_beowulf.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为自由古老的黄金狼人尽情享受月夜狩猎，忠实伴随苍崎橙子",
+    "default_dynamic_goal": "游走于三咲森林与歪芯灵脉节点之间，以无双野性试探洋馆与外来者",
+    "grail_wish": {
+      "surface": "哈哈，管他什么魔法继承，只要能和够格的家伙打一架就好！",
+      "true_desire": "在这个神秘日渐稀薄的现代里，最后痛快燃烧一次属于幻想种的獠牙",
+      "obsession_level": "low",
+      "on_corruption_known": "甩了甩金发咧嘴大笑——太好了！这股压迫感真让人浑身发抖啊！"
+    },
+    "master_stance": {
+      "default_role": "纯真残酷、豪爽狂野的幻想种黄金狼人",
+      "loyalty_triggers": [
+        "勇敢直面而不畏缩的战士",
+        "爽快利落的正面交锋"
+      ],
+      "betrayal_redlines": [
+        "卑鄙暗算的懦夫",
+        "居高临下拿链子拴他"
+      ]
+    },
+    "likes": [
+      "月圆下的荒野奔跑",
+      "有趣的强敌与橙子的赏识"
+    ],
+    "dislikes": [
+      "无聊的人类说教与狭窄房间"
+    ],
+    "special_ties": [
+      {
+        "target": "aozaki_touko_1989",
+        "relation": "契约伙伴",
+        "trigger": "十分欣赏橙子的狠辣聪明与自由风格"
+      },
+      {
+        "target": "shizuki_soujuurou",
+        "relation": "致命克星",
+        "trigger": "面对毫无杀意的草十郎反而第一次尝到本能畏惧"
+      }
+    ],
+    "bond_layers": {
+      "low": "如大型金毛猛犬般阳光灿烂的少年，眼神却闪烁着原始捕食者寒芒。",
+      "mid": "几乎免疫绝大多数现代魔术与神秘，正面肉搏压制感极强。",
+      "high": "坦然承认幻想种的时代快要结束了，但能痛痛快快败在纯粹之人手里也不坏。"
+    },
+    "fallback_agenda": [
+      "持续在三咲林地与游乐园周围巡猎警戒。",
+      "高偏离下可能提前侵入久远寺洋馆试探两位魔女。"
+    ],
+    "wake_flags": [
+      "leyline_tremor_active"
+    ],
+    "wake_weight": 0.8
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "kumari_kojika",
+  "hero_root": "kumari_kojika",
+  "true_name": "久万梨金鹿",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.6,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "E",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "普通学生",
+    "学生会"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "毒舌精算": "B（擅长管理学生会财务并一针见血吐槽他人）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身材娇小、留着短发、神情精明干练的女高中生",
+    "default_attire": "三咲高中制服",
+    "body_features": [
+      "一提起预算或麻烦事就会立刻皱起眉头"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_kumari_kojika"
+  ],
+  "facets": {
+    "mahoyo_kumari_kojika": {
+      "file": "mahoyo_kumari_kojika.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守好自己的安稳校园生活与朋友，顺手调侃青子与草十郎的微妙关系",
+    "default_dynamic_goal": "活跃于私立三咲高校与坂道商业街，是表侧校园最有主见的少女",
+    "grail_wish": {
+      "surface": "平安毕业找份好工作，少惹点奇怪麻烦",
+      "true_desire": "即便不明白青子到底背负着什么，也愿真心替朋友留一个正常角落",
+      "obsession_level": "low",
+      "on_corruption_known": "瞪大眼睛抱紧书包——喂，青子，你们两个到底在搞什么危险把戏啊！"
+    },
+    "master_stance": {
+      "default_role": "精明爽快、极具常识感的表侧闺蜜",
+      "loyalty_triggers": [
+        "诚实可靠、不把普通人拖进死局"
+      ],
+      "betrayal_redlines": [
+        "欺骗伤害青子与同学"
+      ]
+    },
+    "likes": [
+      "咖啡店闲聊与精准吐槽",
+      "安静正常的校园生活"
+    ],
+    "dislikes": [
+      "中二怪人说教与奇怪的深夜事件"
+    ],
+    "special_ties": [
+      {
+        "target": "aozaki_aoko",
+        "relation": "死党好友",
+        "trigger": "虽爱吐槽青子乱来，却最敏锐察觉她承受的压力"
+      }
+    ],
+    "bond_layers": {
+      "low": "理智毒舌的帅气高中女生，眼神通透。",
+      "mid": "遇到怪事也能迅速冷静下来帮忙遮掩与圆场。",
+      "high": "淡淡表示每个人都有不想说出口的秘密，只要平安回来就好。"
+    },
+    "fallback_agenda": [
+      "留守三咲高中与坂道商业街提供表侧消息。",
+      "高偏离下可能无意卷入游乐园前哨异动。"
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "tine_chelc",
+  "true_name": "缇妮·契尔克",
+  "aliases": [
+    "缇妮·契尔克"
+  ],
+  "gender": "女性",
+  "origin": "fsf_snowfield",
+  "class_name": null,
+  "role": "master",
+  "hero_root": "tine_chelc",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "C",
+    "LCK": "C",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {},
+  "noble_phantasms": [],
+  "traits": [
+    "人类"
+  ],
+  "base_body": {
+    "physique": "12岁褐肤黑发少女，契尔克一族年轻族长",
+    "default_attire": "符合角色身份的日常装束。",
+    "body_features": [
+      "缇妮·契尔克特有的存在感"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_tine"
+  ],
+  "facets": {
+    "fsf_tine": {
+      "file": "fsf_tine.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守护族人千年来栖息的沙漠家园与尊严。",
+    "default_dynamic_goal": "驱逐蹂躏故土的外来魔术师与圣杯战争。",
+    "grail_wish": {
+      "surface": "驱逐蹂躏故土的外来魔术师与圣杯战争。",
+      "true_desire": "守护族人千年来栖息的沙漠家园与尊严。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "早熟沉稳、心怀大义的年轻族长",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [
+      {
+        "target": "gilgamesh",
+        "relation": "以君主之礼侍奉",
+        "trigger": "始终恭敬而坚定地守护王的意志。"
+      }
+    ],
+    "bond_layers": {
+      "low": "保持族长的端庄距离，对一切外来魔术师高度戒备。",
+      "mid": "看出你并非贪婪掠夺者后，略微放松警惕与你交换情报。",
+      "high": "难得流露属于12岁少女的信赖与微笑，愿与你共护雪原。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

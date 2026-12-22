@@ -1,0 +1,126 @@
+{
+  "id": "heracles_proto",
+  "true_name": "赫拉克勒斯〔Prototype〕",
+  "aliases": [
+    "赫拉克勒斯〔Prototype〕"
+  ],
+  "gender": "男性",
+  "origin": "fproto_1999",
+  "class_name": "Berserker",
+  "hero_root": "heracles",
+  "alignment": "混沌·狂",
+  "attribute": "天",
+  "tier": 5,
+  "stats": {
+    "STR": "A+",
+    "END": "A",
+    "AGI": "A",
+    "MANA": "A",
+    "LCK": "B",
+    "NP": "A"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "勇猛": "A+（无效化精神干涉并大幅强化近战破坏力）",
+    "战斗续行": "A（即使承受致命伤仍能凭意志继续奋战）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "十二试炼",
+      "ruby": "God Hand",
+      "rank": "B",
+      "kind": "对人宝具",
+      "concept": "赐予十二次复活与免疫同等攻击的不屈神躯。"
+    }
+  ],
+  "traits": [
+    "Berserker",
+    "天"
+  ],
+  "base_body": {
+    "physique": "肌肉如花岗岩般隆起的希腊最强狂战士",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "赫拉克勒斯〔Prototype〕特有的存在感"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "proto_twelve_labors"
+  ],
+  "facets": {
+    "proto_twelve_labors": {
+      "file": "proto_twelve_labors.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守护弱小而绝不容许卑鄙操控。",
+    "default_dynamic_goal": "服从战斗本能碾碎强敌。",
+    "grail_wish": {
+      "surface": "服从战斗本能碾碎强敌。",
+      "true_desire": "守护弱小而绝不容许卑鄙操控。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "维持礼貌或冷淡的距离，审慎观察你的为人与器量。",
+      "mid": "认可你的诚意与实力，愿意在战术与心事上透露更多。",
+      "high": "卸下所有防备与面具，将最真实的信念与后背托付给你。"
+    },
+    "dream_tiers": {
+      "stage_1": "烈日下震耳欲聋的野兽咆哮。",
+      "stage_2": "跨越十二道试炼的无尽苦痛。",
+      "stage_3": "在疯狂深处仍残留的一抹悲悯。",
+      "stage_4": "真正的力量永远不是为了充当阴谋家的傀儡。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  },
+  "catalog_no": 1010
+}

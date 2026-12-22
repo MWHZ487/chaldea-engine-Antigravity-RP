@@ -1,0 +1,80 @@
+{
+    "id": "kriemhild_rider",
+    "hero_root": "kriemhild",
+    "true_name": "克里姆希尔德〔Rider〕",
+    "class_name": "Rider",
+    "gender": "女性",
+    "alignment": "混沌·恶",
+    "attribute": "地",
+    "default_facets": [
+        "summer_kriemhild_rider"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "B",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "龙（关联）",
+        "王",
+        "人型",
+        "女性",
+        "骑乘"
+    ],
+    "class_skills": {
+        "对魔力": "B（具备一流中世纪王后的抗魔素养）",
+        "骑乘": "A（在盛夏海滩上优雅而略带杀气地驾驭着炫酷夏日载具）"
+    },
+    "personal_skills": {
+        "爱妻的盛夏计划": "A（虽嘴上依然毒舌傲娇抱怨“才不是特地为齐格飞那个木头准备的呢！”，背地里却把度假行程排得满满当当）",
+        "复仇的墨镜": "B（哪怕换上了泳装骑兵灵基，依然保持着敏锐毒辣的洞察与冷幽默威压）",
+        "莱茵的波涛": "A（在阳光海面之上挥洒魔剑巴鲁姆克之余韵，极具穿透与清场火力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "盛夏之巴鲁姆克·复仇疾走",
+            "ruby": "Balmung Kriemhild · Summer",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "驾驭着充满德国浪漫与复仇气场的华丽载具疾驰海面，挥动暗红雷光魔剑释放出撕裂夏夜浪潮的毁灭性斩击"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 167cm，体重 52kg，修长高挑、优雅冷艳的贵族夫人／公主少女体态，银灰与深黑挑染长发，眼神锐利冷冽却在提到齐格飞时瞬间软化破防的紫蓝双瞳",
+        "default_attire": "漆黑、纯白与绯红金饰交织的极尽华贵优雅夏日泳装连衣裙与时尚墨镜，举手投足满是傲娇大小姐风范",
+        "body_features": [
+            "德国史诗《尼伯龙根之歌》的复仇王妃（在 2025 夏日活动换上 **Rider** 灵基泳装登场！）",
+            "极其经典的『冷艳毒舌 × 纯情傲娇妻』（嘴上整天吐槽齐格飞木头脑袋和御主多事，实则比谁都珍惜这段和平甜蜜的夏天）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.3,
+            "affection": 0.25,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 15
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_kriemhild_rider": {
+            "file": "summer_kriemhild_rider.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

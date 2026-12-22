@@ -1,0 +1,81 @@
+{
+  "id": "u_olga_marie",
+  "hero_root": "u_olga_marie",
+  "true_name": "U-奥尔加玛丽",
+  "class_name": "UnBeast（Beast VII / 地球总统）",
+  "gender": "女性",
+  "alignment": "混沌·恶（实则极度傲娇善良）",
+  "attribute": "星",
+  "default_facets": [
+    "earth_president_olga"
+  ],
+  "tier": 7,
+  "stats": {
+    "STR": "EX",
+    "END": "EX",
+    "AGI": "A+",
+    "MANA": "EX",
+    "LCK": "EX",
+    "NP": "EX"
+  },
+  "traits": [
+    "人类恶（Beast VII）",
+    "王",
+    "神性",
+    "人型",
+    "女性"
+  ],
+  "class_skills": {
+    "单独显现": "EX（作为十周年实装、降临于地球的『异星之神／地球总统』本体，拥有彻底无视常规时间与即死法则的绝对存在性）",
+    "兽之权能": "A（执掌『终末／异星』之概念，具备压倒性的星球级威压）",
+    "地球总统": "EX（以极度认真又带点搞笑自豪的“地球总统”姿态统御全场，拥有堪称作弊级别的魔力与全能统治权能）"
+  },
+  "personal_skills": {
+    "行星级魔力炉心": "EX（拥有仿佛星辰般无穷无尽的庞大魔力，举手投足便足以扭曲引力与空间）",
+    "傲娇的总统威仪": "A（表面上极度高傲威严、张口闭口“渺小的人类”，实则内里依旧是那个极度怕寂寞、超容易害羞、拼命想得到大家认可的迦勒底所长奥尔加玛丽！）",
+    "反抗命运的星辉": "EX（虽被强行赋予了『Beast VII』的沉重宿命，但她依然死死守着对御主与地球人类那份无比珍贵的善意）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "行星降临·地球总统宣言",
+      "ruby": "Planet Olga Marie",
+      "rank": "EX",
+      "kind": "对界／对行星宝具",
+      "concept": "以地球总统『U-奥尔加玛丽』之无上威容浮现于无垠星海之上，释放出凝聚黑洞、引力波与璀璨恒星光辉的终极行星冲击，将一切敢于阻挡地球与她珍视之人的强敌彻底抹平"
+    }
+  ],
+  "base_body": {
+    "physique": "身高约 165cm，体重约 50kg（依公开图鉴估算），修长匀称却散发着宇宙级震撼压迫感的绝美体态，飘逸如银河极光般的浅银白长发配独特发饰，璀璨而充满傲娇自豪与隐秘温柔的金色双瞳",
+    "default_attire": "漆黑、纯白与极其绚烂的赤金星辰纹饰交织的『异星之神／地球总统』华丽披风礼装，背后悬浮着闪烁毁灭光辉的巨大黑洞星环",
+    "body_features": [
+      "昔日迦勒底所长『奥尔加玛丽·阿尼姆斯菲亚』的终极奇迹回归（作为《FGO》十周年实装纪念从者，以 **UnBeast** 职阶正式归来！）",
+      "宇宙级实力 × 究极傲娇好所长的绝世反差（哪怕身怀毁天灭地的行星级力量，只要被夸一句“所长最棒了！”或者温柔叫一声“欢迎回来”，立刻就会羞得结结巴巴！）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.3,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "earth_president_olga": {
+      "file": "earth_president_olga.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

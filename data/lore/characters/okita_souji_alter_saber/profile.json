@@ -1,0 +1,78 @@
+{
+    "id": "okita_souji_alter_saber",
+    "hero_root": "okita_souji",
+    "true_name": "冲田总司〔Alter〕〔Saber〕",
+    "class_name": "Saber",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "人",
+    "default_facets": [
+        "summer_rengoku_okita"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "B",
+        "END": "A",
+        "AGI": "A+",
+        "MANA": "C",
+        "LCK": "B",
+        "NP": "A"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "B（能够抵消中等以下咏唱的现代魔术）",
+        "骑乘": "C（具备基础的夏日海滩载具与骑乘适应力）"
+    },
+    "personal_skills": {
+        "缩地（夏）": "B（以如夏日海浪拍岸般迅捷无影的绝妙步法瞬间拉近距离）",
+        "炼狱剑": "A（曾经寄宿在大太刀『炼狱』中的剑灵化作了可爱的小男孩/小女孩模样实体化同行，两人默契联手释放炽热双刃连击）",
+        "夏日无边": "A（在阳光与海风下展现出毫无阴霾的健朗剑气与爆发力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "绝剑·无穹三段·夏",
+            "ruby": "Zekken · Mukyuu Sandan - Summer",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "在碧海蓝天的浪花之中，魔神总司与实体化的小炼狱合体挥舞燃烧着苍蓝与赤红双色光焰的巨型双刃太刀，以撕裂盛夏云海的绝世斩击横扫整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 158cm，体重 45kg，匀称修长、健康小麦色肌肤，如雪般柔顺的银白长发扎成清爽夏日高马尾，充满活力与呆萌温柔感的琥珀金瞳；身边常跟着化作可爱黑白和服小孩模样的剑灵『炼狱』",
+        "default_attire": "蓝白与绯红交织的夏日运动风比基尼泳装搭配轻便透明和风羽织，手持化作锋利长刀的『炼狱』",
+        "body_features": [
+            "魔神总司的『开心暑假』（终于以真正的 **Saber** 职阶登场，彻底告别了过去“注定消逝的一次性兵器”阴霾，开开心心地带着实体化的小炼狱一起去加勒比海滩度假）",
+            "依然无法抵挡的『关东煮＆刨冰』与『小炼狱斗嘴』（两人日常相处宛如一对温馨可爱的姐姐与傲娇弟弟/妹妹）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.25,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_rengoku_okita": {
+            "file": "summer_rengoku_okita.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

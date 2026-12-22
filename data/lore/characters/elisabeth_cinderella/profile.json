@@ -1,0 +1,81 @@
+{
+    "id": "elisabeth_cinderella",
+    "hero_root": "elisabeth",
+    "true_name": "伊丽莎白·巴托里〔灰姑娘〕",
+    "class_name": "Rider",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "地",
+    "default_facets": [
+        "cinderella_eli_rider"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "D",
+        "END": "C",
+        "AGI": "B",
+        "MANA": "B",
+        "LCK": "A",
+        "NP": "C"
+    },
+    "traits": [
+        "龙",
+        "人型",
+        "女性",
+        "善",
+        "骑乘"
+    ],
+    "class_skills": {
+        "对魔力": "C（具备基础的偶像龙娘抗魔体质）",
+        "骑乘": "A（能够熟练驾驭华丽却随时可能散架变成大南瓜的魔法南瓜马车）",
+        "阵地作成": "C（能将厨房或房间迅速搞成充满糖霜和南瓜馅的甜蜜混乱现场）"
+    },
+    "personal_skills": {
+        "灰姑娘的奇迹": "A（借着午夜十二点之前的魔法加护，暂时爆发出极其耀眼的冲锋力与魔力充盈）",
+        "南瓜马车": "B（驾驶由魔法变形而成的华丽南瓜马车横冲直撞，兼具惊人的物理冲撞与欢乐喜剧效果）",
+        "水晶鞋": "C（虽然总担心十二点钟声一响就会变回原样，却依然怀揣着“我要当最闪亮公主偶像”的纯粹干劲鼓舞自己）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "灰姑娘的南瓜马车",
+            "ruby": "Báthory Halloween Cinderella",
+            "rank": "C",
+            "kind": "对人宝具",
+            "concept": "在午夜十二点钟声敲响前的最后一刻，驾驭着华丽耀眼的魔法南瓜马车化作高速流光撞向敌方要害，在漫天飞舞的水晶碎片与南瓜魔法中给予对手极其响亮的单体痛击"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 44kg，娇小可爱、带着少女偶像元气感的龙娘体态，桃粉色柔顺双马尾（头生精致龙角、身后甩动着小龙尾），充满骄傲与纯真期待的赤红双瞳",
+        "default_attire": "初始为略带可爱的灰姑娘风女仆裙装；灵基释放后则化作极度华丽梦幻的粉蓝白水晶公主礼裙与玻璃水晶鞋，身旁伴有一辆会飞的闪亮南瓜马车",
+        "body_features": [
+            "万圣节永久常驻『龙娘偶像』的灰姑娘形态（虽然还是那个五音不全却极度热衷开演唱会、爱叫御主「小猪仔（仔豚）」的可爱伊莉酱，但这次意外变得格外懂事努力）",
+            "零点十二点的『魔法时限梗』（总是一本正经地盯着怀表担心“完蛋了，过了十二点礼裙变回破衣服怎么办！”）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 10,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "cinderella_eli_rider": {
+            "file": "cinderella_eli_rider.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

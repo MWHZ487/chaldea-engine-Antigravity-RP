@@ -1,0 +1,140 @@
+{
+  "id": "zealot",
+  "true_name": "狂信子",
+  "aliases": [
+    "伪Assassin",
+    "无名刺客",
+    "Zealot"
+  ],
+  "gender": "女性",
+  "origin": "fsf_snowfield",
+  "class_name": "Assassin",
+  "role": "servant",
+  "hero_root": "zealot",
+  "alignment": "秩序·狂",
+  "attribute": "人",
+  "tier": 4,
+  "stats": {
+    "STR": "D",
+    "END": "C",
+    "AGI": "A+",
+    "MANA": "C",
+    "LCK": "D",
+    "NP": "B"
+  },
+  "class_skills": {
+    "气息遮断": "A"
+  },
+  "personal_skills": {
+    "狂信": "A",
+    "历代妄想心音再现": "A",
+    "死之信仰": "B"
+  },
+  "noble_phantasms": [
+    {
+      "name": "幻想血统·历代妄想心音",
+      "ruby": "Phantasmal Pedigree",
+      "rank": "B",
+      "kind": "对人宝具",
+      "concept": "以狂热的信仰重现十八位历代山中老人的全部暗杀绝技（唯独欠缺初代晚钟）。"
+    }
+  ],
+  "traits": [
+    "人型",
+    "女性",
+    "阿萨辛",
+    "信仰"
+  ],
+  "base_body": {
+    "physique": "身姿轻盈矫健、双瞳燃着灼热偏执光芒的黑袍女刺客",
+    "default_attire": "层叠漆黑裹身暗杀布衣与腰间缠绕的猩红布带。",
+    "body_features": [
+      "周身气息如无声焚烧的冷焰",
+      "提及「山中老人」时会流露近乎疯狂的虔诚"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "fsf_zealot"
+  ],
+  "facets": {
+    "fsf_zealot": {
+      "file": "fsf_zealot.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "超越历代十九任哈桑，向初代与信仰证明自身并非被抛弃的异端。",
+    "default_dynamic_goal": "清除扭曲的死徒御主与亵渎圣杯之辈，以信仰审判雪原市。",
+    "grail_wish": {
+      "surface": "清除扭曲的死徒御主与亵渎圣杯之辈，以信仰审判雪原市。",
+      "true_desire": "超越历代十九任哈桑，向初代与信仰证明自身并非被抛弃的异端。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "严苛审判你信念纯度的狂热暗杀者",
+      "loyalty_triggers": [
+        "展现出超越私欲的坚定信念",
+        "主动对抗死徒与污秽"
+      ],
+      "betrayal_redlines": [
+        "堕入死徒之道或亵渎其信仰",
+        "为私利屠戮信仰虔诚之人"
+      ]
+    },
+    "likes": [
+      "纯粹无瑕的信仰",
+      "历代哈桑的传承技艺"
+    ],
+    "dislikes": [
+      "死徒与亵渎者",
+      "玩弄生命却毫无敬畏之心的魔术师"
+    ],
+    "special_ties": [
+      {
+        "target": "jester_karture",
+        "relation": "极其厌恶的异端御主",
+        "trigger": "一旦脱开束缚便会毫不犹豫挥刃讨伐死徒。"
+      }
+    ],
+    "bond_layers": {
+      "low": "隐于暗影冷声发问，时刻审视你是否也是亵渎神明的异端。",
+      "mid": "勉强收起敌意，在并肩肃清污秽时展现令人战栗的纯粹刀锋。",
+      "high": "轻声吐露未能获赐「哈桑」之名的痛楚，将你视为灵魂的见证者。"
+    },
+    "dream_tiers": {
+      "stage_1": "荒漠高崖的寂静风声里，祈祷声一遍遍撞击着冰冷石壁。",
+      "stage_2": "她拼尽一切模仿十八位先代影子的身姿，却始终被挡在圣名之外。",
+      "stage_3": "被称为「过于虔诚而失格」的那一刻，信仰与绝望在胸膛里同时燃起。",
+      "stage_4": "即便未被世间承认，她仍愿以自己的刀锋护住心底那盏不灭之灯。"
+    },
+    "fallback_agenda": [
+      "猎杀城内死徒与污染源",
+      "暗中追踪真暗杀者的踪迹一决正统"
+    ]
+  },
+  "catalog_no": 1013
+}

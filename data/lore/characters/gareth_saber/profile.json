@@ -1,0 +1,80 @@
+{
+    "id": "gareth_saber",
+    "hero_root": "gareth",
+    "true_name": "加雷斯〔Saber〕",
+    "class_name": "Saber",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "地",
+    "default_facets": [
+        "summer_knight_gareth"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "B+",
+        "MANA": "C",
+        "LCK": "B",
+        "NP": "A"
+    },
+    "traits": [
+        "圆桌骑士",
+        "亚瑟关联",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "B（能够抵消中等以下咏唱的现代魔术）",
+        "骑乘": "B（在海滩上依然保持着圆桌见习骑士般元气十足的敏捷度）"
+    },
+    "personal_skills": {
+        "炎热之海": "B（虽然有点怕晒太阳，却凭着小骑士一往无前的干劲爆发出了极佳的烈焰斩击）",
+        "圆桌的誓言（夏）": "A（以如太阳般真诚纯净的小骑士热情激励同伴，带来稳固的守护与奋战意志）",
+        "高文哥哥的教诲": "B（时刻铭记着哥哥高文与各位圆桌前辈的教导，在关键时刻爆发出超越平时的惊人毅力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "绽放吧，夏日炎剑",
+            "ruby": "Ira Lupus · Summer",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "高举燃起炽烈夏日阳炎与海浪辉光的圆桌长剑，伴随少女清脆热血的呐喊“我也是能保护大家的圆桌骑士！”，化作宛如流星坠落般的火焰回旋斩击横扫整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 153cm，体重 41kg，娇小轻盈、充满朝气的小小见习骑士少女体态，浅金柔顺短发配可爱小发饰，清澈明亮如朝阳般的碧蓝双瞳",
+        "default_attire": "蓝白与赤红金饰交织的可爱运动风泳装搭配迷你圆桌披肩与护手，双手紧紧握着一把闪烁着微弱火焰光芒的长剑",
+        "body_features": [
+            "圆桌骑士团最可爱的『小太阳妹妹』（高文、加赫里斯与阿格规文的妹妹，最崇拜哥哥高文、兰斯洛特和亚瑟王，超级努力想要成为独当一面的真正骑士）",
+            "像忠诚活泼的小狗狗一样『超级治愈』（虽个子小力气不算顶级，但面对任何强敌都会咬着牙挥剑冲到最前面保护御主）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.3,
+            "understanding": 0.1,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 20,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_knight_gareth": {
+            "file": "summer_knight_gareth.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

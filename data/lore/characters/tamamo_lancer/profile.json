@@ -1,0 +1,81 @@
+{
+    "id": "tamamo_lancer",
+    "hero_root": "tamamo_no_mae",
+    "true_name": "玉藻前",
+    "class_name": "Lancer",
+    "gender": "女性",
+    "alignment": "中立·夏",
+    "attribute": "天",
+    "default_facets": [
+        "summer_fox_wife"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "B",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "E",
+        "LCK": "A+",
+        "NP": "B"
+    },
+    "traits": [
+        "神性",
+        "猛兽",
+        "人型",
+        "女性",
+        "骑乘"
+    ],
+    "class_skills": {
+        "对魔力": "C（夏日灵基下保留基础对魔力，能抵消常规低阶咏唱魔术）",
+        "骑乘": "A（能够熟练驾驭包括水上摩托在内的各类现代与传统载具，仅龙种除外）",
+        "神性": "A++（源自天照大神分灵的极高神格，即便换上泳装嬉闹亦未曾衰减）"
+    },
+    "personal_skills": {
+        "海滨之花": "EX（凭借盛夏阳光下令人移不开眼的绝世狐妖魅力，极大振奋并强化己方全员士气与攻势）",
+        "盛夏的咒术": "A（将原本精深的阴阳狐妖咒术融入夏日海滩氛围，能以甜美笑容悄然魅惑、束缚敌方行动并削弱其防备）",
+        "女神变生（天）": "B（短暂引出天照分灵的破格威能，令自身攻防与抵抗异常能力大幅飙升，但效果结束后会陷入短暂的脱力眩晕）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "常夏日光·日荫太阳伞",
+            "ruby": "Tokonatsu Nikkou · Hiyoke Parasol",
+            "rank": "B",
+            "kind": "对人宝具",
+            "concept": "将手中的精致太阳伞当作长枪与权杖挥舞，在绚烂盛夏光晕中施展眼花缭乱的连环突刺与一记精准狠辣的终结飞踢，对男性目标具备令人绝望的心理与物理双重重创"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 160cm，体重 49kg，曲线玲珑娇媚，浅粉长发，毛茸茸的狐耳与蓬松大尾巴，灵动狡黠的金珀双瞳",
+        "default_attire": "蓝白相间的清凉夏日泳装搭配透薄防晒衬衫或和风海滩浴袍、草帽，手持作为长枪挥舞的精致太阳伞",
+        "body_features": [
+            "夏日解放态灵基（平时作为 Caster 时还略微克制，换上泳装后恋爱进攻性与独占欲直线飙升，且物理近战出力意外强悍）",
+            "天照分灵之底蕴（看似满脑子度假约会，一旦动真格仍藏着令众神忌惮的古老咒术与神格）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.2,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.1
+        },
+        "init": {
+            "trust": 20,
+            "respect": 10,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 20
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_fox_wife": {
+            "file": "summer_fox_wife.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

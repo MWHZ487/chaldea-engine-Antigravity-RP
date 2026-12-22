@@ -1,0 +1,122 @@
+{
+  "id": "tohno_shiki_roa",
+  "hero_root": "tohno_shiki_roa",
+  "true_name": "远野四季",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.7,
+  "stats": {
+    "STR": "B",
+    "END": "B",
+    "AGI": "B",
+    "MANA": "A",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "死徒",
+    "反转冲动",
+    "远野",
+    "罗亚宿主"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "血之操控": "A（操控远野家混血与死徒化后的血液发动远距离穿刺与再生）",
+    "罗亚的残渣": "B（寄宿于肉体内的无限转生者记忆与魔术知识）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "病态苍白、身形修长且散发血腥与阴郁气息的青年",
+    "default_attire": "沾有暗红痕迹的白色长衫或宽大深色风衣",
+    "body_features": [
+      "眼神阴鸷扭曲，与志贵分享着一半命脉与痛苦"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.25,
+      "affection": 0.15,
+      "understanding": 0.35,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 0,
+      "respect": 5,
+      "affection": 0,
+      "understanding": 10,
+      "awe": 10,
+      "betrayal_risk": 55
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_tohno_shiki_roa"
+  ],
+  "facets": {
+    "tsukihime_tohno_shiki_roa": {
+      "file": "tsukihime_tohno_shiki_roa.md",
+      "tags": [
+        "scenario:tsukihime_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "夺回属于自己原本的名字与远野家一切，彻底碾碎顶替自己的志贵",
+    "default_dynamic_goal": "潜伏三咲暗巷与学园后门，被罗亚意识侵蚀的同时疯狂嫉恨着志贵",
+    "grail_wish": {
+      "surface": "所有原本属于我的东西，全都要亲手拿回来",
+      "true_desire": "渴望被家族接纳，却在漫长囚禁与寄生中扭曲成纯然疯狂的复仇鬼",
+      "obsession_level": "absolute",
+      "on_corruption_known": "捂住头发出撕裂笑声——拿来吧，无论是血还是命，统统给我！"
+    },
+    "master_stance": {
+      "default_role": "被囚禁与寄生产生的疯狂阴影猎杀者",
+      "loyalty_triggers": [
+        "罕有理智窗口，唯顺从其怨念才可能短暂对话"
+      ],
+      "betrayal_redlines": [
+        "称呼他为冒牌货或偏向志贵"
+      ]
+    },
+    "likes": [
+      "无人阴冷的地下室角落",
+      "夺回远野家主位"
+    ],
+    "dislikes": [
+      "幸福快乐的远野志贵",
+      "太阳下的热闹街道"
+    ],
+    "special_ties": [
+      {
+        "target": "tohno_shiki",
+        "relation": "夺名仇敌",
+        "trigger": "只要嗅到志贵的气息就会立刻爆发癫狂杀意"
+      },
+      {
+        "target": "tohno_akiha",
+        "relation": "扭曲亲情",
+        "trigger": "既嫉恨又执着于重新掌控妹妹"
+      }
+    ],
+    "bond_layers": {
+      "low": "阴暗病态的少年轮廓，指甲与眼神透着不祥疯狂。",
+      "mid": "罗亚残识浮现时语调骤然变得老辣冷酷。",
+      "high": "濒死一刻闪过一丝从未被当成正常孩子拥抱过的悲哀。"
+    },
+    "fallback_agenda": [
+      "随时可能趁夜潜入远野邸后院制造惨案。",
+      "高偏离下加速与罗亚融合引发满月暴走。"
+    ],
+    "wake_flags": [
+      "tohno_secret_exposed"
+    ],
+    "wake_weight": 0.72
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "utsumi_erice",
+  "hero_root": "utsumi_erice",
+  "true_name": "宇津见绘里濑",
+  "class_name": "Lancer",
+  "gender": "女性",
+  "alignment": "混沌·中庸",
+  "attribute": "人",
+  "default_facets": [
+    "shinigami_erice"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "C",
+    "END": "D",
+    "AGI": "A",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "B"
+  },
+  "traits": [
+    "神性（与死神/伊邪那美血脉关联）",
+    "人型",
+    "女性"
+  ],
+  "class_skills": {
+    "对魔力": "B（能够抵消中等以下咏唱的现代魔术）",
+    "魔性之血": "A（体内流淌着与日本神代死神、恶灵密切关联的异质血脉，令她天然能感知并驱使潜伏于现世的无数恶灵）"
+  },
+  "personal_skills": {
+    "死神": "B（在《Requiem》世界观中作为专门狩猎违规从者的『死神』少女，面对『从者』与『咒诅』目标时杀伤力极其致命）",
+    "恶灵附体": "A（借助体内寄存的无数微弱恶灵之力强化身体机能、展开必中锁敌并赋予诡谲的诅咒侵蚀）",
+    "伊邪那美的血脉": "C（与母亲伊邪那美/死神之理相关的潜在加护，能强行赋予对手『即死』概念威胁）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "天沼矛",
+      "ruby": "Amenonuhoko",
+      "rank": "B",
+      "kind": "对人 / 对军宝具",
+      "concept": "将日本创世神话中伊邪那岐与伊邪那美搅动混沌大海创造岛屿的神代巨枪『天沼矛』之投影彻底解放，伴随汹涌的漆黑恶灵海浪与刺目神光猛烈贯穿敌阵，兼具恐怖的范围破坏与即死裁决威胁"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 159cm，体重 46kg，纤细轻盈、带着现代不良酷女孩气质的十四岁少女体态，深黑长发挑染一缕亮眼蓝绿，傲娇倔强却清澈无比的深蓝双瞳",
+    "default_attire": "漆黑与深蓝交织的现代街头风校服外套搭配短裙与过膝袜，手持长度远超身高的古朴暗红神代长枪“天沼矛”",
+    "body_features": [
+      "没有从者搭档的『死神』少女（出身于人人皆拥有圣杯与从者的《Requiem》未来世界，却唯独因体内寄宿恶灵而成为没有自己从者的异端少女，专门负责追捕失控的违规从者）",
+      "嘴硬心软、极其怕鬼又爱逞强（表面上是个冷酷嚣张、动不动说“我要把违规从者统统干掉”的小酷妹，实际上非常容易害羞、重情义，对旅行者更是像最温柔的大姐姐一样无比宠爱）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.25,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 15,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "shinigami_erice": {
+      "file": "shinigami_erice.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

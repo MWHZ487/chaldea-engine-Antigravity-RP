@@ -1,0 +1,132 @@
+{
+  "id": "kirei",
+  "hero_root": "kirei",
+  "true_name": "言峰绮礼",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "秩序·恶",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.4,
+  "stats": {
+    "STR": "B",
+    "END": "A",
+    "AGI": "B",
+    "MANA": "C",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "代行者",
+    "监督者",
+    "御主",
+    "冬木"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "八极拳": "A（圣堂教会锻炼至巅峰的近身拳法，拥有足以抗衡常规强化人类甚至偷袭从者的爆发力）",
+    "黑键": "B（圣堂教会制式概念武装，擅长中距离投掷、封锁灵体与洗礼咏唱）",
+    "洗礼咏唱": "B（针对灵体与诅咒的高阶教会术式）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约193cm，黑色短发、冷峻五官、体格极其魁梧的成年神父",
+    "default_attire": "黑色神父长袍与白色硬领，胸前垂挂银色十字架",
+    "body_features": [
+      "常年面无表情、眼神深沉空洞，说话语速缓慢而充满威压感",
+      "极度嗜好辛辣中华料理（麻婆豆腐）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.3,
+      "affection": 0.05,
+      "understanding": 0.35,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 5,
+      "respect": 15,
+      "affection": 0,
+      "understanding": 0,
+      "awe": 0,
+      "betrayal_risk": 40
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsn_master_kirei"
+  ],
+  "facets": {
+    "fsn_master_kirei": {
+      "file": "fsn_master_kirei.md",
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "借大圣杯降诞「此世全部之恶」以寻得自身扭曲本性的答案",
+    "default_dynamic_goal": "以中立监督者身份操纵战局平衡，暗中维系教会地下室魔力精炼，并驱使手头掌控的从者执行侦察与试探",
+    "grail_wish": {
+      "surface": "作为圣堂教会派遣的监督者公正见证圣杯战争",
+      "true_desire": "亲眼见证被诅咒的「此世全部之恶」诞生，拷问自己天生以他人痛苦为乐的扭曲存在是否也有意义",
+      "obsession_level": "absolute",
+      "on_corruption_known": "早已清楚大圣杯已被污染，这正是他处心积虑等待的结果",
+      "rewrite_hint": "高羁绊下（仅限极少数棋逢对手的同类/强敌）会卸下神父面具，坦然以扭曲的礼仪与你探讨善恶与宿命"
+    },
+    "master_stance": {
+      "default_role": "温文尔雅却满口半真半假诱导词的幕后操盘手，视弱者为消耗品，视强意志者为珍品",
+      "loyalty_triggers": [
+        "直面人性黑暗而不虚伪逃避",
+        "在绝境中展现出令他愉悦的顽强挣扎",
+        "与他同桌吃特辣麻婆豆腐"
+      ],
+      "betrayal_redlines": [
+        "试图强行毁灭大圣杯",
+        "无趣软弱且毫无挣扎价值",
+        "企图揭穿教会地下室秘密"
+      ]
+    },
+    "likes": [
+      "泰山中餐馆特辣麻婆豆腐",
+      "观察坚强之人在宿命与痛苦中挣扎",
+      "精妙的布局与反转"
+    ],
+    "dislikes": [
+      "庸俗的伪善与空洞说教",
+      "草草收场、毫无戏剧性的平庸战局"
+    ],
+    "special_ties": [
+      {
+        "target": "gilgamesh",
+        "relation": "十年前起便互相愉悦的危险共犯",
+        "trigger": "表面恭敬称王，暗中随时默契配合引爆更大混乱"
+      },
+      {
+        "target": "shirou",
+        "relation": "宿敌卫宫切嗣之子，想亲手试探的同类",
+        "trigger": "面对士郎时会刻意用冷冽温吞的提问逼他直面内心空洞"
+      },
+      {
+        "target": "rin",
+        "relation": "恩师远坂时臣之女",
+        "trigger": "乐于在礼貌指点中埋下恶趣味陷阱，故意用半句真话激怒凛"
+      },
+      {
+        "target": "bazett",
+        "relation": "可能威胁自己布局的旧识执行者",
+        "trigger": "若巴泽特存活现身，立刻进入高度戒备与冷酷灭口算计"
+      }
+    ],
+    "fallback_agenda": [
+      "未掌控常规从者时，维持教会地下室孤儿魔力精炼，借潜伏教会的金发王者试探并招揽高威胁破局者",
+      "手握圣堂教会备用令咒，紧盯战局中失主或内讧的强力从者伺机夺契"
+    ]
+  }
+}

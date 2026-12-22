@@ -1,0 +1,110 @@
+{
+  "id": "mother_of_mifune",
+  "hero_root": "mother_of_mifune",
+  "true_name": "观布子之母",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.4,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "E",
+    "MANA": "B",
+    "LCK": "A",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "占卜师",
+    "未来视",
+    "神秘"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "未来视占卜": "A（能精确窥见未来的关键节点与因果走向）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "坐在昏暗帘幕后、神情慈祥神秘的中年妇人",
+    "default_attire": "朴素暗纹和服与披肩",
+    "body_features": [
+      "微笑里带着仿佛早已看透一切结局的从容"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.15,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_mother_of_mifune"
+  ],
+  "facets": {
+    "knk_mother_of_mifune": {
+      "file": "knk_mother_of_mifune.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "静静守候占卜屋看尽来者宿命，在终局前点拨有缘之人",
+    "default_dynamic_goal": "坐镇幽暗占卜屋红帘后接见迷茫过客，极少踏出街角",
+    "grail_wish": {
+      "surface": "我只看见既定的未来，不替任何人作决定",
+      "true_desire": "希望在自己的时代落幕前，见证有人能真正打破命运闭环",
+      "obsession_level": "low",
+      "on_corruption_known": "闭目轻捻念珠——命运的线已经偏了，接下来的路连我也看不真切了"
+    },
+    "master_stance": {
+      "default_role": "神秘苍老却慈悲沉静的占卜婆婆",
+      "loyalty_triggers": [
+        "带着敬意倾听并勇敢面对自身命运"
+      ],
+      "betrayal_redlines": [
+        "粗暴砸毁占卜屋或强行威胁"
+      ]
+    },
+    "likes": [
+      "静谧檀香与诚挚求问者"
+    ],
+    "dislikes": [
+      "肆意玩弄因果的狂徒"
+    ],
+    "special_ties": [
+      {
+        "target": "kokutou_mikiya",
+        "relation": "温和来客",
+        "trigger": "欣赏干也难得的纯粹善良"
+      }
+    ],
+    "bond_layers": {
+      "low": "红帘后的微弱烛火与嘶哑沉稳的预言声。",
+      "mid": "一语道破访客一直试图逃避的真相碎片。",
+      "high": "微笑坦言真正的未来只掌握在肯直面黑暗的活人手里。"
+    },
+    "fallback_agenda": [
+      "安守占卜屋成为关键情报与预警节点。",
+      "高偏离下给出最后一道模糊却关键的启示。"
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+    "id": "beni_enma_berserker",
+    "hero_root": "beni_enma",
+    "true_name": "红阎魔（Berserker）",
+    "class_name": "Berserker",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "地",
+    "default_facets": [
+        "enma_kitchen_berserker"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "B",
+        "END": "B",
+        "AGI": "A",
+        "MANA": "C",
+        "LCK": "A",
+        "NP": "EX"
+    },
+    "traits": [
+        "魔性",
+        "鬼",
+        "人科",
+        "女性",
+        "善",
+        "秩序",
+        "夏模式"
+    ],
+    "class_skills": {
+        "对魔力": "EX（阎魔亭女将兼地狱判官的威严加护，常规魔术与妄言诅咒一概无法侵蚀其灵基）",
+        "狂化": "EX（日常依旧礼仪端正、刀工入神，唯独在海之家『くらくら』的盛夏经营与食礼指导上展现出绝不妥协的严苛执念）"
+    },
+    "personal_skills": {
+        "海之家女将": "A（统筹海滨茶屋『海の家くらくら』全局的待客与后勤手腕，能为同伴提供周全补给并稳固战线）",
+        "雀之行水": "EX（雀の行水；宛如雏雀戏水般轻灵迅捷的夏日步法，大幅拔高近身闪避与战场机动能力）",
+        "十王的夏日料理教室": "EX（哪怕在度假海滩也绝不放松食材处理与礼法的魔鬼督导，瞬间激发全军锐气与对恶断罪锋芒）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "十王满腹·葛笼之宴海",
+            "ruby": "Juuou Manpuku - Tsuzura no Enkai",
+            "rank": "EX",
+            "kind": "对军宝具",
+            "concept": "将阎魔亭秘传大小葛笼与盛夏碧海怒涛融为一体的海滨盛宴结界，以极致的夏日料理款待同伴，同时化出地狱十王的凛冽刀光涤荡一切恶徒与死灵邪祟"
+        }
+    ],
+    "base_body": {
+        "physique": "身高约 130cm，体重约 33kg，娇小玲珑却气场凛然的红发幼女剑士／女将体态，头顶缀着精致雀羽发饰，澄澈双眸在审视食材与谎言时格外锐利",
+        "default_attire": "融合和风割烹着与清爽水手夏装的海之家『くらくら』特制女将泳装礼服，腰佩名刀备前长船与料理包丁",
+        "body_features": [
+            "从剑阶转换灵基现界的盛夏狂阶形态，担任海滨茶屋『海の家くらくら』的总女将",
+            "独特的口癖（语尾常带清脆的「啾（デチ）」音）与严于律己、温柔护短的师匠风范并存",
+            "『狂化 EX』全部点在了夏日待客与料理修行上，一旦有人浪费粮食或弄脏厨房便会迎来真正的地狱特训"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 5,
+            "awe": 5,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "enma_kitchen_berserker": {
+            "file": "enma_kitchen_berserker.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "solomon_true",
+  "hero_root": "solomon",
+  "true_name": "所罗门",
+  "class_name": "Caster",
+  "gender": "男性",
+  "alignment": "秩序·善",
+  "attribute": "天",
+  "default_facets": [
+    "grand_caster_solomon",
+    "dr_romani_echo"
+  ],
+  "tier": 6,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "B",
+    "MANA": "A++",
+    "LCK": "A++",
+    "NP": "A++"
+  },
+  "traits": [
+    "王",
+    "人型",
+    "男性",
+    "善"
+  ],
+  "class_skills": {
+    "阵地作成": "A（能够构筑神代最高规格的智慧神殿与绝对防御结界）",
+    "道具作成": "C（原设部分公开参数未完全细化，以魔术王权能覆盖）",
+    "高速神言": "A（无需繁琐魔术礼仪，仅凭只言片语即可瞬发神代级大魔术）"
+  },
+  "personal_skills": {
+    "启示": "B（听取源自神明与宇宙至高真理的启示，洞悉最核心的破局之道）",
+    "召唤术": "EX（以冠位魔术师之格统御七十二柱魔神与高位灵体）",
+    "千里眼": "EX（能够同时俯瞰过去与未来一切因果的终极视界，也是令他生前背负无尽寂寞的枷锁）",
+    "所罗门之戒": "EX（神赐十戒，拥有支配全人类一切魔术并使其无效化的绝对权能）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "诀别之时已至，此乃放手世界之物",
+      "ruby": "Ars Nova",
+      "rank": "D",
+      "kind": "对人（自身）宝具",
+      "concept": "真正所罗门王独有的第一宝具；将神明赐予的十戒、全知智慧与一切魔术成就尽数归还天上，以自身从过去、现在、未来乃至英灵座上彻底抹消为代价，终结魔神王盖提亚赖以维系的根基，把自由的未来交还给人类"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 182cm，体重 70kg（依公开设定估算），修长清瘦，雪白长发披肩，温和而盛满深沉悲悯的赤金双瞳（罗曼医生余韵侧面则透着温暖平和的凡人青年神采）",
+    "default_attire": "白与金交织的冠位魔术王华丽长袍，十指佩戴象征神权与智慧的十枚戒指（第十戒即为他作为凡人罗曼尼·阿其曼生活十年期间一直贴身珍藏的唯一戒指）",
+    "body_features": [
+      "冠位魔术师（Grand Caster）真身（区别于 No.083 盖提亚伪装侧面，No.152 为终章现身的真正所罗门王）",
+      "十年的凡人记忆（在向圣杯许愿“想作为普通人生活”并化名罗曼尼·阿其曼度过十年后，这个曾毫无个人喜怒的魔术王终于学会了恐惧、软弱、温柔与爱）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.15,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 25,
+      "respect": 20,
+      "affection": 15,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "grand_caster_solomon": {
+      "file": "grand_caster_solomon.md",
+      "tags": [],
+      "default": true
+    },
+    "dr_romani_echo": {
+      "file": "dr_romani_echo.md",
+      "tags": [],
+      "default": false
+    }
+  }
+}

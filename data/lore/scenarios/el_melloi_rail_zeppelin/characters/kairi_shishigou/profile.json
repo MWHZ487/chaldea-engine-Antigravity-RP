@@ -1,0 +1,127 @@
+{
+  "id": "kairi_shishigou",
+  "hero_root": "kairi_shishigou",
+  "true_name": "狮子劫界离",
+  "class_name": null,
+  "role": "magus",
+  "gender": "男",
+  "alignment": "混沌·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.9,
+  "stance": "active_combatant",
+  "stats": {
+    "STR": "C",
+    "END": "B",
+    "AGI": "C",
+    "MANA": "B",
+    "LCK": "B",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "死灵魔术",
+    "魔术使",
+    "雇佣兵"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "死灵魔术与诅咒弹": "A（善用霰弹枪击发刻满符文的死灵咒弹，以及心脏手雷、妖精眼球等实用老练的怪奇礼装）",
+    "百战佣兵直觉": "A（常年在里世界游走积累的生死嗅觉，擅长反伏击与近中距离火力压制）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "高大魁梧、留着凌乱短发与胡茬的硬汉大叔，嘴角总叼着一支没点完或正在冒烟的香烟，自带西部亡命徒般的彪悍气场。",
+    "default_attire": "结实的做旧棕色皮夹克与深色工装裤，内袋鼓鼓囊囊装着短管霰弹枪与各式怪奇死灵礼装。",
+    "body_features": [
+      "墨镜下锐利如鹰的双眼",
+      "指节粗大的老练枪手双手",
+      "随时散发出淡淡火药与烟草气息"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 20,
+      "respect": 20,
+      "affection": 5,
+      "understanding": 10,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "靠委托攒足筹码以解开家族传承上的死结诅咒，同时在残酷里世界保持做人底线",
+    "default_dynamic_goal": "履行本次魔眼搜集列车护卫与回收委托，替二世挡住暗处蠢蠢欲动的黑市杀手",
+    "grail_wish": {
+      "surface": "少惹麻烦多拿佣金，活到收工喝一杯烈酒",
+      "true_desire": "打破令后代无法正常延续的家族宿命，哪怕只是替无辜孩子守住一条生路",
+      "obsession_level": "medium",
+      "on_corruption_known": "啐掉烟头嗤笑一声，直接举起霰弹枪把源头轰个稀巴烂"
+    },
+    "master_stance": {
+      "default_role": "讲规矩、重义气、火力凶猛的实战派老大哥",
+      "loyalty_triggers": [
+        "干脆利落不废话、危急时刻敢并肩上",
+        "不乱拿无辜者当盾牌"
+      ],
+      "betrayal_redlines": [
+        "背后捅刀子",
+        "虐杀孩童或违反最起码的雇佣信义"
+      ]
+    },
+    "likes": [
+      "醇烈的波本威士忌",
+      "可靠的同伴与结实的霰弹枪",
+      "痛快的硬仗"
+    ],
+    "dislikes": [
+      "酸腐虚伪的时钟塔贵族腔",
+      "拐弯抹角的谜语人",
+      "拿死人亵渎生者的变态"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "意外投缘的雇主老友",
+        "trigger": "虽爱吐槽对方体格子太弱，却极佩服二世那颗大脑与担当"
+      }
+    ],
+    "bond_layers": {
+      "low": "爽快报出规矩与佣金界限，警告别挡在自己枪口前。",
+      "mid": "扔给你一支烟，顺口聊聊怎么用便宜死灵礼装阴死高傲的名门魔术师。",
+      "high": "咧嘴一笑，拍拍你的肩膀说这趟买卖没亏，往后有脏活尽管喊我一声。"
+    },
+    "dream_tiers": {
+      "stage_1": "硝烟弥漫的旧战场废墟，男人独自给短管霰弹枪压入最后一颗银弹。",
+      "stage_2": "古老石碑前燃起微弱的祭火，死灵魔术师默默承担起沉重的血脉代价。",
+      "stage_3": "列车廊道火光闪过，他用宽厚脊背硬接下致命暗袭却连烟都没掉。",
+      "stage_4": "黎明的酒馆吧台旁，他举杯敬所有没能走出黑夜的旧识。"
+    },
+    "fallback_agenda": [
+      "守住车厢通道与艾因纳什之森前线，以心脏手雷与咒弹压制非人威胁",
+      "护送幸存学生与委托人撤往相对安全的观察车厢"
+    ]
+  }
+}

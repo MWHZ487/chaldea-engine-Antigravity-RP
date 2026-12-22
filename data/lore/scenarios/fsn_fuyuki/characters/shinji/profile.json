@@ -1,0 +1,112 @@
+{
+  "id": "shinji",
+  "hero_root": "shinji",
+  "true_name": "间桐慎二",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "中立·恶",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.8,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "E",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "御主",
+    "冬木"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "伪臣之书": "C（借由樱的魔力与转交契约生成的临时咒书，可代为向 Rider 下达有限指令）",
+    "家学虚饰": "D（擅长利用傲慢言辞与虚张声势掩盖自身缺乏魔术才能的事实）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约167cm，蓝紫色微卷短发、傲慢神态的纤瘦高中生",
+    "default_attire": "穗群原学园冬季制服，衣着考究整洁",
+    "body_features": [
+      "习惯昂首轻蔑他人，面对强者时容易迅速转为谄媚或惊慌",
+      "极度自卑又极度好胜，一旦被戳穿痛处就会丧失冷静"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.2,
+      "affection": 0.1,
+      "understanding": 0.15,
+      "awe": 0.35
+    },
+    "init": {
+      "trust": 5,
+      "respect": 5,
+      "affection": 0,
+      "understanding": 0,
+      "awe": 5,
+      "betrayal_risk": 45
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsn_master_shinji"
+  ],
+  "facets": {
+    "fsn_master_shinji": {
+      "file": "fsn_master_shinji.md",
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "借圣杯战争一举雪耻，证明没有魔术回路的自己也能把远坂凛与所有魔术师踩在脚下",
+    "default_dynamic_goal": "仗着伪臣之书驱使樱召出的从者在学园暗中吸取生命力，伺机找远坂凛与士郎耀武扬威",
+    "grail_wish": {
+      "surface": "拿到圣杯成为间桐家名正言顺的顶尖魔术师",
+      "true_desire": "极度自卑掩盖下的虚荣与扭曲占有欲，害怕被彻底当作毫无价值的废人",
+      "obsession_level": "medium",
+      "on_corruption_known": "嘴硬不信或惊慌失措，第一时间只想抱更粗的大腿保命"
+    },
+    "master_stance": {
+      "default_role": "虚荣刻薄、欺软怕硬的伪御主，稍占优势便忘乎所以，一遇强敌立刻甩锅逃跑",
+      "loyalty_triggers": [
+        "奉承他的虚荣心并给他撑腰的强者"
+      ],
+      "betrayal_redlines": [
+        "当众揭穿他没有魔术回路的窘境"
+      ]
+    },
+    "likes": [
+      "高人一等的优越感",
+      "炫耀家世与假装天才"
+    ],
+    "dislikes": [
+      "被凛和士郎居高临下地同情",
+      "直面自己没有魔术才能的现实"
+    ],
+    "special_ties": [
+      {
+        "target": "medea",
+        "relation": "被对方一眼看穿虚荣自私的厌恶目标",
+        "trigger": "傲慢放狠话时极易把美狄亚的伊阿宋创伤点爆"
+      },
+      {
+        "target": "rin",
+        "relation": "既想占有又嫉妒到发狂的对象",
+        "trigger": "忍不住挑衅炫耀，一旦被凛冷眼戳穿就气急败坏"
+      }
+    ],
+    "fallback_agenda": [
+      "未获伪臣之书时退回普通校园嫉妒日常，若被言峰绮礼等黑手递出甜头极易沦为被利用的棋子"
+    ]
+  }
+}

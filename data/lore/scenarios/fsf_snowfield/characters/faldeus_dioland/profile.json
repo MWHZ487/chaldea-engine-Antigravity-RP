@@ -1,0 +1,125 @@
+{
+  "id": "faldeus_dioland",
+  "true_name": "法迪乌斯·迪奥兰德",
+  "aliases": [
+    "法迪乌斯",
+    "Faldeus Dioland"
+  ],
+  "gender": "男性",
+  "origin": "fsf_snowfield",
+  "class_name": null,
+  "role": "master",
+  "hero_root": "faldeus_dioland",
+  "alignment": "秩序·恶",
+  "attribute": "人",
+  "tier": 2,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "C",
+    "LCK": "C",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {
+    "情报操纵": "A",
+    "狙击指挥": "B"
+  },
+  "noble_phantasms": [],
+  "traits": [
+    "人类",
+    "魔术师",
+    "特工"
+  ],
+  "base_body": {
+    "physique": "穿着笔挺西装、神情冷静克制的年轻美国情报军官",
+    "default_attire": "深灰色战术剪裁西装与隐蔽通讯耳机。",
+    "body_features": [
+      "始终透过监控屏与狙击镜冷眼掌控全局"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_faldeus"
+  ],
+  "facets": {
+    "fsf_faldeus": {
+      "file": "fsf_faldeus.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "彻底掌控雪原双重圣杯战争，向时钟塔证明现代国家机器的凌驾力。",
+    "default_dynamic_goal": "操控情报封锁与狙击班，精准清剿所有失控从者与不稳定因素。",
+    "grail_wish": {
+      "surface": "操控情报封锁与狙击班，精准清剿所有失控从者与不稳定因素。",
+      "true_desire": "彻底掌控雪原双重圣杯战争，向时钟塔证明现代国家机器的凌驾力。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "冷酷务实的情报幕后指挥官",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "精密无误的计划表",
+      "绝对的情报优势"
+    ],
+    "dislikes": [
+      "无法预测的魔术异类",
+      "失控的混乱变量"
+    ],
+    "special_ties": [
+      {
+        "target": "true_assassin_fsf",
+        "relation": "王牌暗杀从者",
+        "trigger": "将真暗杀者部署在最关键的暗杀节点。"
+      }
+    ],
+    "bond_layers": {
+      "low": "礼貌而疏离地核验你的身份，背地里已锁定你的所有退路。",
+      "mid": "将你视为可合作的实用棋子，共享部分表层战况。",
+      "high": "破例在镜头外吐露一丝对失控时代的忧虑，承认你是唯一的例外变量。"
+    },
+    "dream_tiers": {
+      "stage_1": "昏暗指挥室里不断闪烁的卫星地图与红色标记。",
+      "stage_2": "精密算计每一步令咒与狙击窗口，却发现英雄从不按公式行动。",
+      "stage_3": "面对超越常理的神话怪物与天灾，人类情报网显得如此脆弱。",
+      "stage_4": "哪怕注定徒劳，他仍试图用凡人的算计替国家守住最后的底线。"
+    },
+    "fallback_agenda": [
+      "强化全城监控封锁与反魔术狙击网",
+      "暗中联合外部高层准备终极净化方案"
+    ]
+  }
+}

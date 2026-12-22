@@ -1,0 +1,79 @@
+{
+    "id": "chloe_von_einzbern",
+    "hero_root": "chloe_von_einzbern",
+    "true_name": "克洛伊·冯·爱因兹贝伦",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "天",
+    "default_facets": [
+        "prisma_kuro"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "D",
+        "END": "C",
+        "AGI": "B",
+        "MANA": "C",
+        "LCK": "B",
+        "NP": "C"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "善",
+        "孩童"
+    ],
+    "class_skills": {
+        "对魔力": "C（能抵消常规低阶咏唱魔术）",
+        "单独行动": "B（具备较高的独立作战与游走能力，但维持实体仍需稳定魔力补给）"
+    },
+    "personal_skills": {
+        "心眼（伪）": "B（继承自 Archer 卫宫职阶卡的敏锐战斗直觉，在高速白刃交锋中总能以毫厘之差规避致命攻击）",
+        "投影魔术": "B（以惊人熟练度瞬间投影出干将·莫邪、弓箭乃至各类宝具仿制品投入实战）",
+        "吻魔": "B（由于自身灵基构造特殊、极易魔力流失，习惯通过“接吻”这种最直接高效的体液/粘膜魔力供给方式补充魔力，顺带把目标逗得面红耳赤）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "鹤翼三连",
+            "ruby": "Kakuyoku Sanren",
+            "rank": "C",
+            "kind": "对人宝具",
+            "concept": "将投影出的夫妇双剑『干将·莫邪』接连投掷、借由双剑彼此吸引的回旋特性封锁敌方全部闪避路线，再以强化双刃瞬移贴近斩出必杀绝命三连斩"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 133cm，体重 29kg，与伊莉雅如出一辙的娇小少女体态，却拥有健康小麦色肌肤、银白长发与狡黠撩人的琥珀金瞳",
+        "default_attire": "仿照英灵卫宫风格改造的红黑露肩轻便战衣、白色披风裙摆与高筒战靴，双手常投影出黑白双剑“干将·莫邪”",
+        "body_features": [
+            "源自伊莉雅被封印的圣杯人格与 Archer 卡片融合体（比伊莉雅成熟早慧得多，行事果断毒辣且带点小恶魔般的恶作剧心性）",
+            "极度熟练的近远切换战斗风格（既能像弓兵一样远距狙击幻想崩坏箭，又能贴身用干将莫邪打出行云流水的双剑连舞）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 20
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "prisma_kuro": {
+            "file": "prisma_kuro.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

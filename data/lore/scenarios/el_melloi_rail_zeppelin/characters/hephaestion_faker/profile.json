@@ -1,0 +1,143 @@
+{
+  "id": "hephaestion_faker",
+  "hero_root": "hephaestion",
+  "true_name": "赫费斯提翁",
+  "class_name": "Faker",
+  "role": "irregular",
+  "gender": "女",
+  "alignment": "中立·恶",
+  "attribute": "地",
+  "tier": 5,
+  "activity_weight": 0.9,
+  "stance": "active_combatant",
+  "stats": {
+    "STR": "B",
+    "END": "C",
+    "AGI": "A",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "A+"
+  },
+  "traits": [
+    "从者",
+    "人型",
+    "希腊神话关联",
+    "影子",
+    "Faker"
+  ],
+  "class_skills": {
+    "影子替身": "A（身为征服王影武者的伪装职阶特性，能隐匿灵基真相并承担源自王座的诅咒与杀招）",
+    "对魔力": "B（具备对抗现代常规魔术的稳固抗性）"
+  },
+  "personal_skills": {
+    "无名双翼": "A（兼具高速近战枪术与高速神言衍生雷霆，可驾驭双马神代战车横扫列车顶棚）",
+    "高速神言": "B（虽略逊于顶级神代魔术师，却足以在瞬息间构筑大魔术阵与雷电轰击）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "赫卡忒之轮",
+      "ruby": "Hecatic Wheel",
+      "rank": "A+",
+      "kind": "对军宝具",
+      "concept": "召唤出由神代魔马牵引的暗紫战车与赫卡忒的幽冥雷霆，在疾驰中撕碎整片空间与结界（源自借用其兄长与王之余光的伪装奇迹）。"
+    }
+  ],
+  "base_body": {
+    "physique": "高挑凌厉的深紫长发女性，眉宇间冷峻锐利如鹰隼，散发出绝非现代人类能比拟的高密度以太压迫。",
+    "default_attire": "黑红相间的古典斗篷与轻甲，面部上半常以精巧假面遮掩，随行动泛起细碎紫电。",
+    "body_features": [
+      "冷漠审视众生的深金眼眸",
+      "指尖缠绕的幽紫雷光",
+      "宛如古希腊青铜雕像般干练的身姿"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 5,
+      "respect": 10,
+      "affection": 0,
+      "understanding": 0,
+      "awe": 25,
+      "betrayal_risk": 35
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为没有名字的影子贯彻与征服王相关的执念，拒绝被任何伪物轻易定义",
+    "default_dynamic_goal": "奉哈特雷斯之命在暗处守护魔眼搜集列车上的秘密仪式并阻拦埃尔梅罗二世逼近真相",
+    "grail_wish": {
+      "surface": "她蔑视现代魔术师口中廉价的圣杯与祈愿",
+      "true_desire": "证明自己作为『影子』的存在价值，即便无人铭记她的姓名也绝不后悔",
+      "obsession_level": "high",
+      "on_corruption_known": "冷哼一声，认为人类污浊的欲望本就不配触及王的背影"
+    },
+    "master_stance": {
+      "default_role": "冷酷克制、随时可能反噬庸主的危险伪职阶从者",
+      "loyalty_triggers": [
+        "正面接住她的试探而不露出卑劣怯懦",
+        "真正理解影子与替身的尊严"
+      ],
+      "betrayal_redlines": [
+        "试图用污秽的手段冒犯或利用征服王的遗产",
+        "把她单纯当成没有自尊的傀儡"
+      ]
+    },
+    "likes": [
+      "疾驰如风的夜色与轰鸣雷霆",
+      "直来直去的强硬对手",
+      "苦烈浓茶"
+    ],
+    "dislikes": [
+      "躲在暗处算计的庸俗魔术师",
+      "廉价的同情",
+      "被称作伪劣品"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "厌恶却无法忽视的凡人",
+        "trigger": "听到他谈论那位王时，既想彻底击碎他的天真又隐隐震动"
+      },
+      {
+        "target": "doctor_heartless",
+        "relation": "危险的临时雇主",
+        "trigger": "仅因契约与各自算盘才短暂同行，随时准备抽身"
+      }
+    ],
+    "bond_layers": {
+      "low": "仅以冰冷的刀锋与警告回应，不屑于自报家门。",
+      "mid": "承认你有资格站在同一节车厢里对话，偶尔会给出简短而致命的战局提醒。",
+      "high": "摘下半张假面，淡然道出无名之影从未奢求过歌颂，唯独不愿辜负自己的骄傲。"
+    },
+    "dream_tiers": {
+      "stage_1": "烈日与风沙席卷的马其顿军帐阴影里，一道无声身影替王挡下淬毒暗箭。",
+      "stage_2": "兄长倒在异国发热的榻上，而她默默接过属于『影武者』的双重面具。",
+      "stage_3": "空旷的暗夜铁道上，战车轮辙迸出紫色幽雷，背后却空无一人。",
+      "stage_4": "哪怕史书不曾记下一笔，她也迎着疾风微笑着向远方挥出告别的一枪。"
+    },
+    "fallback_agenda": [
+      "若哈特雷斯计划提前败露，果断跃上列车顶部以『赫卡忒之轮』强行断后突围",
+      "脱离控制后独自潜入暗夜等待真正值得认可的挑战者"
+    ]
+  }
+}

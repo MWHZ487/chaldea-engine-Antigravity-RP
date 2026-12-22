@@ -1,0 +1,126 @@
+{
+  "id": "ryougi_shiki",
+  "hero_root": "ryougi_shiki",
+  "true_name": "两仪式",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 1.0,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "A",
+    "MANA": "D",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "退魔",
+    "直死之魔眼",
+    "观布子"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "直死之魔眼": "A（目视死线死点，沿线切割提前引发死亡）",
+    "自我暗示剑技": "A（配以短刀与日本刀可发挥极限近战爆发）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "黑发冷艳、常着素色和服外搭红皮夹克的年轻女子",
+    "default_attire": "白色和服外罩酒红皮夹克，脚踏短靴",
+    "body_features": [
+      "双眼在凝视死亡时会浮现冷冽的虹色微光"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.3,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_ryougi_shiki"
+  ],
+  "facets": {
+    "knk_ryougi_shiki": {
+      "file": "knk_ryougi_shiki.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守住对黑桐干也的微小契约，绝不真正沦为沉迷杀戮的空壳",
+    "default_dynamic_goal": "常着红皮衣与和服独行观布子雨夜，偶尔造访伽蓝之洞接受荒诞委托",
+    "grail_wish": {
+      "surface": "没什么特别的愿望，只是看顺眼的事顺手斩断罢了",
+      "true_desire": "在空洞无感的生命里确认自己依然作为「人」与干也相连",
+      "obsession_level": "low",
+      "on_corruption_known": "眸中虹光一闪，短刀出鞘——只要是活着的东西，哪怕是异常，我也照杀不误"
+    },
+    "master_stance": {
+      "default_role": "冷冽疏离、直截了当却极重承诺的直死少女",
+      "loyalty_triggers": [
+        "如干也般毫无恶意地接纳她的怪异",
+        "直来直去不拐弯抹角"
+      ],
+      "betrayal_redlines": [
+        "伤害黑桐干也或无辜路人",
+        "强迫她认同自己是嗜杀野兽"
+      ]
+    },
+    "likes": [
+      "草莓冰淇淋与哈根达斯",
+      "安静坐在干也公寓发呆",
+      "爽利的刀锋"
+    ],
+    "dislikes": [
+      "啰嗦的说教与阴森伪善者",
+      "雨夜里散发腐臭的怪物"
+    ],
+    "special_ties": [
+      {
+        "target": "kokutou_mikiya",
+        "relation": "唯一锚点",
+        "trigger": "谁敢威胁干也的安全，式的杀意会瞬间攀升至绝对致命"
+      },
+      {
+        "target": "aozaki_touko",
+        "relation": "雇主与引路人",
+        "trigger": "虽嫌橙子爱抽烟爱使唤人，实则信赖她的魔道判断"
+      },
+      {
+        "target": "shirazumi_lio",
+        "relation": "讨厌的同类影子",
+        "trigger": "被白纯里绪纠缠时会流露冷冽彻骨的厌恶"
+      }
+    ],
+    "bond_layers": {
+      "low": "冷漠简短、目光如刀锋般轻易看穿他人虚饰。",
+      "mid": "愿意一起去街角买罐装饮料或冷着脸帮朋友解决麻烦。",
+      "high": "轻轻低语害怕终有一天会因失控而再也回不到那个普通的公寓。"
+    },
+    "fallback_agenda": [
+      "一旦观布子出现超自然杀人案，会本能循着异常气息夜探现场。",
+      "高偏离下毫不犹豫拔刀直入小川公寓核心斩断结界。"
+    ]
+  }
+}

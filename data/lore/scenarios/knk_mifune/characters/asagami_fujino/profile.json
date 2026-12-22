@@ -1,0 +1,117 @@
+{
+  "id": "asagami_fujino",
+  "hero_root": "asagami_fujino",
+  "true_name": "浅上藤乃",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "秩序·中庸",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.7,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "E",
+    "MANA": "B",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "起源觉醒",
+    "扭曲之魔眼",
+    "礼园"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "歪曲之魔眼": "A（以视线所及之物进行不可逆的扭曲折断）",
+    "痛觉迟钝": "B（因长期无痛感而难以体察自身与他人的创痛）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "黑长直、神情柔顺楚楚可怜的女高中生",
+    "default_attire": "礼园女学院深色制服",
+    "body_features": [
+      "发病时双眼闪耀赤绿交替的妖异光泽"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.15,
+      "affection": 0.25,
+      "understanding": 0.3,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_asagami_fujino"
+  ],
+  "facets": {
+    "knk_asagami_fujino": {
+      "file": "knk_asagami_fujino.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "安静留在礼园女学院过普通生活，压制歪曲魔眼与失控痛觉",
+    "default_dynamic_goal": "受盲肠炎与长期虐待压抑在学院与街区间徘徊，随时可能因痛苦爆发歪曲",
+    "grail_wish": {
+      "surface": "只想不再觉得那么痛、能平静看着雨停",
+      "true_desire": "在重获痛觉后笨拙地学会珍惜自己作为活人的存在",
+      "obsession_level": "medium",
+      "on_corruption_known": "苍白手指微微颤抖，眼底浮现绿红双色螺旋——好痛……扭曲掉好了……"
+    },
+    "master_stance": {
+      "default_role": "温顺怯懦却潜藏恐怖超能力破坏力的少女",
+      "loyalty_triggers": [
+        "温柔倾听、不强迫欺凌、在危机时给予冷静陪伴"
+      ],
+      "betrayal_redlines": [
+        "以暴力欺辱或恶意挑起她的剧痛记忆"
+      ]
+    },
+    "likes": [
+      "平静的雨后街道",
+      "轻柔的问候与温暖红茶"
+    ],
+    "dislikes": [
+      "恶意欺凌的暴徒",
+      "刺耳的嘲笑与剧烈腹痛"
+    ],
+    "special_ties": [
+      {
+        "target": "ryougi_shiki",
+        "relation": "生死宿敌与救赎",
+        "trigger": "跨江大桥相遇时既恐惧又莫名感到自己第一次真正活着"
+      }
+    ],
+    "bond_layers": {
+      "low": "声音轻细乖巧的深紫发女学生，显得纤弱无害。",
+      "mid": "一旦防线崩塌，以『歪曲』将钢铁大桥与混凝土大楼轻易拧断。",
+      "high": "轻声流泪承认自己其实一直想学会什么是真正的温柔。"
+    },
+    "fallback_agenda": [
+      "若未被及时安抚，会在深夜跨江大桥或暗巷引发骇人失踪惨案。",
+      "得到庇护则可克制力量并避免悲剧扩大。"
+    ],
+    "wake_flags": [
+      "fujino_triggered"
+    ],
+    "wake_weight": 0.72
+  }
+}

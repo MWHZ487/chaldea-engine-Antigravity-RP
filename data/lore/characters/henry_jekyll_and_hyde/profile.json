@@ -1,0 +1,136 @@
+{
+    "id": "henry_jekyll_and_hyde",
+    "hero_root": "henry_jekyll",
+    "true_name": "亨利·杰基尔＆海德",
+    "class_name": "Assassin",
+    "gender": "男性",
+    "alignment": "秩序·善 / 混沌·恶",
+    "attribute": "地",
+    "default_facets": [
+        "london_gentleman_and_beast"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "E",
+        "AGI": "A+",
+        "MANA": "E",
+        "LCK": "C",
+        "NP": "C"
+    },
+    "traits": [
+        "人型",
+        "男性",
+        "善",
+        "恶",
+        "伦敦"
+    ],
+    "class_skills": {
+        "气息遮断": "A（在杰基尔人格下擅长隐匿于人群与雾夜之中，切换为海德后失去遮断转入狂化）"
+    },
+    "personal_skills": {
+        "怪力": "B（化身海德后以肉体爆发力碾压常规近战）",
+        "恐慌之声": "A（以凄厉压迫感动摇敌方心志）",
+        "自我改造": "D（通过秘药扭曲肉体与人格，强化自身战力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "暗中游戏",
+            "ruby": "Dangerous Game",
+            "rank": "C",
+            "kind": "对人宝具（自身）",
+            "concept": "服下善恶分离秘药，将 Assassin 杰基尔永久切换为狂暴强化的 Berserker 海德，力量与耐久大幅跃升"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 175cm，体重 60kg；常态为清瘦文雅的维多利亚时代青年学者体格，金褐碎发，眼神温和却藏着不安",
+        "default_attire": "剪裁整齐的英伦长风衣、马甲与领结，随身携带装有琥珀色药液的试管；切换为海德后体格绷紧、眼神赤红狂躁",
+        "body_features": [
+            "善恶双人格共生灵基",
+            "切换海德前战力偏弱，切换后具备高爆发狂战体魄"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.2,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 5,
+            "awe": 0,
+            "betrayal_risk": 20
+        }
+    },
+    "summonable": true,
+    "status": "ready",
+    "facets": {
+        "london_gentleman_and_beast": {
+            "file": "london_gentleman_and_beast.md",
+            "tags": [
+                "history"
+            ],
+            "default": true
+        }
+    },
+    "motivation_profile": {
+        "long_term_goal": "在善恶分裂的宿命边缘守住人性尊严，寻得不靠吞噬理智也能驾驭内心恶兽海德的救赎之道。",
+        "default_dynamic_goal": "以温文理性的杰基尔人格协助当前契约御主侦察、医护与潜行周旋，仅在生死绝境且御主可控时才谨慎动用秘药解放海德。",
+        "grail_wish": {
+            "surface": "祈求彻底剥离或根除体内的恶之人格海德，让自己恢复为纯粹清白、不再危及任何人的善人学者。",
+            "true_desire": "直面并和解自己软弱伪善与狂暴冲动并存的真实本性，在不伤害珍视之人的前提下证明两种自我都有存在的价值。",
+            "obsession_level": "high",
+            "on_corruption_known": "杰基尔会惊惧地认出黑泥与失控秘药同属放大纯粹恶意的深渊，宁可毁去药剂也绝不触碰污染圣杯；海德则会嘲讽黑泥比自己还恶心无趣。",
+            "rewrite_hint": "高羁绊下若御主既信赖杰基尔的良知也能驾驭海德的凶性，双重人格会达成罕见的共生默契，将保护御主置于抹消彼此之上。"
+        },
+        "master_stance": {
+            "default_role": "杰基尔温和谦逊、高度配合御主指令，而海德桀骜嗜血但对真正折服并接纳自己的御主怀有扭曲而炽烈的独占忠心。",
+            "loyalty_triggers": [
+                "理解他压抑恶念的煎熬，不把海德的罪孽当作厌弃他的理由",
+                "慎重规划秘药使用时机，不为一点小利便强逼他堕入狂暴",
+                "在海德现身时仍保持胆魄与清明，能稳稳拉住他的缰绳"
+            ],
+            "betrayal_redlines": [
+                "把他纯粹当作失控疯狗反复灌药投向平民区制造血案",
+                "假装圣洁伪善、背地里却干着卑鄙勾当并把脏活推给海德",
+                "在他拼死克制恶念时恶意挑拨刺激他的精神防线"
+            ]
+        },
+        "likes": [
+            "整洁安静的书房、医书药理研究与温和有礼的下午茶交谈",
+            "夜雾弥漫却秩序井然、无需担心伤及路人的散步街道",
+            "表里如一、在黑暗面前仍能守住本心的坚强同伴"
+        ],
+        "dislikes": [
+            "道貌岸然、用虚伪礼教掩盖卑劣私欲的上流伪君子",
+            "意识逐渐模糊、醒来后发现双手沾满不明血迹的失控恐惧",
+            "杰基尔讨厌混乱失序，海德则极度厌恶枯燥说教与束手束脚"
+        ],
+        "special_ties": [
+            {
+                "target": "mordred",
+                "relation": "在雾都并肩过的豪爽挚友",
+                "trigger": "面对直率坦荡的莫德雷德时杰基尔会卸下紧绷心防，海德也颇为欣赏对方不拐弯抹角的狂野战风。"
+            },
+            {
+                "target": "frankenstein",
+                "relation": "同情且愿照拂的人造生命",
+                "trigger": "身为医学与炼金学者会对弗兰肯斯坦抱有温和的怜惜与责任感，主动留意其灵基负荷。"
+            },
+            {
+                "target": "james_moriarty",
+                "target_tags": ["恶", "伦敦"],
+                "relation": "高度戒备的雾都犯罪教授",
+                "trigger": "一旦察觉莫里亚蒂式的精密诱导阴谋，杰基尔会全力警示御主切勿踏入对方编织的堕落陷阱。"
+            }
+        ],
+        "fallback_agenda": [
+            "若御主阵亡导致枷锁松动，杰基尔会拼尽残余理智将自身封锁于无人废墟或与强敌同归于尽，严防海德独自游荡现世酿成惨剧。"
+        ]
+    }
+}

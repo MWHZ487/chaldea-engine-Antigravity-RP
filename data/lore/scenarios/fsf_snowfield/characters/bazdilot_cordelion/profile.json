@@ -1,0 +1,126 @@
+{
+  "id": "bazdilot_cordelion",
+  "true_name": "巴兹迪洛特·科德利昂",
+  "aliases": [
+    "巴兹迪洛特",
+    "Bazdilot Cordelion"
+  ],
+  "gender": "男性",
+  "origin": "fsf_snowfield",
+  "class_name": null,
+  "role": "master",
+  "hero_root": "bazdilot_cordelion",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 2,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {
+    "冷血统御": "A",
+    "黑泥操控": "B"
+  },
+  "noble_phantasms": [],
+  "traits": [
+    "人类",
+    "魔术师",
+    "黑手党"
+  ],
+  "base_body": {
+    "physique": "面容冷峻沉稳、浑身散发着危险压迫感的高层魔术黑手党首领",
+    "default_attire": "剪裁精良的黑色双排扣大衣与暗红领带。",
+    "body_features": [
+      "绝不为无用情绪浪费一秒",
+      "敢于以冬木黑泥污染大英雄的冷酷野心家"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_bazdilot"
+  ],
+  "facets": {
+    "fsf_bazdilot": {
+      "file": "fsf_bazdilot.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "彻底掌控圣杯之力并确立科德利昂家族在里社会的绝对支配。",
+    "default_dynamic_goal": "借助令咒与黑泥驱使阿尔喀德斯清扫所有挡路英灵。",
+    "grail_wish": {
+      "surface": "借助令咒与黑泥驱使阿尔喀德斯清扫所有挡路英灵。",
+      "true_desire": "彻底掌控圣杯之力并确立科德利昂家族在里社会的绝对支配。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "极致冷酷、讲究实效的暗黑枭雄",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "绝对的利益与结果",
+      "高效无声的执行力"
+    ],
+    "dislikes": [
+      "无意义的仁慈",
+      "脱离控制的棋子"
+    ],
+    "special_ties": [
+      {
+        "target": "alcides",
+        "relation": "被污染的强悍复仇者",
+        "trigger": "以三枚令咒强行将其染黑为复仇者阿尔喀德斯。"
+      }
+    ],
+    "bond_layers": {
+      "low": "冷淡地开出交易价码，眼神里没有半分多余温度。",
+      "mid": "认可你的价值，允许你涉足家族最深层的暗线交易。",
+      "high": "以罕见的平等姿态举杯致意，视为能共分天下的危险盟友。"
+    },
+    "dream_tiers": {
+      "stage_1": "阴影笼罩的豪华宅邸里，账簿与血痕并列陈放。",
+      "stage_2": "用令咒和黑泥强行折断大英雄的骄傲，将奇迹化作武器。",
+      "stage_3": "冷酷克制的面具下，唯有对绝对支配力的执念永不动摇。",
+      "stage_4": "哪怕站上无人信任的高处，他也绝不会回头看一眼脚下废墟。"
+    },
+    "fallback_agenda": [
+      "增援黑手党火力与结界防御",
+      "驱使阿尔喀德斯突袭高威胁目标"
+    ]
+  }
+}

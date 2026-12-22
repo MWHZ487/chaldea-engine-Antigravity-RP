@@ -1,0 +1,79 @@
+{
+    "id": "nightingale_santa",
+    "hero_root": "nightingale",
+    "true_name": "南丁格尔〔圣诞〕",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "人",
+    "default_facets": [
+        "santa_angel_archer"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "B",
+        "END": "A",
+        "AGI": "B",
+        "MANA": "D",
+        "LCK": "A+",
+        "NP": "B"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "D（能抵消单节咏唱级别的低阶魔术）",
+        "单独行动": "A（作为五代圣诞老人，即便脱离御主魔力供给亦能独自踏遍冬夜派送健康与急救物资）",
+        "狂化": "EX（即便改换为 Archer 职阶，她那份“绝对要治愈所有伤病、将病毒与不卫生彻底抹消”的钢铁执念依旧毫无衰减，只是表现形式多了几分圣诞的欢快庄重）"
+    },
+    "personal_skills": {
+        "钢之看护（圣诞）": "A（以圣诞礼物袋里装着的海量急救绷带与特制暖心药剂稳住同伴伤势、净化异常弱化）",
+        "圣夜的铃声": "A（以清脆而极具威严的铃声提醒众人注意保暖与卫生，在提升己方战意的同时解除敌方不洁的加护）",
+        "天使的叫喊（圣诞）": "A（以不容置疑的慈爱气魄激励同伴，赋予绝境中绝不倒下的生命韧性）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "我将杜绝一切毒害·圣夜",
+            "ruby": "Assault Medicine · Full Package",
+            "rank": "C",
+            "kind": "对军宝具",
+            "concept": "将藏在红色圣诞伞枪与礼盒中的全部“医疗武装”倾泻而出，伴随着洁白的雪花与无菌圣辉对敌方执行无差别的物理消毒炮击，并一举剥离对手的一切强化与恶意加护"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 165cm，体重 52kg，体态挺拔利落，浅灰白长发束成优雅麻花辫，赤红双瞳时刻燃烧着不容动摇的医者意志",
+        "default_attire": "红白毛绒镶边的华丽圣诞礼装军装裙与白色披肩，手持伪装成优雅伞形步枪的医疗武装以及装满急救包的巨大礼物袋",
+        "body_features": [
+            "物理消毒系五代圣诞老人（坚称“圣诞夜最棒的礼物就是健康与彻底无菌！”，礼物袋里塞满的不是糖果玩具，而是绷带、酒精消毒棉与强效退烧药）",
+            "反常识的强悍体魄（虽然是弓兵，但耐久高达 A、筋力 B，近距离拿伞枪托砸人同样极具震撼力）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.3,
+            "affection": 0.1,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 5,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "santa_angel_archer": {
+            "file": "santa_angel_archer.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

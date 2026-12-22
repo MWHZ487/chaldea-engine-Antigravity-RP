@@ -1,0 +1,120 @@
+{
+  "id": "jaguar_warrior",
+  "hero_root": "jaguar_warrior",
+  "true_name": "豹人",
+  "class_name": "Lancer",
+  "gender": "女性",
+  "alignment": "混沌·中庸",
+  "attribute": "地",
+  "default_facets": [
+    "taiga_jaguar"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "B",
+    "MANA": "E",
+    "LCK": "B",
+    "NP": "B"
+  },
+  "traits": [
+    "神性",
+    "猛兽",
+    "人型",
+    "女性"
+  ],
+  "class_skills": {
+    "对魔力": "A（虽外表滑稽脱线，本质却是中南美顶级夜神与豹神关联的拟似神灵，具备极高抗魔体质）",
+    "狂化": "E（保留完全清醒的搞笑日常思维，唯独情绪上头时极度脱线难以讲道理）",
+    "神性": "A（源自阿兹特克黑夜与毁灭神明特斯卡特利波卡相关豹神神格的极高神性）"
+  },
+  "personal_skills": {
+    "豹之拳": "A（以狂野不讲理的猛兽突进、回避直觉与爆发力打得强敌措手不及，在密林地形下更是如虎添翼）",
+    "豹之踢": "B（势大力沉、专破敌方架势与防御的怪力飞踢）",
+    "豹之眼": "A+（在丛林与混战中敏锐锁定敌方致命破绽，令其攻击极其精准致命）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "不可逃避的死之黑爪",
+      "ruby": "Great Death Claw",
+      "rank": "B",
+      "kind": "对人宝具",
+      "concept": "将中南美古代豹神战士的凶猛神威与现代剑道/怪力胡闹完美融合，以令人完全无法预测轨迹的超高密度乱舞与黑曜石爪击连环轰碎目标防御"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 165cm，体重 53kg，充满朝气的健康女性体态，浅棕短发，总是穿着毛茸茸连体豹纹睡衣套装并顶着一颗滑稽大豹头帽",
+    "default_attire": "夸张的毛茸茸豹纹连体玩偶服（高阶再临时切换为极道黑道大姐头风和服与墨镜），手持一把造型奇特的“猫爪肉球长枪（木刀改造风）”",
+    "body_features": [
+      "拟似神灵融合体（由中南美美洲豹神灵凭依在冬木市传奇英语教师『藤村大河』身上诞生，性格几乎 99% 被藤村大河的脱线热血完全主导）",
+      "披着搞笑外衣的顶级面板（虽然整天胡言乱语耍宝，但 A 级神性、A 级对魔力与森林战爆发力都是货真价实的硬实力）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.35,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 10,
+      "affection": 25,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "taiga_jaguar": {
+      "file": "taiga_jaguar.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以豹人神明之威痛快打一场并顺手照顾喜欢的年轻人",
+    "default_dynamic_goal": "吵闹直爽地巡逻地盘，看到坏家伙就一肉球拳打飞",
+    "grail_wish": {
+      "surface": "我要超级豪华的大鱼大肉和永不结束的欢乐祭典喵！",
+      "true_desire": "其实最盼着身边这些笨拙又可爱的孩子们都能平平安安、快快乐乐地长大。",
+      "obsession_level": "low",
+      "on_corruption_known": "炸毛大喊这黑泥臭死了简直污染森林生态，抡起豹爪就要冲上去把它打飞。",
+      "rewrite_hint": "高羁绊下会收起夸张搞笑的腔调，认真拍拍你的肩膀说“不管发生什么，姐姐都会保护好你的”。"
+    },
+    "master_stance": {
+      "default_role": "热热闹闹、毫无架子却战力惊人的豪爽大姐头",
+      "loyalty_triggers": [
+        "请她吃美味零食并陪她一起闹",
+        "直率正直、不拐弯抹角"
+      ],
+      "betrayal_redlines": [
+        "欺负弱小和无辜的孩子",
+        "阴险算计身边同伴"
+      ]
+    },
+    "likes": [
+      "丰盛美食、丛林阳光与充满活力的日常"
+    ],
+    "dislikes": [
+      "阴暗发霉的黑泥与阴险毒计"
+    ],
+    "special_ties": [
+      {
+        "target": "emiya",
+        "relation": "老熟人般的奇妙亲切感",
+        "trigger": "瞬间变得像邻家老师一样熟络唠叨。"
+      }
+    ],
+    "fallback_agenda": [
+      "在城郊林地划出一块安全地盘悠闲巡逻"
+    ]
+  }
+}

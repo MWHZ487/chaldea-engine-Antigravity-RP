@@ -1,0 +1,80 @@
+{
+  "id": "miyamoto_musashi_berserker",
+  "hero_root": "miyamoto_musashi",
+  "true_name": "宫本武藏〔Berserker〕",
+  "class_name": "Berserker",
+  "gender": "女性",
+  "alignment": "混沌·善",
+  "attribute": "人",
+  "default_facets": [
+    "american_summer_swimmer"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "B",
+    "END": "C",
+    "AGI": "B+",
+    "MANA": "B",
+    "LCK": "A",
+    "NP": "A"
+  },
+  "traits": [
+    "女性",
+    "人型",
+    "爱人",
+    "战国关联"
+  ],
+  "class_skills": {
+    "狂化": "D-（几乎完全保留清爽豪迈的语言能力与敏锐判断，所谓狂气仅体现在“为了享受盛夏与美式兜风而彻底放飞自我、挥舞双枪刀横扫千军”的奔放干劲）",
+    "神性": "D（在剑道尽头触及“空”之境界的异界剑豪，偶尔流露出超越凡俗常识的直觉）"
+  },
+  "personal_skills": {
+    "加速转向": "B（踩着滑水板与摩托艇在浪花间高速急转飘移，于千钧一发之际灵巧规避强敌的致命打击）",
+    "第五盛": "A（将 Saber 形态招牌剑理《第五势》改装为双刀枪并发的盛夏狂风暴雨连斩，瞬间倾泻成倍的斩击密度）",
+    "天魔轰临": "EX（短暂燃烧自身全部斗志与狂气，哪怕以轻微透支肉体负荷为代价，也要强行贯穿对手无敌防壁、斩碎一切阻挡在面前的城塞与强敌）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "魔剑破天",
+      "ruby": "Ganryuu Island",
+      "rank": "A",
+      "kind": "对军宝具",
+      "concept": "将闻名天下的严流岛决斗意象魔改为充满美式西部爽快感的海上飞驰决杀；宫本武藏踩着喷射浪花的摩托滑板在海天之间急速绕袭，随后双刀枪交叉释放出仿佛能劈开天空与大海的苍蓝炽白斩击浪潮与仁王虚影，以无视表层僵持之势横扫整片敌阵（对 Saber 剑士系对手亦具不俗威慑）"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 167cm，体重 56kg，身材高挑健康、曲线舒展明艳的浅绯长发紫瞳女性剑豪，散发着蓬勃野性的盛夏活力",
+    "default_attire": "星条蓝红白配色、极具美式牛仔风情的清凉泳装、腰间枪套与宽檐遮阳帽（或高马尾轻装），左右手持两柄改装成既像太刀又像火器枪刃的炫酷武装“双刀枪”，脚下常备摩托滑水艇",
+    "body_features": [
+      "从者一线级别的“高速广域清场型”玻璃大炮狂战士（筋力 B、敏捷 B+、魔力 B 外加《第五盛》与《天魔轰临》，清场爆发极其爽快凶猛）",
+      "极其脆弱的正面抗压短板（耐久 C 且缺乏常规对魔力职阶技能，一旦失去摩托滑板高速拉扯节奏、被硬顶着吃下顶级爆发宝具极易折戟）",
+      "率真贪吃、酷爱帅哥美女与乌冬面的豪迈异界游侠本色（即便换上了美式牛仔泳装满口西部腔，看见香喷喷的乌冬面依然会两眼放光）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.3,
+      "affection": 0.25,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "american_summer_swimmer": {
+      "file": "american_summer_swimmer.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

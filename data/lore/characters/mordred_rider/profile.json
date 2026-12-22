@@ -1,0 +1,84 @@
+{
+  "id": "mordred_rider",
+  "hero_root": "mordred",
+  "true_name": "莫德雷德",
+  "class_name": "Rider",
+  "gender": "女性",
+  "alignment": "混沌·善",
+  "attribute": "地",
+  "default_facets": [
+    "summer_surfer_mordred"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "C+",
+    "END": "B",
+    "AGI": "A+",
+    "MANA": "B",
+    "LCK": "A",
+    "NP": "A"
+  },
+  "traits": [
+    "圆桌骑士",
+    "亚瑟关联",
+    "阿尔托莉雅脸",
+    "人造人",
+    "龙",
+    "人型",
+    "女性",
+    "善",
+    "骑乘"
+  ],
+  "class_skills": {
+    "对魔力": "B（具备良好的抗魔体质，能抵消中等以下咏唱的现代魔术）",
+    "骑乘": "A+（在盛夏浪涛上展现出惊人的平衡感与御浪天赋，几乎能把冲浪板驾驭得如神驹般随心所欲）"
+  },
+  "personal_skills": {
+    "蔚蓝骑士": "A（乘风破浪的夏日冲浪技法，在海面与水边环境中速度与爆发力大幅飙升）",
+    "乘波之王": "A（原设 FGO 技能为『罗德奥·弗利普』，即在浪尖施展高难度空中翻转特技以规避敌方攻击并顺势积蓄反击气势）",
+    "无尽的夏日": "B（源自人造人短暂生命在盛夏中肆意燃烧的活力，即便受伤亦能迅速振作继续冲锋）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "向端丽的吾父发起冲浪",
+      "ruby": "Prydwen Tube Riding",
+      "rank": "A",
+      "kind": "对军宝具",
+      "concept": "将原本属于亚瑟王的传说之盾“普利德温”直接当成冲浪板踩在脚下，借由庞大魔力卷起遮天蔽日的巨型海啸浪管，沿着浪峰高速俯冲横扫整片敌阵"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 154cm，体重 42kg，娇小紧实、线条矫健充满运动感，金发扎成高马尾，明亮桀骜的翠绿双瞳，肌肤晒出了健康的小麦色光泽",
+    "default_attire": "运动风露脐比基尼搭配牛仔热裤与敞开的红白休闲外套，腋下夹着印有卡美洛纹章的冲浪板（圣盾普利德温）",
+    "body_features": [
+      "难得卸下沉重叛逆枷锁的夏日状态（不再时时刻刻把“篡夺王位”挂在嘴边，尽情享受冲浪与阳光）",
+      "龙之因子与暴躁直球性格（依旧嘴硬、爱逞强、受不了被当成小女孩或被无视）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.15,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 15,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "summer_surfer_mordred": {
+      "file": "summer_surfer_mordred.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

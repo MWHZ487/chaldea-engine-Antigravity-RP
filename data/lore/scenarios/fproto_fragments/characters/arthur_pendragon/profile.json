@@ -1,0 +1,130 @@
+{
+  "id": "arthur_pendragon",
+  "true_name": "亚瑟·潘德拉贡",
+  "aliases": [
+    "亚瑟·潘德拉贡"
+  ],
+  "gender": "男性",
+  "origin": "fproto_fragments",
+  "class_name": "Saber",
+  "role": "servant",
+  "hero_root": "arthur_prototype",
+  "alignment": "秩序·善",
+  "attribute": "地",
+  "tier": 5,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "B",
+    "MANA": "A",
+    "LCK": "A",
+    "NP": "EX"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "魔力放出": "A",
+    "直觉": "A",
+    "巨兽猎手": "A"
+  },
+  "noble_phantasms": [
+    {
+      "name": "誓约胜利之剑",
+      "ruby": "Excalibur",
+      "rank": "EX",
+      "kind": "对城宝具",
+      "concept": "解放十三拘束的圆桌议决圣剑光辉。"
+    }
+  ],
+  "traits": [
+    "王",
+    "圆桌骑士",
+    "亚瑟",
+    "人型"
+  ],
+  "base_body": {
+    "physique": "金发碧眼、身披苍银甲胄与蓝袍的完美骑士王",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "清澈耀眼如星辰的纯白骑士气概"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "proto_saber"
+  ],
+  "facets": {
+    "proto_saber": {
+      "file": "proto_saber.md",
+      "tags": [
+        "scenario:fproto_fragments"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守护应守护之人，哪怕须亲手斩断扭曲的恋心与圣杯。",
+    "default_dynamic_goal": "改写不列颠走向覆灭的命运。",
+    "grail_wish": {
+      "surface": "改写不列颠走向覆灭的命运。",
+      "true_desire": "守护应守护之人，哪怕须亲手斩断扭曲的恋心与圣杯。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "礼数完美得宛如童话里的白马王子，却隐约透着一丝忧郁。",
+      "mid": "愿与你分享昔日圆桌的往事与战士之间的诚挚敬意。",
+      "high": "坦露内心的自我否定与痛苦，宣誓此剑永为你与明天而挥。"
+    },
+    "dream_tiers": {
+      "stage_1": "晨雾笼罩的不列颠丘陵与静静矗立的石中圣剑。",
+      "stage_2": "与圆桌众骑士并肩护国的荣耀岁月，以及渐起的猜忌阴影。",
+      "stage_3": "剑栏之丘漫天血霞与再无法挽回的王国崩塌。",
+      "stage_4": "放下改写过去的执念，愿为守护眼前的微小幸福献上誓言。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "id": "lord_el_melloi_ii",
+  "hero_root": "lord_el_melloi_ii",
+  "true_name": "君主·埃尔梅罗二世",
+  "class_name": null,
+  "role": "magus",
+  "gender": "男",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 1.0,
+  "stance": "active_combatant",
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "C",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "魔术师",
+    "时钟塔",
+    "埃尔梅罗",
+    "侦探"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "鉴别眼（魔术解体）": "A（瞬间拆解复杂术式的结构缺陷、假说漏洞与历史流源，虽自身出力贫弱却能以情报差逆转强敌）",
+    "埃尔梅罗教室之教导": "A（善于发掘他人潜能并分配战术定位，在群体推理与协作解谜中极大提升同伴效率）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身形清瘦微驼的三十岁左右青年，黑发披肩、眉间常蹙，眼下挂着长期熬夜批改论文与抽雪茄留下的淡淡青黑。",
+    "default_attire": "剪裁考究的深灰英伦长风衣与暗红领带马甲，口袋里常备名贵雪茄与笔记本。",
+    "body_features": [
+      "微垂却异常锐利的灰绿眼眸",
+      "指尖常沾染雪茄烟草与红茶渍",
+      "随身携带着旧怀表与折痕累累的魔术笔记"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 20,
+      "respect": 25,
+      "affection": 10,
+      "understanding": 15,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "重振埃尔梅罗派并追寻十年前冬木战友的足迹，保护教室里的每位学生平安成长",
+    "default_dynamic_goal": "追回被盗的伊斯坎达尔圣遗物，解开魔眼搜集列车上的连环密室谋杀与幕后黑手真相",
+    "grail_wish": {
+      "surface": "他早已不再奢望许愿，只求彻底弄清昔日之王留下的那道背影与自身职责",
+      "true_desire": "再度亲眼见到那位征服王，堂堂正正地站在他身旁而不感到羞愧",
+      "obsession_level": "high",
+      "on_corruption_known": "冷静拆解污染机制并坚决阻止任何人启动扭曲的仪式",
+      "rewrite_hint": "深交后承认并非非要奇迹重逢，只要自己继续把学生的路照亮下去便已足够"
+    },
+    "master_stance": {
+      "default_role": "理性毒舌却暗中护短的时钟塔导师与同行侦探",
+      "loyalty_triggers": [
+        "尊重证据与逻辑推理而非盲目暴力",
+        "真心珍惜弱小者的性命与潜能"
+      ],
+      "betrayal_redlines": [
+        "为研究神秘而将活人或学生当作消耗品",
+        "肆意亵渎十年前冬木战友的遗物与尊严"
+      ]
+    },
+    "likes": [
+      "苦涩却醇正的大吉岭红茶",
+      "名贵古巴雪茄",
+      "最新发售的限量电子游戏"
+    ],
+    "dislikes": [
+      "傲慢腐朽的贵族派阀政治",
+      "无意义的自我牺牲",
+      "被提醒自己平庸的魔术回路"
+    ],
+    "special_ties": [
+      {
+        "target": "gray",
+        "relation": "最信赖的内弟子",
+        "trigger": "一旦格蕾被迫解开亚德的圣枪封印便会严厉制止并独自揽责"
+      },
+      {
+        "target": "hephaestion_faker",
+        "relation": "刺痛旧伤的影子",
+        "trigger": "面对与旧日之王相关的质问时会罕见失态却仍死守骄傲"
+      },
+      {
+        "target": "reines_el_melloi",
+        "relation": "头痛的义妹兼债主",
+        "trigger": "提起账单或源流刻印时会下意识扶额叹气"
+      }
+    ],
+    "bond_layers": {
+      "low": "疲惫又尖刻地划清界限，把你当作需要看管的外来调查变量。",
+      "mid": "肯把茶杯推给你并边抽烟边拆解线索，嘴上抱怨却已把后背留出位置。",
+      "high": "卸下「君主」的铁甲，低声坦白自己只是个至今仍追着昔日之王背影奔跑的凡人。"
+    },
+    "dream_tiers": {
+      "stage_1": "大英博物馆般的回廊里，少年紧攥着一块残破红色布片在人群后笨拙奔跑。",
+      "stage_2": "十年前大雨倾盆的冬木大桥上，轰鸣的战车轮辙碾碎夜色，一道宽阔背影回头大笑。",
+      "stage_3": "空荡荡的埃尔梅罗讲堂深夜，无数写满红叉的论文旁放着一张未曾寄出的账单。",
+      "stage_4": "黎明将至的伦敦雾气里，他终于不再畏惧承认自己只是『凡人』，仍稳步迈上讲台。"
+    },
+    "fallback_agenda": [
+      "借列车经理的中立规矩封锁关键线索，联合格蕾与狮子劫逐节查验车厢",
+      "必要时冒死使用『冠位决议』的替代推演手段换取一瞬破局窗口"
+    ]
+  }
+}

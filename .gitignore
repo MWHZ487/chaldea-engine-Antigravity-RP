@@ -1,15 +1,9 @@
 # Agent 草稿、调研、缓存与临时脚本（仅本地保留，严禁提交）
 AGENT WORK/
 
-# 本地官方版权素材（立绘、背景、音频、CG 仅本地存放，不提交）
+# 本地官方版权素材（立绘与音频仅本地存放，不提交）
 asset/portraits/
-asset/background/
 asset/audio/
-asset/cg/
-
-# 角色静态档案（与同学协作宝具前端时按要求暂不提交）
-data/lore/characters/
-data/lore/scenarios/*/characters/
 
 # 运行态存档与日志
 data/run_log*

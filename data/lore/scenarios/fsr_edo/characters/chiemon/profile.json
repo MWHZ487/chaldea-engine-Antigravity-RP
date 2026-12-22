@@ -1,0 +1,120 @@
+{
+  "id": "chiemon",
+  "hero_root": "chiemon",
+  "true_name": "地右卫门",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.85,
+  "stats": {
+    "STR": "D",
+    "END": "C",
+    "AGI": "C",
+    "MANA": "B",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "复仇者",
+    "御主",
+    "岛原"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "怨念咒术": "B（以岛原残骸与憎恨为媒介驱动异质魔力）",
+    "死地执念": "A（伤势越重、绝境越深越难放弃战斗）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身形枯槁消瘦、双目阴沉的年轻男子",
+    "default_attire": "破旧灰白衣袍配简陋披风",
+    "body_features": [
+      "颈侧与手臂缠着旧布，隐现烧灼疤痕"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.15,
+      "affection": 0.15,
+      "understanding": 0.4,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsr_master_chiemon"
+  ],
+  "facets": {
+    "fsr_master_chiemon": {
+      "file": "fsr_master_chiemon.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "借盈月之仪向夺走岛原所有同胞的冷酷现世讨还血债，即便永坠地狱",
+    "default_dynamic_goal": "潜伏增上寺与暗巷，以染黑的 Lancer 为盾四处寻找破绽报复强权",
+    "grail_wish": {
+      "surface": "让盈月将这充满欺瞒的世界一同拖入烈火地狱",
+      "true_desire": "内心早已碎成灰烬，只是靠仇恨维系呼吸、渴望有人能终结这场无尽噩梦",
+      "obsession_level": "absolute",
+      "on_corruption_known": "阴冷嗤笑——本就是腐坏的罪孽之器，拿它点燃地狱正合我意",
+      "rewrite_hint": "极高羁绊下也许能让仇恨化作安息，放下拉全城陪葬的执念。"
+    },
+    "master_stance": {
+      "default_role": "阴郁偏执、满身焦痕与恨意的复仇者",
+      "loyalty_triggers": [
+        "真正见证并承认岛原受难者之痛，而非居高临下说教"
+      ],
+      "betrayal_redlines": [
+        "替幕府与教会轻描淡写辩护",
+        "羞辱死难亲友与黑焰圣女"
+      ]
+    },
+    "likes": [
+      "无人打扰的墓地阴冷角落",
+      "死后重逢的幻梦"
+    ],
+    "dislikes": [
+      "太平盛世的欢声笑语",
+      "虚伪的同情与赦免"
+    ],
+    "special_ties": [
+      {
+        "target": "jeanne_darc",
+        "relation": "唯一同行者",
+        "trigger": "对甘愿陪自己坠落火海的 Lancer 怀有扭曲而深沉的依赖"
+      },
+      {
+        "target": "dorothea_coyett",
+        "relation": "旧恨与信仰冲突",
+        "trigger": "对西洋教会与荷兰商馆的身影极易爆发失控杀意"
+      }
+    ],
+    "bond_layers": {
+      "low": "满目敌意与嘶哑冷笑，对谁都抱持防备。",
+      "mid": "承认自己早已没法像正常人那样活着，仇恨是唯一支柱。",
+      "high": "脆弱地低语：其实早就累了，只是没法原谅独自活下来的自己。"
+    },
+    "fallback_agenda": [
+      "若失去 Lancer，会以濒临崩溃的复仇者姿态潜伏增上寺谋划自毁式袭扰。",
+      "高偏离下可能彻底孤注一掷扑向腐化盈月企图同归于尽。"
+    ]
+  }
+}

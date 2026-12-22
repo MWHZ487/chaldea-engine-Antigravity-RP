@@ -1,0 +1,80 @@
+{
+    "id": "matsunaga_hisahide",
+    "hero_root": "matsunaga_hisahide",
+    "true_name": "松永久秀",
+    "class_name": "Berserker",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "人",
+    "default_facets": [
+        "explosive_warlord_hisahide"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "B",
+        "MANA": "C",
+        "LCK": "B",
+        "NP": "B"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "神性",
+        "夏模式"
+    ],
+    "class_skills": {
+        "狂化（爆）": "B：战国爆弹辣妹的狂热理想主义，凡事要么不做、要做就连当辣妹和自爆都全力以赴。",
+        "艺术审美（爆）": "B：蒐集九十九发茄子、古天明平蜘蛛等稀世名器的顶级茶人风雅眼光。",
+        "古天明平蜘蛛": "EX：弹正亲最心爱的秘藏名物茶釜，光抱在怀里干劲与抗驱散韧性便节节攀升。"
+    },
+    "personal_skills": {
+        "爆·DAN·正！": "B（将『怀抱茶釜平蜘蛛自爆』这一战国最著名传说直接化为招牌技能（等级自然也是 Bomber 的 B！），全面引爆自身火力与星辰。）",
+        "大恶党": "C（背负弑杀将军、火烧东大寺、两叛信长等战国三大枭雄恶名的威慑手腕，封锁敌方技能与强化并为全队输送魔力。）",
+        "真瓦津日": "C（借体内同化的灾厄之神『真瓦津日神』神代演算力掷出命运巨骰——在自身稳获充沛魔力的同时，依骰子点数为全队带来神来之笔的增益（唯独掷出大凶 1 点时会不慎替敌军助威）。）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "Big Bang·DAN·正！",
+            "ruby": "Big Bang Danjo!",
+            "rank": "B",
+            "kind": "对军宝具",
+            "concept": "限定召唤与自身同化的灾厄魔力聚合体——巨型骰子状神体『真瓦津日神』，完美重现信贵山城抱釜自爆的传奇逸话！在彻底掀翻敌方一切防御强化障壁后，连人带巨骰压垮〔秩序〕敌阵轰然大自爆（『搞什么爆炸收尾最差劲啦！』），自身亦在绚烂爆炎中即死退场。"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 153cm、体重 46kg 的娇小火辣少女体格（本人声称生前炸得粉身碎骨，借圣杯之力重塑现界时不知怎的就性转大变身成了活力四射的爆弹辣妹）。",
+        "default_attire": "兼具战国茶人华丽挂饰、不动国行战斧与清凉夏日辣妹泳装（夏模式）的『战国 Bomber Gal』装束，怀里宝贝似地抱着名釜古天明平蜘蛛。",
+        "body_features": [
+            "一口爽快跳脱的现代辣妹腔（自称『アタシ / 弹正酱』），泡起茶来却是连千利休都认可的正宗风雅宗师手艺。",
+            "恶名累累的表象下，其实是对曾认定的主君三好长庆之死深感自责、对自己与主君都严苛到近乎偏执的狂热忠义理想家。"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.2,
+            "respect": 0.35,
+            "affection": 0.2,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 5,
+            "betrayal_risk": 20
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "explosive_warlord_hisahide": {
+            "file": "explosive_warlord_hisahide.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

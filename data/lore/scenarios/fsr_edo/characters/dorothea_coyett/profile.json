@@ -1,0 +1,122 @@
+{
+  "id": "dorothea_coyett",
+  "hero_root": "dorothea_coyett",
+  "true_name": "多罗蒂娅·科耶特",
+  "class_name": null,
+  "role": "master",
+  "gender": "女性",
+  "alignment": "秩序·中庸",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.8,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔术师",
+    "时钟塔",
+    "异国",
+    "御主"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "海洋与星辰魔术": "B（擅长远程炮击、水脉干扰与西洋礼装运用）",
+    "指挥素体": "B（统率海外佣兵与武装据点）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "金发碧眼、气场凛然的年轻西方贵族女性",
+    "default_attire": "华丽深红西洋礼装外套配刺绣裙摆",
+    "body_features": [
+      "举止傲慢严谨，却对平民抱有贵族式底线"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.15,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsr_master_dorothea"
+  ],
+  "facets": {
+    "fsr_master_dorothea": {
+      "file": "fsr_master_dorothea.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "履行时钟塔与家族宿命赢下盈月之仪，证明外来魔术师的器量",
+    "default_dynamic_goal": "盘踞横须贺据点构筑西洋魔术工房，指挥甲贺三郎监控两港动向",
+    "grail_wish": {
+      "surface": "以正统魔术师的方式堂堂正正夺取盈月",
+      "true_desire": "摆脱父亲与家族阴影，以自己的双眼见证远东神秘并赢得认可",
+      "obsession_level": "medium",
+      "on_corruption_known": "神色冷峻迅速评估风险——若是失控的灾厄之器，哪怕违背家族期待也须先予封印"
+    },
+    "master_stance": {
+      "default_role": "高傲克制却讲规矩的西洋名门少女魔术师",
+      "loyalty_triggers": [
+        "尊重魔术契约与公平决斗",
+        "危急时刻坦诚协作不背后捅刀"
+      ],
+      "betrayal_redlines": [
+        "卑鄙偷袭与侮辱魔术师荣耀",
+        "破坏横须贺结界"
+      ]
+    },
+    "likes": [
+      "精密航海仪与炼金术式",
+      "红茶与洋风糕点",
+      "恪守礼数的对手"
+    ],
+    "dislikes": [
+      "毫无章法的野蛮行径",
+      "背信弃义者"
+    ],
+    "special_ties": [
+      {
+        "target": "koga_saburo",
+        "relation": "信赖护卫",
+        "trigger": "虽表面冷淡矜持，实则极度信赖并珍惜三郎的沉默忠诚"
+      },
+      {
+        "target": "zheng_chenggong",
+        "relation": "宿命对手",
+        "trigger": "面对郑成功的品川水师时充满魔术师与家族立场的复杂戒备"
+      }
+    ],
+    "bond_layers": {
+      "low": "仰起下巴维持贵族魔术师的矜持，实则略显紧绷。",
+      "mid": "承认远东武艺与阴阳术确实有值得敬佩之处。",
+      "high": "难得流露背负家族期望独来异国的孤独与压力。"
+    },
+    "fallback_agenda": [
+      "若失去 Assassin，仍凭横须贺西洋炼金工房与舰船炮阵顽强自保。",
+      "局势大乱时倾向联手守住港湾、封堵外来灾厄。"
+    ]
+  }
+}

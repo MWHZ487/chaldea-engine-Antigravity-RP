@@ -1,0 +1,61 @@
+{
+  "id": "ayako",
+  "hero_root": "ayako",
+  "true_name": "美缀绫子",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.5,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "-",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": ["人类", "普通人", "冬木"],
+  "class_skills": {},
+  "personal_skills": {
+    "弓道": "C（穗群原学园弓道部主将，射术稳定且观察敏锐）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约163cm，黑发马尾、眼神爽朗锐利的高中女生",
+    "default_attire": "穗群原学园制服或弓道部道服",
+    "body_features": [
+      "观察力敏锐、性格豪爽干练，在女生群体中很有人缘",
+      "与远坂凛、卫宫士郎都保持良好友谊"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.25,
+      "affection": 0.25,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 15,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 0
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": ["fsn_npc_ayako"],
+  "facets": {
+    "fsn_npc_ayako": {
+      "file": "fsn_npc_ayako.md",
+      "tags": ["scenario:fsn_fuyuki"],
+      "default": true
+    }
+  }
+}

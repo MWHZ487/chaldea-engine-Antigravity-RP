@@ -1,0 +1,119 @@
+{
+  "id": "kishinami_hakuno_male",
+  "hero_root": "kishinami_hakuno",
+  "true_name": "岸波白野（男）",
+  "class_name": "Moon Cancer",
+  "gender": "男性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "default_facets": [
+    "moon_king_hakuno_m"
+  ],
+  "tier": 5,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "A",
+    "LCK": "B",
+    "NP": "EX"
+  },
+  "traits": [
+    "王",
+    "人型",
+    "男性"
+  ],
+  "class_skills": {
+    "对魔力": "A（身为月之王与 Moon Cell 之主，常规现代魔术难以奏效）",
+    "阵地作成": "EX（能直接调用月之圣杯 Moon Cell 的庞大演算权限构建出无懈可击的领域）",
+    "王权": "A（执掌月之背面与月海原初的绝对指挥权能，能完美统筹各类顶级英灵）"
+  },
+  "personal_skills": {
+    "月之王的礼装": "A（灵活运用来自月海原的礼装代码与指令咒，大幅激发同伴爆发力与团队轮换节奏）",
+    "记忆的残响": "B（作为历经无数次月之圣杯战争、从虚无 NPC 一步步挣扎出自我意志的奇迹之王，拥有极强的精神抗性）",
+    "超越凡人的觉悟": "A（虽自认只是个普通的高中生御主，却在无数次生死绝境中锤炼出了令吉尔伽美什、尼禄、玉藻前皆由衷折服的绝世器量）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "月之王·王权辉耀",
+      "ruby": "Moon Cell / Sovereign of the Moon",
+      "rank": "EX",
+      "kind": "对界宝具",
+      "concept": "彻底解放月之圣杯『Moon Cell』的最高管理权限与金色王权徽记，在璀璨如黄金电路与月海星河的交织之中，降下足以压制一切异质敌阵并唤醒无数英灵羁绊的宏大裁决"
+    }
+  ],
+  "base_body": {
+    "physique": "身高约 173cm，体重约 62kg（依公开设定估算），普通而清秀稳重的日本男高中生／青年体态，略显柔和的黑棕短发，平日看似温和内敛却在关键时刻闪烁着如钢铁般绝不动摇光芒的深棕双瞳",
+    "default_attire": "经典的月海原学园深黑红边制服外套（三破则身披金色月之王礼装长袍），胸前常佩带着象征月之王权与旧日回忆的饰件",
+    "body_features": [
+      "《Fate/EXTRA》＆《CCC》的传奇主角（原本只是被 Moon Cell 丢弃的虚无 NPC，凭着绝不屈服的求生欲与纯粹真诚，赢得了尼禄、玉藻前、无铭乃至吉尔伽美什的绝对忠诚，最终登基成为『月之王』）",
+      "极其接地气的『满级大佬前辈御主』（完全没有高高在上的架子，温厚冷静、吐槽犀利，是最令人安心的可靠伙伴）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.3,
+      "affection": 0.15,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 25,
+      "respect": 20,
+      "affection": 15,
+      "understanding": 15,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "moon_king_hakuno_m": {
+      "file": "moon_king_hakuno_m.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守望自己与伙伴共同奋战赢得的「明天」与自由意志",
+    "default_dynamic_goal": "冷静务实地评估战局，在关键时刻挺身承担责任",
+    "grail_wish": {
+      "surface": "圣杯实现不了真正重要的东西，唯有亲自活下去才有意义。",
+      "true_desire": "珍惜曾与自己并肩越过月之深渊的所有羁绊，绝不容许它们的意义被抹消。",
+      "obsession_level": "low",
+      "on_corruption_known": "神色骤沉，果断将销毁黑泥污染源列为最高优先级行动。",
+      "rewrite_hint": "高羁绊下会放下谨慎的距离感，爽快拍拍你的肩说“和你一起走这一遭，还不赖”。"
+    },
+    "master_stance": {
+      "default_role": "踏实可靠、善于倾听的冷静搭档",
+      "loyalty_triggers": [
+        "尊重并信任同伴的判断",
+        "危局之中仍保持清醒与勇气"
+      ],
+      "betrayal_redlines": [
+        "把伙伴视作一次性工具",
+        "践踏他人生命的尊严"
+      ]
+    },
+    "likes": [
+      "安稳的日常午后与真诚坦率的交流"
+    ],
+    "dislikes": [
+      "残酷的淘汰游戏与虚伪的权威"
+    ],
+    "special_ties": [
+      {
+        "target": "tamamo_no_mae",
+        "relation": "昔日相伴的珍贵搭档",
+        "trigger": "微微一笑，语气里带着久违的放松。"
+      }
+    ],
+    "fallback_agenda": [
+      "理性排查异常灵脉并在暗中维系城内秩序"
+    ]
+  }
+}

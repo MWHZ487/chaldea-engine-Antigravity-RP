@@ -1,0 +1,78 @@
+{
+    "id": "anne_mary_archer",
+    "hero_root": "anne_mary",
+    "true_name": "安妮·伯妮＆玛丽·里德",
+    "class_name": "Archer",
+    "gender": "女性（二人一体灵基）",
+    "alignment": "混沌·恶",
+    "attribute": "人",
+    "default_facets": [
+        "summer_pirates"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "D",
+        "LCK": "B",
+        "NP": "C+"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "海盗"
+    ],
+    "class_skills": {
+        "对魔力": "D（仅能抵消单节咏唱级别的低阶魔术）",
+        "单独行动": "A+（作为自由奔放的加勒比海盗，两人即便脱离御主魔力供给亦能凭极高自主性长期行动与寻宝）"
+    },
+    "personal_skills": {
+        "海滩的危机！": "A+（在夏日海滩上刻意展现大胆奔放的魅力，既能迅速吸引敌方注意力，亦能在危急关头激发惊人的爆发与反击）",
+        "寻宝（海）": "C（源自海盗本能的直觉，擅长在复杂战场或岛屿中发现隐藏的物资、破绽与先机）",
+        "海盗的荣耀": "C+（即便身负重创也绝不屈服的狂徒执念，越是濒临绝境，两人的反击火力反而越发致命）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "比翼连理",
+            "ruby": "Caribbean Free Bird Act.2",
+            "rank": "C+",
+            "kind": "对人宝具",
+            "concept": "由安妮以大口径燧发长枪进行超精准远距狙击压制、玛丽趁隙近身以短剑与火铳补刀的完美双人连携技；自身伤势越重、局势越濒临绝境，这一击倾注的背水执念与破坏力就越恐怖"
+        }
+    ],
+    "base_body": {
+        "physique": "安妮：身高 171cm、体重 54kg，丰满高挑、浅金长发；玛丽：身高 158cm、体重 46kg，娇小精悍、浅灰短发",
+        "default_attire": "色彩明快的加勒比夏日比基尼泳装与轻便防晒披肩，安妮手持复古长管火枪，玛丽腰佩短弯刀与手枪",
+        "body_features": [
+            "二人一体灵基（平时以安妮为主导进行远距狙击，玛丽在死角策应与近身护卫，配合毫无死角）",
+            "背水一战特质（越是受伤与陷入绝境，两人的肾上腺素与海盗凶性越会被彻底点燃）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.15,
+            "awe": 0.1
+        },
+        "init": {
+            "trust": 20,
+            "respect": 10,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 20
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_pirates": {
+            "file": "summer_pirates.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

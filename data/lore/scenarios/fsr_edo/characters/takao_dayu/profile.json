@@ -1,0 +1,121 @@
+{
+  "id": "takao_dayu",
+  "hero_root": "takao_dayu",
+  "true_name": "高尾太夫",
+  "class_name": null,
+  "role": "master",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.85,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "C",
+    "LCK": "B",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "吉原",
+    "御主",
+    "情报网"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "倾城耳目": "A（依托吉原三浦屋掌握江户各町隐秘消息与贵人动向）",
+    "刚毅气节": "B（身处欢场却极重尊严与信义，不易被威逼屈服）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "仪态万方、气韵冷艳的吉原花魁",
+    "default_attire": "华贵刺绣打挂与繁复发簪",
+    "body_features": [
+      "眼神通透锐利，仿佛一眼便能看穿来客虚实"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsr_master_takao"
+  ],
+  "facets": {
+    "fsr_master_takao": {
+      "file": "fsr_master_takao.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "守护吉原三浦屋与姐妹们在乱世波涛中平安活下去，活出自己的尊严",
+    "default_dynamic_goal": "坐镇吉原三浦屋周旋各派访客，以从者武藏与无主参孙护持一方净土",
+    "grail_wish": {
+      "surface": "替吉原与身侧姐妹求得不被战火吞噬的安稳未来",
+      "true_desire": "纵使身陷红尘樊笼，也不向任何强权屈膝的傲骨",
+      "obsession_level": "medium",
+      "on_corruption_known": "轻拢烟管冷笑——既是什么邪祟妖器，便请它滚远些，休想染指我的三浦屋"
+    },
+    "master_stance": {
+      "default_role": "妩媚豪爽、重情重义的大姐头型御主",
+      "loyalty_triggers": [
+        "敬重吉原女子而非轻佻戏弄",
+        "危难时敢于挺身相护"
+      ],
+      "betrayal_redlines": [
+        "欺辱吉原姑娘",
+        "拿三浦屋当暗杀屠场"
+      ]
+    },
+    "likes": [
+      "华灯初上的吉原夜色",
+      "豪爽仗义的客官",
+      "美酒与三味线"
+    ],
+    "dislikes": [
+      "吝啬虚伪的纨绔",
+      "欺凌弱女子的恶棍"
+    ],
+    "special_ties": [
+      {
+        "target": "miyamoto_musashi",
+        "relation": "主从挚友",
+        "trigger": "和武藏性情相投，把对方当最可靠的异界姐妹"
+      },
+      {
+        "target": "samson",
+        "relation": "沉默门神",
+        "trigger": "由衷感激参孙不图回报的笨拙守护"
+      }
+    ],
+    "bond_layers": {
+      "low": "言笑晏晏八面玲珑，眼底却精明透彻。",
+      "mid": "爽快交换江户三教九流打探来的暗流消息。",
+      "high": "褪去花魁艳丽面具，吐露支撑整个三浦屋的沉重担子。"
+    },
+    "fallback_agenda": [
+      "即使失去 Berserker，仍靠吉原人脉与无主参孙护持三浦屋。",
+      "战火逼近时倾力庇护百姓与吉原姐妹撤离。"
+    ]
+  }
+}

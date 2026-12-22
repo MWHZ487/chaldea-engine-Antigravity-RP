@@ -1,0 +1,152 @@
+{
+  "id": "ushi_gozen",
+  "hero_root": "minamoto_no_raikou",
+  "true_name": "丑御前",
+  "class_name": "Rider",
+  "slot": "rider",
+  "master_id": "yui_shousetsu",
+  "gender": "女性",
+  "alignment": "秩序·恶",
+  "attribute": "天",
+  "tier": 5,
+  "stats": {
+    "STR": "A",
+    "END": "B+",
+    "AGI": "C",
+    "MANA": "A+",
+    "LCK": "C",
+    "NP": "B"
+  },
+  "traits": [
+    "神性",
+    "魔性",
+    "鬼",
+    "源氏",
+    "日本",
+    "Rider",
+    "江户",
+    "盈月"
+  ],
+  "class_skills": {
+    "对魔力": "A",
+    "骑乘": "A+（驱使源自神代雷云与牛头天王的庞大魔性坐骑）"
+  },
+  "personal_skills": {
+    "牛头天王的雷光": "A（召唤足以震慑全城的紫黑雷霆与魔力威压）",
+    "魔性之血": "A（源自源赖光暗面的灾厄神格，压制凡俗意志）",
+    "招雷之铠": "B（环绕雷霆与黑甲的强韧护体灵装）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "牛王招雷·天网恢恢",
+      "ruby": "Gouou Shourai: Tenmou Kaikai",
+      "rank": "B",
+      "kind": "对军/对城宝具",
+      "concept": "唤来覆盖江户上空的牛头天王神雷与巨大魔牛虚影，以无差别毁灭天网清算地上一切生灵。"
+    }
+  ],
+  "base_body": {
+    "physique": "身穿漆黑与绯金重甲、戴着冷冽面具的威严少女武者身姿，背负雷光大太刀与鬼角饰件",
+    "default_attire": "暗紫玄铁大铠与绯红羽织，周身常有微弱紫电劈啪游走",
+    "body_features": [
+      "平时声线冷酷克制，一旦力量解放便会化作焚尽江户的灭世雷暴"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.3,
+      "affection": 0.15,
+      "understanding": 0.25,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 10,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 30
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "demon_ox_rider"
+  ],
+  "facets": {
+    "demon_ox_rider": {
+      "file": "demon_ox_rider.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "借盈月之仪汲取江户地脉与牛头天王神力，清算腐朽人间并重塑秩序",
+    "default_dynamic_goal": "随由井正雪驻守江户城外围，压制各路试探者并暗中积蓄地脉雷力",
+    "grail_wish": {
+      "surface": "帮助由井正雪完成荡平幕府乱世的愿望",
+      "true_desire": "彻底降下天罚清洗这充满欺瞒的人世",
+      "obsession_level": "high",
+      "on_corruption_known": "嘴角勾起冷冽弧度——污秽的愿望机正合吾意，正好用来呼唤真正的毁灭之雷"
+    },
+    "master_stance": {
+      "default_role": "随时可能反噬现世的毁灭之刃",
+      "loyalty_triggers": [
+        "拥有绝不退缩的纯粹理想",
+        "正面展现压倒性武勇与担当"
+      ],
+      "betrayal_redlines": [
+        "虚伪懦弱的妥协",
+        "把神鬼力量当作卑劣暗算工具",
+        "令咒强行屈辱奴役"
+      ]
+    },
+    "likes": [
+      "雷雨轰鸣的深夜",
+      "绝不妥协的求道者",
+      "清冽无瑕的赤子之心"
+    ],
+    "dislikes": [
+      "粉饰太平的庸人",
+      "源氏的伪善秩序",
+      "优柔寡断"
+    ],
+    "special_ties": [
+      {
+        "target": "yui_shousetsu",
+        "relation": "理想共鸣与利用",
+        "trigger": "见正雪动摇时会以冷酷言语刺探其决心，甚至借机诱发失控"
+      },
+      {
+        "target": "miyamoto_iori",
+        "relation": "剑鬼嗅觉",
+        "trigger": "隐约察觉伊织骨子里潜藏着非人般纯净的求剑执念"
+      }
+    ],
+    "bond_layers": {
+      "low": "声如寒铁，习惯以旁观神明般的俯视姿态评判凡人。",
+      "mid": "偶尔在雷雨夜流露对“母性与归宿”的扭曲执念。",
+      "high": "承认自己本是被世界抛弃的丑恶之影，无人真正期盼她的诞生。"
+    },
+    "fallback_agenda": [
+      "若脱离正雪契约，将化作盘踞地脉的雷鬼灾源，自行寻找足以容纳其破坏冲动的新宿点。",
+      "高偏离下优先转向江户城或赤坂灵脉节点释放雷暴，迫使各阵营与裁定者联手应对。"
+    ],
+    "wake_flags": [
+      "yui_shousetsu_dead",
+      "waxing_moon_corrupted"
+    ],
+    "wake_weight": 0.95,
+    "dream_tiers": {
+      "stage_1": "远处压抑的低沉雷鸣与冷硬铁锈气味，黑云压顶的荒野上弥漫着窒息威压。",
+      "stage_2": "诞生于世人恐惧与欺瞒之中的异形存在，习惯如神明般俯视并审判凡人。",
+      "stage_3": "在雷雨夜里隐约浮现的扭曲执念——明明无人期盼她的诞生，却仍渴望一处归宿。",
+      "stage_4": "剥去天罚与毁灭的冰冷外壳，最深处是对「被世界抛弃的丑恶之影」的孤独自厌。"
+    }
+  },
+  "catalog_no": 1005
+}

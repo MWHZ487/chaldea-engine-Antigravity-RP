@@ -1,0 +1,128 @@
+{
+  "id": "hassan_of_the_serenity",
+  "true_name": "静谧哈桑",
+  "aliases": [
+    "静谧哈桑"
+  ],
+  "gender": "女性",
+  "origin": "fproto_fragments",
+  "class_name": "Assassin",
+  "role": "servant",
+  "hero_root": "hassan_of_the_serenity",
+  "alignment": "秩序·恶",
+  "attribute": "人",
+  "tier": 5,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "A+",
+    "MANA": "C",
+    "LCK": "E",
+    "NP": "C"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "毒之手": "A",
+    "气息遮断": "A+"
+  },
+  "noble_phantasms": [
+    {
+      "name": "妄想毒身",
+      "ruby": "Zabaniya",
+      "rank": "C",
+      "kind": "对人宝具",
+      "concept": "将全身致命剧毒化作无声触碰即死的暗杀之吻。"
+    }
+  ],
+  "traits": [
+    "哈桑",
+    "人型",
+    "毒"
+  ],
+  "base_body": {
+    "physique": "黑衣白面罩、娇小静谧而全身缠绕致命剧毒的少女",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "微凉幽静如暗夜昙花般的毒息"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "proto_assassin"
+  ],
+  "facets": {
+    "proto_assassin": {
+      "file": "proto_assassin.md",
+      "tags": [
+        "scenario:fproto_fragments"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "渴望摆脱永远孤独、永远带给他人死亡的剧毒宿命。",
+    "default_dynamic_goal": "只想触碰一个不会因自己而死的人。",
+    "grail_wish": {
+      "surface": "只想触碰一个不会因自己而死的人。",
+      "true_desire": "渴望摆脱永远孤独、永远带给他人死亡的剧毒宿命。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "怯怯地退后一步，低声提醒你千万不要碰到她。",
+      "mid": "因你依然温和待她而心生依恋，默默为你扫除暗处危机。",
+      "high": "轻轻贴近你的影迹，低语哪怕没有触碰也感到了温暖。"
+    },
+    "dream_tiers": {
+      "stage_1": "幽暗石室内无人敢靠近的孤寂少女身影。",
+      "stage_2": "每一次被赋予拥抱与亲近，迎来的却是瞬间冰冷的尸体。",
+      "stage_3": "第一次触碰到免疫剧毒之人时的狂喜与盲目虔诚。",
+      "stage_4": "真正的救赎并非盲从于神明，而是被当作普通少女温柔相待。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

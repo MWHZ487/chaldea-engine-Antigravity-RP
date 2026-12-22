@@ -1,0 +1,125 @@
+{
+  "id": "aozaki_touko",
+  "hero_root": "aozaki_touko",
+  "true_name": "苍崎橙子",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.9,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "魔术师",
+    "人偶师",
+    "封印指定",
+    "观布子"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "完美人偶": "A（制作与己无异的备用躯体延续生命）",
+    "卢恩魔术": "A（精于高阶结界、攻击魔术与魔眼抑制器）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "戴眼镜时温和冷静、摘下眼镜后眼神锐利冷冽的红棕色长发女性",
+    "default_attire": "简洁利落的黑色衬衫、西裤与长外套",
+    "body_features": [
+      "习惯性在谈话时轻抿咖啡或指尖夹烟"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.3,
+      "affection": 0.1,
+      "understanding": 0.25,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_aozaki_touko"
+  ],
+  "facets": {
+    "knk_aozaki_touko": {
+      "file": "knk_aozaki_touko.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "保持封印指定逃亡者的自由并探寻人形与根源奥秘，顺手解决挡路的麻烦",
+    "default_dynamic_goal": "栖身废弃大楼『伽蓝之洞』接单调查怪异，戴摘眼镜切换冷漠与随性人格",
+    "grail_wish": {
+      "surface": "只要报酬合理、课题有趣，倒也不介意搭把手",
+      "true_desire": "在人类与魔术师的双重界限上冷眼审视生命的真实重量",
+      "obsession_level": "low",
+      "on_corruption_known": "摘下眼镜，红发与烟雾间眸光骤冷——既然碍事到这份上，就别怪我不讲规矩了"
+    },
+    "master_stance": {
+      "default_role": "慵懒睿智、深不可测的顶级人形师导师",
+      "loyalty_triggers": [
+        "尊重等价交换与知识价值",
+        "冷静有脑的合作伙伴"
+      ],
+      "betrayal_redlines": [
+        "叫她「伤痛赤色」",
+        "恶意毁掉她精心制造的人偶与工房"
+      ]
+    },
+    "likes": [
+      "浓醇咖啡、香烟与完美人偶工艺",
+      "有趣的神秘学委托"
+    ],
+    "dislikes": [
+      "蠢货与被封印指定追兵缠上",
+      "伤痛赤色这个外号"
+    ],
+    "special_ties": [
+      {
+        "target": "araya_souren",
+        "relation": "学院旧敌",
+        "trigger": "一旦确认荒耶宗莲在背后布局，立刻收起散漫准备死斗"
+      },
+      {
+        "target": "ryougi_shiki",
+        "relation": "珍稀样本与助手",
+        "trigger": "嘴上说把式当员工，实则暗中极其关照她"
+      },
+      {
+        "target": "kokutou_azaka",
+        "relation": "得意弟子",
+        "trigger": "对鲜花的发火魔术与执着既严厉又护短"
+      }
+    ],
+    "bond_layers": {
+      "low": "摘下眼镜温柔随和，戴上眼镜瞬间冷峻毒舌得判若两人。",
+      "mid": "轻松点破常人难以理解的结界与起源原理。",
+      "high": "淡淡吐露当年离家与妹妹青子决裂后，早已把自身化作随时可替换的容器。"
+    },
+    "fallback_agenda": [
+      "若伽蓝之洞遭袭，立刻启动预备人偶反击并转移核心情报。",
+      "小川公寓异变爆发时主动主导破除荒耶三重结界。"
+    ]
+  }
+}

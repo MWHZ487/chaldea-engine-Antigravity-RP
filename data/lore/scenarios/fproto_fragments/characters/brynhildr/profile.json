@@ -1,0 +1,130 @@
+{
+  "id": "brynhildr",
+  "true_name": "布伦希尔德",
+  "aliases": [
+    "布伦希尔德"
+  ],
+  "gender": "女性",
+  "origin": "fproto_fragments",
+  "class_name": "Lancer",
+  "role": "servant",
+  "hero_root": "brynhildr",
+  "alignment": "中立·善",
+  "attribute": "天",
+  "tier": 5,
+  "stats": {
+    "STR": "B+",
+    "END": "A",
+    "AGI": "A",
+    "MANA": "C",
+    "LCK": "E",
+    "NP": "B"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "原初的卢恩": "—",
+    "魔力放出（炎）": "B",
+    "英雄的侍女": "C"
+  },
+  "noble_phantasms": [
+    {
+      "name": "直至死亡拆散两人",
+      "ruby": "Brynhild Romantia",
+      "rank": "B",
+      "kind": "对人宝具",
+      "concept": "将对宿命所爱之人的爱憎化作穿透一切的魔银之枪。"
+    }
+  ],
+  "traits": [
+    "神性",
+    "女武神",
+    "人型",
+    "北欧"
+  ],
+  "base_body": {
+    "physique": "浅翠蓝长发、神情文静而微带哀愁的北欧女武神",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "冰冷优雅却潜藏炙热悲剧烈焰的压迫感"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "proto_lancer"
+  ],
+  "facets": {
+    "proto_lancer": {
+      "file": "proto_lancer.md",
+      "tags": [
+        "scenario:fproto_fragments"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "逃离越是深爱越要亲手杀死的残酷命运。",
+    "default_dynamic_goal": "不愿伤害任何人，只盼安静履行契约。",
+    "grail_wish": {
+      "surface": "不愿伤害任何人，只盼安静履行契约。",
+      "true_desire": "逃离越是深爱越要亲手杀死的残酷命运。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "轻声道歉并刻意保持距离，生怕自己的诅咒波及他人。",
+      "mid": "温顺倾听你的关怀，眼底偶尔泛起淡淡的忧伤微光。",
+      "high": "泣声恳求：若有一天我再次失控，请你一定不要犹豫。"
+    },
+    "dream_tiers": {
+      "stage_1": "北欧冰原上的极光与燃烧不息的誓约火环。",
+      "stage_2": "遇见那位毫无畏惧跨过烈焰的英雄与短暂幸福。",
+      "stage_3": "被欺骗、被背叛，亲手举起枪尖刺穿心爱之人的绝望。",
+      "stage_4": "跨越千年仍未熄灭的悲痛爱恋与自我厌弃。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

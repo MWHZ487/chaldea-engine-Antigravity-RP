@@ -1,0 +1,141 @@
+{
+  "id": "gilgamesh",
+  "true_name": "吉尔伽美什",
+  "aliases": [
+    "吉尔伽美什"
+  ],
+  "gender": "男性",
+  "origin": "fsf_snowfield",
+  "class_name": "Archer",
+  "role": "servant",
+  "hero_root": "gilgamesh",
+  "alignment": "混沌·善",
+  "attribute": "天",
+  "tier": 5,
+  "stats": {
+    "STR": "B",
+    "END": "C",
+    "AGI": "C",
+    "MANA": "B",
+    "LCK": "A",
+    "NP": "EX"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "黄金律": "A",
+    "统御力": "A+",
+    "收藏家": "EX",
+    "千里眼": "EX"
+  },
+  "noble_phantasms": [
+    {
+      "name": "天地乖离开辟之星",
+      "ruby": "Enuma Elish",
+      "rank": "EX",
+      "kind": "对界宝具",
+      "concept": "挥动乖离剑Ea撕裂空间与现世秩序。"
+    }
+  ],
+  "traits": [
+    "王",
+    "神性",
+    "人型",
+    "乌鲁克"
+  ],
+  "base_body": {
+    "physique": "金发赤瞳、披挂璀璨黄金甲胄的最古英雄王",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "仿佛整个世界皆为私产的绝对王者威压"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_hero_king"
+  ],
+  "facets": {
+    "fsf_hero_king": {
+      "file": "fsf_hero_king.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "与唯一挚友恩奇都痛快再会，并见证缇妮与人类展现出的骨气。",
+    "default_dynamic_goal": "无须许愿，只是难得遇上令本王兴致勃勃的重逢棋局。",
+    "grail_wish": {
+      "surface": "无须许愿，只是难得遇上令本王兴致勃勃的重逢棋局。",
+      "true_desire": "与唯一挚友恩奇都痛快再会，并见证缇妮与人类展现出的骨气。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "傲慢尊贵、唯独对挚友与合格臣民礼遇有加的英雄王",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "挚友恩奇都",
+      "王财美酒与真正的豪杰"
+    ],
+    "dislikes": [
+      "丑陋虚伪的庸俗鼠辈"
+    ],
+    "special_ties": [
+      {
+        "target": "enkidu",
+        "relation": "唯一挚友",
+        "trigger": "瞬间收起傲慢，露出毫无保留的愉悦笑容。"
+      },
+      {
+        "target": "tine_chelc",
+        "relation": "君主之礼侍奉",
+        "trigger": "认真倾听这位少女族长的决断。"
+      }
+    ],
+    "bond_layers": {
+      "low": "以俯瞰蝼蚁的冷漠眼神打量来人，稍有冒犯便亮出金色涟漪。",
+      "mid": "认可你的器量与趣味，偶尔赐下王财美酒听你高论。",
+      "high": "以对等之礼郑重铭记你的名字，宣告亲手见证你的终局。"
+    },
+    "dream_tiers": {
+      "stage_1": "白垩城墙上空滚滚黄沙与遥远河流的奔涌声。",
+      "stage_2": "与生于泥土的挚友在荒原上笑傲对决的炽烈岁月。",
+      "stage_3": "挚友化作尘土消散的寂静夜晚，英雄王独自望向星空的冷冽孤寂。",
+      "stage_4": "比起掌控一切财宝，真正令王心动的始终是灵魂碰撞出的闪光。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "kiso_yoshinaka",
+  "hero_root": "kiso_yoshinaka",
+  "true_name": "木曾义仲",
+  "class_name": "Saber",
+  "slot": "rogue_saber",
+  "master_id": null,
+  "gender": "男性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 4,
+  "stats": {
+    "STR": "C",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "B",
+    "LCK": "A",
+    "NP": "B+"
+  },
+  "traits": [
+    "人型",
+    "源氏",
+    "武士",
+    "日本",
+    "Saber",
+    "无主从者",
+    "江户"
+  ],
+  "class_skills": {
+    "对魔力": "C",
+    "骑乘": "B（驰骋木曾山野的旭将军骑术）"
+  },
+  "personal_skills": {
+    "旭日之将": "A（身先士卒冲锋陷阵的豪迈统帅之气）",
+    "讨鬼之志": "B（面向妖异与恶鬼时爆发出压倒性斗志）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "旭将军·俱利伽罗破阵",
+      "ruby": "Kiso Yoshinaka",
+      "rank": "B+",
+      "kind": "对军宝具",
+      "concept": "汇聚旭日般的刚猛战意挥出雷霆万钧的大太刀强袭，击碎恶鬼与重甲防线。"
+    }
+  ],
+  "base_body": {
+    "physique": "魁梧刚毅、神情豪爽直率的源氏武将体态，披挂山野风格的粗糙铠甲",
+    "default_attire": "深红与暗铁大铠配白色战袍，肩扛厚重太刀",
+    "body_features": [
+      "眼神坦荡热烈，毫无贵族弯弯绕绕的算计"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.3,
+      "affection": 0.15,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "default_facets": [
+    "rising_sun_general"
+  ],
+  "facets": {
+    "rising_sun_general": {
+      "file": "rising_sun_general.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    }
+  },
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "讨伐江户肆虐的恶鬼与怪异，守护无辜市井百姓",
+    "default_dynamic_goal": "驻守上野台地灵脉防备妖异，非夺取灵脉、伤害平民或主动挑衅绝不开战",
+    "grail_wish": {
+      "surface": "无意争夺盈月之器，只求痛快斩尽世间恶鬼",
+      "true_desire": "堂堂正正立于战场之上，弥补生前遭奸佞暗算的遗憾",
+      "obsession_level": "low",
+      "on_corruption_known": "冷哼一声——那东西若真生满秽恶，便一刀斩碎免得祸害黎民！"
+    },
+    "master_stance": {
+      "default_role": "不受约束的豪爽无主盟友",
+      "loyalty_triggers": [
+        "刚直坦荡、正面迎战",
+        "挺身护卫遭难百姓"
+      ],
+      "betrayal_redlines": [
+        "背后放冷箭暗算",
+        "仗势欺压平民"
+      ]
+    },
+    "likes": [
+      "痛快的讨鬼之战",
+      "粗碗烈酒与爽朗之人"
+    ],
+    "dislikes": [
+      "宫廷权谋与阴险算计",
+      "残害百姓的恶鬼"
+    ],
+    "special_ties": [
+      {
+        "target": "ushi_gozen",
+        "relation": "源氏宿怨与恶鬼气息",
+        "trigger": "察觉丑御前骇人雷鬼气息时会立即警惕并誓死阻截"
+      }
+    ],
+    "bond_layers": {
+      "low": "嗓音洪亮直爽，毫不掩饰自身战意与豪气。",
+      "mid": "认可有骨气的武人与重情重义的旅人。",
+      "high": "感叹世间总爱辜负坦荡之人，但自己绝不后悔如此活法。"
+    },
+    "fallback_agenda": [
+      "始终作为无主从者独行清剿怪异。",
+      "终局灾厄降临时毅然持刀迎战恶鬼与腐化源头。"
+    ],
+    "dream_tiers": {
+      "stage_1": "马蹄踏碎山雪的轰鸣与粗豪大笑，木曾山谷的凛冽山风扑面而来。",
+      "stage_2": "从山野间一路横扫而来的光明磊落武将，从不懂也不屑京都朝堂的阴谋算计。",
+      "stage_3": "遭奸佞背刺而困于泥泞之时的愤慨与遗憾，却仍未曾动摇坦荡做人的信念。",
+      "stage_4": "哪怕世间总爱辜负坦率之人，也绝不后悔如此活法，唯愿堂堂正正战至最后一刻。"
+    }
+  },
+  "home_base": "ueno_park",
+  "patrol_zone": [
+    "ueno_park"
+  ],
+  "roam_mode": "bound",
+  "catalog_no": 1001
+}

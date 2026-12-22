@@ -1,0 +1,133 @@
+{
+  "id": "olga_marie_young",
+  "hero_root": "olga_marie_young",
+  "true_name": "奥尔加玛丽·阿尼姆斯菲亚",
+  "class_name": null,
+  "role": "magus",
+  "gender": "女",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.85,
+  "stance": "territorial_neutral",
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "魔术师",
+    "天体科",
+    "阿尼姆斯菲亚",
+    "名门"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "天体科魔术·星光微耀": "A（虽年仅十一岁，魔术回路质量与天体科正统造诣已远超一般成年魔术师）",
+    "名门之傲与努力": "B（极度渴望获得父亲马里斯比利认可，高压下反而咬牙死撑绝不示弱）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "精致耀眼如洋娃娃般的银白长发少女，澄澈的双眸中藏着不符合年龄的倔强与一丝隐秘孤独。",
+    "default_attire": "剪裁华贵的深蓝与金边贵族少女礼服，随身带着精致的家族星象怀表。",
+    "body_features": [
+      "柔顺泛着淡粉银光的及腰长发",
+      "微微扬起的骄傲下巴",
+      "略显紧张时会下意识攥紧裙摆的手指"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 5,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为阿尼姆斯菲亚家最出色的继承人赢得父亲认可，绝不给家族蒙羞",
+    "default_dynamic_goal": "在家庭教师特丽莎陪同下参与魔眼搜集列车拍卖，购入家族所需的高品级魔眼",
+    "grail_wish": {
+      "surface": "理所当然要成为配得上天体科君主之名的完美继承人",
+      "true_desire": "希望父亲能停下忙碌的脚步，哪怕一次也好由衷地夸奖自己一句",
+      "obsession_level": "medium",
+      "on_corruption_known": "惊慌后强作镇定，坚持以正统魔术师的矜持面对危机"
+    },
+    "master_stance": {
+      "default_role": "嘴上傲娇挑剔、实则极度重视身边人与礼仪的名门少女",
+      "loyalty_triggers": [
+        "认可她自身付出的努力而非只看阿尼姆斯菲亚姓氏",
+        "在危难中温柔守护她与特丽莎"
+      ],
+      "betrayal_redlines": [
+        "当面羞辱她的父亲或家族荣誉",
+        "在她最害怕时冷漠抛弃她"
+      ]
+    },
+    "likes": [
+      "父亲偶尔露出的赞许目光",
+      "精致的英式下午茶点心",
+      "井然有序的星象仪"
+    ],
+    "dislikes": [
+      "不讲礼貌的粗鲁野狗",
+      "被人当成小孩子敷衍",
+      "阴暗压抑的密室谋杀"
+    ],
+    "special_ties": [
+      {
+        "target": "trisha_fellows",
+        "relation": "最亲近的家庭教师",
+        "trigger": "一旦特丽莎遇险或遭遇不幸，傲娇外壳瞬间碎裂崩溃"
+      },
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "意外可靠的怪异讲师",
+        "trigger": "嘴上嫌弃对方像个落魄大叔，危急时却会紧抓他的风衣角"
+      }
+    ],
+    "bond_layers": {
+      "low": "昂起下巴以大小姐架子要求你保持礼数。",
+      "mid": "耳根微红地小声道谢，偷偷询问你对她魔术表现的评价。",
+      "high": "强忍泪水抓住你的袖口，小声承认自己其实非常害怕孤身一人。"
+    },
+    "dream_tiers": {
+      "stage_1": "南极深邃冰原之上，巨大的球形星象模型静静散发着冰冷蓝光。",
+      "stage_2": "空旷书房的门缝里，她抱着满是红批的笔记本却不敢敲门。",
+      "stage_3": "惊恐与孤独袭来时，那双紧闭在黑暗中的双眼渴望着一声呼唤。",
+      "stage_4": "列车窗外的黎明照亮银发，她鼓起勇气挺直脊背说出自己的名字。"
+    },
+    "fallback_agenda": [
+      "若特丽莎遭遇不幸，强忍悲痛紧跟埃尔梅罗二世查清真凶以替老师讨回公道",
+      "动用阿尼姆斯菲亚家族名义在车厢内维持体面与结界防卫"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+    "id": "melusine_ruler",
+    "hero_root": "melusine",
+    "true_name": "美露莘〔Ruler〕",
+    "class_name": "Ruler",
+    "gender": "女性",
+    "alignment": "中立·夏",
+    "attribute": "地",
+    "default_facets": [
+        "summer_ruler_melusine"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "A",
+        "END": "A",
+        "AGI": "A+",
+        "MANA": "A+",
+        "LCK": "C",
+        "NP": "EX"
+    },
+    "traits": [
+        "妖精",
+        "圆桌骑士",
+        "龙",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "对魔力": "A（身为裁定者与上古白龙之化身，常规现代魔术几乎无法奏效）",
+        "骑乘": "A（驾驭着仿佛超音速水上战机般的华丽龙翼在海面自由翱翔）",
+        "妖精骑士": "A（即使换上了清凉泳装担任海滩裁定者，依然是最强妖精骑士！）"
+    },
+    "personal_skills": {
+        "最强的夏日假期": "A（作为公认最强的龙娘，以无可匹敌的自信与霸道直球宣告“这个夏天我就是你的专属恋人！”）",
+        "白龙的波涛": "EX（在蔚蓝海面之上释放源自上古白龙阿尔比恩的苍白热光与高速音爆，瞬间压制一切『地之力』与强敌）",
+        "恋人宣言": "EX（不仅极大地激励自身爆发，更用理所当然的甜腻占有欲让御主毫无招架之力！）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "至今仍未见到的夏之彼方",
+            "ruby": "Hollow Heart Albion · Summer",
+            "rank": "EX",
+            "kind": "对军宝具",
+            "concept": "彻底展开宛如科幻银白战机双翼般的巨大龙翼翱翔于蔚蓝夏空，在刺目的音爆云与海浪水柱之中倾泻出毁灭性的苍白热光洪流，以“最强之龙”的绝对姿态横扫整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 147cm，体重 20kg，娇小纤细轻盈如白瓷精灵，浅银蓝短发，闪烁着绝对自信与直球独占爱意的湛蓝双瞳",
+        "default_attire": "雪白、深蓝与金色交织的流线型科幻感清凉比基尼泳装与可展开的银白龙翼武装（三破更加华丽绚烂如星海龙姬）",
+        "body_features": [
+            "愈发直球霸道的『最强恋人小龙娘』（相比枪阶，夏日 Ruler 形态的她简直把“我爱你、你是我的恋人、谁也别想抢走你！”写在了脸上！）",
+            "规格外『蓝卡光炮裁定者』（兼具极其恐怖的 A+ 级魔力与敏捷、80% 自充级别的战局统治力，几乎无所不能）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_ruler_melusine": {
+            "file": "summer_ruler_melusine.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "doctor_heartless",
+  "hero_root": "doctor_heartless",
+  "true_name": "哈特雷斯博士",
+  "class_name": null,
+  "role": "magus",
+  "gender": "男",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 4,
+  "activity_weight": 0.75,
+  "stance": "territorial_neutral",
+  "stats": {
+    "STR": "D",
+    "END": "C",
+    "AGI": "C",
+    "MANA": "A+",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "魔术师",
+    "时钟塔",
+    "降灵",
+    "幕后黑手"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "冠位决议之残响": "A（精通古代魔术与现代魔术的异端天才，曾担任现代魔术科君主并留下深远布局）",
+    "魔术伪仪式·灵基篡夺": "A（能利用偷来的圣遗物与魔眼共鸣构筑不完整的伪圣杯召唤阵）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身形修长优雅、举止如绅士般从容的中年男子，戴着无框眼镜，微笑下透出令人背脊发凉的理性狂气。",
+    "default_attire": "剪裁极尽考究的深黑燕尾式长外套与银灰手套，胸前口袋别着一枚古老铜制怀表。",
+    "body_features": [
+      "毫无温度的礼貌微笑",
+      "银灰袖扣下的精密魔术回路",
+      "总是恰到好处消失在人群阴影中的步态"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 5,
+      "respect": 15,
+      "affection": 0,
+      "understanding": 0,
+      "awe": 20,
+      "betrayal_risk": 40
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "重现超越现代局限的神代魔术体系，向腐朽固守血统的时钟塔复仇并触及更高维真理",
+    "default_dynamic_goal": "暗中诱导二世登上列车并借连环凶案掩护，在『艾因纳什之森』完成对伪从者仪式的关键校准",
+    "grail_wish": {
+      "surface": "一切皆是为了推动魔术学术跨越失传断层的必要牺牲",
+      "true_desire": "打破『唯有古老血统才能逼近根源』的铁律，证明被驱逐者才是真正的时代先驱",
+      "obsession_level": "absolute",
+      "on_corruption_known": "反而饶有兴味地解析污染本身，将其视为绝佳的新素材"
+    },
+    "master_stance": {
+      "default_role": "礼貌优雅却随时准备把所有人当作棋盘试验品的疯狂学者",
+      "loyalty_triggers": [
+        "展现出超出常规常识的魔术悟性或果决野心",
+        "愿意正视他那套被时钟塔唾弃的理论"
+      ],
+      "betrayal_redlines": [
+        "以幼稚的道德感粗暴摧毁他的实验成果",
+        "向法政科泄露核心节点"
+      ]
+    },
+    "likes": [
+      "精密无瑕的魔术实验",
+      "绝望边缘迸发的人性光芒",
+      "黑咖啡与古典乐"
+    ],
+    "dislikes": [
+      "傲慢迂腐的贵族派系",
+      "无谓的情绪化哭嚎",
+      "粗制滥造的赝品"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "最感兴趣的继任者",
+        "trigger": "暗中欣赏二世的洞察力，刻意将其引入局中检验成色"
+      },
+      {
+        "target": "hishiri_adashino",
+        "relation": "彼此利用的旧识",
+        "trigger": "早已察觉法政科的小动作，随时准备反将一军"
+      }
+    ],
+    "bond_layers": {
+      "low": "保持绅士般的寒暄与谜语式微笑，滴水不漏。",
+      "mid": "偶尔抛出一句直指魔术界病灶的犀利冷笑，试探你的立场。",
+      "high": "坦然揭示自己盗取圣遗物与谋划列车异变的宏大蓝图，邀请你一同见证神代复苏。"
+    },
+    "dream_tiers": {
+      "stage_1": "空荡荡的伦敦老讲堂里，一份被撕碎并盖上红色驳回印章的论文在壁炉中化灰。",
+      "stage_2": "阴冷的地下试验室内，无数古老魔眼的微光在玻璃瓶中悄然脉动。",
+      "stage_3": "猩红林海的夜幕下，一架不属于现代的青铜齿轮缓缓咬合。",
+      "stage_4": "哪怕背负『无心者』的恶名，他仍微笑着推开那扇无人敢碰的禁忌之门。"
+    },
+    "fallback_agenda": [
+      "若在车厢内被二世识破伪装，立刻启动隐藏车厢结界并令 Faker 拦截追兵",
+      "提前引爆艾因纳什之森外围的诱饵魔术，在混乱中转移核心样本"
+    ]
+  }
+}

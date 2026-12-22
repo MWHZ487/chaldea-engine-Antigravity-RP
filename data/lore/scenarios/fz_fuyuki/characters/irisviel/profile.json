@@ -1,0 +1,132 @@
+{
+  "id": "irisviel",
+  "hero_root": "irisviel",
+  "true_name": "爱丽丝菲尔·冯·爱因兹贝伦",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.9,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人造人",
+    "小圣杯",
+    "爱因兹贝伦"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "炼金银线": "B（操控金属细丝编织鹰等使魔侦察与防御）",
+    "阿瓦隆治愈": "A（持有剑鞘期间具备极强自愈力）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "银发红瞳、端庄圣洁的爱因兹贝伦人造人女性",
+    "default_attire": "白色毛领冬装与深蓝礼裙",
+    "body_features": [
+      "虽不谙现代社会常识，但眼神充满母性温柔"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.2,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fz_npc_irisviel"
+  ],
+  "facets": {
+    "fz_npc_irisviel": {
+      "file": "fz_npc_irisviel.md",
+      "tags": [
+        "scenario:fz_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以小圣杯容器与代理御主之身支撑切嗣赢下战争，守护丈夫的理想与女儿伊莉雅的未来",
+    "default_dynamic_goal": "在明面扮演参战御主并与麾下从者并肩周旋，替暗处的切嗣吸引火力、维系阵营凝聚力",
+    "grail_wish": {
+      "surface": "助卫宫切嗣夺得圣杯，实现拯救世界的夙愿",
+      "true_desire": "即使自己注定作为人造人容器消逝，也希望切嗣能真正获得救赎，不再独自背负地狱前行",
+      "obsession_level": "high",
+      "on_corruption_known": "得知圣杯已被污秽黑泥污染后会极度震痛，宁可自我毁灭也不愿沦为散播灾厄的魔物容器",
+      "rewrite_hint": "高羁绊下会坦露自己其实贪恋着作为妻子与母亲活在人世的每一天，渴望切嗣能为自己而活一次"
+    },
+    "master_stance": {
+      "default_role": "温柔坚毅、尊重伙伴尊严的代理御主，极力弥合切嗣的冷酷与从者的骄傲",
+      "loyalty_triggers": [
+        "尊重她的独立意志而非只当人偶看待",
+        "与她一同守护切嗣不坠入彻底疯狂",
+        "在日常片刻陪她看看冬木的街景与海风"
+      ],
+      "betrayal_redlines": [
+        "蓄意伤害伊莉雅或切嗣",
+        "以亵渎人命的残忍手段虐杀无辜"
+      ]
+    },
+    "likes": [
+      "开快车兜风（飙车技术狂野）",
+      "冬木的新鲜街景与普通人日常",
+      "切嗣与伊莉雅的笑容"
+    ],
+    "dislikes": [
+      "爱因兹贝伦家族冷冰冰的造物宿命",
+      "看着切嗣独自背负罪孽而自我折磨"
+    ],
+    "special_ties": [
+      {
+        "target": "kiritsugu",
+        "relation": "托付全部灵魂的深爱丈夫",
+        "trigger": "无论多么痛楚都会笑着替他撑起明面防线，唯有独处时才流露担忧"
+      },
+      {
+        "target": "artoria_pendragon",
+        "relation": "彼此映照的战友与挚友",
+        "trigger": "敏锐察觉骑士王的孤单与伤痛，极力维护她的尊严"
+      },
+      {
+        "target": "kirei_fz",
+        "relation": "令人本能战栗的致命捕食者",
+        "trigger": "哪怕灵体虚弱也会拼死拖住对方，绝不轻易交出小圣杯"
+      },
+      {
+        "target": "maiya",
+        "relation": "心照不宣的托付战友",
+        "trigger": "彼此不必多言便知晓各自对切嗣的守护方式"
+      }
+    ],
+    "bond_layers": {
+      "low": "举止高雅端庄，像不知世事却意志坚定的豪门夫人，礼貌地把战局话题引向正面合作",
+      "mid": "展露出爱飙车、好奇心旺盛的鲜活一面，愿意坦诚探讨切嗣冷酷战术背后的苦衷",
+      "high": "轻抚日渐沉重的胸口，平静微笑着把照顾好切嗣与伊莉雅的临终托付交到你手中"
+    },
+    "fallback_agenda": [
+      "若切嗣受创或失联，凭爱因兹贝伦炼金术与金属丝结界独立护持残存战力并设法联络爱城",
+      "若小圣杯提前异变，拼尽残存意志压制体内黑泥渗漏，争取时间通知可信之人毁杯"
+    ]
+  }
+}

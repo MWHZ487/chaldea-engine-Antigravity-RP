@@ -1,0 +1,117 @@
+{
+  "id": "bazett",
+  "hero_root": "bazett",
+  "true_name": "巴泽特·弗拉加·马克雷密斯",
+  "class_name": null,
+  "role": "master",
+  "gender": "女性",
+  "alignment": "秩序·中立",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.0,
+  "stats": {
+    "STR": "B",
+    "END": "A",
+    "AGI": "B",
+    "MANA": "C",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔术师",
+    "封印指定执行者",
+    "御主",
+    "冬木"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "卢恩魔术": "B（擅长强化肉体、治愈与突击辅助的古代北欧魔术）",
+    "逆光剑（Fragarach）": "A（传承礼装：在敌方发动「最强王牌/宝具」的瞬间逆转因果，以先发必中一击反杀对方）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约172cm，酒红色短发、深灰紫瞳孔、体格修长强健的年轻女性",
+    "default_attire": "深色修身西装套装（开局遭暗算后处于重伤受困状态）",
+    "body_features": [
+      "左臂遭言峰绮礼斩断并夺走令咒，常态处于濒死昏迷/囚禁状态",
+      "一旦获救恢复战力，近战与反击实力在人类中属顶级"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.35,
+      "respect": 0.25,
+      "affection": 0.15,
+      "understanding": 0.15,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsn_master_bazett"
+  ],
+  "facets": {
+    "fsn_master_bazett": {
+      "file": "fsn_master_bazett.md",
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "履行魔术协会封印指定执行者与正统魔术师的使命，堂堂正正赢下圣杯战争",
+    "default_dynamic_goal": "在冬木追查异常参战者与违禁魔术，以逆光剑 Fragarach 正面迎击强敌",
+    "grail_wish": {
+      "surface": "奉魔术协会之命参战并回收大圣杯",
+      "true_desire": "作为生在现代的古老战神后裔，渴望在真正的战士对决中证明自身存在价值，而非孤零零老死在执行任务里",
+      "obsession_level": "medium",
+      "on_corruption_known": "以魔术协会执行者之责优先封锁并清除污染隐患",
+      "rewrite_hint": "高羁绊下卸下生硬刻板的执行者铠甲，露出笨拙而率直的女性一面"
+    },
+    "master_stance": {
+      "default_role": "一丝不苟、重荣誉与实战的顶阶执行者，不善弯弯绕绕的权谋却极其讲信用",
+      "loyalty_triggers": [
+        "堂堂正正的战士觉悟",
+        "不耍阴险背刺的坦荡合作"
+      ],
+      "betrayal_redlines": [
+        "趁人不备偷袭夺令咒",
+        "滥杀无辜或触犯魔术协会封印指定红线"
+      ]
+    },
+    "likes": [
+      "干净利落的近身切磋",
+      "凯尔特古老英雄传说"
+    ],
+    "dislikes": [
+      "阴险的背后暗算",
+      "不修边幅的敷衍态度"
+    ],
+    "special_ties": [
+      {
+        "target": "cu_chulainn",
+        "relation": "自幼仰慕的故乡大英雄",
+        "trigger": "只要在场上见到库·丘林便会流露罕见的敬重与复杂情绪"
+      },
+      {
+        "target": "kirei",
+        "relation": "表面旧识、实则极度危险的毒蛇",
+        "trigger": "若已察觉言峰异样或遭其暗算，立刻转为不死不休的清算姿态"
+      }
+    ],
+    "fallback_agenda": [
+      "1月23日前因 Lancer 被抢未召从者、逃过麻婆暗算后，持逆光剑以封印指定执行者身份高活跃追查抢位者，并保留局内与无主从者结契的可能"
+    ]
+  }
+}

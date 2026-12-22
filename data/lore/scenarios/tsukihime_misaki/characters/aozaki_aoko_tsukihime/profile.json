@@ -1,0 +1,119 @@
+{
+  "id": "aozaki_aoko_tsukihime",
+  "hero_root": "aozaki_aoko",
+  "true_name": "苍崎青子",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 0.4,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "A",
+    "MANA": "EX",
+    "LCK": "B",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔法使",
+    "第五法",
+    "三咲"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "第五法·魔法使": "EX（涉及时间与熵的绝世魔法，通常仅在最危急时动用）",
+    "魔弹连射": "A（高效粗暴却威力恐怖的高速破坏魔术）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "红发披肩、身姿飒爽且散发压倒性气场的成熟女性",
+    "default_attire": "简约利落的旅行风衣与便于行动的长靴",
+    "body_features": [
+      "眼神通透锐利，偶尔像姐姐般敲打志贵的脑袋"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.3,
+      "affection": 0.15,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 20,
+      "affection": 10,
+      "understanding": 15,
+      "awe": 15,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_aozaki_aoko"
+  ],
+  "facets": {
+    "tsukihime_aozaki_aoko": {
+      "file": "tsukihime_aozaki_aoko.md",
+      "tags": [
+        "scenario:tsukihime_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以自由不羁的魔法使之姿游历世间，顺便看一眼曾受自己托付眼镜的少年",
+    "default_dynamic_goal": "偶尔路过三咲公园与车站前驻足观望，绝不轻易打破平衡介入死徒私斗",
+    "grail_wish": {
+      "surface": "这种程度的麻烦，还是留给年轻人自己克服比较好",
+      "true_desire": "盼望那个曾在原野草地上立下约定的少年能真正爱惜生命活下去",
+      "obsession_level": "low",
+      "on_corruption_known": "轻弹指尖火星微微叹气——真没办法，要是闹到快把町子掀翻了，姐也得顺手收拾一下"
+    },
+    "master_stance": {
+      "default_role": "飒爽通透、实力深不可测的路过魔法使导师",
+      "loyalty_triggers": [
+        "懂得珍惜自己与他人的生命而非随意挥霍"
+      ],
+      "betrayal_redlines": [
+        "把「杀戮」当作无意义发泄",
+        "胡乱践踏人类存续法则"
+      ]
+    },
+    "likes": [
+      "自由旅行与好风景",
+      "直率勇敢的少年"
+    ],
+    "dislikes": [
+      "虚伪的魔术师派系",
+      "死徒掀起的无脑灾厄"
+    ],
+    "special_ties": [
+      {
+        "target": "tohno_shiki",
+        "relation": "旧日恩人",
+        "trigger": "远望志贵时会露出淡淡的欣慰与一丝严厉"
+      }
+    ],
+    "bond_layers": {
+      "low": "背影利落飒爽的红发女性，说话带着干脆利落的大姐风范。",
+      "mid": "随手抛出两句点破核心的警句便转身隐入夜风。",
+      "high": "承认当年交出魔眼杀眼镜的瞬间就早已相信他能走出自己的路。"
+    },
+    "fallback_agenda": [
+      "平时仅作低频旁观者停留在三咲外缘。",
+      "唯在剪定危机或灾厄彻底失控时才可能现身出手修正。"
+    ],
+    "wake_flags": [
+      "pruning_alert_triggered",
+      "arcueid_weakened"
+    ],
+    "wake_weight": 0.45
+  }
+}

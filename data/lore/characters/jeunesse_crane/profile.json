@@ -1,0 +1,89 @@
+{
+    "id": "jeunesse_crane",
+    "hero_root": "miss_crane",
+    "true_name": "朱涅斯·克兰",
+    "class_name": "Alter Ego",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "地",
+    "default_facets": [
+        "summer_youth_crane"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "D",
+        "END": "D",
+        "AGI": "B",
+        "MANA": "B",
+        "LCK": "B",
+        "NP": "C+"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "非人科",
+        "兽科",
+        "夏模式",
+        "动物"
+    ],
+    "class_skills": {
+        "道具作成（衣）": "C+：能织造附带魔力的优质布料与夏装；虽手艺与设计老辣度尚不及成年『鹤姐姐』，但满腔热情丝毫不逊色。",
+        "气息顺应": "D：毫无违和感地融入对方心扉，令人自然而然觉得『青春回忆的风景里她一直都在那里』的温和认知干涉。",
+        "永恒夏日原野（Summer Fields Forever）": "B：展开盛夏与青春的明媚领域，以阳光活力包裹同伴——青春正是可以去往任何地方的空白车票。"
+    },
+    "personal_skills": {
+        "我的青春期距离感": "C（怀着青春期少女特有的悸动与微妙羞怯，为全体同伴织就轻盈闪避与防弱体夏衣。）",
+        "思念着你的衣之歌": "B（将一针一线里的心意化作全队魔力与宝具声援，尤其对心神动摇沉醉之敌更具锋芒。）",
+        "无法欺骗夏天与自己": "B（在盛夏阳光下坦率直面内心憧憬，以青春魅力瞬间吸引全场视线并盈满自身剑意。）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "阳炎剑·鹤憩水恋歌",
+            "ruby": "Kagerouken · Tsuru no Vacances Kimi to Mizugi de Rendezvous",
+            "rank": "C+",
+            "kind": "对人青春宝具",
+            "concept": "朱涅斯在这个夏天自创自授免许皆传的『雏鹤流』奥义！乘海风展翼高翔，将爱用缝衣针重新锻打而成的刺突细剑『缝断丸』借灵丝有线操控，展开全方位连携剑舞——此剑所斩绝非性命，而是缝补心之破损、理顺纠葛线头，卸去敌方狂暴攻势强化并令其晕头转向：『吵完架之后，大家就和好一起去海边玩吧！』"
+        },
+        {
+            "name": "九夏泡影·鹤睡青春歌",
+            "ruby": "Kyuuka Houyou · Tsuru no Madoromi Wakaki Hi no Yume",
+            "rank": "EX",
+            "kind": "青春宝具",
+            "concept": "展现一场名为『青春』的绚烂夏梦之宝具。尽管回想终将如夏日泡影般散去，但那抹黄金般的耀眼辉光必将长久照亮心房。"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 152cm、体重 43kg 的轻盈活泼少女体态，步履轻快得随时准备拉着朋友奔向海滩与山野。",
+        "default_attire": "为应对夏日一切青春场景而精心备齐的清凉泳装、水手制服与夏日特工风换装，手持由缝衣针锻改而成的灵丝细剑『缝断丸』。",
+        "body_features": [
+            "明明心里总想摆出青春期憧憬的『高冷酷姐（Cool 角色）』架势，却因为表情和感情过于丰富而一秒钟就被周围人看穿。",
+            "源自鹤小姐（Miss Crane）打盹时缝进夏服里的『如果我也有过人类少女青春时代』之小小梦想，借夏日遗分体之力奇迹现界的少女鹤。"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 5,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_youth_crane": {
+            "file": "summer_youth_crane.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

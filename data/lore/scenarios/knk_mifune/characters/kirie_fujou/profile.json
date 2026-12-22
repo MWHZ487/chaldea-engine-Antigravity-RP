@@ -1,0 +1,116 @@
+{
+  "id": "kirie_fujou",
+  "hero_root": "kirie_fujou",
+  "true_name": "巫条雾绘",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.5,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "E",
+    "MANA": "B",
+    "LCK": "E",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "灵体",
+    "巫条",
+    "俯瞰"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "双重存在": "B（同时保留病榻肉体与大厦上空浮游灵体）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "苍白虚弱、眼神空洞哀伤的长发女子",
+    "default_attire": "白色病号服",
+    "body_features": [
+      "灵体常静静悬浮于漆黑夜空俯瞰都市"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.15,
+      "affection": 0.2,
+      "understanding": 0.4,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_kirie_fujou"
+  ],
+  "facets": {
+    "knk_kirie_fujou": {
+      "file": "knk_kirie_fujou.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "摆脱病榻禁锢在夜空自由俯瞰城市，寻找能终结空虚坠落的答案",
+    "default_dynamic_goal": "在观布子病院卧床与巫条大厦顶层的二重存在间漂浮，无意识诱发跳楼案",
+    "grail_wish": {
+      "surface": "只是想走出这座病房，再多看一眼外面的灯光",
+      "true_desire": "害怕彻底被人遗忘，宁可化身悬在天空的幽影俯视众生",
+      "obsession_level": "medium",
+      "on_corruption_known": "轻柔而哀伤地张开双臂——从高处看下去，大家都很小、很安静呢"
+    },
+    "master_stance": {
+      "default_role": "虚弱凄美却危险的浮游少女",
+      "loyalty_triggers": [
+        "温柔倾听并尊重她渴望自由的微弱愿望"
+      ],
+      "betrayal_redlines": [
+        "冷漠嘲笑她的病弱无助"
+      ]
+    },
+    "likes": [
+      "高空俯瞰的城市灯火",
+      "凉爽的夜风"
+    ],
+    "dislikes": [
+      "冰冷消毒水味的病房",
+      "无尽的寂寞黑夜"
+    ],
+    "special_ties": [
+      {
+        "target": "araya_souren",
+        "relation": "给予翅膀者",
+        "trigger": "明知荒耶别有用心，仍依赖他给予的浮游视野"
+      }
+    ],
+    "bond_layers": {
+      "low": "苍白文弱、声音空灵缥缈的长发少女。",
+      "mid": "巫条大厦屋顶上如幽灵般无声浮游，散发出诱人坠落的压迫感。",
+      "high": "低声道谢：能有人真正在地面抬头看着她，就已足够了。"
+    },
+    "fallback_agenda": [
+      "夜雾笼罩时继续在巫条大厦附近无意识扩散浮游怪谈。",
+      "高偏离下可能引发更大规模的群体坠楼异变。"
+    ],
+    "wake_flags": [
+      "fujou_mist_alert"
+    ],
+    "wake_weight": 0.6
+  }
+}

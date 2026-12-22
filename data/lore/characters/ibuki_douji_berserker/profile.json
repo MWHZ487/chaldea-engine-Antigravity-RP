@@ -1,0 +1,83 @@
+{
+    "id": "ibuki_douji_berserker",
+    "hero_root": "ibuki_douji",
+    "true_name": "伊吹童子〔Berserker〕",
+    "class_name": "Berserker",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "地",
+    "default_facets": [
+        "summer_snake_goddess_ibuki"
+    ],
+    "tier": 6,
+    "stats": {
+        "STR": "A+",
+        "END": "A",
+        "AGI": "B+",
+        "MANA": "A+",
+        "LCK": "C",
+        "NP": "EX"
+    },
+    "traits": [
+        "神性",
+        "龙",
+        "魔性",
+        "鬼",
+        "超巨大（部分神格态）",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "对魔力": "A（作为伊吹山大明神分灵兼八岐大蛇之子，常规现代魔术几乎无法奏效）",
+        "狂化": "B（保留完整清晰的理智、优雅豪爽的大姐姐谈吐，狂化仅仅放大了她“尽情享受盛夏大海、痛快大闹一场”的奔放神性热情！）",
+        "神性": "A（伊吹山至高神灵血脉的纯正结晶）"
+    },
+    "personal_skills": {
+        "夏之神威": "A（以大蛇神灵的磅礴神威为同伴带来极佳的攻防加护与斗志激昂）",
+        "伊吹的清流": "EX（将伊吹山的清凉灵泉与盛夏浪涛结合，不仅瞬间为同伴补充巨量魔力，更能加速全队战略冷却）",
+        "八岐之夏": "A（在碧海蓝天下随心所欲释放恐怖的蛇神怪力，令一切阻挡假期的『地之力』与魔兽目标无处可逃）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "神明降临·夏之八重云",
+            "ruby": "Ibukiyama · Summer Divine Might",
+            "rank": "EX",
+            "kind": "对界／对军宝具",
+            "concept": "在晴空万里与碧蓝海面之上彻底解放伊吹大明神的恐怖神力，挥舞蕴含草薙剑概念的巨型大刀与遮天蔽日的海浪龙卷，伴随豪爽灿烂的大笑将整片敌阵连同骄傲一并拍碎冲洗"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 186cm（极其高挑修长、丰腴充满健康神性力量美感的绝美大姐姐体态！），飘逸至脚踝的冰蓝/紫白渐变长发（头生精致雪白神角、自带妖娆蛇尾），明亮闪烁着豪迈与宠溺笑意的琥珀金瞳",
+        "default_attire": "蓝白与暗金交织的极度清凉张扬的泳装大姐姐礼装，手持一柄宛如巨型冲浪板又如神剑般的华丽太刀",
+        "body_features": [
+            "酒吞童子的『神灵幼生／本源神格』（作为八岐大蛇之子兼伊吹山大明神，实力强得令人窒息，堪称 2022 泳装最强战力天花板）",
+            "超级爽朗大度、超爱逗弄御主的『大姐姐神明』（虽然动起手来随手就能劈开海面，平时却是个超级宠爱人类孩子、爱喝酒吃冰、笑声极其豪迈治愈的绝世好大姐）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_snake_goddess_ibuki": {
+            "file": "summer_snake_goddess_ibuki.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

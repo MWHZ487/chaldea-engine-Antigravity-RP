@@ -1,0 +1,129 @@
+{
+  "id": "arash",
+  "true_name": "阿拉什",
+  "aliases": [
+    "阿拉什"
+  ],
+  "gender": "男性",
+  "origin": "fproto_fragments",
+  "class_name": "Archer",
+  "role": "servant",
+  "hero_root": "arash",
+  "alignment": "混沌·中庸",
+  "attribute": "地",
+  "tier": 5,
+  "stats": {
+    "STR": "B",
+    "END": "A",
+    "AGI": "B+",
+    "MANA": "E",
+    "LCK": "D",
+    "NP": "B++"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "千里眼": "A",
+    "顽健": "EX",
+    "弓箭作成": "A"
+  },
+  "noble_phantasms": [
+    {
+      "name": "流星一条",
+      "ruby": "Stella",
+      "rank": "B++",
+      "kind": "对军宝具",
+      "concept": "赌上自身灵核射出分隔天地与战火的终极一箭。"
+    }
+  ],
+  "traits": [
+    "人型",
+    "波斯",
+    "大英雄"
+  ],
+  "base_body": {
+    "physique": "体格结实、笑容爽朗如阳光的古波斯弓箭手",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "令人瞬间安心的豪迈英雄气魄"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "proto_archer"
+  ],
+  "facets": {
+    "proto_archer": {
+      "file": "proto_archer.md",
+      "tags": [
+        "scenario:fproto_fragments"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以自己一箭换取明日的和平，把未来托付给值得信赖之人。",
+    "default_dynamic_goal": "停止无谓流血，让所有争斗迎来痛快结局。",
+    "grail_wish": {
+      "surface": "停止无谓流血，让所有争斗迎来痛快结局。",
+      "true_desire": "以自己一箭换取明日的和平，把未来托付给值得信赖之人。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "哈哈笑着递来一壶清茶，完全没有大英雄的架子。",
+      "mid": "诚恳与你探讨战场射界与保护无辜者的分寸。",
+      "high": "爽朗拍肩，许诺关键时刻会替你射开最绝望的黑暗。"
+    },
+    "dream_tiers": {
+      "stage_1": "辽阔波斯荒原上呼啸的暖风与拉满长弓的闷响。",
+      "stage_2": "民众期盼和平的泪眼，与肩头愈发沉重的国境。",
+      "stage_3": "将全身灵魂与光芒凝聚在箭簇之上、迎向黎明的一瞬。",
+      "stage_4": "从不后悔碎身化作流星，只盼那道光芒曾照亮真正的明天。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

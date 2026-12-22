@@ -1,0 +1,2000 @@
+{
+  "version": 2,
+  "comment": "本地背景空镜注册表（图片放于 asset/background/ 下，仅本地保留不进 Git）。按 scenario_id > tags/tag_groups > time_slots > default 确定性匹配；带 placeholder=true 为缺失地点临时占位图，待补真图后重跑 sync_backgrounds_v2.py 自动替换。",
+  "backgrounds": [
+    {
+      "id": "fuyuki_edelfelt_mansion_night",
+      "file": "fuyuki/edelfelt_mansion_night.jpg",
+      "location_id": "edelfelt_mansion",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_einzbern_forest_day",
+      "file": "fuyuki/einzbern_forest_day.jpg",
+      "location_id": "einzbern_forest",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ]
+    },
+    {
+      "id": "fuyuki_einzbern_forest_night",
+      "file": "fuyuki/einzbern_forest_night.jpg",
+      "location_id": "einzbern_forest",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_einzbern_forest_interior",
+      "file": "fuyuki/einzbern_forest_interior.jpg",
+      "location_id": "einzbern_forest",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [],
+      "tags": [
+        "室内",
+        "内部",
+        "大厅",
+        "古堡内部",
+        "城堡内部",
+        "馆内"
+      ],
+      "require_tag": true
+    },
+    {
+      "id": "fuyuki_einzbern_forest_snow_night",
+      "file": "fuyuki/einzbern_forest_snow_night.jpg",
+      "location_id": "einzbern_forest",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "雪",
+        "雪夜",
+        "风雪",
+        "暴雪",
+        "冬夜"
+      ],
+      "require_tag": true
+    },
+    {
+      "id": "fuyuki_fuyuki_bridge_dusk",
+      "file": "fuyuki/fuyuki_bridge_dusk.jpg",
+      "location_id": "fuyuki_bridge",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏"
+      ]
+    },
+    {
+      "id": "fuyuki_fuyuki_bridge_night",
+      "file": "fuyuki/fuyuki_bridge_night.jpg",
+      "location_id": "fuyuki_bridge",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_fuyuki_center_building_night",
+      "file": "fuyuki/fuyuki_center_building_night.jpg",
+      "location_id": "fuyuki_center_building",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_fuyuki_hyatt_night",
+      "file": "fuyuki/fuyuki_hyatt_night.jpg",
+      "location_id": "fuyuki_hyatt",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_fuyuki_warehouse_night",
+      "file": "fuyuki/fuyuki_warehouse_night.jpg",
+      "location_id": "fuyuki_warehouse",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_homurahara_academy_classroom_day",
+      "file": "fuyuki/homurahara_academy_classroom_day.jpg",
+      "location_id": "homurahara_academy",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏"
+      ],
+      "tags": [
+        "教室",
+        "室内",
+        "日常"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_homurahara_academy_classroom_night",
+      "file": "fuyuki/homurahara_academy_classroom_night.jpg",
+      "location_id": "homurahara_academy",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "tags": [
+        "教室",
+        "室内"
+      ]
+    },
+    {
+      "id": "fuyuki_homurahara_academy_barrier",
+      "file": "fuyuki/homurahara_academy_barrier.jpg",
+      "location_id": "homurahara_academy",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [],
+      "tags": [
+        "结界",
+        "鲜血神殿",
+        "神殿"
+      ],
+      "require_tag": true
+    },
+    {
+      "id": "fuyuki_homurahara_academy_classroom_barrier",
+      "file": "fuyuki/homurahara_academy_classroom_barrier.jpg",
+      "location_id": "homurahara_academy",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [],
+      "tags": [
+        "结界",
+        "教室"
+      ],
+      "tag_groups": [
+        [
+          "结界",
+          "鲜血神殿",
+          "神殿"
+        ],
+        [
+          "教室",
+          "室内",
+          "走廊"
+        ]
+      ]
+    },
+    {
+      "id": "fuyuki_kotomine_church",
+      "file": "fuyuki/kotomine_church.jpg",
+      "location_id": "kotomine_church",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "fuyuki_matou_residence",
+      "file": "fuyuki/matou_residence.jpg",
+      "location_id": "matou_residence",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "fuyuki_matou_residence_secret",
+      "file": "fuyuki/matou_residence_secret.jpg",
+      "location_id": "matou_residence",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [],
+      "tags": [
+        "秘密",
+        "地下",
+        "地下室",
+        "虫藏",
+        "虫库",
+        "修练场",
+        "secret"
+      ],
+      "require_tag": true
+    },
+    {
+      "id": "fuyuki_mion_riverbank_night",
+      "file": "fuyuki/mion_riverbank_night.jpg",
+      "location_id": "mion_riverbank",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_emiya_residence_day",
+      "file": "fuyuki/emiya_residence_day.jpg",
+      "location_id": "emiya_residence",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_emiya_residence_night",
+      "file": "fuyuki/emiya_residence_night.jpg",
+      "location_id": "emiya_residence",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "深夜"
+      ]
+    },
+    {
+      "id": "fuyuki_miyama_shopping_day_dusk",
+      "file": "fuyuki/miyama_shopping_day_dusk.jpg",
+      "location_id": "miyama_shopping",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_miyama_shopping_night",
+      "file": "fuyuki/miyama_shopping_night.jpg",
+      "location_id": "miyama_shopping",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "深夜"
+      ]
+    },
+    {
+      "id": "fuyuki_mount_enzou_cavern",
+      "file": "fuyuki/mount_enzou_cavern.jpg",
+      "location_id": "mount_enzou_cavern",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "fuyuki_ryuudou_temple_night",
+      "file": "fuyuki/ryuudou_temple_night.jpg",
+      "location_id": "ryuudou_temple",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_seaside_park_dusk",
+      "file": "fuyuki/seaside_park_dusk.jpg",
+      "location_id": "seaside_park",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏"
+      ]
+    },
+    {
+      "id": "fuyuki_seaside_park_night",
+      "file": "fuyuki/seaside_park_night.jpg",
+      "location_id": "seaside_park",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_shinto_central_day",
+      "file": "fuyuki/shinto_central_day.jpg",
+      "location_id": "shinto_central",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏"
+      ]
+    },
+    {
+      "id": "fuyuki_shinto_central_night",
+      "file": "fuyuki/shinto_central_night.jpg",
+      "location_id": "shinto_central",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_shinto_park_night",
+      "file": "fuyuki/shinto_park_night.jpg",
+      "location_id": "shinto_park",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_shinto_station_day",
+      "file": "fuyuki/shinto_station_day.jpg",
+      "location_id": "shinto_station",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏"
+      ]
+    },
+    {
+      "id": "fuyuki_shinto_station_night",
+      "file": "fuyuki/shinto_station_night.jpg",
+      "location_id": "shinto_station",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_tohsaka_residence",
+      "file": "fuyuki/tohsaka_residence.jpg",
+      "location_id": "tohsaka_residence",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "fsr_akasaka_night_fire",
+      "file": "fsr_edo/akasaka_night_fire.jpg",
+      "location_id": "akasaka",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_asakusa_night",
+      "file": "fsr_edo/asakusa_night.jpg",
+      "location_id": "asakusa",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_asakusa_temple_day",
+      "file": "fsr_edo/asakusa_temple_day.jpg",
+      "location_id": "asakusa_temple",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_asakusa_temple_dusk",
+      "file": "fsr_edo/asakusa_temple_dusk.jpg",
+      "location_id": "asakusa_temple",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ]
+    },
+    {
+      "id": "fsr_babyloniya",
+      "file": "fsr_edo/babyloniya.jpg",
+      "location_id": "babyloniya",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "fsr_edo_castle_night",
+      "file": "fsr_edo/edo_castle_night.jpg",
+      "location_id": "edo_castle",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "knk_garan_no_dou",
+      "file": "knk_mifune/garan_no_dou.jpg",
+      "location_id": "garan_no_dou",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "fsr_kanagawa_port_night",
+      "file": "fsr_edo/kanagawa_port_night.jpg",
+      "location_id": "kanagawa_port",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_kanda_day",
+      "file": "fsr_edo/kanda_day.jpg",
+      "location_id": "kanda",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_kanei_ji_night",
+      "file": "fsr_edo/kanei_ji_night.jpg",
+      "location_id": "kanei_ji",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_kawasaki_daishi_fog",
+      "file": "fsr_edo/kawasaki_daishi_fog.jpg",
+      "location_id": "kawasaki_daishi",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "mahoyo_kuonji_manor_dusk",
+      "file": "mahoyo_misaki/kuonji_manor_dusk.jpg",
+      "location_id": "kuonji_manor",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_kyobashi_day",
+      "file": "fsr_edo/kyobashi_day.jpg",
+      "location_id": "kyobashi",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "tm_millennium_castle",
+      "file": "tsukihime_misaki/millennium_castle.jpg",
+      "location_id": "millennium_castle",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "tmr_millennium_castle_r",
+      "file": "tsukihime_remake/millennium_castle.jpg",
+      "location_id": "millennium_castle_r",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "fuyuki_mount_enzou_cavern_alt",
+      "file": "fuyuki/mount_enzou_cavern_v1.jpg",
+      "location_id": "mount_enzou_cavern",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [],
+      "tags": [
+        "空洞",
+        "大圣杯",
+        "深处",
+        "祭坛"
+      ],
+      "require_tag": true
+    },
+    {
+      "id": "fsr_nihonbashi_day",
+      "file": "fsr_edo/nihonbashi_day.jpg",
+      "location_id": "nihonbashi",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "knk_ogawa_apartment",
+      "file": "knk_mifune/ogawa_apartment.jpg",
+      "location_id": "ogawa_apartment",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "fsr_okachimachi_day",
+      "file": "fsr_edo/okachimachi_day.jpg",
+      "location_id": "okachimachi",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_rokugo_bridge_night",
+      "file": "fsr_edo/rokugo_bridge_night.jpg",
+      "location_id": "rokugo_bridge",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "knk_ryougi_manor",
+      "file": "knk_mifune/ryougi_manor.jpg",
+      "location_id": "ryougi_manor",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "fsr_shinagawa_port_dusk",
+      "file": "fsr_edo/shinagawa_port_dusk.jpg",
+      "location_id": "shinagawa_port",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏"
+      ]
+    },
+    {
+      "id": "fsr_shinagawa_port_night",
+      "file": "fsr_edo/shinagawa_port_night.jpg",
+      "location_id": "shinagawa_port",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_suidobashi_night",
+      "file": "fsr_edo/suidobashi_night.jpg",
+      "location_id": "suidobashi",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_takanawa_day",
+      "file": "fsr_edo/takanawa_day.jpg",
+      "location_id": "takanawa",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_takanawa_dusk",
+      "file": "fsr_edo/takanawa_dusk.jpg",
+      "location_id": "takanawa",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ]
+    },
+    {
+      "id": "tmr_tohno_mansion_souya_night",
+      "file": "tsukihime_remake/tohno_mansion_souya_night.jpg",
+      "location_id": "tohno_mansion_souya",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fuyuki_tohsaka_residence_dusk",
+      "file": "fuyuki/tohsaka_residence_dusk.jpg",
+      "location_id": "tohsaka_residence",
+      "scenarios": [
+        "fsn_fuyuki",
+        "fz_fuyuki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏"
+      ]
+    },
+    {
+      "id": "fsr_torigoe_shrine_dusk",
+      "file": "fsr_edo/torigoe_shrine_dusk.jpg",
+      "location_id": "torigoe_shrine",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_ueno_park_dusk",
+      "file": "fsr_edo/ueno_park_dusk.jpg",
+      "location_id": "ueno_park",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_yokosuka_night",
+      "file": "fsr_edo/yokosuka_night.jpg",
+      "location_id": "yokosuka",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_yoshiwara_miuraya_night",
+      "file": "fsr_edo/yoshiwara_miuraya_night.jpg",
+      "location_id": "yoshiwara_miuraya",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "fsr_zojo_ji_night",
+      "file": "fsr_edo/zojo_ji_night.jpg",
+      "location_id": "zojo_ji",
+      "scenarios": [
+        "fsr_edo"
+      ],
+      "time_slots": [
+        "黄昏",
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_train_viaduct_night",
+      "file": "el_melloi_rail_zeppelin/rail_zeppelin_train_night.jpg",
+      "location_id": "rail_zeppelin_platform",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "station",
+        "night",
+        "viaduct"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_rooftop_night",
+      "file": "el_melloi_rail_zeppelin/rail_zeppelin_train_night.jpg",
+      "location_id": "zeppelin_roof_top",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "rooftop",
+        "night"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_london_alley_night",
+      "file": "el_melloi_rail_zeppelin/rail_zeppelin_train_night.jpg",
+      "location_id": "clock_tower_london_alley",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "london",
+        "alley",
+        "fog",
+        "night"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_zeppelin_car3_auction_hall_night",
+      "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
+      "location_id": "zeppelin_car3_auction_hall",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "interior",
+        "salon"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_zeppelin_car1_dining_night",
+      "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
+      "location_id": "zeppelin_car1_dining",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "interior",
+        "salon"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_zeppelin_car2_cabins_night",
+      "file": "el_melloi_rail_zeppelin/zeppelin_corridor_night.jpg",
+      "location_id": "zeppelin_car2_cabins",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "interior",
+        "salon"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_zeppelin_car4_vault_night",
+      "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
+      "location_id": "zeppelin_car4_vault",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "interior",
+        "salon"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_zeppelin_car5_observation_night",
+      "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
+      "location_id": "zeppelin_car5_observation",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "interior",
+        "salon"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_zeppelin_car6_engine_night",
+      "file": "el_melloi_rail_zeppelin/rail_zeppelin_salon_night.jpg",
+      "location_id": "zeppelin_car6_engine",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "interior",
+        "salon"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_zeppelin_hidden_car_night",
+      "file": "el_melloi_rail_zeppelin/zeppelin_hidden_altar_night.jpg",
+      "location_id": "zeppelin_hidden_car",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "interior",
+        "salon"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_clock_tower_el_melloi_class_night",
+      "file": "el_melloi_rail_zeppelin/clock_tower_classroom_day.jpg",
+      "location_id": "clock_tower_el_melloi_class",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "train",
+        "interior",
+        "salon"
+      ],
+      "default": true
+    },
+    {
+      "id": "rz_einnashe_forest_night",
+      "file": "el_melloi_rail_zeppelin/forest_of_einnashe_night.jpg",
+      "location_id": "forest_of_einnashe_station",
+      "scenario_id": "el_melloi_rail_zeppelin",
+      "time_slots": [
+        "清晨",
+        "午后",
+        "黄昏",
+        "深夜"
+      ],
+      "tags": [
+        "forest",
+        "station",
+        "einnashe",
+        "night"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_misaki_arima_residence_day",
+      "file": "tsukihime_misaki/arima_residence_day.jpg",
+      "location_id": "arima_residence",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_misaki_misaki_alley_night",
+      "file": "tsukihime_misaki/misaki_alley_night.jpg",
+      "location_id": "misaki_alley",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_misaki_misaki_downtown_day",
+      "file": "tsukihime_misaki/misaki_downtown_day.jpg",
+      "location_id": "misaki_downtown",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_misaki_misaki_high_school_dusk",
+      "file": "tsukihime_misaki/misaki_high_school_dusk.jpg",
+      "location_id": "misaki_high_school",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_misaki_misaki_hospital_day",
+      "file": "tsukihime_misaki/misaki_hospital_day.jpg",
+      "location_id": "misaki_hospital",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_misaki_misaki_park_night",
+      "file": "tsukihime_misaki/misaki_park_night.jpg",
+      "location_id": "misaki_park",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_misaki_misaki_shopping_day",
+      "file": "tsukihime_misaki/misaki_shopping_day.jpg",
+      "location_id": "misaki_shopping",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_misaki_misaki_station_day",
+      "file": "tsukihime_misaki/misaki_station_day.jpg",
+      "location_id": "misaki_station",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_misaki_tohno_mansion_day",
+      "file": "tsukihime_misaki/tohno_mansion_day.jpg",
+      "location_id": "tohno_mansion",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_ciel_apartment_day",
+      "file": "tsukihime_remake/ciel_apartment_day.jpg",
+      "location_id": "ciel_apartment",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_souya_church_day",
+      "file": "tsukihime_remake/souya_church_day.jpg",
+      "location_id": "souya_church",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_souya_high_school_day",
+      "file": "tsukihime_remake/souya_high_school_day.jpg",
+      "location_id": "souya_high_school",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_souya_hospital_night",
+      "file": "tsukihime_remake/souya_hospital_night.jpg",
+      "location_id": "souya_hospital",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_souya_hotel_day",
+      "file": "tsukihime_remake/souya_hotel_day.jpg",
+      "location_id": "souya_hotel",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_souya_park_night",
+      "file": "tsukihime_remake/souya_park_night.jpg",
+      "location_id": "souya_park",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_souya_sewer_default",
+      "file": "tsukihime_remake/souya_sewer_default.jpg",
+      "location_id": "souya_sewer",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_souya_shopping_day",
+      "file": "tsukihime_remake/souya_shopping_day.jpg",
+      "location_id": "souya_shopping",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_souya_station_day",
+      "file": "tsukihime_remake/souya_station_day.jpg",
+      "location_id": "souya_station",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_tsukihime_remake_underground_mall_default",
+      "file": "tsukihime_remake/underground_mall_default.jpg",
+      "location_id": "underground_mall",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_fujou_building_night",
+      "file": "knk_mifune/fujou_building_night.jpg",
+      "location_id": "fujou_building",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_kokutou_apartment_day",
+      "file": "knk_mifune/kokutou_apartment_day.jpg",
+      "location_id": "kokutou_apartment",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_mifune_bamboo_grove_night",
+      "file": "knk_mifune/mifune_bamboo_grove_night.jpg",
+      "location_id": "mifune_bamboo_grove",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_mifune_bridge_night",
+      "file": "knk_mifune/mifune_bridge_night.jpg",
+      "location_id": "mifune_bridge",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_mifune_downtown_night",
+      "file": "knk_mifune/mifune_downtown_night.jpg",
+      "location_id": "mifune_downtown",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_mifune_hospital_night",
+      "file": "knk_mifune/mifune_hospital_night.jpg",
+      "location_id": "mifune_hospital",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_mifune_station_day",
+      "file": "knk_mifune/mifune_station_day.jpg",
+      "location_id": "mifune_station",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_mifune_warehouse_night",
+      "file": "knk_mifune/mifune_warehouse_night.jpg",
+      "location_id": "mifune_warehouse",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_mother_fortune_house_night",
+      "file": "knk_mifune/mother_fortune_house_night.jpg",
+      "location_id": "mother_fortune_house",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_knk_mifune_reien_academy_day",
+      "file": "knk_mifune/reien_academy_day.jpg",
+      "location_id": "reien_academy",
+      "scenarios": [
+        "knk_mifune"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_goda_church_day",
+      "file": "mahoyo_misaki/goda_church_day.jpg",
+      "location_id": "goda_church",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_misaki_amusement_park_night",
+      "file": "mahoyo_misaki/misaki_amusement_park_night.jpg",
+      "location_id": "misaki_amusement_park",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_misaki_bridge_night",
+      "file": "mahoyo_misaki/misaki_bridge_night.jpg",
+      "location_id": "misaki_bridge",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_misaki_cinema_alley_dusk",
+      "file": "mahoyo_misaki/misaki_cinema_alley_dusk.jpg",
+      "location_id": "misaki_cinema_alley",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_misaki_general_hospital_day",
+      "file": "mahoyo_misaki/misaki_general_hospital_day.jpg",
+      "location_id": "misaki_general_hospital",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_misaki_high_day",
+      "file": "mahoyo_misaki/misaki_high_day.jpg",
+      "location_id": "misaki_high",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_misaki_leyline_day",
+      "file": "mahoyo_misaki/misaki_leyline_day.jpg",
+      "location_id": "misaki_leyline",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_misaki_slope_street_dusk",
+      "file": "mahoyo_misaki/misaki_slope_street_dusk.jpg",
+      "location_id": "misaki_slope_street",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_misaki_station_day",
+      "file": "mahoyo_misaki/misaki_station_day.jpg",
+      "location_id": "misaki_station",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_mahoyo_misaki_soujuurou_apartment_day",
+      "file": "mahoyo_misaki/soujuurou_apartment_day.jpg",
+      "location_id": "soujuurou_apartment",
+      "scenarios": [
+        "mahoyo_misaki"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fapo_trifas_great_grail_underground_default",
+      "file": "fapo_trifas/great_grail_underground_default.jpg",
+      "location_id": "great_grail_underground",
+      "scenarios": [
+        "fapo_trifas"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "auto_fapo_trifas_hanging_gardens_night",
+      "file": "fapo_trifas/hanging_gardens_night.jpg",
+      "location_id": "hanging_gardens",
+      "scenarios": [
+        "fapo_trifas"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fapo_trifas_trifas_church_night",
+      "file": "fapo_trifas/trifas_church_night.jpg",
+      "location_id": "trifas_church",
+      "scenarios": [
+        "fapo_trifas"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fapo_trifas_trifas_forest_night",
+      "file": "fapo_trifas/trifas_forest_night.jpg",
+      "location_id": "trifas_forest",
+      "scenarios": [
+        "fapo_trifas"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fapo_trifas_trifas_plains_dusk",
+      "file": "fapo_trifas/trifas_plains_dusk.jpg",
+      "location_id": "trifas_plains",
+      "scenarios": [
+        "fapo_trifas"
+      ],
+      "time_slots": [
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fapo_trifas_yggdmillennia_castle_night",
+      "file": "fapo_trifas/yggdmillennia_castle_night.jpg",
+      "location_id": "yggdmillennia_castle",
+      "scenarios": [
+        "fapo_trifas"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_1999_ayaka_school_day",
+      "file": "fproto_1999/ayaka_school_day.jpg",
+      "location_id": "ayaka_school",
+      "scenarios": [
+        "fproto_1999"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_1999_industrial_factory_night",
+      "file": "fproto_1999/industrial_factory_night.jpg",
+      "location_id": "industrial_factory",
+      "scenarios": [
+        "fproto_1999"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_1999_reikan_ruin_night",
+      "file": "fproto_1999/reikan_ruin_night.jpg",
+      "location_id": "reikan_ruin",
+      "scenarios": [
+        "fproto_1999"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_1999_sajyou_home_1999_dusk",
+      "file": "fproto_1999/sajyou_home_1999_dusk.jpg",
+      "location_id": "sajyou_home_1999",
+      "scenarios": [
+        "fproto_1999"
+      ],
+      "time_slots": [
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_1999_tokyo_1999_downtown_night",
+      "file": "fproto_1999/tokyo_1999_downtown_night.jpg",
+      "location_id": "tokyo_1999_downtown",
+      "scenarios": [
+        "fproto_1999"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_1999_tokyo_bay_1999_night",
+      "file": "fproto_1999/tokyo_bay_1999_night.jpg",
+      "location_id": "tokyo_bay_1999",
+      "scenarios": [
+        "fproto_1999"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_fragments_great_grail_cavern_default",
+      "file": "fproto_fragments/great_grail_cavern_default.jpg",
+      "location_id": "great_grail_cavern",
+      "scenarios": [
+        "fproto_fragments"
+      ],
+      "time_slots": [],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_fragments_mount_okutama_night",
+      "file": "fproto_fragments/mount_okutama_night.jpg",
+      "location_id": "mount_okutama",
+      "scenarios": [
+        "fproto_fragments"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_fragments_reikan_mansion_night",
+      "file": "fproto_fragments/reikan_mansion_night.jpg",
+      "location_id": "reikan_mansion",
+      "scenarios": [
+        "fproto_fragments"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_fragments_sajyou_mansion_day",
+      "file": "fproto_fragments/sajyou_mansion_day.jpg",
+      "location_id": "sajyou_mansion",
+      "scenarios": [
+        "fproto_fragments"
+      ],
+      "time_slots": [
+        "清晨",
+        "午后"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_fragments_shinjuku_alley_night",
+      "file": "fproto_fragments/shinjuku_alley_night.jpg",
+      "location_id": "shinjuku_alley",
+      "scenarios": [
+        "fproto_fragments"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_fragments_tokyo_bay_temple_night",
+      "file": "fproto_fragments/tokyo_bay_temple_night.jpg",
+      "location_id": "tokyo_bay_temple",
+      "scenarios": [
+        "fproto_fragments"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_fragments_tokyo_church_dusk",
+      "file": "fproto_fragments/tokyo_church_dusk.jpg",
+      "location_id": "tokyo_church",
+      "scenarios": [
+        "fproto_fragments"
+      ],
+      "time_slots": [
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fproto_fragments_tokyo_downtown_night",
+      "file": "fproto_fragments/tokyo_downtown_night.jpg",
+      "location_id": "tokyo_downtown",
+      "scenarios": [
+        "fproto_fragments"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fsf_snowfield_central_hospital_night",
+      "file": "fsf_snowfield/central_hospital_night.jpg",
+      "location_id": "central_hospital",
+      "scenarios": [
+        "fsf_snowfield"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fsf_snowfield_crystal_tower_night",
+      "file": "fsf_snowfield/crystal_tower_night.jpg",
+      "location_id": "crystal_tower",
+      "scenarios": [
+        "fsf_snowfield"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fsf_snowfield_desert_outskirts_dusk",
+      "file": "fsf_snowfield/desert_outskirts_dusk.jpg",
+      "location_id": "desert_outskirts",
+      "scenarios": [
+        "fsf_snowfield"
+      ],
+      "time_slots": [
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fsf_snowfield_ishtar_temple_night",
+      "file": "fsf_snowfield/ishtar_temple_night.jpg",
+      "location_id": "ishtar_temple",
+      "scenarios": [
+        "fsf_snowfield"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fsf_snowfield_snowfield_canyon_dusk",
+      "file": "fsf_snowfield/snowfield_canyon_dusk.jpg",
+      "location_id": "snowfield_canyon",
+      "scenarios": [
+        "fsf_snowfield"
+      ],
+      "time_slots": [
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fsf_snowfield_snowfield_central_dusk",
+      "file": "fsf_snowfield/snowfield_central_dusk.jpg",
+      "location_id": "snowfield_central",
+      "scenarios": [
+        "fsf_snowfield"
+      ],
+      "time_slots": [
+        "黄昏"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fsf_snowfield_snowfield_police_night",
+      "file": "fsf_snowfield/snowfield_police_night.jpg",
+      "location_id": "snowfield_police",
+      "scenarios": [
+        "fsf_snowfield"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "auto_fsf_snowfield_swamp_cabin_night",
+      "file": "fsf_snowfield/swamp_cabin_night.jpg",
+      "location_id": "swamp_cabin",
+      "scenarios": [
+        "fsf_snowfield"
+      ],
+      "time_slots": [
+        "深夜"
+      ],
+      "default": true
+    },
+    {
+      "id": "ph_tsukihime_misaki_arcueid_hotel",
+      "file": "placeholders/tsukihime_misaki/arcueid_hotel_default.svg",
+      "location_id": "arcueid_hotel",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [],
+      "default": true,
+      "placeholder": true
+    },
+    {
+      "id": "ph_tsukihime_misaki_school_back_alley",
+      "file": "placeholders/tsukihime_misaki/school_back_alley_default.svg",
+      "location_id": "school_back_alley",
+      "scenarios": [
+        "tsukihime_misaki"
+      ],
+      "time_slots": [],
+      "default": true,
+      "placeholder": true
+    },
+    {
+      "id": "ph_tsukihime_remake_souya_north_alley",
+      "file": "placeholders/tsukihime_remake/souya_north_alley_default.svg",
+      "location_id": "souya_north_alley",
+      "scenarios": [
+        "tsukihime_remake"
+      ],
+      "time_slots": [],
+      "default": true,
+      "placeholder": true
+    },
+    {
+      "id": "ph_fapo_trifas_trifas_town",
+      "file": "placeholders/fapo_trifas/trifas_town_default.svg",
+      "location_id": "trifas_town",
+      "scenarios": [
+        "fapo_trifas"
+      ],
+      "time_slots": [],
+      "default": true,
+      "placeholder": true
+    },
+    {
+      "id": "ph_fapo_trifas_foggy_backstreet",
+      "file": "placeholders/fapo_trifas/foggy_backstreet_default.svg",
+      "location_id": "foggy_backstreet",
+      "scenarios": [
+        "fapo_trifas"
+      ],
+      "time_slots": [],
+      "default": true,
+      "placeholder": true
+    },
+    {
+      "id": "ph_fproto_1999_grail_abyss_1999",
+      "file": "placeholders/fproto_1999/grail_abyss_1999_default.svg",
+      "location_id": "grail_abyss_1999",
+      "scenarios": [
+        "fproto_1999"
+      ],
+      "time_slots": [],
+      "default": true,
+      "placeholder": true
+    },
+    {
+      "id": "ph_fsf_snowfield_snowfield_opera",
+      "file": "placeholders/fsf_snowfield/snowfield_opera_default.svg",
+      "location_id": "snowfield_opera",
+      "scenarios": [
+        "fsf_snowfield"
+      ],
+      "time_slots": [],
+      "default": true,
+      "placeholder": true
+    }
+  ]
+}

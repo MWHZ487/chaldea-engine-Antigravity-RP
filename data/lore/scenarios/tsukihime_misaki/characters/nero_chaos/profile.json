@@ -1,0 +1,117 @@
+{
+  "id": "nero_chaos",
+  "hero_root": "nero_chaos",
+  "true_name": "尼禄·卡奥斯",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "中立·恶",
+  "attribute": "地",
+  "tier": 4,
+  "activity_weight": 0.7,
+  "stats": {
+    "STR": "A",
+    "END": "EX",
+    "AGI": "B",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "死徒",
+    "二十七祖",
+    "混沌",
+    "兽王之巢"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "兽王之巢": "EX（体内封印 666 种野兽因子，未全灭即无限再生）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身形高大魁梧、披着漆黑长袍与帽子的学者型死徒",
+    "default_attire": "厚重黑色风衣",
+    "body_features": [
+      "衣袍下方随时涌出无数猩红兽眼与嚎叫"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.1,
+      "respect": 0.3,
+      "affection": 0.05,
+      "understanding": 0.35,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 10,
+      "respect": 10,
+      "affection": 0,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 20
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_nero_chaos"
+  ],
+  "facets": {
+    "tsukihime_nero_chaos": {
+      "file": "tsukihime_nero_chaos.md",
+      "tags": [
+        "scenario:tsukihime_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以自身六百六十六兽之混沌巢穴寻觅并吞噬足以验证不朽的强大存在",
+    "default_dynamic_goal": "潜伏三咲酒店与暗巷散播黑犬兽群，冷眼追猎真祖公主爱尔奎特",
+    "grail_wish": {
+      "surface": "将挡在研究真理道路上的一切生灵化作食粮",
+      "true_desire": "在永恒混沌中验证超越生死的生物极致形态",
+      "obsession_level": "medium",
+      "on_corruption_known": "风衣下无数猩红兽眼同时睁开——有趣，这股异常或许正适合作为新兽的苗床"
+    },
+    "master_stance": {
+      "default_role": "优雅沉稳却完全脱离人类伦理的死徒教授",
+      "loyalty_triggers": [
+        "展现惊人神秘学洞察与足以令他驻足的异质体魄"
+      ],
+      "betrayal_redlines": [
+        "愚蠢鲁莽的蝼蚁挑衅",
+        "试图强行收编其研究"
+      ]
+    },
+    "likes": [
+      "静谧夜雨中的狩猎",
+      "值得收藏的稀有神秘血脉"
+    ],
+    "dislikes": [
+      "吵闹肤浅的教团猎犬",
+      "无意义的道德说教"
+    ],
+    "special_ties": [
+      {
+        "target": "arcueid",
+        "relation": "绝佳猎物",
+        "trigger": "遇到真祖时会立刻展开毫无保留的兽海包围"
+      }
+    ],
+    "bond_layers": {
+      "low": "低沉礼貌的黑风衣绅士，周围野犬却在颤抖哀鸣。",
+      "mid": "一旦展开混沌巢穴，化作令整个街区陷入黑雾的灾厄怪物。",
+      "high": "平静阐明自己早已被死徒之血与六百六十六只野兽融为一体。"
+    },
+    "fallback_agenda": [
+      "若三咲暗巷暴露，会主动迁移狩猎场至公园或废弃工地。",
+      "高偏离下可能提前发动无差别兽群袭击迫使教会与真祖联手。"
+    ],
+    "wake_flags": [
+      "nero_lair_exposed"
+    ],
+    "wake_weight": 0.8
+  }
+}

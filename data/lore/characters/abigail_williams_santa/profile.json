@@ -1,0 +1,80 @@
+{
+    "id": "abigail_williams_santa",
+    "hero_root": "abigail_williams",
+    "true_name": "阿比盖尔·威廉姆斯〔圣诞〕",
+    "class_name": "Pretender",
+    "gender": "女性",
+    "alignment": "混沌·善",
+    "attribute": "星",
+    "default_facets": [
+        "santa_abby_pretender"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "C",
+        "END": "B",
+        "AGI": "C",
+        "MANA": "A+",
+        "LCK": "A",
+        "NP": "EX"
+    },
+    "traits": [
+        "领域外生命",
+        "人型",
+        "女性",
+        "孩童",
+        "善"
+    ],
+    "class_skills": {
+        "领域外生命": "A（在圣诞雪夜里以更加纯净温柔的『礼物使者』姿态控制着微弱的深空星辉）",
+        "对魔力": "B（受圣夜祝福与钥匙门扉加护）"
+    },
+    "personal_skills": {
+        "圣夜的松饼礼物": "A（为全军送上热腾腾、浇满枫糖浆与奶油的圣诞松饼，极大治愈疲惫并鼓舞斗志）",
+        "黑猫圣诞老人": "B（带着毛茸茸的黑猫小跟班派送惊喜礼物，以天真可爱的童话力量削弱敌方防卫）",
+        "星辰门扉的祝福": "A（将原本通往恐怖外神的『银之匙』转化为开启温暖圣夜奇迹与希望的钥匙，赋能全队爆发）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "圣夜门扉·献给你的星光礼物",
+            "ruby": "Merry Christmas · Silver Key",
+            "rank": "EX",
+            "kind": "对军宝具",
+            "concept": "在雪花与星辰交织的圣夜夜空下轻盈转动发光的金色圣诞钥匙，打开洋溢着温暖灯光、礼物盒与黑猫雪橇的奇幻大门，化作璀璨绚烂的流星礼物雨倾泻并涤荡敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 152cm，体重 44kg，娇小精致如白瓷娃娃般的十二岁少女体态，浅金微卷长发，清澈明亮如圣诞星光般的碧蓝双瞳",
+        "default_attire": "红白毛绒镶边、点缀着铃铛与漆黑小猫元素的可爱圣诞小魔女斗篷礼裙，怀抱堆满丝带与松饼的精致礼物盒",
+        "body_features": [
+            "2024 圣诞活动《波赫约拉的圣诞夜》的『圣夜小天使』（虽然以 **Pretender** 职阶伪装成圣诞老人，但内里却是最纯净、最乖巧、满心只想给御主送上温暖礼物的善良阿比！）",
+            "依然无比珍视『拉维妮娅、松饼、黑猫与御主』"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "santa_abby_pretender": {
+            "file": "santa_abby_pretender.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

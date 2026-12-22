@@ -1,0 +1,124 @@
+{
+  "id": "irisviel_dress_of_heaven",
+  "hero_root": "irisviel_von_einzbern",
+  "true_name": "爱丽丝菲尔〔天之衣〕",
+  "class_name": "Caster",
+  "gender": "女性",
+  "alignment": "混沌·善",
+  "attribute": "天",
+  "default_facets": [
+    "white_grail_mother"
+  ],
+  "tier": 3,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "C",
+    "MANA": "A+",
+    "LCK": "B",
+    "NP": "B"
+  },
+  "traits": [
+    "女性",
+    "人型",
+    "爱人",
+    "神性关联（圣杯终端）"
+  ],
+  "class_skills": {
+    "阵地作成": "B（作为爱因兹贝伦最高规格的圣杯终端与炼金人造人，能够构筑出澄澈稳固的治愈与魔力循环结界）"
+  },
+  "personal_skills": {
+    "献身之爱": "A（甘愿燃烧自身人造人之躯以守护所爱之人的母性决意，极大强化自身治愈与守护术式的效能）",
+    "自然之婴": "B（源自未染尘埃的纯白圣杯之器本质，能将大圣杯般的纯净魔力转化为庇护壁垒，在危急时刻令自身短暂免疫致命伤害并加速魔力凝聚）",
+    "魔术治愈": "A（传承自爱因兹贝伦炼金术体系的顶级治愈魔术，擅长迅速修复外伤、抚平魔术回路受损与稳固濒危生命线）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "白之圣杯哟，歌唱吧",
+      "ruby": "Song of Grail",
+      "rank": "B",
+      "kind": "结界宝具",
+      "concept": "将爱因兹贝伦历经千年执念铸就的纯白“天之衣”与圣杯原本的无垢祈愿具现化；伴随着宛如母亲摇篮曲般空灵圣洁的纯白圣光洒落战场，迅速治愈己方全员的重伤与魔力枯竭，并为全员刻下抵御一次必死劫难的奇迹续存护佑"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 158cm，体重 52kg，体态温婉优雅、肌肤白皙如雪的银白长发红瞳女性，散发着令人不由自主心生信赖与安宁的圣洁母性光辉",
+    "default_attire": "纯白镶金、宛如天使羽翼般轻盈庄严的爱因兹贝伦礼装“天之衣”，不佩戴任何锋利冷兵器，以悬浮魔力光环与银线炼金术迎敌",
+    "body_features": [
+      "从者顶级的团队续航与续命守护核心（魔力 A+ 配合《白之圣杯哟，歌唱吧》，能让残血溃败的战线奇迹般死而复生）",
+      "极其脆弱的纯物理近战体格（筋力 E、耐久 E，且缺乏对魔力职阶技能，正面遭遇任何武斗英灵皆必须依赖前排同伴庇护）",
+      "兼具纯真少女好奇心与深沉无私母爱的矛盾魅力（对外界现代都市与兜风飙车充满天真雀跃，在面对生死抉择与守护挚爱时却比钢铁更加坚韧无畏）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.2,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 15,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "white_grail_mother": {
+      "file": "white_grail_mother.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以纯白祈愿抚平圣杯带来的创伤与悲剧",
+    "default_dynamic_goal": "温和守护身边所有在战火中受伤的人",
+    "grail_wish": {
+      "surface": "唯愿这场战争不再夺走无辜者的笑容与未来。",
+      "true_desire": "希望自己珍视的家人与伙伴不必再背负残酷的宿命，能平安迎向晴朗明天。",
+      "obsession_level": "medium",
+      "on_corruption_known": "眼眸满是深沉哀伤，却依然张开天之衣拼尽全力净化与束缚那团黑泥。",
+      "rewrite_hint": "高羁绊下会温柔握住你的手，微笑着说“能作为独立的灵魂再和你同行，真好”。"
+    },
+    "master_stance": {
+      "default_role": "如春风般温柔体贴、关键时刻无比坚韧的母性守护者",
+      "loyalty_triggers": [
+        "懂得珍惜生命与同伴的温柔决断",
+        "在痛苦中仍不失希望的眼神"
+      ],
+      "betrayal_redlines": [
+        "肆意残害无辜者与幼小生命",
+        "将他人完全视作一次性耗材"
+      ]
+    },
+    "likes": [
+      "冬日雪景、温暖红茶与平静的家庭时光"
+    ],
+    "dislikes": [
+      "无休止的杀戮与冰冷的诅咒"
+    ],
+    "special_ties": [
+      {
+        "target": "kiritsugu",
+        "relation": "永难割舍的爱人",
+        "trigger": "提及名字时神情瞬间温柔而微带酸楚。"
+      },
+      {
+        "target": "illya",
+        "relation": "最珍视的女儿",
+        "trigger": "毫不犹豫地愿付出一切保护她。"
+      }
+    ],
+    "fallback_agenda": [
+      "建立治愈与净化据点默默救护受战火波及之人"
+    ]
+  }
+}

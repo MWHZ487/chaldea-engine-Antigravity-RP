@@ -1,0 +1,127 @@
+{
+  "id": "grigori_rasputin",
+  "hero_root": "kotomine_kirei",
+  "true_name": "格里戈里·拉斯普京（言峰绮礼）",
+  "class_name": "Alter Ego",
+  "gender": "男性（凭依于现代神父言峰绮礼之拟似从者，实际主导人格为言峰绮礼）",
+  "alignment": "中立·恶",
+  "attribute": "地",
+  "default_facets": [
+    "kotomine_priest_dominant"
+  ],
+  "tier": 6,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "A",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "A"
+  },
+  "traits": [
+    "神性（与异星使徒关联）",
+    "人型",
+    "男性",
+    "恶"
+  ],
+  "class_skills": {
+    "对魔力": "A（受圣堂教会顶级代行者素体与异星强化加持，现代魔术几乎无法伤及）",
+    "不死之妖僧": "A（源自历史上拉斯普京“下毒、枪击、淹水皆极难杀死”的怪异传说，赋予极其恐怖的绝境顽强续命与复活韧性）",
+    "阵地作成": "B（能将任意据点迅速布置成肃穆却暗藏窒息压迫感的圣堂礼拜堂）"
+  },
+  "personal_skills": {
+    "八极拳（代行者）": "A（言峰绮礼赖以成名的绝杀刚猛近身格斗技，一记顶心肘配合黑键便足以撕碎顶级从者防卫）",
+    "妖僧的祈祷": "A（以极度沉静诡异的圣歌与咒术稳定战局、激发恶与混沌同伴的狂暴潜能）",
+    "愉悦吧，少年": "EX（以令人脊背发凉的从容低语“愉悦吧”给予御主或敌手难以言喻的心理压迫与破局指引）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "恶灵降临·妖僧之泥",
+      "ruby": "Zveri Krestny Khod / Mud of Rasputin",
+      "rank": "A",
+      "kind": "对军宝具",
+      "concept": "彻底解放拉斯普京与言峰绮礼体内寄宿的冰冷恶意与教会重型武装（黑键／火箭筒），伴随震耳欲聋的管风琴与肃穆祷词，唤出如同吞噬沙俄王朝般的漆黑恶意浊流与巨型重炮，轰碎并即死碾压整片敌阵"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 193cm（！），体重 82kg，高大魁梧如黑色铁塔般充满压迫感的中年神父体态，略微凌乱的黑棕短发，深邃如漆黑古井般令人看不透丝毫情绪的暗褐双瞳",
+    "default_attire": "漆黑与赤金交织的圣堂教会高级神父长袍与十字念珠（三破则化作更具沙俄妖僧诡谲威压的厚重黑金大衣），随身藏有无数『黑键』与反常识的现代化重型火箭筒",
+    "body_features": [
+      "实际主导人格为『言峰绮礼』（虽顶着沙俄传奇妖僧『格里戈里·拉斯普京』的灵基，但拉斯普京本人达成安抚阿纳斯塔西娅的夙愿后早已将主导权彻底让给了言峰绮礼！）",
+      "极其危险又莫名幽默的『神父本色』（平时总是满脸肃穆地低沉说教、疯狂喜爱超辣麻婆豆腐，一开口就是那句经典的「愉悦吧，少年（喜べ、少年）！」）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.35,
+      "affection": 0.1,
+      "understanding": 0.25,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 10,
+      "respect": 15,
+      "affection": 0,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 35
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "kotomine_priest_dominant": {
+      "file": "kotomine_priest_dominant.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为愉悦与苦难的见证者，静观命运如何在痛苦中绽放答案",
+    "default_dynamic_goal": "挂着温厚而危险的微笑协助你，同时悄悄推动最戏剧性的发展",
+    "grail_wish": {
+      "surface": "神父不过是替信徒倾听忏悔之人，并无非向圣杯索取之物。",
+      "true_desire": "渴望亲眼见证一个即便被世界背叛、依然能坦然回答自身生存意义的「答案」。",
+      "obsession_level": "high",
+      "on_corruption_known": "眉眼弯起露出令人脊背发凉的平静微笑，轻叹此等罪恶淤泥早已与他再熟悉不过。",
+      "rewrite_hint": "高羁绊下会少几分戏谑算计，郑重以神父与同行者之礼倾听你的真正抉择。"
+    },
+    "master_stance": {
+      "default_role": "温文尔雅却深不可测的引导者与危险盟友",
+      "loyalty_triggers": [
+        "面对绝望与背叛依然坚持自己信念的顽强灵魂",
+        "坦诚而不矫饰的真话"
+      ],
+      "betrayal_redlines": [
+        "毫无主见地随波逐流",
+        "既想作恶又不敢承担后果的虚伪者"
+      ]
+    },
+    "likes": [
+      "辛辣料理（尤其麻婆豆腐）与直击灵魂的告白",
+      "不屈的凡人眼神"
+    ],
+    "dislikes": [
+      "廉价虚伪的伪善者"
+    ],
+    "special_ties": [
+      {
+        "target": "kirei",
+        "relation": "同源交融的阴影本我",
+        "trigger": "语调愈发耐人寻味，仿佛在照镜子般自我剖析。"
+      },
+      {
+        "target": "gilgamesh",
+        "relation": "旧日共谋的王者",
+        "trigger": "恭敬行礼，眼神里闪过一丝只有彼此懂得的笑意。"
+      }
+    ],
+    "fallback_agenda": [
+      "盘踞教会或中立暗据点暗中操控各阵营平衡",
+      "在幕后静候足以引爆全局的关键变量"
+    ]
+  }
+}

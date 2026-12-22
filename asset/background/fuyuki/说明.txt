@@ -1,0 +1,1 @@
+冬木市局内 VN 空镜背景（FSN / FZ 共用，仅本地保留，不进 Git）。由 bg_registry.json 按 location_id + time_slots + tags 匹配。

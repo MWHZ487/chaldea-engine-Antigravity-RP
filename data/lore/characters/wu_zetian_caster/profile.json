@@ -1,0 +1,78 @@
+{
+    "id": "wu_zetian_caster",
+    "hero_root": "wu_zetian",
+    "true_name": "武则天〔Caster〕",
+    "class_name": "Caster",
+    "gender": "女性",
+    "alignment": "秩序·夏",
+    "attribute": "人",
+    "default_facets": [
+        "summer_jiangshi_empress"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "D",
+        "END": "D",
+        "AGI": "B",
+        "MANA": "A",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "王",
+        "人型",
+        "女性"
+    ],
+    "class_skills": {
+        "阵地作成": "A（能瞬间把北极乐园一角改造成挂满红色灯笼、黄符与豪华中式茶席的『大周僵尸鬼屋』）",
+        "道具作成": "B（擅长炼制各类令人忍俊不禁的僵尸符咒、特制香料与可爱鬼屋吓人道具）"
+    },
+    "personal_skills": {
+        "大周的威仪（夏）": "A（以女皇骄傲可爱的架子激励全军，大幅强化同伴士气与对『死灵』目标的绝对统御压制力）",
+        "僵尸道长": "B（把敌方全体强制贴上『死灵』符咒标签并顺势削弱其防卫，堪称极其奇妙狡猾的鬼屋战术！）",
+        "不夜城的女皇": "A（哪怕换上了可爱清凉的僵尸风泳装，依然保持着精明强干、极其爱面子且极怕孤单的女皇本色）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "盛夏僵尸大游行",
+            "ruby": "Natsu no Kyonshii Dai-koushin",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "得意洋洋地摇响铜铃、挥舞着巨大的中式黄符，指挥无数蹦蹦跳跳却威力不俗的僵尸随从与绚丽烟火横扫敌阵，尤其对被贴上『死灵』标签的敌方造成极其惨烈的克制清场"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 144cm，体重 37kg，娇小玲珑、傲娇骄纵如精致小洋娃娃般的幼女／少女女皇体态，柔顺乌黑长发扎成可爱中式双包子头，闪烁着狡黠得意与微微怕鬼慌乱感的绯红双瞳",
+        "default_attire": "大红、墨黑与赤金交织的可爱中式僵尸（道士）风清凉夏日泳装礼裙，额前贴着一张略显滑稽的黄色道符与迷你官帽",
+        "body_features": [
+            "超级怕鬼却偏偏要开『僵尸鬼屋』的大周女皇（嘴上傲娇地大喊“妾身可是高贵的武则天，才不怕什么区区鬼怪呢！”，结果自己稍微听见一点怪声就吓得瞬间钻进你怀里）",
+            "极其聪慧精明的小小统治者（别看她个子小、爱哭爱闹，治理乐园和统筹全局的手腕依然丝毫不减女皇风采）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.25,
+            "affection": 0.3,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 20,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_jiangshi_empress": {
+            "file": "summer_jiangshi_empress.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

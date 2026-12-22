@@ -1,0 +1,81 @@
+{
+    "id": "martha_santa",
+    "hero_root": "martha",
+    "true_name": "玛尔达〔圣诞〕",
+    "class_name": "Caster",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "人",
+    "default_facets": [
+        "santa_kitchen_martha"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "D",
+        "END": "D",
+        "AGI": "C",
+        "MANA": "A",
+        "LCK": "A",
+        "NP": "B"
+    },
+    "traits": [
+        "神性",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "A（作为受主眷顾的圣女玛尔达，常规现代魔术难以触及）",
+        "神性": "C（虽已退居圣夜料理少女姿态，依然保留纯粹圣女加护）",
+        "阵地作成": "B（能把厨房瞬间变成飘满烤火鸡、肉桂卷与圣诞姜饼香气的温暖圣夜工坊）",
+        "道具作成": "EX（精通世间一切顶阶家庭料理与节日烘焙，随手烹制的大餐就能令全军斗志倍增、治愈创伤）"
+    },
+    "personal_skills": {
+        "圣夜的奇迹（料理）": "A（以无比虔诚温柔的心意烹制圣诞大餐，极大鼓舞同伴的进攻斗志与防卫韧性）",
+        "纯洁的祈祷": "B（以年轻少女时期圣女玛尔达毫无阴霾的真诚祈愿净化异常弱化）",
+        "料理大作战": "A（拿着大汤勺和魔法料理书在厨房里忙碌不停，为全军注入对『恶魔』『死灵』与『神性』的绝佳特攻祝福）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "赞美圣夜的欢宴",
+            "ruby": "Happy Merry Christmas",
+            "rank": "B",
+            "kind": "结界宝具",
+            "concept": "伴随欢快温馨的圣诞钟声与漫天雪花，在战场上展开摆满烤火鸡、蛋糕与热可可的奇迹圣诞长桌，以圣女最纯粹的祝福治愈同伴、驱散寒意并赋予全员极其强劲的强化加护"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 44kg（不同于平时高挑成熟的成年圣女，圣诞灵基的玛尔达以更加娇小清纯、充满少女朝气的年轻时期姿态现界！），柔顺紫发束起可爱发辫，明亮清澈如星辰般的琥珀双瞳",
+        "default_attire": "红白毛绒镶边、点缀着精致围裙与金色铃铛的可爱圣诞厨师礼装裙，手里拿着一把缠绕缎带的巨大木质汤勺",
+        "body_features": [
+            "第七代圣诞老人＆『纯真少女版圣女玛尔达』（完全褪去了后来驯服恶龙塔拉斯克时的暴躁铁拳气场，还原了那个温柔贤淑、热爱下厨招待众人的纯粹少女）",
+            "极致的『圣诞大餐治愈力』（深信“吃得饱饱暖暖的，大家才会露出最棒的笑容！”）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "santa_kitchen_martha": {
+            "file": "santa_kitchen_martha.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

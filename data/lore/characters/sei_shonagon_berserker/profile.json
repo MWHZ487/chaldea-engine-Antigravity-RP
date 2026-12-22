@@ -1,0 +1,77 @@
+{
+    "id": "sei_shonagon_berserker",
+    "hero_root": "sei_shonagon",
+    "true_name": "清少纳言〔Berserker〕",
+    "class_name": "Berserker",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "人",
+    "default_facets": [
+        "summer_berzerk_gyaru"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "A",
+        "NP": "B"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "狂化": "E（保留完全清晰的理性与话痨吐槽能力，仅将她对“盛夏、海滩、派对与一切绝赞有趣之物”的热情彻底推向了狂暴最高峰！）"
+    },
+    "personal_skills": {
+        "夏之破晓": "A（以极度耀眼奔放的盛夏辣妹活力感染全场，带来极佳的攻防节奏与干劲）",
+        "水花飞溅": "B（拿着超大号改装水枪与彩球在海滩上疯狂乱射，对『夏』系与阴暗目标造成意想不到的暴击）",
+        "绝赞派对时间": "A（彻底无视一切沉闷规矩，用热闹欢快的节奏驱散团队疲惫与异常）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "枕草子·夏之夜",
+            "ruby": "Makura no Soushi · Natsu no Yoru",
+            "rank": "B",
+            "kind": "对人宝具",
+            "concept": "将《枕草子》“夏是夜晚”的绚烂意象化作漫天飞舞的萤火、烟花与彩色波普弹幕，伴随清少纳言兴奋到极点的欢呼与彩虹水炮轰炸，将整片夏夜敌阵卷入最华丽的狂欢风暴之中"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm，体重 44kg，娇小轻盈、充满爆炸性夏日活力的少女体态，绚丽多彩的红蓝挑染长发扎起活泼双马尾，永远闪闪发亮的兴奋双瞳",
+        "default_attire": "极致张扬缤纷的荧光色夏日运动风泳装、透明防晒罩衫、潮流墨镜与大号泳圈，手里抱着一把夸张的彩色高压水炮",
+        "body_features": [
+            "狂化 E 级＝『彻底嗨翻天的暑假辣妹』（平时已经够闹腾了，换上夏日狂阶泳装后精力值直接突破天际，每天拉着御主和香子到处找乐子）",
+            "夏夜烟花般的『敏感诗心』（哪怕在最吵闹的派对尽头，她也能安静地看着绽放的烟花感叹一声“真美啊”）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_berzerk_gyaru": {
+            "file": "summer_berzerk_gyaru.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

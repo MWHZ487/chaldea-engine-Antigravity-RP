@@ -1,0 +1,125 @@
+{
+  "id": "silver_wolf",
+  "true_name": "银狼",
+  "aliases": [
+    "合成狼",
+    "Silver Wolf",
+    "恩奇都的御主"
+  ],
+  "gender": "无（雄性形态）",
+  "origin": "fsf_snowfield",
+  "class_name": null,
+  "role": "master",
+  "hero_root": "silver_wolf",
+  "alignment": "中立·善",
+  "attribute": "地",
+  "tier": 1,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "A",
+    "MANA": "D",
+    "LCK": "C",
+    "NP": "E"
+  },
+  "class_skills": {},
+  "personal_skills": {
+    "灵脉感知": "A",
+    "狂野直觉": "A"
+  },
+  "noble_phantasms": [],
+  "traits": [
+    "猛兽",
+    "合成兽",
+    "忠诚"
+  ],
+  "base_body": {
+    "physique": "通体覆着冷冽银灰皮毛、双眸清澈通灵的合成狼王",
+    "default_attire": "无衣物，脖颈与爪端流转微弱魔术回路辉光。",
+    "body_features": [
+      "与恩奇都共享极度纯粹的无言羁绊"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_silver_wolf"
+  ],
+  "facets": {
+    "fsf_silver_wolf": {
+      "file": "fsf_silver_wolf.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "护卫恩奇都并自由奔跑于旷野之中。",
+    "default_dynamic_goal": "在雪原市外围与荒漠间替恩奇都哨探四方动向。",
+    "grail_wish": {
+      "surface": "在雪原市外围与荒漠间替恩奇都哨探四方动向。",
+      "true_desire": "护卫恩奇都并自由奔跑于旷野之中。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "纯粹忠诚、以直觉分辨善恶的荒漠灵狼",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "旷野星光",
+      "恩奇都温柔的抚摸"
+    ],
+    "dislikes": [
+      "关住生命的牢笼与恶臭魔术工房"
+    ],
+    "special_ties": [
+      {
+        "target": "enkidu",
+        "relation": "挚爱契约者",
+        "trigger": "无条件守护恩奇都并与之共享荒漠气息。"
+      }
+    ],
+    "bond_layers": {
+      "low": "压低身姿亮出利齿，警惕地挡在恩奇都身前。",
+      "mid": "轻嗅你的气息后收敛敌意，安静趴伏在不远处放哨。",
+      "high": "用额头轻轻碰触你的掌心，将你视为族群中的同伴。"
+    },
+    "dream_tiers": {
+      "stage_1": "狭窄冰冷的玻璃实验槽，唯有微弱的灯光映在银毛上。",
+      "stage_2": "逃入荒漠的那一夜，终于第一次闻到泥土与自由的味道。",
+      "stage_3": "在濒死边缘遇上那位如同大地般温柔的存在，重获新生。",
+      "stage_4": "无需多余言语，只要能并肩奔跑在星夜下便已足够。"
+    },
+    "fallback_agenda": [
+      "守护森林与荒漠灵脉",
+      "警惕并驱离靠近恩奇都的不速之客"
+    ]
+  }
+}

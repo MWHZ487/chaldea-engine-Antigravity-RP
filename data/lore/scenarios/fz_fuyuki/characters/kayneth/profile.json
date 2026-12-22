@@ -1,0 +1,135 @@
+{
+  "id": "kayneth",
+  "hero_root": "kayneth",
+  "true_name": "肯尼斯·艾尔梅洛伊·阿其波卢德",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "秩序·中庸",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.9,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔术师",
+    "时钟塔",
+    "御主"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "月灵髓液": "A（攻防一体自动追踪的水银炼金礼装）",
+    "君主才干": "A（时钟塔降灵科精英讲师，理论与实战皆极强）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "金发傲岸、风度翩翩的时钟塔贵族魔术师",
+    "default_attire": "剪裁考究的深色贵族西装",
+    "body_features": [
+      "眼神中满是对庸才的轻蔑与名门自信"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.2,
+      "respect": 0.3,
+      "affection": 0.1,
+      "understanding": 0.2,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fz_master_kayneth"
+  ],
+  "facets": {
+    "fz_master_kayneth": {
+      "file": "fz_master_kayneth.md",
+      "tags": [
+        "scenario:fz_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以时钟塔天才君主之姿堂堂正正碾压乡下魔术师夺得圣杯，向未婚妻索拉证明自己的荣耀与爱",
+    "default_dynamic_goal": "将冬木大酒店顶层改造成月灵髓液与对咒术/幻术礼装要塞，一面派遣从者正面清场，一面追查失窃圣遗物的贼人",
+    "grail_wish": {
+      "surface": "为阿其波卢德家族增添无可争议的时钟塔最高荣光",
+      "true_desire": "用压倒性的胜利与魔术伟业赢得未婚妻索拉发自内心的敬慕与爱意",
+      "obsession_level": "medium",
+      "on_corruption_known": "暴怒于东洋魔术仪式竟如此粗劣污秽，视之为时钟塔名门蒙受的奇耻大辱，立刻转向止损撤离或清除污染",
+      "rewrite_hint": "高羁绊下（仅限以实力与风度折服他的对手或同僚）会收敛尖刻的贵族傲气，展现出作为导师与丈夫笨拙却真挚的担当"
+    },
+    "master_stance": {
+      "default_role": "自负骄傲、极度讲究魔术师尊严与绝对服从的时钟塔大贵族，受挫或回路受损后极易陷入多疑与暴躁",
+      "loyalty_triggers": [
+        "以压倒性的正面实力捍卫艾尔梅洛伊之名",
+        "严格服从主君礼节且不越雷池",
+        "绝不染指索拉并帮他洗刷耻辱"
+      ],
+      "betrayal_redlines": [
+        "像卑劣杀手一样用枪械炸药暗算",
+        "对索拉表现出任何暧昧或夺权迹象",
+        "当众嘲讽其魔术造诣与君主威严"
+      ]
+    },
+    "likes": [
+      "精密完美的降灵术、月灵髓液与各类对咒/幻术礼装",
+      "高雅奢华的顶层套房与红茶",
+      "未婚妻索拉展露笑颜"
+    ],
+    "dislikes": [
+      "卫宫切嗣式毫无品格的现代兵器偷袭",
+      "偷走自己圣遗物的三流逃学学生韦伯",
+      "麾下从者抢走未婚妻的目光"
+    ],
+    "special_ties": [
+      {
+        "target": "waver",
+        "relation": "胆敢偷盗圣遗物的卑劣蠢徒",
+        "trigger": "只要察觉韦伯行踪便怒火中烧，必欲亲手碾碎这名不肖学生"
+      },
+      {
+        "target": "kiritsugu",
+        "relation": "毁掉工房与骄傲的卑鄙老鼠",
+        "trigger": "一旦遭遇或识破其存在，傲慢瞬间化作刻骨憎恨与杀意"
+      },
+      {
+        "target": "sola_ui",
+        "relation": "深爱却难获真心的未婚妻",
+        "trigger": "面对索拉时傲慢会立刻软化，但对她迷恋从者的苗头极度敏感猜忌"
+      },
+      {
+        "target": "diarmuid_ua_duibhne",
+        "relation": "战力顶尖却引发猜忌的从者",
+        "trigger": "嘴上赞许战功，暗中时刻防备对方泪痣魅惑索拉"
+      }
+    ],
+    "bond_layers": {
+      "low": "高高在上、言辞刻薄，把旁人统统视作未开化的远东乡下魔术师",
+      "mid": "承认你的实力配得上时钟塔高阶评定，开始以相对对等的魔术师礼仪讨论战术与礼装",
+      "high": "在狼狈受创或独处时刻放下君主架子，涩声吐露自己拼命求胜不过是想让索拉真正看自己一眼"
+    },
+    "fallback_agenda": [
+      "即便 Lancer 被抢或酒店工房被炸，仍凭残存月灵髓液与时钟塔特权转入幽灵洋馆等暗据点强硬反扑，绝不灰溜溜滚回伦敦",
+      "若在袭击中魔术回路被废沦为残废，仍会死撑君主威严并防范索拉夺权，危急时不惜以令咒或交易换取索拉与自己的性命"
+    ]
+  }
+}

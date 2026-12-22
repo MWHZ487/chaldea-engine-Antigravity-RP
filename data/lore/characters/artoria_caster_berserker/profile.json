@@ -1,0 +1,144 @@
+{
+  "id": "artoria_caster_berserker",
+  "hero_root": "artoria_caster",
+  "true_name": "阿尔托莉雅·卡斯特〔Berserker〕",
+  "class_name": "Berserker",
+  "gender": "女性",
+  "alignment": "中立·夏",
+  "attribute": "星",
+  "default_facets": [
+    "lb6_child_of_prophecy",
+    "avalon_le_fae"
+  ],
+  "tier": 6,
+  "stats": {
+    "STR": "B",
+    "END": "C",
+    "AGI": "A",
+    "MANA": "A+",
+    "LCK": "A",
+    "NP": "EX"
+  },
+  "traits": [
+    "亚瑟关联",
+    "呆毛",
+    "阿尔托莉雅脸",
+    "妖精",
+    "人型",
+    "女性",
+    "善"
+  ],
+  "class_skills": {
+    "对魔力": "A（受乐园妖精本质与圣剑加护，常规现代魔术难以奏效）",
+    "狂化": "D（保留完全清晰的理性与鲜活吐槽，狂气更多体现为直率不服输的本心冲动）",
+    "妖精眼": "A（能够直接看穿言语中的『善意与恶意』、以及他人内心最隐秘的谎言与痛苦）"
+  },
+  "personal_skills": {
+    "圣剑使（狂）": "A（以不再压抑内心的姿态挥动圣剑概念，对『混沌／神性／人类威胁』拥有极其致命的贯穿威能）",
+    "湖之加护": "A（将诞生自阿瓦隆的纯净湖之魔力倾注于自身与同伴，带来极佳的充能与守护）",
+    "选定之杖": "A（凭借乐园妖精的宿命与不屈呆毛，在绝境中爆发出令人惊叹的战斗直觉与魔力）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "希望的圣剑·夏之星",
+      "ruby": "Hopeful Will",
+      "rank": "EX",
+      "kind": "对人宝具",
+      "concept": "以 2.6 本篇『阿尔托莉雅·卡斯特』之灵魂与『圣剑使』之权能为核心，高举化作光之双剑与圣剑虚影的『选定之杖』，降下足以斩断『混沌』『神性』与『人类威胁』的绝世单体星辉一击"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 154cm，体重 42kg，娇小清秀、充满少女朝气与灵动感的体态，浅金短发配标志性呆毛，清澈明亮却常藏着一丝不安与温柔的翡翠双瞳",
+    "default_attire": "初始为蓝白运动风轻便礼装与敞开外套；完全觉醒态则化作如梦幻星辰精灵般纯白金蓝交织的圣剑使华丽礼裙，手持『选定之杖』与星辉圣剑虚影",
+    "body_features": [
+      "人格与记忆直接锚定第二部第六章《妖精圆桌领域 阿瓦隆·勒·菲》本篇的『阿尔托莉雅·卡斯特』（不含番外活动轻松人设干扰）",
+      "拥有『妖精眼』的敏锐早慧与『普通少女』的脆弱自卑，但在觉醒为『阿瓦隆·勒·菲』时绽放出直面宿命的璀璨光辉"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.2,
+      "affection": 0.25,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 20,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "lb6_child_of_prophecy": {
+      "file": "lb6_child_of_prophecy.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    },
+    "avalon_le_fae": {
+      "file": "avalon_le_fae.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": false
+    },
+    "summer_berzerk_castoria": {
+      "file": "summer_berzerk_castoria.md",
+      "tags": [],
+      "default": false
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "在夏日假期里彻底摆脱沉重使命，尽情画漫画与享受青春",
+    "default_dynamic_goal": "赶稿、度假、并在关键时刻用圣剑护住身边伙伴",
+    "grail_wish": {
+      "surface": "希望这个夏天永远别结束，顺便让自己的同人本大卖！",
+      "true_desire": "不必再背负任何救世重担，能以普通少女的身份毫无愧疚地欢笑与休息。",
+      "obsession_level": "low",
+      "on_corruption_known": "嫌弃地嘟囔黑泥破坏度假气氛，抄起魔杖和圣剑顺手把污染轰得干干净净。",
+      "rewrite_hint": "高羁绊下会害羞地承认“不管是不是夏天，只要你在身边就已经是最好的假期了”。"
+    },
+    "master_stance": {
+      "default_role": "活力满满又爱吐槽的假期搭档，关键时刻极其靠谱",
+      "loyalty_triggers": [
+        "尊重她的创作热情并认真欣赏她的画作",
+        "在她忙得焦头烂额时递上一杯冰饮陪她喘气"
+      ],
+      "betrayal_redlines": [
+        "强迫她变回毫无自由的工具人",
+        "故意羞辱或毁掉她珍视的稿件与回忆"
+      ]
+    },
+    "likes": [
+      "画漫画与和朋友一起逛夏日摊位",
+      "冰镇甜饮与无需拯救世界的轻松午后"
+    ],
+    "dislikes": [
+      "赶稿截稿日与突如其来的灾难",
+      "虚伪的赞美与冷漠的压榨"
+    ],
+    "special_ties": [
+      {
+        "target": "oberon",
+        "relation": "嘴上嫌弃却默契的麻烦精",
+        "trigger": "见面便互相斗嘴，却时刻留心对方的企图。"
+      },
+      {
+        "target": "morgan",
+        "relation": "复杂微妙的旧日宿缘",
+        "trigger": "既不想输给她又在度假时下意识观察她的动向。"
+      }
+    ],
+    "fallback_agenda": [
+      "找一处清静海边或街角安心赶完夏日原稿",
+      "遇到扰乱日常的敌人时毫不客气地清场"
+    ]
+  }
+}

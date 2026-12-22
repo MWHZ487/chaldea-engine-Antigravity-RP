@@ -1,0 +1,80 @@
+{
+    "id": "jeanne_archer",
+    "hero_root": "jeanne",
+    "true_name": "贞德",
+    "class_name": "Archer",
+    "gender": "女性",
+    "alignment": "秩序·夏",
+    "attribute": "人",
+    "default_facets": [
+        "summer_big_sister_jeanne"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "C",
+        "AGI": "B",
+        "MANA": "A",
+        "LCK": "A",
+        "NP": "A"
+    },
+    "traits": [
+        "阿尔托莉雅脸",
+        "贞德脸",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "B（换装夏日泳装弓兵后仍保留源自圣女的可靠抗魔体质，能抵消中等以下咏唱魔术）",
+        "单独行动": "A+（在盛夏海滩与夏威夷祭典上活力四射，即便御主不在身旁也能带着海豚伙伴们自由巡游）"
+    },
+    "personal_skills": {
+        "圣女的享受（海）": "A（在盛夏碧海蓝天下彻底释放天真明朗的少女本性，不仅能敏捷规避攻击，更能令自身战意与水流攻势持续高涨）",
+        "海滨的圣女": "A（凭借圣女在海边绽放的温柔光辉与极其强烈的“大姐姐气场”，源源不断为同伴带来魔力涌动与心灵鼓舞）",
+        "Servant·Cheer！": "B（以极其热情、甚至带着一丝奇妙压迫感的“请叫我姐姐吧！”式拉拉队应援，大幅激发己方尤其是『善』属性同伴的战斗潜能）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "丰饶之海，满溢吾之欢喜",
+            "ruby": "Des Océans d'Allégresse",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "以圣女对盛夏大海与海洋生灵的纯粹喜爱为引，召唤出忠诚的海豚『里斯（Reese）』与庞大梦幻的海洋巨鲸幻影乘着漫天璀璨彩虹浪花冲刷整片战场，将敌阵彻底冲垮"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 159cm，体重 44kg，匀称健康、充满盛夏活力的少女体态，金色长发扎成清爽高马尾，清澈明亮如夏威夷晴空般的紫蓝双瞳",
+        "default_attire": "初临为蓝白水手风连体泳装与轻盈防晒小外套；再临可切换为戴着眼镜的优雅白裙度假装与华丽的纯白海之女王礼服，身边常跟着可爱的海豚伙伴『里斯』与虎鲸等海洋朋友",
+        "body_features": [
+            "暴走的『圣女大姐姐』属性（在夏日解放了生前作为家中姐姐的本能，极度执着于让所有人——尤其是御主、黑贞德和幼贞——乖乖承认自己是“最可靠的大姐姐”，甚至自带令众人头皮发麻的『姐姐射线』压迫感）",
+            "神奇的海洋生物亲和力（不仅能和海豚、虎鲸无障碍交流，甚至让海豚替自己发射高压水炮与彩虹光束——本人坚称“因为是射出去的，所以这就是标准的 Archer！”）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_big_sister_jeanne": {
+            "file": "summer_big_sister_jeanne.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

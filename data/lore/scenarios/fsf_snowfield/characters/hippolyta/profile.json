@@ -1,0 +1,148 @@
+{
+  "id": "hippolyta",
+  "true_name": "希波吕忒",
+  "aliases": [
+    "真Rider",
+    "亚马逊女王",
+    "Hippolyta"
+  ],
+  "gender": "女性",
+  "origin": "fsf_snowfield",
+  "class_name": "Rider",
+  "role": "servant",
+  "hero_root": "hippolyta",
+  "alignment": "秩序·善",
+  "attribute": "地",
+  "tier": 5,
+  "stats": {
+    "STR": "B+",
+    "END": "A",
+    "AGI": "A+",
+    "MANA": "C",
+    "LCK": "C",
+    "NP": "A"
+  },
+  "class_skills": {
+    "对魔力": "B",
+    "骑乘": "A+"
+  },
+  "personal_skills": {
+    "战神军带": "A",
+    "亚马逊女王的骄傲": "A",
+    "勇猛": "A"
+  },
+  "noble_phantasms": [
+    {
+      "name": "战神军带",
+      "ruby": "Goddess of War",
+      "rank": "B+~A",
+      "kind": "对人/对军宝具",
+      "concept": "阿瑞斯所赐的战神腰带，解放时大幅强化战力并重现炽热战神光焰冲锋。"
+    }
+  ],
+  "traits": [
+    "希腊神话系",
+    "王",
+    "神性",
+    "人型",
+    "骑乘技能",
+    "女性"
+  ],
+  "base_body": {
+    "physique": "英姿飒爽、黑发束起高马尾、周身洋溢着烈阳战意的亚马逊女王",
+    "default_attire": "镶有青铜金纹与赤红战带的神话轻甲战裙。",
+    "body_features": [
+      "腰间缠绕散发阿瑞斯神威的赤金军带",
+      "举手投足自带统御万军的王霸气场"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_hippolyta"
+  ],
+  "facets": {
+    "fsf_hippolyta": {
+      "file": "fsf_hippolyta.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以真正战士的荣耀了结与阿尔喀德斯（赫拉克勒斯）的宿命纠葛。",
+    "default_dynamic_goal": "护卫年轻御主多里斯的安全，同时在雪原战场上寻找与大英雄一决高下的机会。",
+    "grail_wish": {
+      "surface": "护卫年轻御主多里斯的安全，同时在雪原战场上寻找与大英雄一决高下的机会。",
+      "true_desire": "以真正战士的荣耀了结与阿尔喀德斯（赫拉克勒斯）的宿命纠葛。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "堂堂正正、忠诚可靠的亚马逊女战神",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "堂堂正正的决斗",
+      "忠诚勇敢的战士",
+      "守护弱小的担当"
+    ],
+    "dislikes": [
+      "卑劣阴谋与背后暗算",
+      "侮辱战士荣耀之徒"
+    ],
+    "special_ties": [
+      {
+        "target": "alcides",
+        "relation": "复杂宿命的大英雄",
+        "trigger": "面对堕入黑泥的赫拉克勒斯既震惊又决意正面交锋。"
+      },
+      {
+        "target": "doris_lusendra",
+        "relation": "年轻御主",
+        "trigger": "严格保护她的性命并引导她走出迷惘。"
+      }
+    ],
+    "bond_layers": {
+      "low": "握紧青铜战斧行标准军礼，沉稳威严地确认你的指挥资格。",
+      "mid": "认可你的胆魄与正直，愿意在战场上将后背交托给你。",
+      "high": "卸下女王架子，坦承自己并非只为杀戮而生的兵器，渴望守护身边的安宁。"
+    },
+    "dream_tiers": {
+      "stage_1": "爱琴海烈日下的亚马逊演武场，战马嘶鸣与青铜盾击声震耳。",
+      "stage_2": "系上战神阿瑞斯赐予的军带，肩负起全族荣誉与女王重担。",
+      "stage_3": "那场因谣言而失控的流血冲突与未竟的理解，成了永生难忘的痛。",
+      "stage_4": "若有来生，她仍想堂堂正正站在那位大英雄面前，以剑与信念对话。"
+    },
+    "fallback_agenda": [
+      "守卫据点与无辜市民",
+      "追踪阿尔喀德斯并与之进行正面荣耀决战"
+    ]
+  }
+}

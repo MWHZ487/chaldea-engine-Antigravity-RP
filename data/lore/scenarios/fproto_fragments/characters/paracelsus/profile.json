@@ -1,0 +1,128 @@
+{
+  "id": "paracelsus",
+  "true_name": "帕拉塞尔苏斯",
+  "aliases": [
+    "帕拉塞尔苏斯"
+  ],
+  "gender": "男性",
+  "origin": "fproto_fragments",
+  "class_name": "Caster",
+  "role": "servant",
+  "hero_root": "paracelsus_von_hohenheim",
+  "alignment": "混沌·善",
+  "attribute": "人",
+  "tier": 5,
+  "stats": {
+    "STR": "D",
+    "END": "E",
+    "AGI": "C",
+    "MANA": "A",
+    "LCK": "B",
+    "NP": "A+"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "高速咏唱": "A",
+    "元素使": "A+",
+    "贤者之石": "A"
+  },
+  "noble_phantasms": [
+    {
+      "name": "元素使的魔剑",
+      "ruby": "Sword of Paracelsus",
+      "rank": "A+",
+      "kind": "对军宝具",
+      "concept": "释放凝聚五大元素与贤者之石真理的毁灭洪流。"
+    }
+  ],
+  "traits": [
+    "炼金术师",
+    "人型"
+  ],
+  "base_body": {
+    "physique": "金发垂肩、仪态温和如文艺复兴学者的炼金术师",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "理性冷静却暗藏疯狂求知欲的以太微光"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "proto_caster"
+  ],
+  "facets": {
+    "proto_caster": {
+      "file": "proto_caster.md",
+      "tags": [
+        "scenario:fproto_fragments"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "在见识过真正的根源奇迹后，不惜一切代价见证其降临。",
+    "default_dynamic_goal": "追寻贤者之石与通往根源的真理。",
+    "grail_wish": {
+      "surface": "追寻贤者之石与通往根源的真理。",
+      "true_desire": "在见识过真正的根源奇迹后，不惜一切代价见证其降临。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "温文尔雅地鞠躬致意，将所有真意藏在求道者微笑后。",
+      "mid": "乐于剖析魔术构造与炼金秘辛，对你颇具礼遇。",
+      "high": "低声承认自己曾为求知迷失底线，唯愿此刻保持清醒。"
+    },
+    "dream_tiers": {
+      "stage_1": "堆满古老典籍与烧瓶的炼金工坊里跳动的微弱烛火。",
+      "stage_2": "游历欧洲试图拯救病患却被世俗误解排斥的漫长旅途。",
+      "stage_3": "在根源光芒前彻底折服、甚至舍弃道德的瞬间。",
+      "stage_4": "比起盲目追逐真理，真正的奇迹或许就在人性微光之中。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

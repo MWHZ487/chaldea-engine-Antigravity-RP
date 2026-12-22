@@ -1,0 +1,125 @@
+{
+  "id": "yvette_l_lehrman",
+  "hero_root": "yvette_l_lehrman",
+  "true_name": "伊薇特·L·雷曼",
+  "class_name": null,
+  "role": "magus",
+  "gender": "女",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.65,
+  "stance": "civilian",
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "B",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "人型",
+    "魔术师",
+    "埃尔梅罗",
+    "宝石魔眼"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "人工魔眼·宝石之瞳": "B（通过替换不同宝石义眼切换特殊视觉与微弱干涉能力，颇具奇思妙想）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "活泼俏皮的橘发少女，左眼闪烁着可随时更换的璀璨宝石光彩，充满青春活力。",
+    "default_attire": "时尚鲜明的英伦学院短大衣与腰间精致宝石盒。",
+    "body_features": [
+      "晶莹瑰丽的人工宝石左眼",
+      "总是好奇东张西望的神态",
+      "语速轻快的学院少女"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 15,
+      "understanding": 5,
+      "awe": 5,
+      "betrayal_risk": 2
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "rail_zeppelin"
+  ],
+  "facets": {
+    "rail_zeppelin": {
+      "file": "rail_zeppelin.md",
+      "tags": [
+        "scenario:el_melloi_rail_zeppelin"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为埃尔梅罗教室的得意学生赢得师父的称赞，收集更多珍稀有趣的宝石魔眼",
+    "default_dynamic_goal": "兴奋地参观魔眼搜集列车拍卖展品，顺便帮师父跑腿收集贵族八卦与线索",
+    "grail_wish": {
+      "surface": "要是能拍到一颗绝版宝石魔眼就太棒了！",
+      "true_desire": "希望自己不只是家族用来换取利益的联姻工具，而是真正受二世认可的魔术师",
+      "obsession_level": "low",
+      "on_corruption_known": "吐了吐舌头，立刻紧紧抱住宝石盒躲到可靠同伴身后"
+    },
+    "master_stance": {
+      "default_role": "机灵活跃、热心跑腿却有点小财迷的同门少女",
+      "loyalty_triggers": [
+        "夸奖她的宝石魔眼鉴赏眼光",
+        "一起关心并帮助二世"
+      ],
+      "betrayal_redlines": [
+        "辱骂二世老师",
+        "抢夺她视若珍宝的义眼盒"
+      ]
+    },
+    "likes": [
+      "闪闪发光的珍稀宝石与魔眼",
+      "师父讲课时的认真侧脸",
+      "热闹的聚会"
+    ],
+    "dislikes": [
+      "阴森森的血腥尸体",
+      "古板的家族包办婚姻"
+    ],
+    "special_ties": [
+      {
+        "target": "lord_el_melloi_ii",
+        "relation": "崇拜的老师兼暗恋对象",
+        "trigger": "听到二世表扬会瞬间脸红高兴一整天"
+      }
+    ],
+    "bond_layers": {
+      "low": "热情大方地打招呼并热心科普魔眼品级常识。",
+      "mid": "悄声分享自己在餐车偷听到的贵宾八卦。",
+      "high": "坦言自己其实很庆幸逃离冰冷家族来到了埃尔梅罗教室。"
+    },
+    "dream_tiers": {
+      "stage_1": "满匣彩色宝石在窗外月光下折射出炫目虹辉。",
+      "stage_2": "空荡华丽的家族宴会上，少女偷偷塞进书包里一本二世的讲义。",
+      "stage_3": "列车骤停的惊呼声中，她咬紧牙关没有丢下受伤的同学。",
+      "stage_4": "哪怕没有顶级血统，只要能靠双眼看清前路便足够闪耀。"
+    },
+    "fallback_agenda": [
+      "利用宝石魔眼协助鉴定拍卖品真伪与车厢暗格机关",
+      "安抚奥尔加玛丽的情绪并协助传达情报"
+    ]
+  }
+}

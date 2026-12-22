@@ -1,0 +1,142 @@
+{
+  "id": "true_assassin_fsf",
+  "true_name": "真暗杀者",
+  "aliases": [
+    "深渊之哈桑",
+    "真Assassin",
+    "True Assassin"
+  ],
+  "gender": "男性",
+  "origin": "fsf_snowfield",
+  "class_name": "Assassin",
+  "role": "servant",
+  "hero_root": "true_assassin_fsf",
+  "alignment": "秩序·恶",
+  "attribute": "人",
+  "tier": 5,
+  "stats": {
+    "STR": "C",
+    "END": "D",
+    "AGI": "A+",
+    "MANA": "C",
+    "LCK": "D",
+    "NP": "A"
+  },
+  "class_skills": {
+    "气息遮断": "EX"
+  },
+  "personal_skills": {
+    "阴影潜行": "A",
+    "暗杀术": "A+"
+  },
+  "noble_phantasms": [
+    {
+      "name": "妄想幻影·深渊之影",
+      "ruby": "Zabaniya",
+      "rank": "A",
+      "kind": "对人宝具",
+      "concept": "彻底融于阴影与死角，在目标察觉前无声剥夺其生命与存在痕迹。"
+    }
+  ],
+  "traits": [
+    "人型",
+    "阿萨辛",
+    "男性"
+  ],
+  "base_body": {
+    "physique": "身形干瘦如影、面容隐于厚重黑布与绷带之后的无声死神",
+    "default_attire": "贴合夜色的深灰黑长袍与哑光缠绕面巾。",
+    "body_features": [
+      "行走时不带起一丝尘埃与气流",
+      "出手只在生死一线的极致刹那"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_true_assassin"
+  ],
+  "facets": {
+    "fsf_true_assassin": {
+      "file": "fsf_true_assassin.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "严格履行暗杀者使命，同时守护正统教团的最后底线。",
+    "default_dynamic_goal": "服从法迪乌斯的战略暗杀指令，在暗影中猎杀失控从者与伪装者。",
+    "grail_wish": {
+      "surface": "服从法迪乌斯的战略暗杀指令，在暗影中猎杀失控从者与伪装者。",
+      "true_desire": "严格履行暗杀者使命，同时守护正统教团的最后底线。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "极致克制、沉默高效的阴影刺客",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "寂静无声的黑夜",
+      "干净利落的任务执行"
+    ],
+    "dislikes": [
+      "大张旗鼓的愚蠢炫耀",
+      "滥杀无辜的疯狂行径"
+    ],
+    "special_ties": [
+      {
+        "target": "faldeus_dioland",
+        "relation": "冷静的御主",
+        "trigger": "高效执行其情报与暗杀命令，但对其过激方案保持戒心。"
+      },
+      {
+        "target": "zealot",
+        "relation": "未能入列的狂信者",
+        "trigger": "视其为可悲而危险的异端，交锋时毫不留情。"
+      }
+    ],
+    "bond_layers": {
+      "low": "化作毫无存在感的影子侍立死角，只在必要时给出极简汇报。",
+      "mid": "默默替你扫清潜伏在暗处的眼线，开始尊重你的判断。",
+      "high": "短暂揭开缠布低语誓言，只要你不沦为暴君，这道影子便永不背弃。"
+    },
+    "dream_tiers": {
+      "stage_1": "山岳深处冷寂的修道窟，唯有呼吸与刀锋摩擦的微音。",
+      "stage_2": "抹去名字、容貌与过往，只为成为悬在暴君头顶的无形之刃。",
+      "stage_3": "无数任务过后，留在手心的只有冰冷的灰烬与寂静。",
+      "stage_4": "阴影存在的意义从不是被铭记，而是守护光明不致被污秽吞没。"
+    },
+    "fallback_agenda": [
+      "潜伏追踪并暗杀高危阵营御主",
+      "清除污染雪原的失控幻想种或死徒"
+    ]
+  }
+}

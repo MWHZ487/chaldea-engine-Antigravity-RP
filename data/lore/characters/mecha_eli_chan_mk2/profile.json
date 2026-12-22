@@ -1,0 +1,80 @@
+{
+    "id": "mecha_eli_chan_mk2",
+    "hero_root": "elizabeth_bathory",
+    "true_name": "机械伊丽亲Ⅱ号机",
+    "class_name": "Alter Ego",
+    "gender": "女性（钢铁自律机体型）",
+    "alignment": "秩序·善",
+    "attribute": "地",
+    "default_facets": [
+        "steel_guardian_mk2"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "B",
+        "END": "A",
+        "AGI": "C",
+        "MANA": "C",
+        "LCK": "C",
+        "NP": "B+"
+    },
+    "traits": [
+        "机械",
+        "龙",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "B（依靠厚重特制钢装甲与魔术回路隔绝涂层，能够抵消中等以下咏唱的现代魔术）",
+        "阵地作成": "B（继承自切赫季采城领主概念的据点防卫机能，擅长将基地改造成火力全开的钢铁要塞）"
+    },
+    "personal_skills": {
+        "无辜的怪兽": "EX（源自巨大钢铁守护巨像的威慑与炉心运转，在持续提供魔力与压迫感的同时令装甲愈发坚固）",
+        "魔力放出（魔）": "A（通过超负荷运转体内龙心炉释放高热射线与推进力，代价是机身承受轻微过热损耗）",
+        "钢铁的意志": "A（量产改良型Ⅱ号机独有的冷彻自律逻辑与高强度装甲防护，在绝境中绝不动摇并维持高效反击）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "钢铁天空魔娘",
+            "ruby": "Breast Zero Erzsébet",
+            "rank": "B+",
+            "kind": "对城宝具",
+            "concept": "打开胸部、肩部与双翼的全部武装舱门，展开火箭飞拳、高热导弹齐射与腹部超高出力破坏光束的全弹发射终极齐射，将前方一切城塞与怪兽彻底轰成废墟"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 154cm（可依战局切换为数十米级巨大机甲守护形态），体重 4.4 吨（全金属特制装甲），银灰金属外壳涂装，冷冽发光的机械电子红瞳，保留龙角与金属机械尾造型",
+        "default_attire": "银灰色冷峻量产改良涂装的全身重型机甲外壳，肩部与背部搭载推进喷口与武装舱，无多余花哨装饰",
+        "body_features": [
+            "冷彻务实的Ⅱ号机人格（相比傲娇热心的初代机械伊丽亲，Ⅱ号机更加理性、淡漠、克制且注重效率，自称是“没有多余情感杂质的完成型钢铁守护者”）",
+            "钢铁身躯与龙娘内核的反差（虽然浑身冰冷钢铁、开口全是机械术语，内心深处依然藏着对“成为真正守护切赫季采城与御主的英雄”的隐秘骄傲）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.3,
+            "affection": 0.1,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 15,
+            "respect": 15,
+            "affection": 0,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 15
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "steel_guardian_mk2": {
+            "file": "steel_guardian_mk2.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,89 @@
+{
+    "id": "kingprotea_moon_cancer",
+    "hero_root": "kingprotea",
+    "true_name": "帝王花（Moon Cancer）",
+    "class_name": "Moon Cancer",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "地",
+    "default_facets": [
+        "giant_flower_mc"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "EX",
+        "END": "A+",
+        "AGI": "C",
+        "MANA": "A",
+        "LCK": "B",
+        "NP": "C"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "神性",
+        "超巨大",
+        "巨人",
+        "机械",
+        "非人科",
+        "兽科",
+        "夏模式",
+        "樱系列"
+    ],
+    "class_skills": {
+        "单独行动": "B：身为庞大魔力炉心，即便远离御主亦能稳定维持现界。",
+        "阵地建造": "D：因在南海冲绳继承了『妖怪袭名』，抑制了以往无止境膨胀成灭世天灾的尺寸，得以安心融入海岛街景。",
+        "狂化": "C：在盛夏热浪与怪兽扮演中适度激发的率真野性。",
+        "女神的神核": "A：融合诸多地母神神格的高纯度神核。",
+        "高等从者": "C：由多重神灵要素复合铸就的樱五特质。",
+        "妖怪袭名（侦探／大坊主）": "A：继承冲绳巨人妖怪『手长／大坊主』之名，自己推导出『手很长→擅长找东西→世界第一位大美少女巨人侦探 Lady Long-Arm！』的可爱技能。"
+    },
+    "personal_skills": {
+        "成长特盛菜单！（Grow-Up Menu!）": "B（由原本的『无限增殖』变化而来；配合客人的点单献上分量十足却绝不失控的超特大夏日招待，无论面对善人还是恶徒皆干劲满满。）",
+        "昆虫搜寻（Insect Search）": "A（大美少女巨人侦探的拿手绝活！目光如炬地看穿敌方伪装强化，并在每一次拍击时精准给猎物贴上〔目标捕捉〕标记。）",
+        "怪兽宝贝（Kaiju Baby）": "EX（将原本危险的『幼儿退行』巧妙调节在恰到好处的刻度，化作『不烦恼、不害怕、不钻牛角尖』的无敌开心小怪兽尽情大显身手！）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "巨影，自南海之空坠落",
+            "ruby": "Daibocchi King Dive",
+            "rank": "C",
+            "kind": "对界宝具",
+            "concept": "『Daibocchi King Dive』——化身冲绳南海最快乐的无敌怪兽少女，高高跃上碧蓝晴空后向着被〔目标捕捉〕锁定的敌阵轰然飞扑跳水！掀起漫天蔚蓝巨浪将整片战场化作清凉〔水边〕乐园，若场上还有其他超巨大伙伴同台（如风狮爷哈贝喵等），她的雀跃干劲与威力更会再上一层楼。"
+        }
+    ],
+    "base_body": {
+        "physique": "通过『妖怪袭名』控制在安全不扰民尺度内、依然高大壮观又元气可爱的超巨大美少女体格。",
+        "default_attire": "兼具夏日英伦风『大美少女巨人侦探（Lady Long-Arm）』猎鹿帽披肩、海滨侍应生围裙与怪兽布偶风泳装的多彩盛夏礼装。",
+        "body_features": [
+            "因为终于领悟了『互相认可与给予才是心之食粮』，如今哪怕有人被她的体型吓到逃跑，她也不会再自卑消沉或怨恨人类。",
+            "兴高采烈地自称『世界首位巨人名侦探』兼『无敌宝贝小怪兽』，眼神清澈明亮得像南海晴空。"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 5,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "giant_flower_mc": {
+            "file": "giant_flower_mc.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

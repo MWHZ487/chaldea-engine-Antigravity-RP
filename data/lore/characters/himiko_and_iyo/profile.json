@@ -1,0 +1,89 @@
+{
+    "id": "himiko_and_iyo",
+    "hero_root": "himiko",
+    "true_name": "卑弥呼＆壱与",
+    "class_name": "Pretender",
+    "gender": "女性",
+    "alignment": "中立·夏",
+    "attribute": "地",
+    "default_facets": [
+        "yamatai_twin_queens"
+    ],
+    "tier": 5,
+    "stats": {
+        "STR": "B++",
+        "END": "B",
+        "AGI": "B++",
+        "MANA": "A",
+        "LCK": "C",
+        "NP": "A"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "王",
+        "夏模式",
+        "复数合一"
+    ],
+    "class_skills": {
+        "对魔力": "A：两代邪马台国巫女女王合力张开的超古代鬼道抗魔障壁。",
+        "阵地建造（邪马台国）": "B：无论到哪片夏日海滩都能迅速搭起高床式纳凉祭坛与埴轮摊位。",
+        "超古代巫女传说": "EX：初代光之巫女与二代暗之巫女梦幻合体所衍生的破格神秘加护。",
+        "埴轮舞": "C：率领成群结队的陶俑埴轮跳起热闹祭典舞蹈的轻快节奏感。"
+    },
+    "personal_skills": {
+        "光之力": "A（Sunlight Power！卑弥呼将压倒性的充沛魔力直球转化为纯粹力量轰出的王者格斗术，还能霸道地把接下来的战局节奏全数拉入自己的出手回合。）",
+        "暗之力": "B（Dark Moon Power！壱与凭纤细精妙的魔力控制技术施展的技巧派女王战法，更能精准调度魔力让指定同伴在战场上连续大显身手。）",
+        "邪马台连携（ヤマタイコンビネーション）": "B（全凭盛夏气氛与默契势头打出的双女王合击；虽然本人承认还在进化途中，但光与暗交织出的星辰暴击攻势已远超她们的想象。）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "超古代巨神·埴轮诺布",
+            "ruby": "Choukodai Kyoshin Haniwa Nobbu",
+            "rank": "B",
+            "kind": "对城宝具",
+            "concept": "将昔日灾厄之日苏醒、曾令邪马台国陷入恐惧深渊的炎、水、地、岚、光、暗、狂七体神体合而为一召唤并正确使役的惊世荒业！单靠卑弥呼或壱与一人皆难以驾驭，唯独两代女王在夏日晴空下合力秉持『对付狠角色就要砸过去更离谱的狠角色』精神方能成行，对魔性敌群降下毁灭轰击并大幅振奋全军追击气势。"
+        },
+        {
+            "name": "八十御珠神兽镜",
+            "ruby": "Yasomitama Shinjuukyou",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "卑弥呼的另一面古镜与壱与的勾玉合体进化而成的概念宝具——实为初代女王与二代女王的最强合体铁拳飞踢！将目标卷入镜面结界，借光与暗之力的剧烈反作用强制升华净化。"
+        }
+    ],
+    "base_body": {
+        "physique": "活力四射、健康丰盈的初代女王卑弥呼与灵巧纤细、干练飒爽的二代女王壱与并肩同行的双人一体灵基。",
+        "default_attire": "融合邪马台国与狗奴国神代织布秘传、缀满古镜与勾玉装饰的华丽夏日巫女泳装礼装。",
+        "body_features": [
+            "卑弥呼负责阳光开朗的豪迈直拳（光之力），壱与负责冷静犀利的精准控场与吐槽（暗之力）。",
+            "两人一唱一和宛如超古代魔法少女搭档『邪马台女孩（Yamatai Girls）』，走到哪都充满热闹的夏日祭典气息。"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.3,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 5,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "yamatai_twin_queens": {
+            "file": "yamatai_twin_queens.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

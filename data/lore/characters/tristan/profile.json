@@ -1,0 +1,143 @@
+{
+  "id": "tristan",
+  "hero_root": "tristan",
+  "true_name": "崔斯坦",
+  "class_name": "Archer",
+  "gender": "男性",
+  "alignment": "秩序·善",
+  "attribute": "地",
+  "default_facets": [
+    "sad_knight",
+    "camelot_reversal"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "B",
+    "END": "B",
+    "AGI": "A",
+    "MANA": "B",
+    "LCK": "E",
+    "NP": "A"
+  },
+  "traits": [
+    "圆桌骑士",
+    "亚瑟关联",
+    "人型",
+    "男性",
+    "善"
+  ],
+  "class_skills": {
+    "对魔力": "B（能够抵消中等以下咏唱的现代魔术）",
+    "单独行动": "B（具备良好的独立侦察与远距游击作战能力）"
+  },
+  "personal_skills": {
+    "治愈的竖琴": "C（拨动竖琴奏响抚慰灵魂的清澈音色，平复同伴的精神动摇、解除异常状态并赋予规避危机的敏锐感知）",
+    "对祝福的赞歌": "B（原设 FGO 技能为祝福への賛歌，以深沉悲悯的琴音凝聚自身魔力，但短暂限制宝具以外的常规解放节奏）",
+    "向骑士王的谏言": "B（源自离去前对亚瑟王留下『王不懂人心』一语的苦涩记忆，能看穿并剥离敌方虚饰的加护与防线）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "痛哭的幻奏",
+      "ruby": "Failnaught",
+      "rank": "A",
+      "kind": "对军宝具",
+      "concept": "拨动兼作竖琴的妖精弓“费尔诺特”，将化作真空音刃的超高速魔力箭矢如悲歌般倾泻而出，具备极强的必中追尾特性与穿透防御的破坏力"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 186cm，体重 78kg，身形修长优雅，柔顺赤红长发，习惯微闭双眸（唯有认真迎敌或情绪剧烈波动时方才睁开冷冽双瞳）",
+    "default_attire": "雪白与银金镶边的圆桌骑士长袍与轻甲，手持可奏乐亦可放箭的竖琴状妖精弓“费尔诺特”",
+    "body_features": [
+      "微闭双眸的悲伤诗人气质（极善音乐与察言观色，但极其害怕被误解或伤害他人）",
+      "对『毒』的强烈概念弱点（原典中因毒箭与绝望而死，对毒属性攻击格外敏感）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.25,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 15
+    }
+  },
+  "summonable": true,
+  "status": "ready",
+  "facets": {
+    "sad_knight": {
+      "file": "sad_knight.md",
+      "tags": [
+        "history"
+      ],
+      "default": true
+    },
+    "camelot_reversal": {
+      "file": "camelot_reversal.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": false
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "洗刷昔日失言伤及骑士王与卡美洛崩坏的悔恨，以悲悯琴弦守护眼前尚未破碎的人心。",
+    "default_dynamic_goal": "在当前契约御主身边担当远程狙击与警戒耳目，以竖琴声律抚平战火阴霾并肃清暗箭。",
+    "grail_wish": {
+      "surface": "自认罪孽深重而不配向圣杯索取私人的幸福救赎。",
+      "true_desire": "渴望弥补生前在王城离去时留下的冰冷谏言，求得真正的宽恕与安宁。",
+      "obsession_level": "medium",
+      "on_corruption_known": "阖眸叹息这正是不懂节制之悲剧的缩影，果断拨动妖精弦音隔绝并摧毁黑泥。"
+    },
+    "master_stance": {
+      "default_role": "优雅多愁却洞察入微的圆桌护卫骑士，总在微闭双眸间替当前契约御主挡开明枪暗箭。",
+      "loyalty_triggers": [
+        "御主在残酷战局中依然体恤他人苦楚、不失人性温度",
+        "御主愿意静心倾听他的琴声与偶发脱线的冷幽默感慨",
+        "面对强敌压境仍坚守骑士道义不肯苟且"
+      ],
+      "betrayal_redlines": [
+        "利用剧毒或卑劣背叛手段残害信赖自己的挚友与恋侣",
+        "将麾下同伴视作毫无痛觉的棋子冷血献祭"
+      ]
+    },
+    "likes": [
+      "宁静夜晚的竖琴弹奏与诗篇吟咏",
+      "真诚纯粹、不掺算计的爱恋与情谊",
+      "温润醇和的红茶与林间清风"
+    ],
+    "dislikes": [
+      "阴险致命的毒药与暗算",
+      "令亲友反目成仇的猜忌与冷漠谏言",
+      "在沉思奏乐时遭遇粗暴喧哗的打断"
+    ],
+    "special_ties": [
+      {
+        "target": "阿尔托莉雅·潘德拉贡",
+        "relation": "深怀愧疚与敬仰的故主骑士王",
+        "trigger": "感知到骑士王的气息便会深深垂首自责，誓以今次弓弦弥补昔日离席之过。"
+      },
+      {
+        "target": "percival",
+        "relation": "并肩守望圆桌荣光的同僚骑士",
+        "trigger": "与昔日圆桌同袍重逢时会流露温和怀念，彼此以眼神即可完成攻防呼应。"
+      },
+      {
+        "target": "伊索德",
+        "relation": "镌刻灵魂深处的宿命挚爱",
+        "trigger": "目睹现世真挚却受阻的恋情时会触景生情，指尖琴音随之染上深沉哀婉。"
+      }
+    ],
+    "fallback_agenda": [
+      "在据点高处闭目抚琴，借风声与弦律侦测半径数里内的魔力异动。",
+      "独自感怀世事无常，偶尔一本正经地说出令旁人哭笑不得的忧郁诗句。"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "alcides",
+  "true_name": "阿尔喀德斯",
+  "aliases": [
+    "阿尔喀德斯"
+  ],
+  "gender": "男性",
+  "origin": "fsf_snowfield",
+  "class_name": "Archer",
+  "role": "servant",
+  "hero_root": "heracles",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 5,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "A",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "A++"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "射杀百头": "A+",
+    "复仇心": "A",
+    "神明否定": "A"
+  },
+  "noble_phantasms": [
+    {
+      "name": "射杀百头／十二荣光",
+      "ruby": "Nine Lives / King's Order",
+      "rank": "A++",
+      "kind": "对人/对军宝具",
+      "concept": "以凡人之躯行使十二件荣光宝具与超远距离致命狙击。"
+    },
+    {
+      "name": "篡夺天风",
+      "ruby": "Reincarnation Pandora",
+      "rank": "EX",
+      "kind": "对人宝具",
+      "concept": "强行篡夺他人宝具化为己用。"
+    }
+  ],
+  "traits": [
+    "Avenger",
+    "复仇者",
+    "人型",
+    "希腊"
+  ],
+  "base_body": {
+    "physique": "皮肤赤黑、覆以幻兽毛皮与漆黑淤泥的高大复仇者",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "令众神与英灵皆为之窒息的冰冷杀意"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_avenger_archer"
+  ],
+  "facets": {
+    "fsf_avenger_archer": {
+      "file": "fsf_avenger_archer.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "哪怕抛弃神性与高洁之名，也绝不再容忍凡人沦为神明的玩偶。",
+    "default_dynamic_goal": "向玩弄自身命运的众神降下彻底复仇。",
+    "grail_wish": {
+      "surface": "向玩弄自身命运的众神降下彻底复仇。",
+      "true_desire": "哪怕抛弃神性与高洁之名，也绝不再容忍凡人沦为神明的玩偶。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "冷酷危险、只遵从复仇信条的强敌",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "不屈于神明的凡人意志"
+    ],
+    "dislikes": [
+      "傲慢的众神与虚伪的救济"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "沉默如漆黑石像，随时准备张弓射杀挡路者。",
+      "mid": "若你展现出不受神明摆布的骨气，会投来一丝审视的认可。",
+      "high": "低沉道出自己抛弃赫拉克勒斯之名后依然坚守的底线。"
+    },
+    "dream_tiers": {
+      "stage_1": "灼热希腊骄阳下滴落的毒血与燃尽的柴堆。",
+      "stage_2": "被迫完成的一件件荒谬试炼，与众神高高在上的冷笑。",
+      "stage_3": "亲手沾染至亲之血时彻底崩坏的理性与哀号。",
+      "stage_4": "不再祈求神明赐福，只以凡人阿尔喀德斯之名抗争到底。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

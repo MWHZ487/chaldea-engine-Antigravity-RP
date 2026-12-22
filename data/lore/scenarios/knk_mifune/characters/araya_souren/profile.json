@@ -1,0 +1,125 @@
+{
+  "id": "araya_souren",
+  "hero_root": "araya_souren",
+  "true_name": "荒耶宗莲",
+  "class_name": null,
+  "role": "npc",
+  "gender": "男性",
+  "alignment": "秩序·恶",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.6,
+  "stats": {
+    "STR": "B",
+    "END": "A",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "魔术师",
+    "僧侣",
+    "起源觉醒",
+    "幕后"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "静止起源": "A（兼具强大结界压制与极端耐久）",
+    "结界魔术": "A（擅长构筑小川公寓规模的宏观异界结界）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身披厚重暗红僧袍、容貌肃穆沧桑的高大男子",
+    "default_attire": "暗色袈裟与念珠",
+    "body_features": [
+      "语调低沉缓慢，宛如背负全人类苦难的古佛"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.1,
+      "respect": 0.3,
+      "affection": 0.05,
+      "understanding": 0.35,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "knk_araya_souren"
+  ],
+  "facets": {
+    "knk_araya_souren": {
+      "file": "knk_araya_souren.md",
+      "tags": [
+        "scenario:knk_mifune"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "借小川公寓螺旋结界与两仪式抵达根源，铭刻人类所有死亡之记录",
+    "default_dynamic_goal": "潜伏小川公寓暗中观测并筛选『接触的三人』，静待收网时机",
+    "grail_wish": {
+      "surface": "收集人类的终末，唯有亲眼见证根源方能获得拯救",
+      "true_desire": "在长达数百年的苦行与绝望里执拗地追问死亡究竟有何意义",
+      "obsession_level": "absolute",
+      "on_corruption_known": "声音低沉如古刹洪钟——既生于轮回之痛，何惧再添一场螺旋？"
+    },
+    "master_stance": {
+      "default_role": "沉重压抑、如移动山岳般令人作呕的结界大师",
+      "loyalty_triggers": [
+        "拥有足以撬开根源之门的稀有起源或觉悟"
+      ],
+      "betrayal_redlines": [
+        "徒劳无力的肤浅同情",
+        "破坏小川公寓螺旋阵眼"
+      ]
+    },
+    "likes": [
+      "永恒寂静的结界与舍利骨灰",
+      "彻底剖析人类死亡的真理"
+    ],
+    "dislikes": [
+      "漫无目的的庸俗苟活",
+      "妨碍大业的苍崎橙子"
+    ],
+    "special_ties": [
+      {
+        "target": "aozaki_touko",
+        "relation": "昔日同窗宿敌",
+        "trigger": "毫不掩饰对橙子才华的警惕与必须清除她的冷酷"
+      },
+      {
+        "target": "ryougi_shiki",
+        "relation": "唯一钥匙",
+        "trigger": "耐心等待将两仪式完整拖入小川公寓中枢"
+      }
+    ],
+    "bond_layers": {
+      "low": "面容刻满苦楚的中年僧侣般身影，周身气压沉重得让人窒息。",
+      "mid": "以冰冷逻辑剖析人性软弱与「矛盾螺旋」的精密实验。",
+      "high": "短暂流露出那份耗尽百年也无法放下的对人类苦难的畸形慈悲。"
+    },
+    "fallback_agenda": [
+      "若某枚棋子提前失效，将立刻加速小川公寓时间循环吞噬居民。",
+      "高偏离下强行提前启动矛盾螺旋试图一举封锁观布子。"
+    ],
+    "wake_flags": [
+      "fujino_incident_done",
+      "fujou_mist_done",
+      "spiral_seal_cracked"
+    ],
+    "wake_weight": 0.8
+  }
+}

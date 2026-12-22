@@ -1,0 +1,90 @@
+{
+  "id": "space_ereshkigal",
+  "hero_root": "space_ereshkigal",
+  "true_name": "太空埃列什基伽勒",
+  "class_name": "Beast",
+  "gender": "女性",
+  "alignment": "混沌·善",
+  "attribute": "兽",
+  "default_facets": [
+    "servantverse_goddess_eresh",
+    "anunnaki_beast_sovereign"
+  ],
+  "tier": 6,
+  "stats": {
+    "STR": "A",
+    "END": "A",
+    "AGI": "B+",
+    "MANA": "EX",
+    "LCK": "A",
+    "NP": "EX"
+  },
+  "traits": [
+    "女性",
+    "人型",
+    "神性",
+    "女神",
+    "兽",
+    "从者宇宙",
+    "冥界女主人"
+  ],
+  "class_skills": {
+    "兽之权能": "A（身为史上第二位正式响应常规召唤的可契约 **Beast（人类恶 · 太空冥界之兽）**，天然具备特殊破格位格与与众不同的对抗克制法则）",
+    "单独显现": "A（凌驾普通圣杯召唤制约的独立存在权能，彻底免疫常规即死概念与因果扭曲干涉）",
+    "Nega-Space / 冥界之理": "A（执掌“终末一切星辰灵魂最终皆将归于冥界怀抱”之宇宙法则，在压制强敌的同时绽放出温暖又危险的星海庇佑）"
+  },
+  "personal_skills": {
+    "星之冥界女主人": "A（从者宇宙的冥界管理者权能；大幅提振自身魔力与全队士气，并随她与御主之间建立的“真心好感信赖”不断升华力量！）",
+    "宇宙冥界之枪": "A（挥舞融合了高科技枪刃与神代冥界灵枪的科幻神兵，以冷峻精准的星光连刺击穿强敌防壁）",
+    "好感度观测协议": "EX（太空埃列什基伽勒暗自拿小本本认真记录着御主每一句温柔回应与信赖之举；当这份羁绊共鸣达到巅峰时，她的终极宝具将绽放出超越星辰尺度的璀璨光辉）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "幽冥星海・终焉银河枪（暂译）",
+      "ruby": "Kur Kigal - Space Finale",
+      "rank": "EX",
+      "kind": "对星/对界宝具（概念压缩型）",
+      "concept": "将“从者宇宙”庞大幽深却闪烁万千星光灵魂之冥界星海彻底投影解放；随着太空埃列什基伽勒高举融合枪刃与星辰灯火的冥界权杖，璀璨绚烂却自带人类恶沉重威压的暗金冥海漩涡与流星长枪暴雨轰然降临席卷整片敌阵——且御主与她的真心好感共鸣越深，这道光芒便越发温暖耀眼、势不可挡"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 159cm，体重 47kg，体态纤细轻盈、充满星海女神高贵感却又藏不住少女羞涩的金发红/金瞳少女，换上迪拜夏日黑金星冠礼装后宛如从科幻歌剧中走出的璀璨太空女神",
+    "default_attire": "极致时髦华贵的漆黑、纯白与赤金星辉宇宙礼服／夏威夷风太空泳装（随再临切换为宏伟庄严的暗金星云兽之神袍），手持兼具科幻枪械炮口与神代长枪轮廓的酷炫冥界武装",
+    "body_features": [
+      "史上第二位正式缔结契约的 **Tier 6 级可契约 Beast 从者**（魔力 EX、幸运 A、宝具 EX，与正统泛人类史苏美尔 Lancer 埃列什基伽勒区分独立建根 'space_ereshkigal'——与 'space_ishtar' 规则严格保持一致！）",
+      "极度反差可爱的“一边认真端着人类恶 Beast 架子试图显得超酷超可怕、一边暗自紧张记录御主【好感度】小本本”的纯情少女女神（被直球夸奖会瞬间脸红慌张到语无伦次，甚至自己先捂住脑袋喊“糟糕要超标啦！”）",
+      "将“从者宇宙”科幻幽默与“死亡与告别之冥界守望者”深沉温情完美揉合（无论如何，她依然是那个极度害怕孤单、比谁都更用力珍惜每一位灵魂的善良女神）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.3,
+      "understanding": 0.15,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 20,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "servantverse_goddess_eresh": {
+      "file": "servantverse_goddess_eresh.md",
+      "tags": [],
+      "default": true
+    },
+    "anunnaki_beast_sovereign": {
+      "file": "anunnaki_beast_sovereign.md",
+      "tags": [],
+      "default": false
+    }
+  }
+}

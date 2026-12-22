@@ -1,0 +1,141 @@
+{
+  "id": "francesca_prelati",
+  "true_name": "法兰契丝卡·普勒拉蒂",
+  "aliases": [
+    "真Caster",
+    "普勒拉蒂",
+    "Francesca Prelati"
+  ],
+  "gender": "女性（现身）",
+  "origin": "fsf_snowfield",
+  "class_name": "Caster",
+  "role": "servant",
+  "hero_root": "prelati",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 5,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "C",
+    "MANA": "A+",
+    "LCK": "C",
+    "NP": "A"
+  },
+  "class_skills": {
+    "阵地建造": "A",
+    "道具作成": "B"
+  },
+  "personal_skills": {
+    "幻术": "EX",
+    "螺湮城教本": "A",
+    "无限转生": "B"
+  },
+  "noble_phantasms": [
+    {
+      "name": "螺湮城大幻象",
+      "ruby": "Grand Illusion",
+      "rank": "A+",
+      "kind": "对城/对军宝具",
+      "concept": "重写世界感知的高位幻象魔术，将虚幻城堡与怪异实体短暂强加于现实。"
+    }
+  ],
+  "traits": [
+    "人型",
+    "魔术师",
+    "恶",
+    "疯狂"
+  ],
+  "base_body": {
+    "physique": "嘴角挂着狡黠顽劣笑容、眼眸里闪烁着扭曲好奇心的神秘少女",
+    "default_attire": "色彩鲜艳而带哥特异端感的深紫斗篷与魔导服饰。",
+    "body_features": [
+      "语气轻快戏谑，仿佛把整场战争视作玩具箱",
+      "同时以御主/幕后策划者与真Caster双重身份搅局"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_prelati"
+  ],
+  "facets": {
+    "fsf_prelati": {
+      "file": "fsf_prelati.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "彻底搅乱「真」与「伪」两套圣杯战争，欣赏世人信仰崩塌的绝佳戏剧。",
+    "default_dynamic_goal": "煽动雪原各国势力与魔术师互相撕咬，同时收集吉尔·德·雷相关的乐子。",
+    "grail_wish": {
+      "surface": "煽动雪原各国势力与魔术师互相撕咬，同时收集吉尔·德·雷相关的乐子。",
+      "true_desire": "彻底搅乱「真」与「伪」两套圣杯战争，欣赏世人信仰崩塌的绝佳戏剧。",
+      "obsession_level": "high",
+      "on_corruption_known": "兴奋地拍手大笑，恨不得把黑泥直接灌进整座剧场看看能开出什么花。"
+    },
+    "master_stance": {
+      "default_role": "毫无底线、全凭兴致出牌的混沌魔术师",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "荒谬的悲剧反转",
+      "有趣的玩具与狂人",
+      "彻底失控的战争舞台"
+    ],
+    "dislikes": [
+      "一板一眼的优等生剧情",
+      "毫无波澜的无聊结局"
+    ],
+    "special_ties": [
+      {
+        "target": "faldeus_dioland",
+        "relation": "危险的合作者",
+        "trigger": "表面顺从合作，背地里随时准备捅破他的完美剧本。"
+      }
+    ],
+    "bond_layers": {
+      "low": "歪头眨眼露出天真无邪的笑容，随手就塞给你一个藏着幻术陷阱的玩笑。",
+      "mid": "饶有兴致地鼓掌称赞你的出格举动，开始为你提供刁钻而危险的情报。",
+      "high": "收敛几分嬉笑，轻声承认你确实是个令人百看不厌的绝妙变数。"
+    },
+    "dream_tiers": {
+      "stage_1": "十五世纪法国昏暗的地下炼金工坊，湿润的羊皮纸上渗出诡异墨痕。",
+      "stage_2": "把禁忌之书亲手塞给那位悲剧元帅，只为看圣人坠入深渊的表情。",
+      "stage_3": "数百年反复更换躯壳游荡人世，一切伦理与怜悯早已消磨殆尽。",
+      "stage_4": "哪怕全世界都将其视为恶魔，他仍想在这出永恒戏剧里再多笑一会儿。"
+    },
+    "fallback_agenda": [
+      "散布大规模幻术迷雾扰乱全城侦察",
+      "暗中诱导真战争阵营失控火并"
+    ]
+  }
+}

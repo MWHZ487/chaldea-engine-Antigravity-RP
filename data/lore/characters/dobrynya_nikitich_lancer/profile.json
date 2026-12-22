@@ -1,0 +1,82 @@
+{
+  "id": "dobrynya_nikitich_lancer",
+  "hero_root": "dobrynya_nikitich",
+  "true_name": "多布雷尼亚·尼基季奇〔Lancer〕",
+  "class_name": "Lancer",
+  "gender": "女性？",
+  "alignment": "中立·善",
+  "attribute": "地",
+  "default_facets": [
+    "summer_cat_hero_lancer"
+  ],
+  "tier": 4,
+  "stats": {
+    "STR": "A+",
+    "END": "C",
+    "AGI": "A",
+    "MANA": "C",
+    "LCK": "A+",
+    "NP": "B"
+  },
+  "traits": [
+    "女性",
+    "人型",
+    "爱人",
+    "龙关联",
+    "兽科（白耳猫系外形）",
+    "夏装"
+  ],
+  "class_skills": {
+    "对魔力": "B（沿袭基辅罗斯博加特里勇士的不屈素质，能够有效无效化三节以下常规魔术）",
+    "骑乘": "B（虽暂未携常驻战马，仍能娴熟驾驭各类水上摩托、冲浪板与夏日海滩载具）"
+  },
+  "personal_skills": {
+    "盛夏博加特里": "A（脱下厚重毛皮改穿清凉夏日轻装后敏捷愈发轻快灵动，将 A+ 级怪力与对「龙」及烈日热浪之绝对豪爽压制力发挥得淋漓尽致）",
+    "海边白猫之庇护": "A（犹如敏捷警惕的白猫般于海浪间灵巧腾挪闪避致命袭击，并能及时驱散暑气与诅咒干扰）",
+    "斯拉夫烤肉与护短": "B（热心地照料同行伙伴的饮食与精神状态，大幅提振己方全员士气并赋予顽强续战韧性）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "夏日邪龙・白浪突击（暂译）",
+      "ruby": "Zmey Gorynych Summer Splash",
+      "rank": "B",
+      "kind": "对人宝具",
+      "concept": "将基辅罗斯屠龙传说与盛夏沙滩水上派对彻底融合的豪迈突击奥义；尼基季奇挥舞改装为酷炫海滩遮阳枪／水龙长枪之利刃、携三头飞龙「兹梅伊·戈雷尼奇」的水上冲浪幻影高速猛冲，以裹挟 A+ 级怪力与碧蓝浪涛的毁灭穿刺击飞强敌（对持有「龙」特性之敌尤具碾压威势）"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 165cm，体重 50kg（包含头顶毛茸茸白猫耳），体态健康紧实、充满斯拉夫勇士活力与阳光曲线美的银白短发琥珀瞳女性骑士，身后修长的白猫尾随着海风欢快晃动",
+    "default_attire": "兼具夏日海滨清爽感与酷飒斯拉夫民族饰边的纯白、湛蓝与赤红比基尼泳装、防晒短外搭与凉爽长靴，手持一杆既能劈浪又能穿刺的华丽夏日长枪武装",
+    "body_features": [
+      "从者一线级别的怪力高速夏日单挑屠龙枪兵（筋力 A+、敏捷 A、幸运 A+，在海滨与暑期主场灵活度较骑阶形态大幅跃升）",
+      "依旧保留本体“妻子娜斯塔西娅代夫多布雷尼亚出征”的坦荡豪爽真相（与 No.332 Rider 严格共享 hero_root 'dobrynya_nikitich'！提起老公依然骄傲得双眼发光、绝不轻浮暧昧）",
+      "极其爱照料大家、满脑子想着“烤肉、喝清凉果汁、带着小家伙们去海边玩水”的阳光暖心大姐头"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 20,
+      "respect": 15,
+      "affection": 25,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "summer_cat_hero_lancer": {
+      "file": "summer_cat_hero_lancer.md",
+      "tags": [],
+      "default": true
+    }
+  }
+}

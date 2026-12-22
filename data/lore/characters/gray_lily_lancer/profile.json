@@ -1,0 +1,83 @@
+{
+    "id": "gray_lily_lancer",
+    "hero_root": "gray",
+    "true_name": "格蕾〔Lily〕（Lancer）",
+    "class_name": "Lancer",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "人",
+    "default_facets": [
+        "bright_gray_lily_lancer"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "B",
+        "END": "C",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "B",
+        "NP": "EX"
+    },
+    "traits": [
+        "女性",
+        "人型",
+        "孩童",
+        "阿尔托莉雅脸",
+        "圆桌骑士",
+        "活在当下的人类"
+    ],
+    "class_skills": {
+        "对魔力": "C：凭亚瑟王器之体与墓守礼装加护，可抵御常规低阶魔术侵蚀。",
+        "单独行动": "A+：即使远离魔力供给源，亦能凭自身灵媒体质与魔术礼装独立行动。",
+        "灵媒体质": "A+：天生易与灵体、死灵及往昔英灵残响产生共鸣的特殊肉体资质。",
+        "映身的可能性（圣枪）": "A：作为往昔与未来之王容器的变化系技能；令本该固定的从者灵基保有罕见的成长与延展可能。"
+    },
+    "personal_skills": {
+        "封印礼装解除（圣枪）": "A（魔术礼装『亚德（Add）』随格蕾灵基幼年化而呈现的新形态，能根据战况施展往常所没有的特殊限定解放与护身障壁。）",
+        "黑鸦的墓守": "B（布莱克莫尔墓园守墓人继承者的除灵技艺；即便化作年幼姿态，对抗凶恶死灵与英灵灵体的战斗素养反而因自觉从者灵基而更为精进。）",
+        "迦勒底亚的祝福（里）": "A（铭刻着在里迦勒底亚奇遇中收获的丰硕历练与温暖回忆，化作源源不断的魔力与生命支持。）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "于尽头奠基的梦之塔",
+            "ruby": "Rhongomyniad Mythos",
+            "rank": "EX",
+            "kind": "对城宝具",
+            "concept": "圣枪伦戈米尼亚德贴合年幼格蕾身心状态、避免造成过度负荷而觉醒的『神话与梦（Mythos）』之新形态。凝缩纯白圣光轰碎敌方防御加护，纵使神灵或强横龙种受此一枪贯穿，其大半力量强化亦会被暂时封禁。"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 138cm、体重 33kg 的纤巧少女体态；较之平日的灰袍格蕾显得稚气清纯，却又透着一丝宛如名门小淑女般的端庄秀雅。",
+        "default_attire": "融入轻便蕾丝与墓守纹章元素的深色小礼裙式战斗装束，身旁跟随形态焕然一新的魔术礼装『亚德』。",
+        "body_features": [
+            "容貌稚嫩清秀，保留着尚未长开的『阿尔托莉雅脸』柔和轮廓与澄澈碧眸。",
+            "因精神受幼年肉体牵引，眼神里常闪烁着对世间万物感到新奇的纯真光芒，言谈举止比 Saber 幼年态多了几分矜持的大小姐气质。"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 20,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 5,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "bright_gray_lily_lancer": {
+            "file": "bright_gray_lily_lancer.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

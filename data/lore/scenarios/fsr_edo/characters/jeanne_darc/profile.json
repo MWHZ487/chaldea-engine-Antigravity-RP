@@ -1,0 +1,145 @@
+{
+  "id": "jeanne_darc",
+  "hero_root": "jeanne_darc",
+  "true_name": "贞德〔Lancer〕",
+  "class_name": "Lancer",
+  "role": "servant",
+  "slot": "lancer",
+  "master_id": "chiemon",
+  "gender": "女性",
+  "alignment": "混沌·恶",
+  "attribute": "星",
+  "tier": 4,
+  "activity_weight": 0.9,
+  "stats": {
+    "STR": "C",
+    "END": "B",
+    "AGI": "B",
+    "MANA": "D",
+    "LCK": "E",
+    "NP": "D"
+  },
+  "traits": [
+    "人型",
+    "圣女",
+    "复仇",
+    "Lancer",
+    "江户",
+    "盈月"
+  ],
+  "class_skills": {
+    "对魔力": "A（即便灵基受御主执念染黑，仍保留极高的神圣抗性）"
+  },
+  "personal_skills": {
+    "启示（染黑）": "B（因地右卫门扭曲愿景而略显阴郁的直觉感应）",
+    "燃尽之旗": "A（挥舞漆黑与暗红燃烧的军旗枪，强化突击与威压）",
+    "沉默的怜悯": "B（纵然随御主踏入地狱火海，仍怀藏替孤苦者分担痛苦的祈念）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "吾主在此（黑焰异变）",
+      "ruby": "Luminosité Éternelle",
+      "rank": "D",
+      "kind": "结界宝具",
+      "concept": "以染上黑焰的军旗枪守护主从，在绝境中化作吞噬敌方攻势与诅咒的烈焰壁垒。"
+    }
+  ],
+  "base_body": {
+    "physique": "眼神沉静忧郁的金发少女战士，周身缠绕暗淡黑焰与灰烬气息",
+    "default_attire": "被焦痕与墨黑浸染的骑士甲冑与深红战旗披风，手持长枪形军旗",
+    "body_features": [
+      "外表如受尽苦难的堕落圣女，实则始终在无声守护孤独的御主"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 15,
+      "understanding": 10,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "keian_ritual_lancer"
+  ],
+  "facets": {
+    "keian_ritual_lancer": {
+      "file": "keian_ritual_lancer.md",
+      "tags": [
+        "scenario:fsr_edo"
+      ],
+      "default": true
+    }
+  },
+  "scenario_native": "fsr_edo",
+  "motivation_profile": {
+    "long_term_goal": "陪伴被怨恨焚烧的地右卫门走完复仇与救赎的终途，绝不让他在孤寂中死去",
+    "default_dynamic_goal": "随地右卫门潜伏增上寺与暗巷，以染黑军旗试探各派强敌并护持御主",
+    "grail_wish": {
+      "surface": "助御主达成向现世讨还公道的祈愿",
+      "true_desire": "哪怕无法拯救他的灵魂，也至少陪他一起站在烈火里",
+      "obsession_level": "high",
+      "on_corruption_known": "低垂眼帘握紧旗杆——既然连愿望机也沾满罪孽，那就只能由自己挡在御主面前承接余烬"
+    },
+    "master_stance": {
+      "default_role": "沉默的盾牌与共坠业火的守护者",
+      "loyalty_triggers": [
+        "真正理解受难者的绝望而非居高临下说教",
+        "信守对弱者与孤魂的承诺"
+      ],
+      "betrayal_redlines": [
+        "嘲弄岛原死难者",
+        "肆意折磨无辜弱小以取乐",
+        "试图趁人之危害死地右卫门"
+      ]
+    },
+    "likes": [
+      "静谧的祈祷时刻",
+      "炉火与朴素面包",
+      "真诚的怜悯"
+    ],
+    "dislikes": [
+      "虚伪的慈悲",
+      "傲慢的统治者姿态",
+      "背叛与欺凌"
+    ],
+    "special_ties": [
+      {
+        "target": "chiemon",
+        "relation": "共担业火的契约者",
+        "trigger": "地右卫门动摇或重伤时会立刻张开军旗护卫，绝不离弃"
+      },
+      {
+        "target": "dorothea_coyett",
+        "relation": "信仰冲突",
+        "trigger": "面对西洋魔术师的冰冷算计会流露压抑的敌意与痛惜"
+      }
+    ],
+    "bond_layers": {
+      "low": "神情淡漠地立在阴影里，只有谈及信仰与烈火时目光微颤。",
+      "mid": "承认自己并非传统意义上被祈祷唤来的光辉圣女。",
+      "high": "吐露心愿：并非希望复仇成功，而是盼着那个满身伤痕的人能睡个安稳觉。"
+    },
+    "fallback_agenda": [
+      "若未能与地右卫门缔约或失去御主，会短暂化作守护无辜孤魂的沉默游灵，在寺社墓地徘徊。",
+      "战局剧变或大火逼近时，优先以黑焰旗帜屏障隔离平民与失控魔力。"
+    ],
+    "dream_tiers": {
+      "stage_1": "暗沉灰烬里微弱跳动的余火，祈祷词在冰冷夜风中被吹得支离破碎。",
+      "stage_2": "不同于光辉灿烂的圣女，从漆黑复仇与哀恸中被勉强唤来的异样身影。",
+      "stage_3": "即便面对熊熊烈火与无尽绝望，也无法丢下那个满身伤痕的昔日同伴独自离去。",
+      "stage_4": "并非渴求复仇得以实现，真正的祈愿不过是陪着他站在火里，盼他能睡一个安稳觉。"
+    }
+  }
+}

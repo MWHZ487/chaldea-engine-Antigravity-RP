@@ -1,0 +1,127 @@
+{
+  "id": "zouken",
+  "hero_root": "zouken",
+  "true_name": "间桐脏砚",
+  "class_name": null,
+  "role": "master",
+  "gender": "男性",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.0,
+  "stats": {
+    "STR": "D",
+    "END": "A",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "D",
+    "NP": "-"
+  },
+  "traits": [
+    "魔术师",
+    "御主",
+    "玛奇里",
+    "冬木"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "虫魔术": "A（驱使海量刻印虫与翅虫寄生、侦察、吞噬生命力并维系自身不朽）",
+    "肉体转移": "B（通过虫群不断更换宿主肉体苟活数百年，但灵魂已严重腐朽）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "形销骨立的矮小干枯老人，眼窝深陷、皮肤松弛暗黄，仿佛随时会散架",
+    "default_attire": "陈旧暗色日式长衫与拄杖",
+    "body_features": [
+      "本体实为寄宿在虫群核心的一只特殊虫体，常规物理斩杀极难根除",
+      "声音沙哑阴森，擅长在暗处静观局势等待捡漏"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.1,
+      "respect": 0.25,
+      "affection": 0.05,
+      "understanding": 0.25,
+      "awe": 0.35
+    },
+    "init": {
+      "trust": 0,
+      "respect": 5,
+      "affection": 0,
+      "understanding": 0,
+      "awe": 0,
+      "betrayal_risk": 75
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsn_master_zouken"
+  ],
+  "facets": {
+    "fsn_master_zouken": {
+      "file": "fsn_master_zouken.md",
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "借间桐樱的伪圣杯容器与圣杯战争夺取第三魔法，延续不老不死之命",
+    "default_dynamic_goal": "蛰伏间桐邸观望各阵营厮杀，静待第五次或第六次战争收割渔利",
+    "wake_flags": [
+      "true_assassin_slot_open",
+      "false_assassin_dead",
+      "rider_preempted",
+      "sakura_displaced"
+    ],
+    "wake_weight": 0.4,
+    "grail_wish": {
+      "surface": "对外宣称间桐家已经没落退出争夺",
+      "true_desire": "夺取完整的第三魔法（灵魂物质化）以彻底摆脱肉体腐朽、实现真正的不老不死",
+      "obsession_level": "absolute",
+      "on_corruption_known": "完全不在乎黑泥污染，反而计划借污染与黑影吞噬从者灵魂强行启动小圣杯"
+    },
+    "master_stance": {
+      "default_role": "老谋深算、视亲族与从者皆为可丢弃工具的朽木老鬼",
+      "loyalty_triggers": [
+        "展现出足以助他夺取大圣杯的冷酷筹码与实用价值"
+      ],
+      "betrayal_redlines": [
+        "威胁到他藏于樱心脏的本体刻印虫",
+        "妨碍其不死执念"
+      ]
+    },
+    "likes": [
+      "延寿与灵魂魔术",
+      "借刀杀人、坐收渔利"
+    ],
+    "dislikes": [
+      "正面硬拼损耗本体",
+      "天真的正义说教"
+    ],
+    "special_ties": [
+      {
+        "target": "sakura",
+        "relation": "亲手打造的伪圣杯容器与本体虫宿体",
+        "trigger": "严密监控樱的情绪波动，必要时主动诱导黑影暴走"
+      },
+      {
+        "target": "illya",
+        "relation": "爱因兹贝伦正牌小圣杯，既忌惮又觊觎",
+        "trigger": "视时机尝试用黑影、咒腕或虫群奇袭爱因兹贝伦城"
+      },
+      {
+        "target": "medea",
+        "relation": "霸占圆藏山灵脉的棘手神代魔术师",
+        "trigger": "优先借他人之手削弱柳洞寺，一旦美狄亚/小次郎倒下立刻出手抢真 Assassin 席位"
+      }
+    ],
+    "fallback_agenda": [
+      "一旦检测到真 Assassin 席位空缺（true_assassin_slot_open），立刻筹备在柳洞寺/间桐邸借壳补唤咒腕哈桑",
+      "若补唤遭截胡或间桐樱出现意外，绝不坐以待毙，立刻另寻他法（动用虫群奇袭、夺取爱因兹贝伦小圣杯或利用污染残片强行破局）"
+    ]
+  }
+}

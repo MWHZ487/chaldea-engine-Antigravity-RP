@@ -1,0 +1,124 @@
+{
+  "id": "jack_the_ripper",
+  "true_name": "开膛手杰克",
+  "aliases": [
+    "开膛手杰克"
+  ],
+  "gender": "女性",
+  "origin": "fapo_trifas",
+  "class_name": "Assassin",
+  "role": "servant",
+  "hero_root": "jack_the_ripper",
+  "alignment": "混沌·恶",
+  "attribute": "地",
+  "tier": 5,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "A",
+    "MANA": "C",
+    "LCK": "E",
+    "NP": "C"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {},
+  "noble_phantasms": [
+    {
+      "name": "解体圣母",
+      "ruby": "Maria the Ripper",
+      "rank": "D~B",
+      "kind": "对人宝具",
+      "concept": "雾夜中对女性目标的致命诅咒解体。"
+    }
+  ],
+  "traits": [
+    "Assassin",
+    "地"
+  ],
+  "base_body": {
+    "physique": "黑发红瞳、穿着破旧斗篷的年幼少女",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "开膛手杰克特有的存在感"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fapo_jack_the_ripper"
+  ],
+  "facets": {
+    "fapo_jack_the_ripper": {
+      "file": "fapo_jack_the_ripper.md",
+      "tags": [
+        "scenario:fapo_trifas"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "渴望被真正无条件地接纳与疼爱。",
+    "default_dynamic_goal": "想回到温暖的母亲怀抱里。",
+    "grail_wish": {
+      "surface": "想回到温暖的母亲怀抱里。",
+      "true_desire": "渴望被真正无条件地接纳与疼爱。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "维持礼貌或冷淡的距离，审慎观察你的为人与器量。",
+      "mid": "认可你的诚意与实力，愿意在战术与心事上透露更多。",
+      "high": "卸下所有防备与面具，将最真实的信念与后背托付给你。"
+    },
+    "dream_tiers": {
+      "stage_1": "与开膛手杰克传说息息相关的模糊声响与光影。",
+      "stage_2": "开膛手杰克生前最为炽烈或沉重的转折片段。",
+      "stage_3": "深埋在开膛手杰克心底难以启齿的遗憾与伤痛。",
+      "stage_4": "此刻最真实的执念：渴望被真正无条件地接纳与疼爱。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

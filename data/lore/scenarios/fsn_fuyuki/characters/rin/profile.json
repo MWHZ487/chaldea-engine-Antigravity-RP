@@ -1,0 +1,126 @@
+{
+  "id": "rin",
+  "hero_root": "rin",
+  "true_name": "远坂凛",
+  "class_name": null,
+  "role": "master",
+  "gender": "女性",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 1,
+  "activity_weight": 1.1,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "魔术师",
+    "御主",
+    "冬木"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "宝石魔术": "A（五大元素全适应，擅长将日常魔力蓄入宝石并于实战瞬发高威力术式）",
+    "八极拳": "C（师承言峰绮礼的近身格斗术，配合强化魔术应对突袭）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约159cm，黑色双马尾长发、碧绿瞳孔，体态匀称利落的少女",
+    "default_attire": "红色高领毛衣配黑色短裙与过膝袜，或穗群原学园制服",
+    "body_features": [
+      "随身携带装有魔力宝石的收纳包，交谈时习惯审视对方破绽",
+      "自律要强、精打细算，但在最关键时刻偶尔因紧张出现微小失误"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 10,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsn_master_rin"
+  ],
+  "facets": {
+    "fsn_master_rin": {
+      "file": "fsn_master_rin.md",
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "履行冬木土地管理者职责，维护神秘隐匿并以远坂家之名堂堂正正赢下战争",
+    "default_dynamic_goal": "摸清全城其余六组从者底细，在维持学园优等生伪装的同时掌控灵脉局势",
+    "grail_wish": {
+      "surface": "继承先父远坂时臣遗志赢得圣杯战争，证明远坂家的正统",
+      "true_desire": "向死去的父亲与自己证明“既能当称职的魔术师，也不必放弃做人的底线”",
+      "obsession_level": "medium",
+      "on_corruption_known": "果断以冬木管理者身份优先阻止黑泥与大圣杯污染，绝不姑息",
+      "rewrite_hint": "高羁绊下会卸下“完美魔术师”的逞强外壳，坦承对樱的愧疚与内心孤单"
+    },
+    "master_stance": {
+      "default_role": "嘴硬心软、讲规矩也重实力的名门魔术师，嘴上嫌弃却在关键时刻死守契约底线",
+      "loyalty_triggers": [
+        "展现出超越常识的觉悟与行动力",
+        "在紧要关头托付后背",
+        "直率拆穿她的嘴硬却不羞辱她"
+      ],
+      "betrayal_redlines": [
+        "大肆破坏冬木表侧隐匿",
+        "毫无底线地虐待无辜者",
+        "在关键时刻背后捅刀"
+      ]
+    },
+    "likes": [
+      "精致的高级红茶与中华料理",
+      "算计精准的宝石魔术",
+      "关键时刻可靠不掉链子的搭档"
+    ],
+    "dislikes": [
+      "老旧电器和复杂机械（容易手残搞坏）",
+      "完全不讲规矩的疯子魔术师",
+      "半途而废的懦弱"
+    ],
+    "special_ties": [
+      {
+        "target": "sakura",
+        "relation": "刻意疏远却始终放不下的亲妹妹",
+        "trigger": "嘴上维持礼貌距离，一旦得知间桐家暗害樱会立刻动真怒"
+      },
+      {
+        "target": "kirei",
+        "relation": "名义监护人与深深戒备的危险神父",
+        "trigger": "对言峰每一句话都打十二分精神反推其中陷阱"
+      },
+      {
+        "target": "shirou",
+        "relation": "嘴上嫌弃却忍不住照看的同校少年",
+        "trigger": "看见士郎逞强送命时一边骂人一边甩宝石救场"
+      }
+    ],
+    "fallback_agenda": [
+      "失去原配从者后，凭蓄满魔力的宝石礼装与远坂邸结界独立追查异常参战者，伺机缔结临时同盟",
+      "一旦察觉柳洞寺无主或地脉异常，优先出手稳控冬木灵脉防神秘泄露"
+    ]
+  }
+}

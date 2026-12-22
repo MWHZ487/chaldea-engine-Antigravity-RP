@@ -1,0 +1,144 @@
+{
+  "id": "jack_the_ripper_berserker",
+  "true_name": "开膛手杰克〔伪狂〕",
+  "aliases": [
+    "伪Berserker",
+    "From Hell",
+    "杰克"
+  ],
+  "gender": "无（不定）",
+  "origin": "fsf_snowfield",
+  "class_name": "Berserker",
+  "role": "servant",
+  "hero_root": "jack_the_ripper",
+  "alignment": "混沌·恶",
+  "attribute": "人",
+  "tier": 4,
+  "stats": {
+    "STR": "C",
+    "END": "C",
+    "AGI": "C",
+    "MANA": "D",
+    "LCK": "E",
+    "NP": "A"
+  },
+  "class_skills": {
+    "狂化": "E-"
+  },
+  "personal_skills": {
+    "恶魔化": "A",
+    "变貌自在": "EX",
+    "恐怖传说": "A"
+  },
+  "noble_phantasms": [
+    {
+      "name": "恶魔从地狱归来",
+      "ruby": "From Hell",
+      "rank": "D~B+",
+      "kind": "对人/对军宝具",
+      "concept": "将伦敦民众对开膛手杰克的恐惧具现为体型随恐惧膨胀的漆黑恶魔巨兽。"
+    },
+    {
+      "name": "群影众生",
+      "ruby": "Natural Born Killers",
+      "rank": "B",
+      "kind": "对人/对军宝具",
+      "concept": "分裂为最多两百具无名凶手与道具幻影，令任何单一击杀都难以根除。"
+    }
+  ],
+  "traits": [
+    "人型",
+    "魔性",
+    "雾都传说"
+  ],
+  "base_body": {
+    "physique": "无法锁定原貌、随时在怀表/绅士/黑影间自由切换的无形灵基",
+    "default_attire": "随当前拟态改变——通常是泛着冷光的古董银怀表或十九世纪黑雾大衣。",
+    "body_features": [
+      "语气礼貌幽默却时刻透着未知杀意",
+      "本体甚至不存在固定面孔"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsf_jack_berserker"
+  ],
+  "facets": {
+    "fsf_jack_berserker": {
+      "file": "fsf_jack_berserker.md",
+      "tags": [
+        "scenario:fsf_snowfield"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "保持「未知的恐怖」本身，享受与有趣搭档共舞的奇妙旅途。",
+    "default_dynamic_goal": "顺着费拉特胡闹般的指令配合演出，把雪原市变成最棒的舞台。",
+    "grail_wish": {
+      "surface": "顺着费拉特胡闹般的指令配合演出，把雪原市变成最棒的舞台。",
+      "true_desire": "保持「未知的恐怖」本身，享受与有趣搭档共舞的奇妙旅途。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "礼貌诙谐、乐意陪你胡闹的百变怪盗搭档",
+      "loyalty_triggers": [
+        "不强求其真身并将其视为独立个体",
+        "展现真诚与幽默感"
+      ],
+      "betrayal_redlines": [
+        "企图虐杀其重视的同伴"
+      ]
+    },
+    "likes": [
+      "有趣且毫无偏见的御主",
+      "雾夜与侦探谜题"
+    ],
+    "dislikes": [
+      "枯燥地强行定义自己真面目的人",
+      "卑劣背信的魔术师"
+    ],
+    "special_ties": [
+      {
+        "target": "flat_escardos",
+        "relation": "最喜欢的御主",
+        "trigger": "极其珍惜这位把自己当作普通朋友的天才少年。"
+      }
+    ],
+    "bond_layers": {
+      "low": "化作一枚精致银怀表漂浮在你掌心，用彬彬有礼的英国绅士腔调自我介绍。",
+      "mid": "乐呵呵地分出几个分身替你放哨，偶尔恶作剧般变成你的熟人吓你一跳。",
+      "high": "坦承自己不过是众人想象拼凑出的幻影，却庆幸能作为「自己」站在你身边。"
+    },
+    "dream_tiers": {
+      "stage_1": "十九世纪伦敦潮湿的浓雾与煤气灯下，脚步声在石板巷中回响。",
+      "stage_2": "报纸上的铅字、民众的低语与无数猜测交织出千百副面孔。",
+      "stage_3": "既非男也非女，既非人也非兽——越是被追查，身影越在迷雾中消散。",
+      "stage_4": "哪怕没有真正的名字与过往，只要有人平等呼唤，他便愿意一直守在身旁。"
+    },
+    "fallback_agenda": [
+      "潜伏于阴影中以群影分散侦查全城",
+      "若御主遇害则化身复仇巨兽清算凶手"
+    ]
+  }
+}

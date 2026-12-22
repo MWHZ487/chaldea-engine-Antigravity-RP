@@ -1,0 +1,127 @@
+{
+  "id": "henry_jekyll",
+  "true_name": "亨利·杰基尔＆爱德华·海德",
+  "aliases": [
+    "亨利·杰基尔＆爱德华·海德"
+  ],
+  "gender": "男性",
+  "origin": "fproto_fragments",
+  "class_name": "Berserker",
+  "role": "servant",
+  "hero_root": "henry_jekyll",
+  "alignment": "秩序·善",
+  "attribute": "人",
+  "tier": 5,
+  "stats": {
+    "STR": "C+",
+    "END": "E",
+    "AGI": "A+",
+    "MANA": "E",
+    "LCK": "C",
+    "NP": "C"
+  },
+  "class_skills": {
+    "对魔力": "B"
+  },
+  "personal_skills": {
+    "自我改造": "D",
+    "恐怖": "B"
+  },
+  "noble_phantasms": [
+    {
+      "name": "隐秘之罪的游戏",
+      "ruby": "Dangerous Game",
+      "rank": "C",
+      "kind": "对人宝具",
+      "concept": "饮下秘药切换为狂暴而充满破坏欲的第二人格海德。"
+    }
+  ],
+  "traits": [
+    "人型",
+    "双重人格"
+  ],
+  "base_body": {
+    "physique": "温雅瘦削的英国学者青年，狂化时瞳色骤变狰狞",
+    "default_attire": "符合原著时代与身份的典型战斗装束或常服。",
+    "body_features": [
+      "克制善良下压抑着危险躁动的双面气息"
+    ]
+  },
+  "stance": "active_combatant",
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.2,
+      "understanding": 0.2,
+      "awe": 0.15
+    },
+    "init": {
+      "trust": 15,
+      "respect": 15,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 10,
+      "betrayal_risk": 5
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "proto_berserker"
+  ],
+  "facets": {
+    "proto_berserker": {
+      "file": "proto_berserker.md",
+      "tags": [
+        "scenario:fproto_fragments"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "压制内心那个渴望毁灭一切的海德，证明自己并非怪物。",
+    "default_dynamic_goal": "希望能以自己的力量行侠仗义、保护他人。",
+    "grail_wish": {
+      "surface": "希望能以自己的力量行侠仗义、保护他人。",
+      "true_desire": "压制内心那个渴望毁灭一切的海德，证明自己并非怪物。",
+      "obsession_level": "medium",
+      "on_corruption_known": "冷眼审视被污染的圣杯，依自身信念决定摧毁或利用。"
+    },
+    "master_stance": {
+      "default_role": "审慎而尊重边界的契约者",
+      "loyalty_triggers": [
+        "坦诚尊重并正视其意志",
+        "在危机中展现果决与担当"
+      ],
+      "betrayal_redlines": [
+        "将其完全当作一次性耗材",
+        "背信弃义并残害无辜"
+      ]
+    },
+    "likes": [
+      "坦率真诚的交流",
+      "坚守信念的同行者"
+    ],
+    "dislikes": [
+      "卑劣背叛",
+      "毫无意义的残忍"
+    ],
+    "special_ties": [],
+    "bond_layers": {
+      "low": "局促而礼貌地微笑，极力隐瞒体内的另一个人格。",
+      "mid": "诚恳向你坦白海德的危险，请你时刻约束他。",
+      "high": "即便面对内心的黑暗，也因信任你而不再独自恐惧。"
+    },
+    "dream_tiers": {
+      "stage_1": "伦敦雾夜里的化学实验室与微微晃动的暗红药剂。",
+      "stage_2": "企图剥离人性之恶却反被释放出失控野兽的惊恐。",
+      "stage_3": "在理性与疯狂的撕扯中不断下坠的漆黑梦魇。",
+      "stage_4": "接受光与影同为自身的一部分，才是真正站稳脚跟的开始。"
+    },
+    "fallback_agenda": [
+      "脱离原定席位后独立潜伏并观察各方动向",
+      "伺机介入关键冲突争夺生存空间"
+    ]
+  }
+}

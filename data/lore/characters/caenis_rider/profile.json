@@ -1,0 +1,81 @@
+{
+    "id": "caenis_rider",
+    "hero_root": "caenis",
+    "true_name": "凯妮斯〔Rider〕",
+    "class_name": "Rider",
+    "gender": "无（内心以狂傲男性战士自居，夏日海滩灵基显现为极具野性魅力的体态）",
+    "alignment": "中立·恶",
+    "attribute": "地",
+    "default_facets": [
+        "summer_surf_caenis"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "A",
+        "END": "B+",
+        "AGI": "A+",
+        "MANA": "D",
+        "LCK": "B",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "希腊神话",
+        "人型",
+        "阿耳戈船英雄",
+        "骑乘"
+    ],
+    "class_skills": {
+        "对魔力": "B（能抵消中等以下咏唱的现代魔术）",
+        "骑乘": "A（在浪涛之上驾驭炫酷的夏日冲浪板与海兽如履平地）",
+        "神性": "C（虽仍极端痛恨海神波塞冬，但已能无比豪爽地把那份海权当成冲浪玩水的顺风工具）"
+    },
+    "personal_skills": {
+        "冲浪的僭主": "A（以极度狂傲潇洒的海上冲浪姿态穿梭浪尖，爆发出极其恐怖的速度与暴击冲击）",
+        "夏日狂澜": "B（在阳光海滩上痛快挥洒过剩精力，极大强化队伍斗志与突破节奏）",
+        "海边护卫": "A（虽然满嘴嫌弃“老子才不是保姆”，但在你玩水遇险时绝对第一个冲上去把你捞起来）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "飞翔吧，吾之金色怒涛",
+            "ruby": "Lapithae Caeneus · Summer",
+            "rank": "A",
+            "kind": "对人宝具",
+            "concept": "踩着巨大炫酷的冲浪板冲上几十米高的海啸浪尖，裹挟着雷光与金色浪沫如狂暴的海上霸王般凌空俯冲砸向目标，将敌方连同骄傲一并拍碎在浪花之中"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 174cm，体重 59kg，高挑精悍、健康小麦色肌肤散发着阳光与海盐野性美感，飞扬雪白短发与锐利嚣张的金色双瞳",
+        "default_attire": "黑红白相间的帅气机能风冲浪泳装、敞开短夹克与墨镜，肩扛一块绘有狂野纹饰的巨大金色冲浪板",
+        "body_features": [
+            "难得放松下来的『海上冲浪老哥』（相比主线中浑身刺儿头、满腔仇恨的枪阶，夏日骑阶的凯妮斯终于卸下了大半紧绷，开始真心享受起加勒比海的阳光、冲浪与烤肉）",
+            "依然绝对禁止触碰的『波塞冬＆轻薄调戏』底线（老子心情好陪你玩水可以，但敢嘴贱还是直接把你摁进海里喝海水！）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.3,
+            "affection": 0.2,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 15
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_surf_caenis": {
+            "file": "summer_surf_caenis.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

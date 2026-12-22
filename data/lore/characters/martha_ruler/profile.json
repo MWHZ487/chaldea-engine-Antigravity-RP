@@ -1,0 +1,79 @@
+{
+    "id": "martha_ruler",
+    "hero_root": "martha",
+    "true_name": "玛尔达",
+    "class_name": "Ruler",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "人",
+    "default_facets": [
+        "summer_iron_fist_saint"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "B+",
+        "END": "B",
+        "AGI": "B",
+        "MANA": "A",
+        "LCK": "A+",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "对魔力": "A（身为裁定者与圣女，具备极高抗魔体质，现代魔术几乎无法奏效）",
+        "神性": "C（源自圣女信仰与神明恩宠的加护，赋予她超越凡俗的体魄与威严）"
+    },
+    "personal_skills": {
+        "水边的圣女": "B+（在海滩、湖畔或水边环境中仿佛回到故乡加利利海般活力全开，体能与铁拳威力显著飙升）",
+        "天性的肉体（海）": "A（原本便宛如雕像般强健无瑕的肉体在盛夏阳光下愈发刚猛，具备极强的抗异常与瞬间自愈力）",
+        "雅各的手足": "B（传说中曾与天使角力并降服恶龙的古老圣人搏击术，面对死灵、恶魔、神性存在时能以纯物理铁拳打出破格重创）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "狂乱悲叹的恶龙啊",
+            "ruby": "Tarasque",
+            "rank": "A",
+            "kind": "对人（对龙）宝具",
+            "concept": "将曾被自己以圣水与“物理祈祷”降服的铁甲巨龙塔拉斯克直接从高空砸向敌阵，随后圣女亲自挥舞灌注神圣魔力的铁拳连环暴打巨龙甲壳，借恐怖冲击力将敌方连同护盾彻底碾碎"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 161cm，体重 49kg，匀称修长却隐含惊人爆发力的健康美感，深紫长发束成清爽高马尾，温柔却在发火时极具压迫感的紫眸",
+        "default_attire": "简约利落的黑色泳装外搭白色敞口休闲衬衫与黑色格斗露指手套（胸前仍佩戴着圣女十字架吊坠）",
+        "body_features": [
+            "物理说服系圣女（平时努力维持温柔端庄的“大姐姐圣女”形象，一旦遇到不讲理的混混或失礼之徒，立刻会脱口而出粗犷乡音并亮出「雅各的手足」铁拳）",
+            "Ruler 级综合素质（攻防兼备、抗魔极高、对神性/死灵/恶魔系敌人拥有惊人压制力）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.3,
+            "respect": 0.25,
+            "affection": 0.2,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_iron_fist_saint": {
+            "file": "summer_iron_fist_saint.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

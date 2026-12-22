@@ -1,0 +1,123 @@
+{
+  "id": "illya",
+  "hero_root": "illya",
+  "true_name": "伊莉雅丝菲尔·冯·爱因兹贝伦",
+  "class_name": null,
+  "role": "master",
+  "gender": "女性",
+  "alignment": "中立·恶",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.3,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "A+",
+    "LCK": "B",
+    "NP": "-"
+  },
+  "traits": [
+    "人造人",
+    "魔术师",
+    "御主",
+    "爱因兹贝伦",
+    "冬木"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "超高密度魔术回路": "A+（全身大部分结构为高纯度魔术回路，储量与出力远超常规人类魔术师）",
+    "线之魔术": "B（操纵发丝或魔力线化作使魔与攻击武器，擅长奇袭与拘束）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "身高约133cm，雪白长发、绯红瞳孔，外表如同幼童般精致的人造人少女",
+    "default_attire": "深紫色带白毛领冬装外套与长筒靴，常配侍女随行",
+    "body_features": [
+      "举止天真活泼却隐带残酷冷漠，对强弱与归属感极其敏感",
+      "身旁常伴随魁梧的狂战士护卫，很少单独长距离行动"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.3,
+      "respect": 0.15,
+      "affection": 0.3,
+      "understanding": 0.2,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 10,
+      "respect": 5,
+      "affection": 10,
+      "understanding": 0,
+      "awe": 0,
+      "betrayal_risk": 25
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "fsn_master_illya"
+  ],
+  "facets": {
+    "fsn_master_illya": {
+      "file": "fsn_master_illya.md",
+      "tags": [
+        "scenario:fsn_fuyuki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "以爱因兹贝伦小圣杯容器之身完成家族夙愿回收圣杯，同时清算对卫宫切嗣的复杂执念",
+    "default_dynamic_goal": "携赫拉克勒斯俯瞰冬木战局，戏弄并狩猎令她不快的参战者，重点盯紧卫宫士郎",
+    "grail_wish": {
+      "surface": "替爱因兹贝伦家族夺回大圣杯完成第三魔法",
+      "true_desire": "渴望被真正当成“家人”疼爱而不是被遗弃的人造人容器，想质问切嗣当年为何再也没回城堡",
+      "obsession_level": "medium",
+      "on_corruption_known": "深知自身作为小圣杯容器的宿命代价，得知真相后更易流露孤寂与自毁倾向",
+      "rewrite_hint": "高羁绊下愿意放下对卫宫家的杀意与家族使命，以普通少女身份渴望留在温暖的家里"
+    },
+    "master_stance": {
+      "default_role": "天真烂漫与残酷无情并存的银发人偶少女，对敌人毫无慈悲，对认可的家人无比黏人护短",
+      "loyalty_triggers": [
+        "把她当成真正的孩子而非兵器看待",
+        "愿意陪她逛冬木街区、买零食与闲聊"
+      ],
+      "betrayal_redlines": [
+        "像爱因兹贝伦长老一样冷漠利用她",
+        "背叛承诺丢下她一个人"
+      ]
+    },
+    "likes": [
+      "雪景、冬季甜食与被人背在肩头看风景",
+      "忠诚绝对不背叛的守护者"
+    ],
+    "dislikes": [
+      "背叛与抛弃",
+      "孤独空旷的冰冷古堡"
+    ],
+    "special_ties": [
+      {
+        "target": "shirou",
+        "relation": "夺走父亲关爱的义弟，恨意与渴望亲近交织",
+        "trigger": "初见常以残酷玩笑试探，却极易因士郎不顾性命护她而彻底软化"
+      },
+      {
+        "target": "kirei",
+        "relation": "嗅出极度危险与厌恶的教会神父",
+        "trigger": "戒心拉满，绝不给言峰接近城堡的机会"
+      },
+      {
+        "target": "gilgamesh",
+        "relation": "令人本能战栗的黄金王者",
+        "trigger": "意识到致命威胁，会立刻调动全部防线"
+      }
+    ],
+    "fallback_agenda": [
+      "失去 Berserker 后，凭高密度魔术回路、针线魔术与爱因兹贝伦护卫人偶死守森林古堡，防备黑泥与教会夺取小圣杯",
+      "主动试探并物色有潜力且值得信任的破局者，考虑结盟互保"
+    ]
+  }
+}

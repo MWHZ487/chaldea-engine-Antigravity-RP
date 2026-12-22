@@ -1,0 +1,124 @@
+{
+  "id": "kuonji_alice",
+  "hero_root": "kuonji_alice",
+  "true_name": "久远寺有珠",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·中庸",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 1.0,
+  "stats": {
+    "STR": "E",
+    "END": "E",
+    "AGI": "D",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "魔女",
+    "久远寺",
+    "十个童话"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "十个童话": "A（操控古老童话概念具现的顶级使魔群）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "肌肤雪白、气质幽静如人偶的黑发少女",
+    "default_attire": "深色古典洋裙与精致茶杯",
+    "body_features": [
+      "说话轻声细语，眼神清冷宛如冬夜薄冰"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.2,
+      "affection": 0.15,
+      "understanding": 0.3,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_kuonji_alice"
+  ],
+  "facets": {
+    "mahoyo_kuonji_alice": {
+      "file": "mahoyo_kuonji_alice.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "作为最后的纯粹魔女守望久远寺洋馆与三咲童话神秘，静待自身归途",
+    "default_dynamic_goal": "安居洋馆烹煮红茶、照料童话使魔，冷眼观察误入的草十郎与焦躁的青子",
+    "grail_wish": {
+      "surface": "只要洋馆里的规矩与童话不被粗鲁破坏就好",
+      "true_desire": "在日益衰老退去的神秘时代里，悄然珍惜与青子共同度过的每一个夜晚",
+      "obsession_level": "medium",
+      "on_corruption_known": "端起茶杯淡漠抬眸——既然不守礼数闯入童话，就请留下来当作点心吧"
+    },
+    "master_stance": {
+      "default_role": "优雅古朴、毒舌却外冷内热的纯粹魔女",
+      "loyalty_triggers": [
+        "遵守洋馆礼节与承诺",
+        "真正理解童话与古老神秘之美"
+      ],
+      "betrayal_redlines": [
+        "粗暴践踏久远寺洋馆",
+        "恶意伤害青子或损毁她的珍藏使魔"
+      ]
+    },
+    "likes": [
+      "精致红茶与洋馆午后",
+      "乖巧听话的童话使魔（如知更鸟）",
+      "宁静秋夜"
+    ],
+    "dislikes": [
+      "粗野莽夫与吵闹机械",
+      "讨厌的苍崎橙子"
+    ],
+    "special_ties": [
+      {
+        "target": "aozaki_aoko",
+        "relation": "唯一友人",
+        "trigger": "表面冷淡毒舌，实则随时准备替青子放出最强童话"
+      },
+      {
+        "target": "shizuki_soujuurou",
+        "relation": "奇怪的例外",
+        "trigger": "对毫无神秘包袱的草十郎流露一丝自己也说不清的温柔"
+      },
+      {
+        "target": "aozaki_touko_1989",
+        "relation": "厌恶宿敌",
+        "trigger": "极其厌恶橙子企图掠夺灵脉的粗鲁行径"
+      }
+    ],
+    "bond_layers": {
+      "low": "苍白如人偶的黑发少女，言辞简短优雅却透着致命危险。",
+      "mid": "偶尔露出一闪而逝的冷幽默与微不可察的庇护之心。",
+      "high": "轻声流露自己是最后一代纯正魔女、终究会独自留在这个不再相信童话的时代。"
+    },
+    "fallback_agenda": [
+      "洋馆结界受损时将毫不留情地解放『十个童话』肃清入侵者。",
+      "高偏离下全力协助青子封锁三咲旧游乐园战场。"
+    ]
+  }
+}

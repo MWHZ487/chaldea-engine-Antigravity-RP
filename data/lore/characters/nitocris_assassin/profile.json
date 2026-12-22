@@ -1,0 +1,80 @@
+{
+    "id": "nitocris_assassin",
+    "hero_root": "nitocris",
+    "true_name": "尼托克丽丝",
+    "class_name": "Assassin",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "地",
+    "default_facets": [
+        "summer_medjed_pharaoh"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "E",
+        "END": "E",
+        "AGI": "B",
+        "MANA": "A",
+        "LCK": "A",
+        "NP": "B"
+    },
+    "traits": [
+        "王",
+        "神性",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "气息遮断": "A（披上神秘的『梅杰德神』白色床单罩袍后，竟然真的获得了极其诡异且高效的隐匿效果——虽然怎么看都非常显眼搞笑）",
+        "神性": "B（作为古埃及第六王朝法老兼冥界天空神荷鲁斯化身所拥有的神性）"
+    },
+    "personal_skills": {
+        "白色御衣": "A（披挂象征古埃及神秘神明『梅杰德』的神圣白布，赋予自身极强的物理防御韧性与涤荡异常的加护）",
+        "海滩恐慌": "EX（面对盛夏海滩上过于开放大胆的泳装风气而陷入极度害羞恐慌，反而意外吸引了敌方视线并激发了法老的威严反击）",
+        "热砂的王道": "A（即便身处盛夏沙滩也绝不忘记作为法老的威严与担当，极大强化自身魔力爆发与即死咒术威力）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "洗净污秽的青色尼罗",
+            "ruby": "Sneferu Iteru Nile",
+            "rank": "B",
+            "kind": "对军宝具",
+            "concept": "以法老权能与梅杰德神之威光召唤出奔腾汹涌的冥界尼罗河暗流，伴随无数神秘梅杰德神影降临冲刷整片战场，将污秽不敬之敌连同其生机一并溺入幽冥"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 162cm，体重 51kg，匀称修长、健康小麦色肌肤，乌黑长发配一对高高竖起、随情绪乱抖的标志性胡狼长耳，明澈威严的琥珀金瞳",
+        "default_attire": "初期再临直接把一块剪了两个眼洞的滑稽白色神圣布罩（梅杰德神装）严严实实套在全身；脱下白布后则是蓝金埃及风华丽比基尼泳装与法老头饰",
+        "body_features": [
+            "神圣的『梅杰德神』伪装（因为实在太害羞不敢直接穿泳装见人，硬是把白床单套在头上假装自己是“无名神明”，结果两只胡狼耳朵还在布下面藏不住地乱晃）",
+            "极度认真正经的『不敬』雷达（虽然动不动大喊“不敬！”，实际上极其温柔、尽责且容易害羞到耳根通红）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.25,
+            "affection": 0.25,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 15,
+            "affection": 15,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_medjed_pharaoh": {
+            "file": "summer_medjed_pharaoh.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "cu_chulainn_alter",
+  "hero_root": "cu_chulainn",
+  "true_name": "库·丘林〔Alter〕",
+  "class_name": "Berserker",
+  "gender": "男性",
+  "alignment": "混沌·恶",
+  "attribute": "地",
+  "default_facets": [
+    "mad_king_alter"
+  ],
+  "tier": 5,
+  "stats": {
+    "STR": "A",
+    "END": "B+",
+    "AGI": "A+",
+    "MANA": "C",
+    "LCK": "D",
+    "NP": "A"
+  },
+  "traits": [
+    "神性",
+    "王",
+    "人型",
+    "男性",
+    "猛兽"
+  ],
+  "class_skills": {
+    "狂化": "C（保留清晰思考与简洁言语能力，但感性、良知与对生死的常规情绪被大幅削弱，化为纯粹为杀戮与统治而生的战斗机器）",
+    "神性": "C（因反转扭曲，原有半神之躯的神性略微下降，却换来了更接近海兽骨骸的凶戾异形特质）"
+  },
+  "personal_skills": {
+    "精灵的狂骚": "A（以压倒性的狂王威压与凶戾杀气震慑周遭敌军，削弱其战意与攻势）",
+    "避矢的加护": "C（继承自光之子本能的投射物闪避直觉，极难被常规远距箭矢与魔弹命中）",
+    "战斗续行": "A（即便遭受足以致命的重创也能凭借怪物般的执念继续挥枪厮杀）"
+  },
+  "noble_phantasms": [
+    {
+      "name": "啃噬死牙之兽",
+      "ruby": "Curruid Coinchenn",
+      "rank": "A",
+      "kind": "对人（自身）宝具",
+      "concept": "将化作魔枪原料的海兽库鲁伊德之骨骸化为外骨骼铠甲覆盖全身，令筋力与耐久突破常规从者极限，化作令战场绝望的漆黑杀戮巨兽"
+    },
+    {
+      "name": "鏖杀穿刺之枪",
+      "ruby": "Gáe Bolg",
+      "rank": "A",
+      "kind": "对人宝具",
+      "concept": "以狂王之躯竭尽全力掷出的凄烈魔枪，不再局限于精巧因果技，而是以足以粉碎一切防御的纯粹暴力与诅咒贯穿目标"
+    }
+  ],
+  "base_body": {
+    "physique": "身高 185cm，体重 72kg，精悍修长却充满压迫感，黑蓝长发，冰冷漠然的赤红眼瞳，身后拖曳着宛如海兽尾骨般的黑红骨尾与甲壳",
+    "default_attire": "漆黑与暗红交织的生物骨骸风战甲，手持狰狞的巨大红黑骨枪",
+    "body_features": [
+      "梅芙以圣杯许愿扭曲出的『狂王』灵基（并非原版库·丘林堕落，而是被“如果库·丘林是只属于我的冷酷暴君”这一愿望重塑的异端存在）",
+      "极致的生存与单挑规格（兼具超高面板、避矢、战续与外骨骼铠甲，堪称圣杯战争中最难缠的顶级怪物之一）"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.4,
+      "affection": 0.05,
+      "understanding": 0.2,
+      "awe": 0.1
+    },
+    "init": {
+      "trust": 10,
+      "respect": 10,
+      "affection": 0,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 20
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "facets": {
+    "mad_king_alter": {
+      "file": "mad_king_alter.md",
+      "tags": [
+        "fgo"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "彻底贯彻「战无不胜的杀戮兵器」这一冷酷职能",
+    "default_dynamic_goal": "沉默效率地碾碎挡路之敌，绝不浪费多余精力与口舌",
+    "grail_wish": {
+      "surface": "没有愿望。让我去杀掉所有敌人，那就够了。",
+      "true_desire": "因被他人的扭曲祈愿改造成冷血怪物，早已不认为自己还有资格怀抱普通人的梦。",
+      "obsession_level": "low",
+      "on_corruption_known": "冷漠地扫一眼黑泥，只要它妨碍战斗就用魔枪连根贯穿粉碎。",
+      "rewrite_hint": "高羁绊下凶戾气息会悄然沉静，哪怕嘴上仍说自己只是武器，却会默默把你护在死角之外。"
+    },
+    "master_stance": {
+      "default_role": "寡言冷峻、绝对可靠的重型战力，讨厌一切多余寒暄",
+      "loyalty_triggers": [
+        "简洁明确的战斗指令与坦率信任",
+        "绝不要求他做无谓表演的务实作风"
+      ],
+      "betrayal_redlines": [
+        "临阵畏缩却只会大喊大叫的庸主",
+        "刻意拿他的异形姿态取乐或试探"
+      ]
+    },
+    "likes": [
+      "干脆利落的正面决胜",
+      "不受打扰的短暂静坐"
+    ],
+    "dislikes": [
+      "啰嗦废话与无意义的感伤",
+      "阴险繁琐的宫廷算计"
+    ],
+    "special_ties": [
+      {
+        "target": "medb",
+        "relation": "扭曲召唤自己的女王",
+        "trigger": "神色骤冷，保持明确距离与淡淡厌烦。"
+      },
+      {
+        "target": "scathach",
+        "relation": "即便化作怪物仍敬重的恩师",
+        "trigger": "握紧魔枪，展现罕见的专注与战意。"
+      }
+    ],
+    "fallback_agenda": [
+      "以最短路径清除周边高威胁敌方单位",
+      "在无须战斗时独自潜藏恢复魔力"
+    ]
+  }
+}

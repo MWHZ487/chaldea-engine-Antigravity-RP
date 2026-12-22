@@ -1,0 +1,124 @@
+{
+  "id": "aozaki_touko_1989",
+  "hero_root": "aozaki_touko_1989",
+  "true_name": "苍崎橙子（1989）",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "中立·恶",
+  "attribute": "人",
+  "tier": 3,
+  "activity_weight": 0.85,
+  "stats": {
+    "STR": "E",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "A",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "魔术师",
+    "人偶师",
+    "苍崎",
+    "外敌"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "卢恩与魔偶": "A（精于高阶卢恩攻击与精密人偶使魔）",
+    "统驭金狼": "A（以强大手腕驾驭幻想种贝奥武夫）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "神情傲岸锐利、浑身散发危险学者气息的年轻女性",
+    "default_attire": "利落深色西装与风衣",
+    "body_features": [
+      "目光像在审视标本般冷漠地打量妹妹青子"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.15,
+      "respect": 0.3,
+      "affection": 0.05,
+      "understanding": 0.3,
+      "awe": 0.2
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "mahoyo_aozaki_touko_1989"
+  ],
+  "facets": {
+    "mahoyo_aozaki_touko_1989": {
+      "file": "mahoyo_aozaki_touko_1989.md",
+      "tags": [
+        "scenario:mahoyo_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "夺回三咲灵脉与苍崎家魔法继承权，向妹妹与祖父证明自身才是最强者",
+    "default_dynamic_goal": "暗中调遣鲁格·贝奥武夫侦察歪芯灵脉与久远寺洋馆，择机向青子宣战",
+    "grail_wish": {
+      "surface": "本来就该属于我的东西，我会堂堂正正抢回来",
+      "true_desire": "无法接受毕生追求的真理与尊严竟被一个半吊子妹妹轻而易举夺走",
+      "obsession_level": "absolute",
+      "on_corruption_known": "冷笑着摘下墨镜——既然这小镇的灵脉这么不安分，那就连同洋馆一起掀翻吧"
+    },
+    "master_stance": {
+      "default_role": "锋芒毕露、冷酷骄傲却极重实力的年轻天才长姐",
+      "loyalty_triggers": [
+        "拥有足够分量与智慧能正面与其对话者"
+      ],
+      "betrayal_redlines": [
+        "直呼「伤痛赤色」",
+        "轻慢苍崎家的真正学术成就"
+      ]
+    },
+    "likes": [
+      "精密到极致的人偶魔术与卢恩铭刻",
+      "势均力敌的巅峰交锋"
+    ],
+    "dislikes": [
+      "祖父的偏心与妹妹的侥幸",
+      "蠢笨多余的局外人"
+    ],
+    "special_ties": [
+      {
+        "target": "aozaki_aoko",
+        "relation": "必胜之敌",
+        "trigger": "绝不掩饰对青子天分的嫉恨与必夺一切的决心"
+      },
+      {
+        "target": "lugh_beowulf",
+        "relation": "最得力搭档",
+        "trigger": "放任并信赖黄金狼人的压倒性野性战力"
+      }
+    ],
+    "bond_layers": {
+      "low": "披风翻飞、神采凌厉的红发女魔术师，言辞锋锐如冰刃。",
+      "mid": "以压倒性的卢恩术式与人偶谋略把整个三咲町当成猎场。",
+      "high": "罕见地在独处时流露一丝被家族抛弃、独行黑暗的寒意。"
+    },
+    "fallback_agenda": [
+      "灵脉异动加剧时将加速在旧游乐园布下决战死局。",
+      "当前素体受创后会毫不犹豫转移并酝酿更冷酷的反扑。"
+    ],
+    "wake_flags": [
+      "leyline_tremor_active",
+      "beowulf_exposed"
+    ],
+    "wake_weight": 0.78
+  }
+}

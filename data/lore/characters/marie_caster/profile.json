@@ -1,0 +1,79 @@
+{
+    "id": "marie_caster",
+    "hero_root": "marie_antoinette",
+    "true_name": "玛丽·安托瓦内特",
+    "class_name": "Caster",
+    "gender": "女性",
+    "alignment": "秩序·善",
+    "attribute": "人",
+    "default_facets": [
+        "summer_queen_marie"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "E",
+        "END": "D",
+        "AGI": "B",
+        "MANA": "A",
+        "LCK": "A+",
+        "NP": "A+"
+    },
+    "traits": [
+        "王",
+        "人型",
+        "女性",
+        "善"
+    ],
+    "class_skills": {
+        "阵地作成": "A（在海滩或营地构筑如同凡尔赛夏日沙龙般优雅舒适、兼具高阶防护与魔力滋养的魔术结界）",
+        "道具作成": "D（能制作充满洛可可浪漫风情的小巧魔术礼装与遮阳饰物）"
+    },
+    "personal_skills": {
+        "海滨之花": "A+（以法兰西王妃明媚优雅的夏日风姿鼓舞众人，极大提升团队士气与战意）",
+        "向日葵的璀璨": "A（如盛夏向日葵般源源不断地为自己与同伴带来温暖治愈、生机与希望微光）",
+        "美丽的公主（海）": "A（源自民众爱慕与高贵血脉的夏日庇护，赋予她极佳的防御屏障与抵御异常侵蚀的韧性）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "爱与希望的琉璃水晶",
+            "ruby": "Crystal Dress",
+            "rank": "A+",
+            "kind": "对军宝具",
+            "concept": "将王妃对自由、爱与光明的纯粹祝愿化作折射盛夏阳光的璀璨水晶与巨大海滩球幻影，伴随圣洁的玻璃马车光辉横扫敌阵，同时大幅削弱敌方锐气并庇佑己方全员"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 160cm，体重 48kg，优雅纤柔的贵族少女体态，银白微卷长发，清澈明亮如晴空般的碧蓝双瞳",
+        "default_attire": "雪白轻盈的夏日泳装外搭精致蕾丝纱裙与宽檐遮阳大草帽，身边常漂浮着晶莹剔透的水晶海滩球",
+        "body_features": [
+            "极高生存韧性与辅助气场（虽近战攻击力弱，但依托多重庇护与治愈极难被轻易击溃）",
+            "超越悲剧的纯粹包容（铭记法国大革命的惨痛终局，却依然选择深爱着每一个人，散发着令人心安的王妃气度）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.3,
+            "understanding": 0.25,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_queen_marie": {
+            "file": "summer_queen_marie.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

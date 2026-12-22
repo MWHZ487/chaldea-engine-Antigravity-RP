@@ -1,0 +1,78 @@
+{
+    "id": "frankenstein_saber",
+    "hero_root": "frankenstein",
+    "true_name": "弗兰肯斯坦",
+    "class_name": "Saber",
+    "gender": "女性",
+    "alignment": "混沌·夏",
+    "attribute": "地",
+    "default_facets": [
+        "summer_chatty_fran"
+    ],
+    "tier": 3,
+    "stats": {
+        "STR": "C++",
+        "END": "B",
+        "AGI": "C",
+        "MANA": "D",
+        "LCK": "A",
+        "NP": "B"
+    },
+    "traits": [
+        "人型",
+        "女性",
+        "机械"
+    ],
+    "class_skills": {
+        "对魔力": "D（改换剑阶后具备基础对魔力，能抵消单节咏唱低阶魔术）",
+        "狂化": "E（狂化等级大幅降低！终于摆脱了只能呜咽低吼的语言障碍，能够流畅地用简洁可爱的句子与御主聊天撒娇，但仍保留极度怕热与节电执念）"
+    },
+    "personal_skills": {
+        "夏之电流": "A（将体内生物电流在夏日环境下精细调控，大幅提升魔力运转效率，但过度释放仍会令自身过热消耗）",
+        "虚荣的哭嚎（夏）": "C（以略带撒娇与威慑的奇异电波声浪震慑对手，削弱其攻势并剥离其多余加护）",
+        "适度过载": "C（学会了更加聪明地控制炉心电力，短时间激发剑刃雷电爆发，同时尽量避免像狂阶那样彻底烧坏自己）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "磔刑之雷树·改",
+            "ruby": "Skewered Plasma Blade",
+            "rank": "D～B",
+            "kind": "对人宝具",
+            "concept": "不再是以自我崩溃为代价的绝命自爆，而是将高密度蓝白雷电精准凝聚于特制避雷针大剑之上，以迅猛的雷霆突刺与雷树贯穿单体强敌，并附带强力麻痹压制"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 172cm，体重 48kg，苍白肌肤上留有精致缝合线，浅白金长发扎起清爽夏日造型，额头保留标志性的单角小型避雷针",
+        "default_attire": "蓝白水手风清凉泳装与轻便蝴蝶结饰带、遮阳短披肩，手持由巴贝奇老爷子与莫里亚蒂帮忙改造的炫酷雷电大剑",
+        "body_features": [
+            "狂化大幅减轻（终于能清晰开口说短句啦！例如“好热……”“去吹空调吧……”“御主，买冰棒……”）",
+            "极度怕热体质（由于人造人散热结构加上电力炉心，酷暑天极易过热宕机，最爱冰镇甜品、空调房和阴凉处）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.15,
+            "affection": 0.35,
+            "understanding": 0.2,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 20,
+            "respect": 10,
+            "affection": 25,
+            "understanding": 15,
+            "awe": 0,
+            "betrayal_risk": 10
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_chatty_fran": {
+            "file": "summer_chatty_fran.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

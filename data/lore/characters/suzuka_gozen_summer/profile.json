@@ -1,0 +1,81 @@
+{
+    "id": "suzuka_gozen_summer",
+    "hero_root": "suzuka_gozen",
+    "true_name": "铃鹿御前〔暑假〕",
+    "class_name": "Rider",
+    "gender": "女性",
+    "alignment": "中立·善",
+    "attribute": "天",
+    "default_facets": [
+        "summer_jk_suzuka"
+    ],
+    "tier": 4,
+    "stats": {
+        "STR": "C",
+        "END": "D",
+        "AGI": "A",
+        "MANA": "B",
+        "LCK": "A",
+        "NP": "A"
+    },
+    "traits": [
+        "神性",
+        "人型",
+        "女性",
+        "善",
+        "骑乘"
+    ],
+    "class_skills": {
+        "对魔力": "A（受神代天女与大通连魔剑庇护，常规现代魔术难以奏效）",
+        "骑乘": "EX（在夏季海滩上帅气地骑着改装沙滩摩托／炫酷机车肆意狂飙！）",
+        "神性": "B（源自第四天魔王之女与铃鹿山天女的崇高神格）"
+    },
+    "personal_skills": {
+        "JK神通力（夏）": "A（将高涨的青春辣妹活力化作强力加速与爆发，充满爽朗自信）",
+        "夏日兜风": "B（载着御主在阳光海岸线上疾驰，带来极佳的队伍机动与防御韧性）",
+        "才色兼备（暑假）": "A（哪怕表面上是个满口流行语的时尚JK辣妹，关键时刻依然展现出绝顶聪慧与武家神女的从容）"
+    },
+    "noble_phantasms": [
+        {
+            "name": "天鬼雨·夏日飙车大暴走",
+            "ruby": "Tenkiame · Summer Vacation",
+            "rank": "A",
+            "kind": "对军宝具",
+            "concept": "驾驶着燃起璀璨彩虹光焰的改装炫酷重机车冲上浪尖，伴随着铃鹿御前元气十足的欢呼与漫天飞舞的绚丽宝剑光雨，如夏季雷阵雨般横扫整片敌阵"
+        }
+    ],
+    "base_body": {
+        "physique": "身高 164cm，体重 51kg，匀称修长、充满健康青春时尚气息的JK辣妹体态，浅棕长发扎成俏皮发型并配有毛茸茸的狐耳发饰（尾巴也会跟着心情摇晃），明亮自信的琥珀金瞳",
+        "default_attire": "极致时尚清凉的红白黑潮流夏日比基尼泳装搭配帅气敞开防晒外套与太阳镜，跨坐在一辆涂装拉风无比的改装沙滩机车上",
+        "body_features": [
+            "盼望已久的『泳装 JK 铃鹿御前』（自称“全迦勒底最潮最飒的现役 JK！”，超级热衷于谈一场轰轰烈烈的青春夏日恋爱与海边兜风）",
+            "辣妹外表下的『绝顶聪明＆重情重义』（虽然满嘴「超赞（マジ最高）！」「BFF！」，内里却极其敏锐体贴、绝不会轻易背弃朋友）"
+        ]
+    },
+    "bond_profile": {
+        "weights": {
+            "trust": 0.25,
+            "respect": 0.2,
+            "affection": 0.35,
+            "understanding": 0.15,
+            "awe": 0.05
+        },
+        "init": {
+            "trust": 25,
+            "respect": 15,
+            "affection": 25,
+            "understanding": 10,
+            "awe": 0,
+            "betrayal_risk": 5
+        }
+    },
+    "summonable": false,
+    "status": "ready",
+    "facets": {
+        "summer_jk_suzuka": {
+            "file": "summer_jk_suzuka.md",
+            "tags": [],
+            "default": true
+        }
+    }
+}

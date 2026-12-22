@@ -1,0 +1,120 @@
+{
+  "id": "tohno_akiha",
+  "hero_root": "tohno_akiha",
+  "true_name": "远野秋叶",
+  "class_name": null,
+  "role": "npc",
+  "gender": "女性",
+  "alignment": "秩序·中庸",
+  "attribute": "人",
+  "tier": 2,
+  "activity_weight": 0.9,
+  "stats": {
+    "STR": "D",
+    "END": "D",
+    "AGI": "C",
+    "MANA": "B",
+    "LCK": "C",
+    "NP": "-"
+  },
+  "traits": [
+    "人类",
+    "远野",
+    "当主",
+    "反转冲动"
+  ],
+  "class_skills": {},
+  "personal_skills": {
+    "红赤朱": "A（火焰般掠夺热量的魔力放出，代价是加剧反转冲动）"
+  },
+  "noble_phantasms": [],
+  "base_body": {
+    "physique": "黑长直发、仪态高贵冷傲的远野家年轻当主",
+    "default_attire": "私立浅上女学院制服与红色发带",
+    "body_features": [
+      "反转发作时黑发会逐渐化为耀眼绯红"
+    ]
+  },
+  "bond_profile": {
+    "weights": {
+      "trust": 0.25,
+      "respect": 0.25,
+      "affection": 0.2,
+      "understanding": 0.25,
+      "awe": 0.05
+    },
+    "init": {
+      "trust": 15,
+      "respect": 10,
+      "affection": 5,
+      "understanding": 5,
+      "awe": 0,
+      "betrayal_risk": 10
+    }
+  },
+  "summonable": false,
+  "status": "ready",
+  "default_facets": [
+    "tsukihime_tohno_akiha"
+  ],
+  "facets": {
+    "tsukihime_tohno_akiha": {
+      "file": "tsukihime_tohno_akiha.md",
+      "tags": [
+        "scenario:tsukihime_misaki"
+      ],
+      "default": true
+    }
+  },
+  "motivation_profile": {
+    "long_term_goal": "振兴并守护远野家门面与哥哥的安全，压制体内日益狂暴的红赤朱血脉",
+    "default_dynamic_goal": "坐镇远野邸以当主之威维系宅邸秩序，严格管束志贵的夜间外出",
+    "grail_wish": {
+      "surface": "绝不让远野家丑闻与怪物血脉毁掉来之不易的兄妹安宁",
+      "true_desire": "渴望像普通妹妹那样被哥哥坦诚依赖，而不是永远硬撑冰冷当主面具",
+      "obsession_level": "medium",
+      "on_corruption_known": "红发隐隐泛起灼热微光——既然闯进了我的领地，哪怕烧光自身也要守住哥哥"
+    },
+    "master_stance": {
+      "default_role": "矜持严厉却极其护短的大小姐当主",
+      "loyalty_triggers": [
+        "诚实坦荡、不欺瞒去向",
+        "尊重远野邸秩序并保护志贵"
+      ],
+      "betrayal_redlines": [
+        "伤害志贵或翡翠琥珀",
+        "肆意窥探揭穿远野家耻辱血脉"
+      ]
+    },
+    "likes": [
+      "红茶与精致点心",
+      "兄妹共进的安静晚餐",
+      "自律优雅的礼仪"
+    ],
+    "dislikes": [
+      "深夜不归的放浪行径",
+      "污秽的吸血鬼与外来入侵者"
+    ],
+    "special_ties": [
+      {
+        "target": "tohno_shiki",
+        "relation": "珍视义兄",
+        "trigger": "虽常板着脸训斥，但志贵受伤时会立刻慌了手脚"
+      },
+      {
+        "target": "kohaku",
+        "relation": "复杂依赖",
+        "trigger": "极度信赖琥珀的照料，却隐隐忽略了对方笑脸下的绝望"
+      }
+    ],
+    "bond_layers": {
+      "low": "端庄严谨如瓷娃娃般的年轻当主，言辞带着距离感。",
+      "mid": "卸下部分尖刺，笨拙地流露出对哥哥平安的深沉担忧。",
+      "high": "压抑不住体内掠夺热量的异能痛苦，害怕终有一天会变成失控的鬼。"
+    },
+    "fallback_agenda": [
+      "高偏离下会在远野邸展开赤炎封锁，独自对抗逼近的死徒或宿敌。",
+      "若兄长遭遇生死危机，极可能不顾一切解放红赤朱之血。"
+    ]
+  }
+}
