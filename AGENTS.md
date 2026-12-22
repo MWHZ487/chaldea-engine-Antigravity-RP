@@ -4,7 +4,7 @@ description: chaldea-engine 工作区入口。只含模式开关与开发会话�
 
 # AGENTS.md
 
-> 架构与数值规则见 [SPEC.md](SPEC.md)。本文件常驻，所以只放最小内容。
+> 架构与数值规则见 [SPEC.md](SPEC.md)（V2.0formal）。本文件常驻，所以只放最小内容。
 
 ## 模式开关
 
@@ -17,7 +17,7 @@ description: chaldea-engine 工作区入口。只含模式开关与开发会话�
 ## 开发会话规则
 
 - Agent 的草稿、调研、临时脚本统一放在 `AGENT WORK/`。
-- **隐私**：不把用户的个人信息、本机绝对路径、账号、令牌写进会被 git 跟踪的文件。官方素材（立绘、BGM、剧本原文、游戏语音文本）只放在本地被 ignore 的位置，不提交。
+- **隐私与版权**：不把用户的个人信息、本机绝对路径、账号、令牌写进会被 git 跟踪的文件。仅本地保留的版权素材（`asset/portraits/`、`asset/audio/`、官方剧本原文与语音文本）及个人运行态存档（`data/state.json`、`data/saves/`、`data/sessions/`、`data/legacy_archives/*.json`）不提交。
 - **型月设定**：不自行编写或「修正」设定内容，设定由用户直接指导。发现可疑之处只标注，交给用户裁决。
 - **Schema 先行（数据契约同步）**：改动以下目录任何 JSON 字段结构前，必须先同步更新对应标准 Schema 文件，禁止只改代码或只改单个数据文件不改 Schema：
   - 角色 `profile.json` → `data/lore/characters/_schema.json`
