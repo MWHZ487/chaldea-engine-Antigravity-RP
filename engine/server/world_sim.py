@@ -159,10 +159,27 @@ def _choose_candidate_locations(
     if cur_loc:
         own_whitelist.add(cur_loc)
 
+    # 若为非玩家角色，过滤掉未暴露的玩家安全屋/当前落脚点（严禁暗箱开上帝视角堵门）
+    player_protected_locs: set[str] = set()
+    is_npc = not bool(meta.get("is_player"))
+    if is_npc:
+        for om in actors.values():
+            if isinstance(om, dict) and om.get("is_player"):
+                for pk in ("home_base", "location_id"):
+                    pl = str(om.get(pk) or "").strip()
+                    if pl and pl not in own_whitelist:
+                        player_protected_locs.add(pl)
+
+    def _npc_can_target(lid: str) -> bool:
+        if not is_npc or lid not in player_protected_locs:
+            return True
+        return lid in own_whitelist or bool(meta.get("_known_player_locs") and lid in meta["_known_player_locs"])
+
     allowed_pool = [
         l for l in loc_ids
-        if (not _is_restricted_location(l, locations)) or (l in own_whitelist)
-    ] or list(loc_ids)
+        if ((not _is_restricted_location(l, locations)) or (l in own_whitelist))
+        and _npc_can_target(l)
+    ] or [l for l in loc_ids if _npc_can_target(l)] or list(loc_ids)
 
     candidates: list[str] = []
 
@@ -621,6 +638,7 @@ def init_world_shadow(
             "recent_evidence": [],
         },
         "coalitions": [],
+        "known_player_locations": {},
         "prior_worldline_runs": _count_prior_worldline_completions(scenario_id),
         "shadow_log": [],
     }
@@ -1686,17 +1704,22 @@ def tick_world_shadow(
     for cid in picked_ids:
         meta = actors[cid]
         cur_loc = meta.get("location_id") or loc_ids[0]
-        # 按基地锚定 + 活动圈 + 禁区过滤生成 1–3 个候选地点
-        candidates, return_home_hint = _choose_candidate_locations(
-            cid=cid,
-            meta=meta,
-            locations=locations,
-            loc_ids=loc_ids,
-            actors=actors,
-            alive_set=alive_set,
-            present_set=present_set,
-            rng=roller,
-        )
+        known_for_cid = get_known_player_locations_for_actor(shadow, cid)
+        meta["_known_player_locs"] = set(known_for_cid.keys())
+        try:
+            # 按基地锚定 + 活动圈 + 禁区过滤 + 玩家据点暴露门槛 生成 1–3 个候选地点
+            candidates, return_home_hint = _choose_candidate_locations(
+                cid=cid,
+                meta=meta,
+                locations=locations,
+                loc_ids=loc_ids,
+                actors=actors,
+                alive_set=alive_set,
+                present_set=present_set,
+                rng=roller,
+            )
+        finally:
+            meta.pop("_known_player_locs", None)
 
         # 预检测候选目标点是否驻有其他非在场敌对角色 -> 中立灵地守护者禁止无端自动开战，临时同盟不互殴
         clash_verdict = None
@@ -1817,6 +1840,16 @@ def tick_world_shadow(
                 "source": str(a_entry.get("source") or "direct_witness"),
                 "note": "严禁套用模板，请完全按该角色独立档案与性格自行推演应对（结盟/坐山观虎斗/放风借刀/绕开从者盯死御主/独自迎战等）。",
             }
+        if known_for_cid:
+            job["tracked_player_locations"] = [
+                {
+                    "location_id": k_loc,
+                    "evidence": str(k_info.get("evidence") or ""),
+                    "source": str(k_info.get("source") or "direct_witness"),
+                    "since_day": int(k_info.get("since_day") or cur_day),
+                }
+                for k_loc, k_info in known_for_cid.items()
+            ]
         if ally_rendezvous:
             job["interaction_policy"] = "ally_rendezvous"
         elif actor_is_neutral or neutral_encounter:
@@ -2004,6 +2037,16 @@ def commit_shadow_act(
                         "evidence": d_note or str(aware_map[char_id].get("evidence") or "经同盟渠道获悉异常战力"),
                         "source": f"coalition_from:{char_id}",
                     }
+                # 结盟时同步共享已暴露的玩家据点/落脚点情报
+                for k_loc, k_info in get_known_player_locations_for_actor(shadow, char_id).items():
+                    _grant_player_loc_to_actor(
+                        shadow,
+                        location_id=k_loc,
+                        actor_id=d_target,
+                        evidence=d_note or str(k_info.get("evidence") or "经同盟渠道获悉落脚点"),
+                        source=f"coalition_from:{char_id}",
+                        day=day,
+                    )
                 diplo_applied = {"action": "form_coalition", "coalition_id": existing["id"], "target_char_id": d_target}
             elif d_act == "break_coalition":
                 pair_set = {char_id, d_target}
@@ -2020,6 +2063,15 @@ def commit_shadow_act(
                     "evidence": d_note or src_ev,
                     "source": f"intel_from:{char_id}",
                 }
+                for k_loc, k_info in get_known_player_locations_for_actor(shadow, char_id).items():
+                    _grant_player_loc_to_actor(
+                        shadow,
+                        location_id=k_loc,
+                        actor_id=d_target,
+                        evidence=d_note or str(k_info.get("evidence") or "经情报交易获悉落脚点"),
+                        source=f"intel_from:{char_id}",
+                        day=day,
+                    )
                 diplo_applied = {"action": "leak_threat_intel", "target_char_id": d_target}
 
     # 剧情据点失守或迁巢钩子
@@ -2132,6 +2184,17 @@ def commit_shadow_act(
     }
     chronicle_path = append_npc_chronicle(char_id, chronicle_entry, session_id=sid)
 
+    # 若 NPC 前往了之前已知的玩家旧落脚点，但玩家此时已不在该处，自动标为扑空/失效
+    player_cur_loc = str(state.get("glo_location") or "").strip()
+    if not actor_meta.get("is_player") and target_loc and target_loc != player_cur_loc:
+        k_entry = (shadow.get("known_player_locations") or {}).get(target_loc)
+        if isinstance(k_entry, dict) and k_entry.get("active", True):
+            by_map = k_entry.get("by_actors") or {}
+            if char_id in by_map:
+                by_map.pop(char_id, None)
+                if not by_map:
+                    k_entry["active"] = False
+
     if act_payload.get("set_world_flags") or act_payload.get("clear_world_flags"):
         _apply_world_flags(
             shadow,
@@ -2235,6 +2298,80 @@ def _matching_active_facts(
     return matched
 
 
+def _collect_player_side_ids_ws(state: dict[str, Any]) -> set[str]:
+    side: set[str] = {"player_master", "player_servant", "master"}
+    mid = str(state.get("master_id") or "").strip()
+    if mid:
+        side.add(mid)
+    psv = str(state.get("player_servant") or "").strip()
+    if psv:
+        side.add(psv)
+    wr = state.get("war_roster") or {}
+    for slot_info in (wr.get("slots") or {}).values():
+        if not isinstance(slot_info, dict):
+            continue
+        if slot_info.get("origin") == "player" or (mid and slot_info.get("master_id") == mid):
+            sv = str(slot_info.get("servant_id") or "").strip()
+            if sv:
+                side.add(sv)
+    if mid and isinstance((wr.get("masters") or {}).get(mid), dict):
+        sv2 = str(wr["masters"][mid].get("servant_id") or "").strip()
+        if sv2:
+            side.add(sv2)
+    return side
+
+
+def _is_formal_combatant_profile(cid: str, shadow: dict[str, Any], session_id: str) -> bool:
+    pf = get_session_dir(session_id) / "characters" / cid / "profile.json"
+    if pf.is_file():
+        try:
+            prof = json.loads(pf.read_text(encoding="utf-8"))
+            if str(prof.get("role") or "").lower() in ("master", "servant") or bool(prof.get("class_name")):
+                return True
+        except Exception:
+            pass
+    actor = (shadow.get("actors") or {}).get(cid) or {}
+    if isinstance(actor, dict):
+        if str(actor.get("role") or "").lower() in ("master", "servant") or bool(actor.get("class_name")):
+            return True
+    return False
+
+
+def compute_scene_pacing(
+    state: dict[str, Any],
+    shadow: dict[str, Any],
+    scene_events: list[dict[str, Any]] | None = None,
+    session_id: str | None = None,
+) -> dict[str, Any]:
+    """根据回合数、在场正式御主/从者与待演危机事件给出正向定拍信号（前 10 回合无正式敌方单位时不捏造杂兵开战）。"""
+    sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    cur_turn = int(state.get("glo_turn", 0))
+    player_side = _collect_player_side_ids_ws(state)
+    present_set = {str(x).strip() for x in (state.get("present_entities") or []) if str(x).strip()}
+    hostile_units_present = sorted(
+        cid for cid in present_set
+        if cid not in player_side and _is_formal_combatant_profile(cid, shadow or {}, sid)
+    )
+    has_events = bool(scene_events)
+    has_hostile_unit = bool(hostile_units_present or has_events)
+    if cur_turn < 10 and not has_hostile_unit:
+        mode = "OPENING_BOND" if cur_turn == 0 else "PREP_DAILY"
+        return {
+            "mode": mode,
+            "external_hostiles_present": False,
+            "combat_allowed": False,
+            "hostile_units_present": [],
+            "note": "前 10 回合在场无敌方御主/从者且无强制危机事件，不凭空捏造杂兵开战，聚焦当前空间、人物对话与主动探索。",
+        }
+    return {
+        "mode": "TENSION_ENCOUNTER" if has_hostile_unit else "OPEN_PLAY",
+        "external_hostiles_present": has_hostile_unit,
+        "combat_allowed": True,
+        "hostile_units_present": hostile_units_present,
+        "note": "存在正式敌对单位或已度过开局筹备期，可依局面自然展开博弈或交锋。",
+    }
+
+
 def build_scene_brief(
     state: dict[str, Any],
     session_id: str | None = None,
@@ -2323,6 +2460,7 @@ def build_scene_brief(
         "active_ties_triggers": active_ties,
         "pending_shadow_jobs": pending_jobs_enriched,
         "pending_scene_events": scene_events,
+        "scene_pacing": compute_scene_pacing(state, shadow, scene_events=scene_events, session_id=sid),
         "surface_facts": top_surface,
         "hidden_surface_overflow_count": overflow,
     }
@@ -2906,6 +3044,143 @@ def record_player_threat_exposure(
                 f["public_rumor"] = True
 
     return {"updated": True, "level": prof["level"], "new_witnesses": new_witnesses}
+
+
+def _grant_player_loc_to_actor(
+    shadow: dict[str, Any],
+    *,
+    location_id: str,
+    actor_id: str,
+    evidence: str,
+    source: str,
+    day: int,
+) -> bool:
+    lid = str(location_id or "").strip()
+    aid = str(actor_id or "").strip()
+    if not lid or not aid:
+        return False
+    kmap = shadow.setdefault("known_player_locations", {})
+    entry = kmap.setdefault(lid, {"active": True, "by_actors": {}, "last_exposed_day": int(day)})
+    entry["active"] = True
+    entry["last_exposed_day"] = int(day)
+    by_actors = entry.setdefault("by_actors", {})
+    if aid in by_actors:
+        return False
+    by_actors[aid] = {
+        "since_day": int(day),
+        "evidence": str(evidence or "").strip()[:100] or f"在 {lid} 发现目标踪迹",
+        "source": str(source or "direct_witness"),
+    }
+    return True
+
+
+def record_player_location_exposure(
+    state: dict[str, Any],
+    shadow: dict[str, Any],
+    *,
+    location_id: str,
+    witnesses: list[str],
+    evidence: str,
+    day: int,
+    source: str = "direct_witness",
+    public_rumor: bool = False,
+) -> dict[str, Any]:
+    """登记某敌方/阵营客观察觉玩家落脚点/据点（严禁无依据全图共享）。"""
+    lid = str(location_id or "").strip()
+    if not lid:
+        return {"updated": False, "location_id": "", "new_actors": []}
+    player_ids = set(_get_player_controlled_ids(state))
+    alive_set = set(state.get("alive_masters") or []) | set(state.get("alive_servants") or [])
+    new_actors: list[str] = []
+    for wid in witnesses:
+        w = str(wid or "").strip()
+        if not w or w in player_ids:
+            continue
+        if alive_set and w not in alive_set:
+            continue
+        if _grant_player_loc_to_actor(
+            shadow, location_id=lid, actor_id=w, evidence=evidence, source=source, day=day
+        ):
+            new_actors.append(w)
+    if public_rumor:
+        if _grant_player_loc_to_actor(
+            shadow,
+            location_id=lid,
+            actor_id="__public__",
+            evidence=evidence or f"{lid} 传出异常波动风声",
+            source="public_rumor",
+            day=day,
+        ):
+            new_actors.append("__public__")
+    return {"updated": bool(new_actors), "location_id": lid, "new_actors": new_actors}
+
+
+def get_known_player_locations_for_actor(
+    shadow: dict[str, Any] | None,
+    actor_id: str,
+) -> dict[str, dict[str, Any]]:
+    """返回指定非玩家角色（及其活跃同盟）目前合法掌握的玩家落脚点字典。"""
+    if not isinstance(shadow, dict) or not actor_id:
+        return {}
+    kmap = shadow.get("known_player_locations") or {}
+    if not isinstance(kmap, dict) or not kmap:
+        return {}
+    mates: set[str] = {actor_id, "__public__"}
+    for c in shadow.get("coalitions") or []:
+        if isinstance(c, dict) and c.get("active", True):
+            members = {str(m).strip() for m in (c.get("members") or []) if str(m).strip()}
+            if actor_id in members:
+                mates.update(members)
+    out: dict[str, dict[str, Any]] = {}
+    for lid, entry in kmap.items():
+        if not isinstance(entry, dict) or not entry.get("active", True):
+            continue
+        by_map = entry.get("by_actors") or {}
+        for m in mates:
+            if m in by_map:
+                out[str(lid)] = dict(by_map[m])
+                break
+    return out
+
+
+def is_player_loc_known_to(
+    shadow: dict[str, Any] | None,
+    actor_id: str,
+    location_id: str,
+) -> bool:
+    lid = str(location_id or "").strip()
+    if not lid:
+        return False
+    return lid in get_known_player_locations_for_actor(shadow, actor_id)
+
+
+def clear_player_location_exposure(
+    shadow: dict[str, Any],
+    *,
+    location_id: str | None = None,
+    actor_id: str | None = None,
+) -> int:
+    """玩家反追踪/清除眼线/隐匿结界后，作废对应的已暴露坐标记录。"""
+    kmap = shadow.get("known_player_locations") or {}
+    if not isinstance(kmap, dict):
+        return 0
+    cleared = 0
+    targets = [location_id] if location_id else list(kmap.keys())
+    for lid in targets:
+        entry = kmap.get(lid)
+        if not isinstance(entry, dict) or not entry.get("active", True):
+            continue
+        if actor_id:
+            if actor_id in (entry.get("by_actors") or {}):
+                entry["by_actors"].pop(actor_id, None)
+                cleared += 1
+                if not entry["by_actors"]:
+                    entry["active"] = False
+        else:
+            entry["active"] = False
+            entry["by_actors"] = {}
+            cleared += 1
+    return cleared
 
 
 def _collect_pending_summon_ids(state: dict[str, Any]) -> set[str]:

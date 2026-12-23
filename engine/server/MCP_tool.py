@@ -290,6 +290,7 @@ def stage_app_html() -> str:
         'const d=ev.data;'
         'if(!d||d.type!=="chaldea:auto_prompt"||typeof d.text!=="string"||!d.text.trim())return;'
         'const caps=typeof Ft.getHostCapabilities==="function"?Ft.getHostCapabilities():null;'
+        'let failReason="";'
         'if(caps&&caps.message&&!d.forceNewConversation){'
         'try{'
         'const r1=await Ft.sendMessage({role:"user",content:[{type:"text",text:d.text}]});'
@@ -297,8 +298,9 @@ def stage_app_html() -> str:
         'ev.source.postMessage({type:"chaldea:auto_prompt_result",ok:true,mode:"bound_thread",event:d.event},"*");'
         'return;'
         '}'
-        '}catch(_e){}'
-        '}'
+        'failReason="r1_err";'
+        '}catch(_e){failReason="r1_"+String(_e&&_e.message||"throw").slice(0,60);}'
+        '}else if(!caps||!caps.message){failReason="no_message_cap";}'
         'try{'
         'const bgText=_wrapBgPrompt(d.event,d.text);'
         'const r2=await Ft.sendMessage({'
@@ -308,11 +310,14 @@ def stage_app_html() -> str:
         '});'
         'if(r2&&!r2.isError){'
         '_chaldeaBgSpawned=true;'
-        'ev.source.postMessage({type:"chaldea:auto_prompt_result",ok:true,mode:"antigravity_bg_new",conversationId:r2.conversationId||null,event:d.event},"*");'
+        'const m2=r2._meta&&r2._meta["com.google.antigravity/message"];'
+        'const cid2=(m2&&m2.conversationId)||r2.conversationId||null;'
+        'ev.source.postMessage({type:"chaldea:auto_prompt_result",ok:true,mode:"antigravity_bg_new",conversationId:cid2,event:d.event},"*");'
         'return;'
         '}'
-        '}catch(_e2){}'
-        'ev.source.postMessage({type:"chaldea:auto_prompt_result",ok:false,reason:"no_conversation_surface",event:d.event,text:d.text},"*");'
+        'failReason=(failReason?failReason+"|":"")+"r2_err";'
+        '}catch(_e2){failReason=(failReason?failReason+"|":"")+"r2_"+String(_e2&&_e2.message||"throw").slice(0,60);}'
+        'ev.source.postMessage({type:"chaldea:auto_prompt_result",ok:false,reason:failReason||"no_conversation_surface",event:d.event,text:d.text},"*");'
         '});await Ft.connect();'
     )
     if bridge_anchor in html:
@@ -556,9 +561,35 @@ def get_lore(char_id: str, session_id: str | None = None) -> dict[str, Any]:
 
 
 @mcp.tool()
-def list_world_lore(session_id: str | None = None) -> dict[str, Any]:
-    """列出当前局世界书词条目录（entries 含 unlock_stage；director_secret_entries 仅含 locked 机密触发提示，无正文）。"""
-    return _request("POST", "/api/mcp/list_world_lore", _drop_none({"session_id": session_id}))
+def list_world_lore(session_id: str | None = None, query: str | None = None) -> dict[str, Any]:
+    """列出当前局世界书词条目录（可选 query 关键词过滤；entries 含 unlock_stage；director_secret_entries 仅含 locked 机密触发提示，无正文）。"""
+    return _request(
+        "POST",
+        "/api/mcp/list_world_lore",
+        _drop_none({"session_id": session_id, "query": query}),
+    )
+
+
+@mcp.tool()
+def search_tm_lore(
+    query: str,
+    work: str | None = None,
+    kind: str | None = None,
+    limit: int = 3,
+    max_chars: int = 1200,
+) -> dict[str, Any]:
+    """【仅限导演幕后考据】查询本地 L3 型月纯设定考据库（辞典/人物设定集/官方问答访谈，含别名扩展与版本加权）。严禁泄露未解锁真名与黑幕，不得用原作结局覆盖本局黑盒状态。"""
+    return _request(
+        "POST",
+        "/api/mcp/search_tm_lore",
+        _drop_none({
+            "query": query,
+            "work": work,
+            "kind": kind,
+            "limit": limit,
+            "max_chars": max_chars,
+        }),
+    )
 
 
 @mcp.tool()
@@ -641,8 +672,11 @@ def resolve_clash(
     terrain_tags: list[str] | None = None,
     tactic: str = "assault",
     violates_servant_code: bool = False,
+    exploited_intel: list[str] | None = None,
+    defender_exploited_intel: list[str] | None = None,
+    intel_rationale: str = "",
 ) -> dict[str, Any]:
-    """结算实质交锋并签发 clash_id 与定性战报（真名解放请传 tactic='np_release' 以解锁专属宝具动画）。"""
+    """结算实质交锋与战斗/生存风险检定并签发 clash_id：正面交锋用 assault/ambush/np_release（真名解放）；隐匿侦破用 tactic='stealth'（敌方胜出返回「未发现任何异常」防剧透）；造物布阵用 'craft'、破解结界幻术用 'dispel'、抗性豁免/急救用 'resist'。敌我主动利用已证实情报时传 exploited_intel / defender_exploited_intel。"""
     return _request(
         "POST",
         "/api/mcp/resolve_clash",
@@ -653,6 +687,9 @@ def resolve_clash(
             "terrain_tags": terrain_tags,
             "tactic": tactic,
             "violates_servant_code": violates_servant_code,
+            "exploited_intel": exploited_intel,
+            "defender_exploited_intel": defender_exploited_intel,
+            "intel_rationale": intel_rationale or None,
         }),
     )
 

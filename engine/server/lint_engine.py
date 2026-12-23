@@ -38,14 +38,15 @@ RULES_FILE = Path(DATA_DIR) / "lint" / "rules_v01.json"
 
 ALLOWED_EVENT_TYPES = frozenset({
     "location_change", "time_advance", "entity_enter", "entity_exit", "entity_withdraw",
-    "reveal_fact", "unlock_worldbook", "vfx_cue", "somatic_update", "bond_shift",
+    "reveal_fact", "unlock_worldbook", "vfx_cue", "somatic_update", "romance_somatic_update", "bond_shift",
 })
+ROMANCE_SOMATIC_PARTS = ("face", "chest", "abdomen", "feet", "hands")
 VALID_WORLDBOOK_STAGES = frozenset({"hint", "revealed"})
 VALID_WITHDRAW_REASONS = frozenset({
     "departed", "abandoned_war", "incapacitated", "relic_stolen",
 })
 VALID_BOND_DIMENSIONS = frozenset({
-    "trust", "respect", "affection", "understanding", "awe", "betrayal_risk",
+    "trust", "respect", "affection", "understanding", "awe", "betrayal_risk", "romance",
 })
 VALID_BOND_DELTAS = frozenset({
     "up_small", "up_medium", "up_large", "down_small", "down_medium", "down_large",
@@ -70,6 +71,11 @@ PAREN_RE = re.compile(r"[（(][^）)\n]{1,60}[）)]")
 QUANT_DIGIT_RE = re.compile(r"(?<!第)(?<!\d)(\d+)(?!(?:年|点|:\d|次|章|幕|号))\s*(?:名|位|个|人|天|小时|只|把|件|划|道|张|次)")
 RANK_TOKEN_RE = re.compile(r"(?<![A-Za-z])(?:EX|[A-E])(?:\+{1,3}|-{1,2})?(?![A-Za-z])")
 PUNCT_NOISE_RE = re.compile(r"[!！]{2,}|[😂🤣😭😅😊😍😘👍❤️🔥✨]")
+JARGON_CLICHE_RE = re.compile(
+    r"魔术回路|大源|小源|根源之涡|魔力残渣|魔力余波|灵基波动|术式阵基|追踪术式|概念武装|抑止力|结界残痕|魔力压迫"
+)
+AMBUSH_POS_RE = re.compile(r"窗外|门外|檐口|屋脊|巷口|门缝")
+AMBUSH_MOOK_RE = re.compile(r"纸符|纸鹤|纸虫|眼线|斥候|合围|暗哨|巡丁|差役|跟踪")
 
 
 def load_rules(path: Path | None = None) -> dict[str, Any]:
@@ -133,6 +139,7 @@ def validate_commit_turn(
     allowed_facts: set[str] | None = None,
     rules: dict[str, Any] | None = None,
     has_pending_seal: bool = False,
+    external_hostiles_present: bool | None = None,
 ) -> dict[str, Any]:
     """
     校验 commit_turn 入参：
@@ -586,6 +593,20 @@ def validate_commit_turn(
                     errors.append(_err("EVENT_REJECTED", f"{p}.updates.{part}", f"部位描述必须 ≤ {somatic_max} 字", "精简为短语"))
                     continue
                 _check_h3_numeric(val, f"{p}.updates.{part}", cfg, errors)
+        elif etype == "romance_somatic_update":
+            eid = ev.get("entity_id")
+            updates = ev.get("updates")
+            if not eid or not isinstance(updates, dict) or not updates:
+                errors.append(_err("EVENT_REJECTED", p, "romance_somatic_update 必须包含 entity_id 与非空 updates", "按 face/chest/abdomen/feet/hands 字典提交"))
+                continue
+            for part, val in updates.items():
+                if part not in ROMANCE_SOMATIC_PARTS:
+                    errors.append(_err("EVENT_REJECTED", f"{p}.updates.{part}", f"非法恋情体征部位键: {part}", f"仅限 {list(ROMANCE_SOMATIC_PARTS)}"))
+                    continue
+                if not isinstance(val, str) or len(val) > somatic_max:
+                    errors.append(_err("EVENT_REJECTED", f"{p}.updates.{part}", f"体征描述必须 ≤ {somatic_max} 字", "精简为定性短语"))
+                    continue
+                _check_h3_numeric(val, f"{p}.updates.{part}", cfg, errors)
         elif etype == "bond_shift":
             eid = str(ev.get("entity_id") or "").strip()
             dim = str(ev.get("dimension") or "").strip().lower()
@@ -705,6 +726,35 @@ def validate_commit_turn(
                     errors.append(_err("SCHEMA_INVALID", f"{cp}.text", "单条选项文本不得超过 48 字", "精简为 10~28 字行动短语"))
                 _check_h3_numeric(ctext, f"{cp}.text", cfg, errors)
                 _check_h4_markup(ctext, f"{cp}.text", cfg, errors)
+
+    # 非战斗术语过密 & 平静拍点凭空刷敌软警告（仅警告，绝不硬拒卡回合）
+    full_turn_text = "\n".join(
+        str(s.get("text") or "") for s in segments if isinstance(s, dict)
+    )
+    turn_clashes = payload.get("clash_ids") if isinstance(payload.get("clash_ids"), list) else []
+    if not turn_clashes and str(action_type or "").strip() != "combat":
+        jargon_hits = JARGON_CLICHE_RE.findall(full_turn_text)
+        if len(jargon_hits) > 5:
+            raw_warnings.append({
+                "code": "JARGON_DENSITY_HIGH",
+                "path": "segments",
+                "message": f"非战斗回合魔术套词密度偏高（{len(jargon_hits)} 次），建议下幕多用日常人话与具体五感。",
+            })
+    if external_hostiles_present is False:
+        has_non_player_enter = any(
+            isinstance(ev, dict)
+            and ev.get("type") == "entity_enter"
+            and str(ev.get("entity_id") or "").strip() not in ("player_master", "player_servant", "master", str(state.get("master_id") or ""))
+            for ev in raw_events_for_present
+        )
+        if not has_non_player_enter:
+            tail_txt = full_turn_text[-450:]
+            if AMBUSH_POS_RE.search(tail_txt) and AMBUSH_MOOK_RE.search(tail_txt):
+                raw_warnings.append({
+                    "code": "UNGROUNDED_AMBUSH_TROPE",
+                    "path": "segments",
+                    "message": "当前在场无正式敌对单位，结尾却出现门窗外刷眼线/杂兵征兆；下幕请聚焦当前空间、人物互动与玩家主动探索。",
+                })
 
     # 合并同类软警告，最多保留 max_warnings 条
     merged: dict[str, dict[str, Any]] = {}

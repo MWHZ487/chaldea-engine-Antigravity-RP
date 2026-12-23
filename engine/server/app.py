@@ -33,7 +33,7 @@ from cg_worker import (
     resolve_cg_mode,
 )
 from clash_engine import resolve_clash
-from director_bridge import director_manager
+from director_bridge import director_manager, list_available_models
 from lint_engine import validate_commit_turn
 from lore_loader import (
     _resolve_worldbook_entries,
@@ -52,11 +52,14 @@ from memory_db import (
     build_diegetic_archive_view,
     build_resume_packet,
     commit_memory_digest,
+    get_stage_turn_history,
     index_revealed_shadow_facts,
     init_memory_db,
     recall_memory,
     record_turn_memory,
+    save_last_scene_meta,
 )
+from tm_lore_kb import search_tm_lore
 from state_store import (
     ASSET_DIR,
     DEFAULT_SESSION_ID,
@@ -134,12 +137,14 @@ from world_sim import (
     ack_delivered_dream_cues,
     build_scene_brief,
     commit_shadow_act,
+    compute_scene_pacing,
     evaluate_campaign_end_signals,
     get_allowed_fact_ids,
     init_world_shadow,
     inspect_scene_facts,
     load_session_timeline,
     mark_facts_revealed,
+    record_player_location_exposure,
     record_player_threat_exposure,
     tick_world_shadow,
     update_world_flags,
@@ -328,7 +333,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         "worldline": scenario_id,
     })
     await broadcast_event("genesis_progress", {
-        "percent": 22,
+        "percent": 5,
         "phase": "正在物化本局独立角色档案……",
         "log": f"[GENESIS] scenario={scenario_id} mode={start_mode} replacing={list(replaced_slots.keys())}",
     })
@@ -412,7 +417,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
     )
 
     await broadcast_event("genesis_progress", {
-        "percent": 44,
+        "percent": 9,
         "phase": "正在校验召唤侧面与初始契约……",
         "log": f"[FACETS] locked {len(cast_ids)} characters",
     })
@@ -481,6 +486,10 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
         init_bond = dict((prof.get("bond_profile") or {}).get("init") or {
             "trust": 15, "respect": 15, "affection": 10, "understanding": 5, "awe": 0, "betrayal_risk": 10
         })
+        _g_str = str(prof.get("gender") or "").lower()
+        _tr_set = {str(t or "").strip().lower() for t in (prof.get("traits") or [])}
+        if ("女" in _g_str or "female" in _g_str or "女性" in _tr_set or "female" in _tr_set) and "romance" not in init_bond:
+            init_bond["romance"] = 0
         bonds[cid] = init_bond
 
         is_servant = bool(prof.get("class_name"))
@@ -756,7 +765,7 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
 
     wait_for_ai_opening = bool(payload.get("wait_for_ai_opening", False))
     await broadcast_event("genesis_progress", {
-        "percent": 58 if wait_for_ai_opening else 92,
+        "percent": 14 if wait_for_ai_opening else 92,
         "phase": "世界线与记忆库构建完毕……" if wait_for_ai_opening else "坐标锁定，正在展开舞台……",
         "log": f"[READY] servants={len(alive_servants)} masters={len(alive_masters)} worldbook={wb_manifest['entry_count']}",
     })
@@ -764,11 +773,11 @@ async def run_finalize_genesis(payload: dict[str, Any]) -> dict[str, Any]:
 
     if wait_for_ai_opening:
         _awaiting_opening_turn = True
-        _opening_progress_pct = 62
+        _opening_progress_pct = 16
         await broadcast_event("genesis_progress", {
-            "percent": 62,
-            "phase": "世界线已就绪 · 正在由导演 AI 编织第 1 幕序章……",
-            "log": "[DIRECTOR] 已向对话发送开场指令，等待 AI 读取档案并落盘第 1 幕...",
+            "percent": 16,
+            "phase": "世界线已就绪 · 正在由导演 AI 编织第 1 幕序章（首次开团可能需要等待约 1–2 分钟）……",
+            "log": "[DIRECTOR] 已触发开场指令，首次初始化与第 1 幕编织可能需要等待约 1–2 分钟，请耐心等候...",
         })
         await broadcast_event("genesis_awaiting_opening", {
             "worldline": scenario_id,
@@ -844,6 +853,8 @@ async def run_commit_turn(
         allowed_facts if allowed_facts is not None else get_allowed_fact_ids(state, session_id=sid)
     )
 
+    shadow_for_pacing = load_world_shadow(sid) or {}
+    pacing_info = compute_scene_pacing(state, shadow_for_pacing, session_id=sid)
     check = validate_commit_turn(
         payload=payload,
         state=state,
@@ -855,6 +866,7 @@ async def run_commit_turn(
         known_entities=known_entities,
         allowed_facts=effective_allowed_facts,
         has_pending_seal=has_pending_consumed_seal(),
+        external_hostiles_present=pacing_info.get("external_hostiles_present"),
     )
     if not check["ok"]:
         return {"ok": False, "errors": check["errors"]}
@@ -946,6 +958,24 @@ async def run_commit_turn(
             bs = state.setdefault("body_status", {}).setdefault(eid, default_body_status())
             for part, phrase in ev["updates"].items():
                 bs[part] = phrase
+        elif etype == "romance_somatic_update":
+            eid = str(ev.get("entity_id") or "").strip()
+            updates = ev.get("updates")
+            if eid and isinstance(updates, dict):
+                _p = {}
+                pf_path = get_session_dir(sid) / "characters" / eid / "profile.json"
+                if pf_path.is_file():
+                    try:
+                        _p = json.loads(pf_path.read_text(encoding="utf-8"))
+                    except Exception:
+                        _p = {}
+                _g_str = str(_p.get("gender") or "").lower()
+                _tr_set = {str(t or "").strip().lower() for t in (_p.get("traits") or [])}
+                if "女" in _g_str or "female" in _g_str or "女性" in _tr_set or "female" in _tr_set:
+                    rs = state.setdefault("romance_somatic", {}).setdefault(eid, {})
+                    for part, phrase in updates.items():
+                        if part in ("face", "chest", "abdomen", "feet", "hands"):
+                            rs[part] = str(phrase).strip()
         elif etype == "bond_shift":
             eid = str(ev.get("entity_id") or "").strip()
             dim = str(ev.get("dimension") or "").strip().lower()
@@ -973,20 +1003,114 @@ async def run_commit_turn(
                         raw_step *= {"HARDCORE": 0.85, "DESPAIR": 0.70}.get(cur_diff, 1.0)
                 else:
                     w_val = 0.2
+                    _p = {}
                     pf_path = get_session_dir(sid) / "characters" / eid / "profile.json"
                     if pf_path.is_file():
                         try:
                             _p = json.loads(pf_path.read_text(encoding="utf-8"))
-                            w_val = float(((_p.get("bond_profile") or {}).get("weights") or {}).get(dim, 0.2))
                         except Exception:
-                            w_val = 0.2
-                    raw_step = raw_step * (0.75 + max(0.0, min(1.0, w_val)) * 1.25)
-                    if raw_step > 0:
-                        raw_step *= {"HARDCORE": 0.90, "DESPAIR": 0.75}.get(cur_diff, 1.0)
+                            _p = {}
+                    if dim == "romance":
+                        _ROMANCE_DELTA_MAP = {
+                            "up_small": 2.0,
+                            "up_medium": 5.0,
+                            "up_large": 10.0,
+                            "down_small": -4.0,
+                            "down_medium": -9.0,
+                            "down_large": -16.0,
+                        }
+                        _g_str = str(_p.get("gender") or "").lower()
+                        _tr_set = {str(t or "").strip().lower() for t in (_p.get("traits") or [])}
+                        _is_female = ("女" in _g_str or "female" in _g_str or "女性" in _tr_set or "female" in _tr_set)
+                        _weights = (_p.get("bond_profile") or {}).get("weights") or {}
+                        cur_rom = float(b_entry.get("romance", 0))
+                        # 恋慕维度仅对女性角色生效；若档案显式设 weights.romance == 0 则锁死
+                        if (not _is_female) or ("romance" in _weights and float(_weights.get("romance", 0)) <= 0.0):
+                            raw_step = 0.0
+                        # 阶段防刷门控：进入高阶段后，低级日常交互不再涨恋慕分
+                        elif delta_tag == "up_small" and cur_rom >= 20:
+                            raw_step = 0.0
+                        elif delta_tag in ("up_small", "up_medium") and cur_rom >= 65:
+                            raw_step = 0.0
+                        else:
+                            raw_step = _ROMANCE_DELTA_MAP.get(delta_tag, 0.0)
+                            w_val = float(_weights.get("romance", _weights.get("affection", 0.2)))
+                            raw_step = raw_step * (0.75 + max(0.0, min(1.0, w_val)) * 1.25)
+                            if raw_step > 0:
+                                # 初见陌生期（信任+理解 < 30）恋慕升温放缓，避免一见钟情速通
+                                base_bond = float(b_entry.get("trust", 0)) + float(b_entry.get("understanding", 0))
+                                if base_bond < 30:
+                                    raw_step *= 0.50
+                                raw_step *= {"HARDCORE": 0.90, "DESPAIR": 0.75}.get(cur_diff, 1.0)
+                            else:
+                                raw_step *= {"HARDCORE": 1.25, "DESPAIR": 1.50}.get(cur_diff, 1.0)
                     else:
-                        raw_step *= {"HARDCORE": 1.25, "DESPAIR": 1.50}.get(cur_diff, 1.0)
-                cur_val = float(b_entry.get(dim, 0))
-                b_entry[dim] = max(0, min(100, int(round(cur_val + raw_step))))
+                        w_val = float(((_p.get("bond_profile") or {}).get("weights") or {}).get(dim, 0.2))
+                        raw_step = raw_step * (0.75 + max(0.0, min(1.0, w_val)) * 1.25)
+                        if raw_step > 0:
+                            raw_step *= {"HARDCORE": 0.90, "DESPAIR": 0.75}.get(cur_diff, 1.0)
+                        else:
+                            raw_step *= {"HARDCORE": 1.25, "DESPAIR": 1.50}.get(cur_diff, 1.0)
+                if raw_step != 0.0:
+                    cur_val = float(b_entry.get(dim, 0))
+                    new_val = max(0, min(100, int(round(cur_val + raw_step))))
+                    # 恋人态门槛：信任 < 35 或理解 < 25 时，romance 最高暂卡在 64（停在暧昧拉扯）
+                    if dim == "romance" and raw_step > 0 and (
+                        float(b_entry.get("trust", 0)) < 35 or float(b_entry.get("understanding", 0)) < 25
+                    ):
+                        new_val = min(64, new_val)
+                    b_entry[dim] = new_val
+                    # 恋情阶段跃迁时同步更新后台 romance_somatic 基线体征（独立于战斗 body_status）
+                    if dim == "romance":
+                        rs_all = state.setdefault("romance_somatic", {})
+                        if new_val <= 0:
+                            rs_all.pop(eid, None)
+                        else:
+                            def _rom_tier(v: float) -> int:
+                                if v < 20: return 1
+                                if v < 40: return 2
+                                if v < 65: return 3
+                                if v < 85: return 4
+                                return 5
+                            if _rom_tier(new_val) != _rom_tier(cur_val) or eid not in rs_all:
+                                _ROM_SOMATIC_PRESETS = {
+                                    1: {
+                                        "face": "视线偶尔多停留半拍，神情如常",
+                                        "chest": "呼吸平稳，贴近时偶有半拍轻顿",
+                                        "abdomen": "放松如常",
+                                        "feet": "站姿自然，间距较初见略近",
+                                        "hands": "动作从容",
+                                    },
+                                    2: {
+                                        "face": "对视过久时耳尖微热，目光轻移",
+                                        "chest": "胸口略微发紧，呼吸变轻",
+                                        "abdomen": "小腹偶有发紧与微热感",
+                                        "feet": "独处时脚尖下意识朝向对方或轻点地面",
+                                        "hands": "指尖偶尔无意识轻碰衣角或器物边缘",
+                                    },
+                                    3: {
+                                        "face": "双颊易泛浅红，目光柔和而藏着试探",
+                                        "chest": "心跳明显加快，胸口起伏变浅",
+                                        "abdomen": "小腹隐约泛热发紧，靠近时呼吸放慢",
+                                        "feet": "步幅不自觉放缓，停步时距离拉近",
+                                        "hands": "手背相擦时不再立刻抽离",
+                                    },
+                                    4: {
+                                        "face": "面对面时眉眼彻底舒展，颊色温热",
+                                        "chest": "贴近时胸口温热起伏，呼吸绵长轻颤",
+                                        "abdomen": "小腹持续温热发软，防备完全卸下",
+                                        "feet": "站姿完全放松，重心自然偏向对方一侧",
+                                        "hands": "主动搭住袖口或掌心，指腹温热",
+                                    },
+                                    5: {
+                                        "face": "目光几乎只落在对方身上，耳颈微热",
+                                        "chest": "靠近便气息微乱，胸口紧贴时难抑悸动",
+                                        "abdomen": "小腹发烫发紧，情绪浓烈到难以掩饰",
+                                        "feet": "一步不离地贴近站立，步态轻而稳",
+                                        "hands": "十指紧扣，力度清晰而不愿松开",
+                                    },
+                                }
+                                rs_all[eid] = dict(_ROM_SOMATIC_PRESETS[_rom_tier(new_val)])
         elif etype == "vfx_cue":
             if ev["vfx_id"] == "command_seal":
                 seal_chant_override = str(ev.get("chant") or "")
@@ -1174,7 +1298,17 @@ async def run_commit_turn(
             public_rumor=has_np_cue and is_public,
             session_id=sid,
         )
-        if exp_res.get("updated"):
+        loc_exp_res = record_player_location_exposure(
+            state,
+            sh_after,
+            location_id=str(state.get("glo_location") or ""),
+            witnesses=list(state.get("present_entities") or []),
+            evidence=f"第{turn_no}幕在 {state['glo_location']} 展露异常战力/宝具威压：{summary[:45]}",
+            day=int(state.get("glo_day", 1)),
+            source="direct_witness",
+            public_rumor=has_np_cue and is_public,
+        )
+        if exp_res.get("updated") or loc_exp_res.get("updated"):
             save_world_shadow(sh_after, sid)
 
     # 3.6 三层终局客观探测（更新 ending_state.can_conclude 与 end_signals）
@@ -1329,6 +1463,11 @@ async def run_commit_turn(
     }
     if segment_vfx_cues:
         scene_payload["vfx_cues"] = segment_vfx_cues
+
+    try:
+        save_last_scene_meta(scene_payload, session_id=sid)
+    except Exception:
+        pass
 
     await broadcast_event("scene", scene_payload)
     await broadcast_event("state", _public_state_for_stage(state, sid))
@@ -1576,6 +1715,9 @@ class McpResolveClashRequest(BaseModel):
     terrain_tags: list[str] | None = None
     tactic: str = "assault"
     violates_servant_code: bool = False
+    exploited_intel: list[str] | None = None
+    defender_exploited_intel: list[str] | None = None
+    intel_rationale: str = ""
 
 
 class McpSealConfirmRequest(BaseModel):
@@ -1594,6 +1736,16 @@ class McpPublishCgRequest(BaseModel):
 
 
 class McpListWorldLoreRequest(BaseModel):
+    session_id: str | None = None
+    query: str | None = None
+
+
+class McpSearchTmLoreRequest(BaseModel):
+    query: str
+    work: str | None = None
+    kind: str | None = None
+    limit: int = 3
+    max_chars: int = 1200
     session_id: str | None = None
 
 
@@ -1742,7 +1894,7 @@ async def mcp_get_lore(req: McpGetLoreRequest):
     state = load_state()
     sid = req.session_id or state.get("session_id") or DEFAULT_SESSION_ID
     if _awaiting_opening_turn and int(state.get("glo_turn", 0)) == 0:
-        await _bump_opening_progress(86, "正在查阅首幕登场角色档案……", f"[MCP] get_lore({req.char_id})")
+        await _bump_opening_progress(76, "正在查阅首幕登场角色档案……", f"[MCP] get_lore({req.char_id})")
     return get_lore(req.char_id, state, session_id=sid)
 
 
@@ -1757,11 +1909,17 @@ async def mcp_resolve_clash(req: McpResolveClashRequest):
         terrain_tags=req.terrain_tags,
         tactic=req.tactic,
         violates_servant_code=req.violates_servant_code,
+        exploited_intel=req.exploited_intel,
+        defender_exploited_intel=req.defender_exploited_intel,
+        intel_rationale=req.intel_rationale,
     )
 
 
 @app.post("/api/mcp/commit_turn")
 async def mcp_commit_turn(payload: dict[str, Any]):
+    state = load_state()
+    if _awaiting_opening_turn and int(state.get("glo_turn", 0)) == 0:
+        await _bump_opening_progress(88, "导演正在校验并落盘第 1 幕……", "[MCP] commit_turn() 校验与写入舞台")
     return await run_commit_turn(payload)
 
 
@@ -1852,7 +2010,20 @@ async def mcp_publish_cg(req: McpPublishCgRequest):
 async def mcp_list_world_lore(req: McpListWorldLoreRequest = McpListWorldLoreRequest()):
     state = load_state()
     sid = req.session_id or state.get("session_id") or DEFAULT_SESSION_ID
-    return list_world_lore(state, session_id=sid)
+    return list_world_lore(state, session_id=sid, query=req.query)
+
+
+@app.post("/api/mcp/search_tm_lore")
+async def mcp_search_tm_lore(req: McpSearchTmLoreRequest):
+    state = load_state()
+    return search_tm_lore(
+        query=req.query,
+        scenario_id=str(state.get("worldline") or ""),
+        work=req.work,
+        kind=req.kind,
+        limit=req.limit,
+        max_chars=req.max_chars,
+    )
 
 
 @app.post("/api/mcp/get_world_lore")
@@ -1860,7 +2031,7 @@ async def mcp_get_world_lore(req: McpGetWorldLoreRequest):
     state = load_state()
     sid = req.session_id or state.get("session_id") or DEFAULT_SESSION_ID
     if _awaiting_opening_turn and int(state.get("glo_turn", 0)) == 0:
-        await _bump_opening_progress(84, "正在核对世界观设定词条……", f"[MCP] get_world_lore({req.topic_id})")
+        await _bump_opening_progress(68, "正在核对世界观设定词条……", f"[MCP] get_world_lore({req.topic_id})")
     return get_world_lore(
         req.topic_id,
         state,
@@ -1875,7 +2046,7 @@ async def mcp_get_scene_brief(req: McpSceneBriefRequest = McpSceneBriefRequest()
     state = load_state()
     sid = req.session_id or state.get("session_id") or DEFAULT_SESSION_ID
     if _awaiting_opening_turn and int(state.get("glo_turn", 0)) == 0:
-        await _bump_opening_progress(82, "正在校准首幕坐标、在场角色与世界暗流……", "[MCP] get_scene_brief() 同步初始局势")
+        await _bump_opening_progress(58, "正在校准首幕坐标、在场角色与世界暗流……", "[MCP] get_scene_brief() 同步初始局势")
     return build_scene_brief(state, session_id=sid, max_surface_facts=req.max_surface_facts)
 
 
@@ -1944,7 +2115,7 @@ async def mcp_resume_session(req: McpResumeSessionRequest = McpResumeSessionRequ
     scenario_id = str(state.get("worldline") or "fsn_fuyuki")
     locations = load_locations(scenario_id)
     if _awaiting_opening_turn and int(state.get("glo_turn", 0)) == 0:
-        await _bump_opening_progress(74, "导演已接管舞台 · 正在研读玩家灵基与世界书……", "[MCP] resume_session() 已读取档案与开场锚点")
+        await _bump_opening_progress(42, "导演已接管舞台 · 正在研读玩家灵基与世界书……", "[MCP] resume_session() 已读取档案与开场锚点")
     return build_resume_packet(
         state=state,
         locations=locations,
@@ -2250,6 +2421,7 @@ class GameplayConfigPatch(BaseModel):
     canon_event_scale: int | None = None
     shadow_activity_scale: int | None = None
     cg_enabled: bool | None = None
+    director_model: str | None = None
 
 
 @app.get("/api/config/gameplay")
@@ -2264,6 +2436,7 @@ async def get_gameplay_config_api():
 @app.post("/api/config/gameplay")
 async def save_gameplay_config_api(req: GameplayConfigPatch):
     updated = save_gameplay_config(req.model_dump(exclude_none=True))
+    director_manager.apply_model_change(str(updated.get("director_model") or ""))
     return {
         "ok": True,
         "config": updated,
@@ -2274,6 +2447,7 @@ async def save_gameplay_config_api(req: GameplayConfigPatch):
 @app.post("/api/config/gameplay/reset")
 async def reset_gameplay_config_api():
     fresh = reset_gameplay_config()
+    director_manager.apply_model_change(str(fresh.get("director_model") or ""))
     return {
         "ok": True,
         "config": fresh,
@@ -2414,6 +2588,20 @@ async def director_status_api():
     return {"ok": True, **director_manager.status()}
 
 
+@app.get("/api/director/models")
+async def director_models_api(refresh: int = 0):
+    models = await asyncio.to_thread(list_available_models, bool(refresh))
+    st = director_manager.status()
+    return {
+        "ok": True,
+        "available": bool(st.get("available")),
+        "models": models,
+        "configured_model": st.get("configured_model", ""),
+        "active_model": st.get("active_model", ""),
+        "active_model_label": st.get("active_model_label", "agy 默认"),
+    }
+
+
 @app.post("/api/director/auto_prompt")
 async def director_auto_prompt_api(req: DirectorAutoPromptRequest):
     """当宿主未绑定对话或全局栏无法投递 ui/message 时，由后端自动拉起/复用后台 agy 会话执行本回合。"""
@@ -2537,6 +2725,24 @@ async def get_hud():
 async def get_state():
     state = load_state()
     return _public_state_for_stage(state)
+
+
+@app.get("/api/stage/history")
+async def get_stage_history_api(limit: int = 300):
+    """舞台只读历史回放接口：重启/刷新/读档缺前端缓存时，从本局 SQLite turn_transcripts 恢复已呈现正文。"""
+    state = load_state()
+    sid = str(state.get("session_id") or DEFAULT_SESSION_ID)
+    phase = str(state.get("phase") or "GENESIS")
+    if phase == "GENESIS" and int(state.get("glo_turn") or 0) <= 0:
+        return {"ok": True, "phase": phase, "session_id": sid, "worldline": state.get("worldline"), "turns": []}
+    hist = get_stage_turn_history(session_id=sid, limit=limit)
+    return {
+        "ok": True,
+        "phase": phase,
+        "session_id": sid,
+        "worldline": state.get("worldline"),
+        "turns": hist["turns"],
+    }
 
 
 @app.post("/api/seal/arm")

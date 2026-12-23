@@ -28,6 +28,7 @@ DEFAULT_GAMEPLAY_CONFIG: dict[str, Any] = {
     "canon_event_scale": 100,
     "shadow_activity_scale": 100,
     "cg_enabled": True,
+    "director_model": "",
 }
 
 
@@ -43,10 +44,12 @@ def _normalize_gameplay_config(raw: dict[str, Any] | None) -> dict[str, Any]:
         shadow_val = int(DEFAULT_GAMEPLAY_CONFIG["shadow_activity_scale"])
     cg_raw = src.get("cg_enabled", DEFAULT_GAMEPLAY_CONFIG["cg_enabled"])
     cg_val = bool(cg_raw) if not isinstance(cg_raw, str) else cg_raw.strip().lower() not in ("0", "false", "no", "off", "")
+    model_val = str(src.get("director_model") or "").strip()[:80]
     return {
         "canon_event_scale": max(0, min(100, canon_val)),
         "shadow_activity_scale": max(50, min(200, shadow_val)),
         "cg_enabled": cg_val,
+        "director_model": model_val,
     }
 
 
@@ -66,7 +69,7 @@ def load_gameplay_config(path: Path | None = None) -> dict[str, Any]:
 def save_gameplay_config(patch: dict[str, Any], path: Path | None = None) -> dict[str, Any]:
     cur = load_gameplay_config(path)
     if isinstance(patch, dict):
-        for k in ("canon_event_scale", "shadow_activity_scale", "cg_enabled"):
+        for k in ("canon_event_scale", "shadow_activity_scale", "cg_enabled", "director_model"):
             if k in patch and patch[k] is not None:
                 cur[k] = patch[k]
     merged = _normalize_gameplay_config(cur)

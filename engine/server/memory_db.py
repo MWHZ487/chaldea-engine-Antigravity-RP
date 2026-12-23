@@ -1741,7 +1741,7 @@ def build_resume_packet(
                     + loc_clause
                     + time_clause
                     + hook_clause
-                    + "直接以从者第一视角写出有画面感与召唤余韵/冲突钩子的第 1 幕并提交 commit_turn，推到玩家需要开口或回应御主的那一刻停笔。"
+                    + "直接以从者第一视角写出有画面感与召唤余韵的第 1 幕并提交 commit_turn（在场无敌方御主/从者时不凭空捏造外敌或伏击，聚焦当前空间、主从初见张力与合作试探），推到玩家需要开口或回应御主的那一刻停笔。"
                     + "【主从初见记忆隔离铁律】刚召唤现界时主从双方对彼此的身世过往、师门秘辛与内心盘算一律完全未知！初见只能描写外貌衣着、魔力/回路体感与当下言行；彼此过去只能随羁绊提升经由「梦境同步」或亲口坦白逐步浮现，严禁开局读心说破。"
                     + f"speaker 字段必须填写合法的在场 char_id（玩家自身填 '{p_sv_id}'"
                     + (f"，御主填 '{c_mid}'" if c_mid else "")
@@ -1764,7 +1764,7 @@ def build_resume_packet(
                     + hook_clause
                     + "严禁在玩家并非顶替卫宫士郎时惯性套用卫宫邸土蔵召唤 Saber 的原作桥段！"
                     "【主从初见记忆隔离铁律】player_characters 中的身世过往、师门秘辛与 thought 心声仅限玩家自身视角使用；刚召唤现界的从者与初遇 NPC 对玩家过往一律完全未知！初见只能看见外貌衣着、魔力/回路体感与当下言行；彼此过去只能随羁绊提升经由「梦境同步」或本人亲口坦白逐步揭晓，严禁开局直接读心说破！"
-                    "直接依据 player_characters 的外貌、性格、背景、技能与宝具，主动写出有画面感与冲突钩子的第 1 幕并提交 commit_turn，推到玩家需要开口或决策的一刻停笔。"
+                    "直接依据 player_characters 的外貌、性格、背景、技能与宝具，主动写出有画面感与生活质感的第 1 幕并提交 commit_turn（在场无敌方御主/从者时不凭空捏造小兵、眼线或伏击，把重心放在当前地点氛围、主从初见试探与玩家开场自述上），推到玩家需要开口或决策的一刻停笔。"
                     "若第 1 幕需要让未在场的存活 NPC 或从者登场发言，请在 commit_turn.events[] 附带 {\"type\": \"entity_enter\", \"entity_id\": \"...\"}。"
                     "speaker 字段必须填写合法的在场 char_id（如 player_servant / player_master / master），由前端自动翻译成显示名；正文描写禁止露出英文 ID，禁止照抄「战斗武装」「日常便服」「由首幕结合背景自然描写」等占位词。"
                 ),
@@ -2063,3 +2063,101 @@ def build_diegetic_archive_view(session_id: str = DEFAULT_SESSION_ID) -> dict[st
             "covenants": covenants,
         },
     }
+
+
+def save_last_scene_meta(
+    scene_meta: dict[str, Any],
+    session_id: str | None = None,
+) -> None:
+    """将最新一幕的轻量舞台元信息（背景、选项、钟表、天气）写入通用键值表 session_meta。"""
+    sid = session_id or DEFAULT_SESSION_ID
+    if not isinstance(scene_meta, dict):
+        return
+    slim = {
+        "turn_no": int(scene_meta.get("turn_no") or 0),
+        "bg": str(scene_meta.get("bg") or ""),
+        "choices": list(scene_meta.get("choices") or []),
+        "hour": scene_meta.get("hour"),
+        "clock_label": str(scene_meta.get("clock_label") or ""),
+        "weather": str(scene_meta.get("weather") or ""),
+    }
+    with _connect(sid) as conn:
+        _set_meta(conn, "last_scene_meta", json.dumps(slim, ensure_ascii=False))
+
+
+def get_stage_turn_history(
+    session_id: str = DEFAULT_SESSION_ID,
+    limit: int = 300,
+) -> dict[str, Any]:
+    """
+    为浏览器前端只读恢复 LOG（阅读历史）与末幕舞台画面：
+    - 仅读取已向玩家展示过的 turn_transcripts 原文与 session_meta.last_scene_meta，
+      绝不暴露暗箱、隐藏数值或未揭示真相。
+    """
+    if not has_memory_db(session_id):
+        return {"turns": [], "last_scene_meta": None}
+
+    safe_limit = max(1, min(1000, int(limit or 300)))
+    with _connect(session_id, ensure_schema=False) as conn:
+        has_table = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='turn_transcripts'"
+        ).fetchone()
+        if not has_table:
+            return {"turns": [], "last_scene_meta": None}
+
+        rows = conn.execute(
+            """
+            SELECT turn_no, glo_day, time_slot, location_id, location_name, segments_json
+            FROM (
+                SELECT turn_no, glo_day, time_slot, location_id, location_name, segments_json
+                FROM turn_transcripts
+                ORDER BY turn_no DESC
+                LIMIT ?
+            )
+            ORDER BY turn_no ASC
+            """,
+            (safe_limit,),
+        ).fetchall()
+
+        last_meta_raw = _get_meta(conn, "last_scene_meta", "")
+        last_meta: dict[str, Any] | None = None
+        if last_meta_raw:
+            try:
+                parsed = json.loads(last_meta_raw)
+                if isinstance(parsed, dict):
+                    last_meta = parsed
+            except Exception:
+                last_meta = None
+
+    turns: list[dict[str, Any]] = []
+    for r in rows:
+        try:
+            segs = json.loads(r["segments_json"] or "[]")
+            if not isinstance(segs, list):
+                segs = []
+        except Exception:
+            segs = []
+        turns.append({
+            "turn_no": int(r["turn_no"]),
+            "day": int(r["glo_day"] or 1),
+            "time_slot": str(r["time_slot"] or ""),
+            "location_id": str(r["location_id"] or ""),
+            "location": str(r["location_name"] or r["location_id"] or ""),
+            "segments": segs,
+            "choices": [],
+        })
+
+    if turns and last_meta and int(last_meta.get("turn_no") or -1) == int(turns[-1]["turn_no"]):
+        last = turns[-1]
+        if last_meta.get("bg"):
+            last["bg"] = str(last_meta["bg"])
+        if isinstance(last_meta.get("choices"), list):
+            last["choices"] = list(last_meta["choices"])
+        if last_meta.get("hour") is not None:
+            last["hour"] = last_meta["hour"]
+        if last_meta.get("clock_label"):
+            last["clock_label"] = str(last_meta["clock_label"])
+        if last_meta.get("weather"):
+            last["weather"] = str(last_meta["weather"])
+
+    return {"turns": turns, "last_scene_meta": last_meta}

@@ -531,11 +531,11 @@ def materialize_session_cast(
         src_dir, source_tag = resolved
         prof = json.loads((src_dir / "profile.json").read_text(encoding="utf-8"))
 
-        # 校验从者 hero_root 与职阶唯一性（人类/非从者 class_name=None 不占槽位）
+        # 校验从者 hero_root 与职阶唯一性（人类/非从者 class_name=None 不占槽位；FGO 世界允许同一英灵不同灵基并存）
         cls = prof.get("class_name")
         hroot = prof.get("hero_root", cid)
         if cls:
-            if hroot in used_hero_roots:
+            if not is_fgo and hroot in used_hero_roots:
                 errors.append(f"HERO_ROOT_COLLISION:{cid}:{hroot}")
                 continue
             used_hero_roots.add(hroot)
@@ -744,6 +744,27 @@ def _bond_stage_index(bond_entry: dict[str, Any] | int | None) -> int:
             return 3
         return 4
     return 0
+
+
+def _romance_stage_label(bond_entry: dict[str, Any] | int | None, prof: dict[str, Any] | None = None) -> str | None:
+    """将女性角色的 romance 恋慕值映射为定性阶段词（不泄数值）；非女性角色返回 None。"""
+    p = prof or {}
+    g_str = str(p.get("gender") or "").lower()
+    tr_set = {str(t or "").strip().lower() for t in (p.get("traits") or [])}
+    if not ("女" in g_str or "female" in g_str or "女性" in tr_set or "female" in tr_set):
+        return None
+    val = float(bond_entry.get("romance", 0)) if isinstance(bond_entry, dict) else 0.0
+    if val <= 0:
+        return "无恋慕倾向"
+    if val < 20:
+        return "初生好感（偶尔在意）"
+    if val < 40:
+        return "暗生悸动（暧昧试探）"
+    if val < 65:
+        return "心意升温（偏爱与拉扯）"
+    if val < 85:
+        return "互明心意（恋人态）"
+    return "深爱执念（生死相托）"
 
 
 def _slice_facet_by_bond(text: str, bond_entry: dict[str, Any] | int | None) -> str:
@@ -976,18 +997,26 @@ def get_lore(
     dead_set = set(state.get("dead_servants", [])) | set(state.get("dead_masters", []))
     alive_status = "dead" if char_id in dead_set else ("alive" if char_id in alive_set else "unknown")
 
+    romance_stage = _romance_stage_label(bond_entry, prof)
+    romance_somatic = (state.get("romance_somatic") or {}).get(char_id)
+    state_facts: dict[str, Any] = {
+        "alive_status": alive_status,
+        "active_facet": active_facet,
+        "bonds": bond_entry,
+        "body_status": (state.get("body_status") or {}).get(char_id, {}),
+    }
+    if romance_stage is not None:
+        state_facts["romance_stage"] = romance_stage
+        if isinstance(romance_somatic, dict) and romance_somatic:
+            state_facts["romance_somatic"] = romance_somatic
+
     return {
         "ok": True,
         "char_id": char_id,
         "session_id": sid,
         "resolved_from": resolved_from,
         # 1. state.json（最高优先级）
-        "state_facts": {
-            "alive_status": alive_status,
-            "active_facet": active_facet,
-            "bonds": bond_entry,
-            "body_status": (state.get("body_status") or {}).get(char_id, {}),
-        },
+        "state_facts": state_facts,
         # 2. 激活侧面（按当前羁绊切片）
         "facet_slice": facet_slice,
         # 3. 通用背景
@@ -1346,19 +1375,34 @@ def list_world_lore(
     state: dict[str, Any],
     session_id: str | None = None,
     include_director_secrets: bool = True,
+    query: str | None = None,
 ) -> dict[str, Any]:
     """
     按「当前档案 > 当前世界观 > 总世界观」与当前情报权限返回轻量目录（不含正文）：
     - entries：对玩家可见的 open / hint / revealed 词条；
-    - director_secret_entries（仅 include_director_secrets=True 时返回）：尚未对玩家开放的 locked 机密索引（仅含触发时机提示）。
+    - director_secret_entries（仅 include_director_secrets=True 时返回）：尚未对玩家开放的 locked 机密索引（仅含触发时机提示）；
+    - query（可选）：按关键词过滤目录（visible 可匹配当前已解锁层正文，locked 仅匹配元数据与触发提示，绝不泄露未解锁真相）。
     """
     sid = session_id or state.get("session_id") or DEFAULT_SESSION_ID
+    q = str(query or "").strip().lower()
     visible: list[dict[str, Any]] = []
     secrets: list[dict[str, Any]] = []
+    total_v = 0
+    total_s = 0
     for e in _resolve_worldbook_entries(state, session_id=sid):
         ustg = get_worldbook_unlock_stage(e, state)
         if ustg == "locked":
+            total_s += 1
             if include_director_secrets:
+                if q:
+                    hay_s = " ".join([
+                        str(e.get("id") or ""),
+                        str(e.get("title") or ""),
+                        " ".join(str(t) for t in (e.get("tags") or [])),
+                        str(e.get("director_trigger") or ""),
+                    ]).lower()
+                    if q not in hay_s:
+                        continue
                 secrets.append({
                     "id": e["id"],
                     "title": e["title"],
@@ -1370,6 +1414,25 @@ def list_world_lore(
                     "resolved_from": e["resolved_from"],
                 })
             continue
+        total_v += 1
+        if q:
+            meta_hay = " ".join([
+                str(e.get("id") or ""),
+                str(e.get("title") or ""),
+                " ".join(str(t) for t in (e.get("tags") or [])),
+            ]).lower()
+            matched = q in meta_hay
+            if not matched:
+                md_path: Path = e["_md_path"]
+                if md_path.is_file():
+                    raw_txt = md_path.read_text(encoding="utf-8", errors="ignore")
+                    if ustg in ("open", "revealed"):
+                        vis_txt = raw_txt
+                    else:
+                        vis_txt, _ = _extract_worldbook_stage_content(raw_txt, ustg)
+                    matched = q in vis_txt.lower()
+            if not matched:
+                continue
         visible.append({
             "id": e["id"],
             "title": e["title"],
@@ -1387,6 +1450,12 @@ def list_world_lore(
         "visibility": state.get("worldbook_visibility", "mage_common"),
         "entries": visible,
     }
+    if q:
+        out["query"] = str(query).strip()
+        out["total_before_filter"] = {
+            "entries": total_v,
+            "director_secret_entries": total_s,
+        }
     if include_director_secrets:
         out["director_secret_entries"] = secrets
     return out
