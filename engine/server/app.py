@@ -60,6 +60,16 @@ from memory_db import (
     save_last_scene_meta,
 )
 from tm_lore_kb import search_tm_lore
+from web_bridge import (
+    apply_bridge_memory_digest,
+    apply_bridge_shadow_acts,
+    build_web_bridge_prompt,
+    execute_bridge_tools,
+    extract_json_payload,
+    reset_web_bridge_context,
+    sanitize_web_bridge_commit,
+    save_last_bridge_reply,
+)
 from state_store import (
     ASSET_DIR,
     DEFAULT_SESSION_ID,
@@ -2024,6 +2034,133 @@ async def mcp_search_tm_lore(req: McpSearchTmLoreRequest):
         limit=req.limit,
         max_chars=req.max_chars,
     )
+
+
+@app.get("/api/web_bridge/status")
+async def web_bridge_status():
+    state = load_state()
+    return {
+        "ok": True,
+        "phase": state.get("phase"),
+        "worldline": state.get("worldline"),
+        "turn_no": int(state.get("glo_turn", 0)),
+    }
+
+
+@app.post("/api/web_bridge/reset_context")
+async def web_bridge_reset_context():
+    return reset_web_bridge_context()
+
+
+@app.post("/api/web_bridge/prepare_turn")
+async def web_bridge_prepare_turn(req: dict[str, Any]):
+    body = req or {}
+    return build_web_bridge_prompt(
+        player_text=str(body.get("player_text") or ""),
+        event_name=str(body.get("event") or "player_action"),
+        force_full=bool(body.get("force_full", False)),
+        use_external_skill=bool(body.get("use_external_skill", True)),
+        skill_name=str(body.get("skill_name") or "chaldea-director"),
+    )
+
+
+@app.post("/api/web_bridge/submit_reply")
+async def web_bridge_submit_reply(req: dict[str, Any]):
+    body = req or {}
+    raw_reply = str(body.get("raw_reply") or "")
+    player_text = str(body.get("player_text") or "")
+    event_name = str(body.get("event") or "player_action")
+    use_external_skill = bool(body.get("use_external_skill", True))
+    skill_name = str(body.get("skill_name") or "chaldea-director")
+
+    save_last_bridge_reply(raw_reply)
+    parsed = extract_json_payload(raw_reply)
+    if not isinstance(parsed, dict):
+        return {
+            "ok": False,
+            "status": "rejected",
+            "error": "JSON_PARSE_ERROR: 未检测到合法 JSON 代码块，原稿已备份至 data/saves/_web_bridge_last_reply.txt",
+        }
+
+    mode = str(parsed.get("mode") or "").strip().lower()
+    if mode == "need_tools" and isinstance(parsed.get("calls"), list) and parsed["calls"]:
+        tool_results = execute_bridge_tools(parsed["calls"])
+        followup = build_web_bridge_prompt(
+            player_text=player_text,
+            event_name=event_name,
+            tool_results=tool_results,
+            force_full=False,
+            use_external_skill=use_external_skill,
+            skill_name=skill_name,
+        )
+        return {
+            "ok": True,
+            "status": "need_followup",
+            "tool_results": tool_results,
+            "followup_prompt": followup["prompt"],
+        }
+
+    if mode == "archive_campaign":
+        a_args = parsed.get("args") if isinstance(parsed.get("args"), dict) else parsed
+        state = load_state()
+        sid = str(state.get("session_id") or DEFAULT_SESSION_ID)
+        arc_res = await _finalize_archive_to_interlude(
+            state=state,
+            sid=sid,
+            final_summary=str(a_args.get("final_summary") or "本局旅程已圆满收束。"),
+            ending_title=str(a_args.get("ending_title") or f"{state.get('worldline')} · 终局归档"),
+            ending_type=str(a_args.get("ending_type") or "NORMAL_END"),
+            ending_badge=str(a_args.get("ending_badge") or ""),
+            ending_subtitle=str(a_args.get("ending_subtitle") or ""),
+            fgo_tags=a_args.get("fgo_tags") if isinstance(a_args.get("fgo_tags"), list) else [],
+            matched_achievements=a_args.get("matched_achievements") if isinstance(a_args.get("matched_achievements"), list) else [],
+            custom_epitaph=a_args.get("custom_epitaph") if isinstance(a_args.get("custom_epitaph"), dict) else None,
+            skip_achievement_audit=False,
+        )
+        return {
+            "ok": bool(arc_res.get("ok")),
+            "status": "committed",
+            "archived": True,
+            "archive_id": arc_res.get("archive_id"),
+            "receipt": "已归档结团并切入幕间",
+        }
+
+    if isinstance(parsed.get("shadow_acts"), list) and parsed["shadow_acts"]:
+        apply_bridge_shadow_acts(parsed["shadow_acts"])
+
+    if parsed.get("memory_digest"):
+        apply_bridge_memory_digest(parsed["memory_digest"])
+
+    commit_payload = parsed.get("commit_turn") if isinstance(parsed.get("commit_turn"), dict) else parsed
+    audio_tags_enum = set((load_audio_registry() or {}).get("tags_enum") or [])
+    commit_payload = sanitize_web_bridge_commit(commit_payload, audio_tags_enum)
+    res = await run_commit_turn(commit_payload)
+    if res.get("ok"):
+        pe = parsed.get("propose_ending")
+        if isinstance(pe, dict) and pe.get("ending_title"):
+            try:
+                await mcp_propose_ending(ProposeEndingRequest(
+                    ending_type=str(pe.get("ending_type") or "NORMAL_END"),
+                    ending_title=str(pe.get("ending_title") or ""),
+                    summary_preview=str(pe.get("summary_preview") or ""),
+                    ending_badge=str(pe.get("ending_badge") or ""),
+                    ending_subtitle=str(pe.get("ending_subtitle") or ""),
+                ))
+            except Exception:
+                pass
+        return {
+            "ok": True,
+            "status": "committed",
+            "turn_no": res.get("turn_no"),
+            "receipt": res.get("receipt", ""),
+            "warnings": res.get("warnings", []),
+        }
+    return {
+        "ok": False,
+        "status": "rejected",
+        "errors": res.get("errors") or [],
+        "error": "；".join(str(e.get("message") or e) for e in (res.get("errors") or [])[:3]),
+    }
 
 
 @app.post("/api/mcp/get_world_lore")

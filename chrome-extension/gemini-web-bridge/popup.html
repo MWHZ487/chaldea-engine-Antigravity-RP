@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Chaldea · Gemini 网页桥接 v2</title>
+  <style>
+    body { width: 312px; margin: 0; padding: 14px; font-family: "Segoe UI", system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+    h3 { margin: 0 0 10px; font-size: 14px; color: #7dd3fc; display: flex; justify-content: space-between; align-items: center; }
+    h3 span { font-size: 11px; color: #94a3b8; font-weight: normal; }
+    .row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #1e293b; font-size: 12px; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #ef4444; }
+    .dot.ok { background: #22c55e; }
+    .dot.warn { background: #f59e0b; }
+    .skill-box { margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #94a3b8; }
+    .skill-box input { flex: 1; padding: 4px 7px; border-radius: 5px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 11.5px; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
+    button { padding: 7px 8px; border: 1px solid #334155; border-radius: 6px; background: #1e293b; color: #f8fafc; cursor: pointer; font-size: 11.5px; }
+    button:hover { background: #334155; }
+    button.primary { grid-column: span 2; background: #0284c7; border-color: #0369a1; }
+    button.primary:hover { background: #0369a1; }
+    .note { margin-top: 10px; font-size: 11px; color: #94a3b8; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h3>Chaldea · Gemini 桥接 <span>v2.0</span></h3>
+  <div class="row">
+    <span><span class="dot" id="dot-engine"></span>本地引擎 (8765)</span>
+    <span id="txt-engine">检测中…</span>
+  </div>
+  <div class="row">
+    <span><span class="dot" id="dot-gemini"></span>后台 Gemini 标签</span>
+    <span id="txt-gemini">检测中…</span>
+  </div>
+  <div class="row">
+    <span><span class="dot" id="dot-turns"></span>当前对话轮数</span>
+    <span id="txt-turns">0 / 20</span>
+  </div>
+  <div class="row">
+    <span>启用网页桥接</span>
+    <input type="checkbox" id="chk-enabled" checked />
+  </div>
+  <div class="row">
+    <span>全自动发送（关闭=半自动）</span>
+    <input type="checkbox" id="chk-autosend" checked />
+  </div>
+  <div class="row">
+    <span>已手动加载网页版 Skill（免发全文）</span>
+    <input type="checkbox" id="chk-skill" checked />
+  </div>
+  <div class="skill-box">
+    <span>Skill 名：</span>
+    <input type="text" id="inp-skill" placeholder="chaldea-director" />
+  </div>
+  <div class="btns">
+    <button class="primary" id="btn-open-stage">打开游戏舞台（并后台连 Gemini）</button>
+    <button id="btn-focus-gemini">切到 Gemini 检查</button>
+    <button id="btn-grab">抓最新回复重提交</button>
+    <button id="btn-new" style="grid-column: span 2;">换新对话无缝续团（重置缓存）</button>
+  </div>
+  <div class="note">关闭「全自动发送」后仅自动填框，需切去手点发送，回复完成仍自动抓回。满 20 轮建议换新对话防网页变卡。</div>
+  <script src="popup.js"></script>
+</body>
+</html>

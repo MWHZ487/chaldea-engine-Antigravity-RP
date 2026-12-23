@@ -977,7 +977,57 @@ function resolveSpeakerDisplayName(rawSpeaker) {
   return s;
 }
 
+let _chaldeaWebBridgeEnabled = false;
+window.addEventListener("message", (ev) => {
+  if (ev.source !== window || !ev.data || typeof ev.data !== "object") return;
+  if (ev.data.type === "CHALDEA_BRIDGE_READY") {
+    _chaldeaWebBridgeEnabled = Boolean(ev.data.enabled);
+  } else if (ev.data.type === "CHALDEA_BRIDGE_STATUS") {
+    const auditEl = document.getElementById("interlude-audit-status");
+    if (ev.data.status === "progress") {
+      if (typeof GenesisLoader !== "undefined" && GenesisLoader.isRunning()) {
+        GenesisLoader.setProgress(48, ev.data.message || "正在通过后台 Gemini 网页端生成开场……", `[WEB_BRIDGE] ${ev.data.message || ""}`);
+      } else {
+        setStagePendingState(true, ev.data.message || "后台 Gemini 网页端推演中……");
+      }
+      if (auditEl && ev.data.eventName === "conclude_campaign") {
+        auditEl.textContent = ev.data.message || "后台 Gemini 网页端正在执行终局成就审计……";
+      }
+    } else if (ev.data.status === "waiting_manual") {
+      setStagePendingState(true, ev.data.message || "已填入后台 Gemini 输入框，请切过去点发送……");
+      if (auditEl && ev.data.eventName === "conclude_campaign") {
+        auditEl.textContent = ev.data.message || "审计包已填入 Gemini 输入框，请切过去点发送……";
+      }
+    } else if (ev.data.status === "done") {
+      setStagePendingState(false);
+      if (auditEl && ev.data.eventName === "conclude_campaign") {
+        auditEl.textContent = ev.data.receipt || "终局归档完成。";
+      }
+    } else if (ev.data.status === "error") {
+      setStagePendingState(false);
+      showInterceptToast({ message: ev.data.message || "Gemini 网页桥接失败" });
+      if (auditEl && ev.data.eventName === "conclude_campaign") {
+        auditEl.textContent = ev.data.message || "终局审计失败，可在右上角胶囊点「抓最新回复重提交」。";
+      }
+    }
+  }
+});
+
 async function dispatchBackendDirectorFallback(eventName, text, reasonPrefix = "") {
+  if (_chaldeaWebBridgeEnabled && (eventName === "player_action" || eventName === "genesis_complete" || eventName === "conclude_campaign")) {
+    window.postMessage({ type: "CHALDEA_BRIDGE_DISPATCH", eventName, text }, "*");
+    if (eventName === "genesis_complete" && typeof GenesisLoader !== "undefined" && GenesisLoader.isRunning()) {
+      GenesisLoader.setProgress(25, "已转交后台 Gemini 网页端标签页 · 正在生成开场演出……", "[WEB_BRIDGE] 派发首幕至后台 Gemini");
+    } else if (eventName === "conclude_campaign") {
+      const stEl = document.getElementById("interlude-audit-status");
+      if (stEl) {
+        stEl.textContent = "已转交后台 Gemini 网页端执行终局摘要与成就审计……";
+      }
+    } else {
+      setStagePendingState(true, "已转交后台 Gemini 网页端标签页 · 正在推演下一幕……");
+    }
+    return true;
+  }
   try {
     const res = await fetch("/api/director/auto_prompt", {
       method: "POST",
