@@ -793,12 +793,49 @@ def _bump_divergence(
     return applied
 
 
+_CANON_SLOT_ORIGINS: frozenset[str] = frozenset({
+    "canon_intact",
+    "canon_default",
+    "pending_summon_intact",
+    "dynamic_event_summon",
+})
+
+
 def _resolve_participant_ref(ref: str, state: dict[str, Any], alive_set: set[str]) -> str | None:
     if ref.startswith("slot:"):
         slot_key = ref.split(":", 1)[1].strip().lower()
+        war_roster = state.get("war_roster") or {}
+        war_slots = {
+            str(k).lower(): v
+            for k, v in ((war_roster.get("slots") or {}).items())
+            if isinstance(v, dict)
+        }
+        if slot_key in war_slots:
+            slot_info = war_slots[slot_key]
+            origin = str(slot_info.get("origin") or "").strip().lower()
+            sv_id = str(slot_info.get("servant_id") or "").strip()
+            slot_mid = str(slot_info.get("master_id") or "").strip()
+            if not sv_id or sv_id not in alive_set:
+                return None
+            if not origin or origin in _CANON_SLOT_ORIGINS:
+                return sv_id
+            if origin == "player_servant":
+                p_mid = str(state.get("master_id") or "").strip()
+                m_meta = ((war_roster.get("masters") or {}).get(slot_mid)) or {}
+                m_status = str(m_meta.get("status") or "").strip().upper()
+                if slot_mid and slot_mid != "player_master" and slot_mid == p_mid and m_status != "DISPLACED":
+                    return sv_id
+                return None
+            return None
         bindings = {str(k).lower(): v for k, v in (state.get("slot_bindings") or {}).items()}
         bound = bindings.get(slot_key)
-        return bound if (bound and bound in alive_set) else None
+        if not bound or bound not in alive_set:
+            return None
+        if str(state.get("start_mode") or "master").strip().lower() == "master":
+            p_sv = str(state.get("player_servant") or "").strip()
+            if p_sv and bound == p_sv:
+                return None
+        return bound
     return ref if ref in alive_set else None
 
 
@@ -1221,7 +1258,7 @@ def _evaluate_timeline_window(
 
         # 其余必到角色缺失：4 档降级 SKIP / DROP_OPTIONAL / SUBSTITUTE / MUTATE -> 兜底 INVALIDATED
         if missing_req:
-            req_policy = str(on_missing.get("required") or "INVALIDATED").upper()
+            req_policy = str(on_missing.get("required") or on_missing.get("policy") or "INVALIDATED").upper()
             if req_policy == "SKIP":
                 events_state[eid] = "skipped"
                 clear_preparing_record(shadow, eid)
@@ -1246,6 +1283,12 @@ def _evaluate_timeline_window(
                 alt = on_missing.get("alt_variant") or {}
                 events_state[eid] = "mutated"
                 clear_preparing_record(shadow, eid)
+                if alt.get("set_flags"):
+                    wf = shadow.setdefault("world_flags", [])
+                    for fl in alt["set_flags"]:
+                        s_fl = str(fl).strip()
+                        if s_fl and s_fl not in wf:
+                            wf.append(s_fl)
                 _bump_divergence(shadow, state, div_delta, source="passive_event", day=cur_day)
                 if alt.get("surface_clue"):
                     _register_fact(
@@ -1319,6 +1362,12 @@ def _evaluate_timeline_window(
                     alt = on_missing.get("alt_variant") or {}
                     events_state[eid] = "mutated"
                     clear_preparing_record(shadow, eid)
+                    if alt.get("set_flags"):
+                        wf = shadow.setdefault("world_flags", [])
+                        for fl in alt["set_flags"]:
+                            s_fl = str(fl).strip()
+                            if s_fl and s_fl not in wf:
+                                wf.append(s_fl)
                     _bump_divergence(shadow, state, div_delta)
                     if alt.get("surface_clue"):
                         _register_fact(
@@ -1454,6 +1503,219 @@ def _weighted_sample_without_replacement(
                 break
         chosen.append(pool.pop(selected_idx)[0])
     return chosen
+
+
+def auto_settle_stale_shadow_jobs(
+    state: dict[str, Any],
+    shadow: dict[str, Any],
+    locations: dict[str, dict[str, Any]],
+    cur_day: int,
+    cur_slot: str,
+    *,
+    session_id: str = DEFAULT_SESSION_ID,
+    max_age_slots: int = 2,
+    max_keep_fresh: int = 4,
+    rng: random.Random | None = None,
+) -> list[dict[str, Any]]:
+    """
+    自动兜底轻结算过期或积压的 pending_shadow_jobs，防止网页/导演端漏交 shadow_acts 导致幕后停摆：
+    - 严守信息迷雾：所有自动登记的痕迹绝不泄露任何角色真名或职阶；
+    - 保留最新 max_keep_fresh 条未过期工单给导演 AI 细演。
+    """
+    pending_jobs: list[dict[str, Any]] = list(shadow.get("pending_shadow_jobs") or [])
+    if not pending_jobs:
+        return []
+
+    r = rng or random.Random()
+    cur_abs = slot_to_absolute_index(cur_day, cur_slot)
+    alive_set = set(state.get("alive_servants") or []) | set(state.get("alive_masters") or [])
+    player_cur_loc = str(state.get("glo_location") or "").strip()
+    turn_no = int(state.get("glo_turn", 0))
+    actors = shadow.setdefault("actors", {})
+
+    to_settle: list[dict[str, Any]] = []
+    fresh_jobs: list[dict[str, Any]] = []
+    for j in pending_jobs:
+        j_day = int(j.get("day", cur_day))
+        j_slot = str(j.get("time_slot") or cur_slot)
+        j_abs = slot_to_absolute_index(j_day, j_slot)
+        if (cur_abs - j_abs) >= max_age_slots:
+            to_settle.append(j)
+        else:
+            fresh_jobs.append(j)
+
+    if len(fresh_jobs) > max_keep_fresh:
+        overflow = len(fresh_jobs) - max_keep_fresh
+        to_settle.extend(fresh_jobs[:overflow])
+        fresh_jobs = fresh_jobs[overflow:]
+
+    if not to_settle:
+        return []
+
+    settled: list[dict[str, Any]] = []
+    for job in to_settle:
+        char_id = str(job.get("char_id") or "").strip()
+        if not char_id or (alive_set and char_id not in alive_set):
+            continue
+
+        actor_meta = actors.setdefault(char_id, {
+            "location_id": str(job.get("current_location") or ""),
+            "activity_weight": 0.5,
+            "is_player": False,
+            "released_to_sandbox": False,
+            "last_acted_slot": -1,
+            "hidden_wounds": [],
+        })
+        from_loc = str(actor_meta.get("location_id") or job.get("current_location") or "")
+        hb = str(actor_meta.get("home_base") or job.get("home_base") or "").strip()
+        cands = [
+            str(x).strip()
+            for x in (job.get("candidate_locations") or [])
+            if str(x).strip() and (not locations or str(x).strip() in locations)
+        ]
+
+        if job.get("return_home_hint") and hb and (not locations or hb in locations) and not actor_meta.get("base_lost"):
+            target_loc = hb
+        else:
+            non_player_cands = [c for c in cands if c != player_cur_loc]
+            pool = non_player_cands or cands
+            other_pool = [c for c in pool if c != from_loc]
+            pick_pool = other_pool or pool
+            target_loc = r.choice(pick_pool) if pick_pool else from_loc
+
+        j_day = int(job.get("day", cur_day))
+        j_slot = str(job.get("time_slot") or cur_slot)
+        j_abs = slot_to_absolute_index(j_day, j_slot)
+        actor_meta["location_id"] = target_loc
+        actor_meta["last_acted_slot"] = j_abs
+        actor_meta["away_slots"] = 0
+
+        loc_info = locations.get(target_loc) or {}
+        loc_name = str(loc_info.get("name") or target_loc or "某处")
+        co_actors = [str(x).strip() for x in (job.get("co_actors") or []) if str(x).strip()]
+        involved = list(dict.fromkeys([char_id] + co_actors))
+        clash_verdict = job.get("clash_verdict")
+        created_facts: list[dict[str, Any]] = []
+        encounter_type = "patrol_trace"
+
+        if isinstance(clash_verdict, dict):
+            encounter_type = str(clash_verdict.get("encounter_type") or "fierce_clash")
+            loser_id = str(clash_verdict.get("loser") or "").strip()
+            if loser_id and clash_verdict.get("loser_wound_part") and loser_id in actors:
+                actors[loser_id].setdefault("hidden_wounds", []).append({
+                    "part": clash_verdict["loser_wound_part"],
+                    "severity": clash_verdict.get("severity", "light"),
+                    "day": j_day,
+                    "time_slot": j_slot,
+                })
+            div_delta = 0
+            if clash_verdict.get("np_released") and loc_info.get("concealment") == "low":
+                shadow["gas_leak_count"] = int(shadow.get("gas_leak_count", 0)) + 1
+                div_delta = 5
+            elif clash_verdict.get("major_upset"):
+                div_delta = 4
+            if div_delta:
+                _bump_divergence(shadow, state, div_delta)
+
+            created_facts.append(_register_fact(
+                shadow,
+                location_id=target_loc,
+                entity_ids=involved,
+                visibility="surface",
+                encounter_type=encounter_type,
+                clue=f"{loc_name}一带曾传来短暂而凌厉的异样动静，随后迅速重归寂静。",
+                day=j_day,
+                time_slot=j_slot,
+                turn_no=turn_no,
+                priority=2,
+                terrain_tags=list(loc_info.get("tags") or []),
+                outcome_band=clash_verdict.get("band"),
+                np_released=bool(clash_verdict.get("np_released", False)),
+                source_event=job.get("event_id"),
+            ))
+            created_facts.append(_register_fact(
+                shadow,
+                location_id=target_loc,
+                entity_ids=involved,
+                visibility="deep",
+                encounter_type=encounter_type,
+                clue=f"{loc_name}暗处残留微弱魔力交错的余波与急促撤离的足迹。",
+                day=j_day,
+                time_slot=j_slot,
+                turn_no=turn_no,
+                priority=2,
+                terrain_tags=list(loc_info.get("tags") or []),
+                outcome_band=clash_verdict.get("band"),
+                np_released=bool(clash_verdict.get("np_released", False)),
+                source_event=job.get("event_id"),
+            ))
+        elif str(job.get("kind") or "") == "timeline_offscreen" or r.random() < 0.35:
+            created_facts.append(_register_fact(
+                shadow,
+                location_id=target_loc,
+                entity_ids=involved,
+                visibility="surface",
+                encounter_type="patrol_trace",
+                clue=f"{loc_name}附近偶有行色匆匆的生面孔短暂停留后隐入暗巷。",
+                day=j_day,
+                time_slot=j_slot,
+                turn_no=turn_no,
+                priority=1,
+                terrain_tags=list(loc_info.get("tags") or []),
+                source_event=job.get("event_id"),
+            ))
+
+        if not actor_meta.get("is_player") and target_loc and target_loc != player_cur_loc:
+            k_entry = (shadow.get("known_player_locations") or {}).get(target_loc)
+            if isinstance(k_entry, dict) and k_entry.get("active", True):
+                by_map = k_entry.get("by_actors") or {}
+                if char_id in by_map:
+                    by_map.pop(char_id, None)
+                    if not by_map:
+                        k_entry["active"] = False
+
+        action_summary = (
+            f"在{loc_name}一带与不明势力短暂交手后迅速撤离"
+            if isinstance(clash_verdict, dict)
+            else f"自{locations.get(from_loc, {}).get('name', from_loc) if from_loc else '暗处'}悄然转往{loc_name}巡查动向"
+        )
+        append_npc_chronicle(
+            char_id,
+            {
+                "job_id": job.get("job_id"),
+                "char_id": char_id,
+                "co_actors": co_actors,
+                "day": j_day,
+                "time_slot": j_slot,
+                "turn_no": turn_no,
+                "from_location": from_loc,
+                "target_location": target_loc,
+                "encounter_type": encounter_type,
+                "action_summary": action_summary,
+                "auto_settled": True,
+                "clash_verdict": clash_verdict,
+                "fact_ids": [f["fact_id"] for f in created_facts],
+            },
+            session_id=session_id,
+        )
+        shadow.setdefault("shadow_log", []).append({
+            "kind": "auto_settle_shadow_job",
+            "char_id": char_id,
+            "day": j_day,
+            "time_slot": j_slot,
+            "target_location": target_loc,
+            "encounter_type": encounter_type,
+            "fact_ids": [f["fact_id"] for f in created_facts],
+        })
+        settled.append({
+            "job_id": job.get("job_id"),
+            "char_id": char_id,
+            "target_location": target_loc,
+            "fact_ids": [f["fact_id"] for f in created_facts],
+        })
+
+    shadow["pending_shadow_jobs"] = fresh_jobs
+    return settled
 
 
 def tick_world_shadow(
@@ -1611,6 +1873,19 @@ def tick_world_shadow(
                 )
             )
         rem_bucket = int(shadow.get("shadow_hour_bucket", 0))
+
+    # 自动轻结算过期或积压的幕后工单，避免导演端漏交 shadow_acts 导致 NPC 长期锁死
+    auto_settled = auto_settle_stale_shadow_jobs(
+        state,
+        shadow,
+        locations,
+        cur_day,
+        cur_slot,
+        session_id=sid,
+        max_age_slots=2,
+        max_keep_fresh=4,
+        rng=roller,
+    )
 
     # 零 Token 静默回巢引力：防止 bound / tethered / 低活跃(<=0.4) 幕后角色离巢后长期卡死在街头
     actors: dict[str, dict[str, Any]] = shadow.get("actors") or {}
@@ -1908,6 +2183,7 @@ def tick_world_shadow(
         "dream_sync_triggered": dream_triggered,
         "silent_returns": silent_returns,
         "rolled_jobs": rolled_jobs,
+        "auto_settled_jobs": auto_settled,
         "faded_count": faded_count,
     }
 
@@ -2524,28 +2800,53 @@ def _resolve_contracted_pair(state: dict[str, Any]) -> tuple[str, str, dict[str,
         return master_id, servant_id, bond_entry
 
     master_id = str(state.get("master_id") or "player_master").strip()
+    war_roster = state.get("war_roster") if isinstance(state.get("war_roster"), dict) else {}
+    wr_slots = war_roster.get("slots") if isinstance(war_roster.get("slots"), dict) else {}
+    wr_masters = war_roster.get("masters") if isinstance(war_roster.get("masters"), dict) else {}
     servant_id = ""
-    # 1. 优先从 slot_bindings 匹配玩家御主契约槽位
-    for _, slot in slot_bindings.items():
-        if not isinstance(slot, dict):
-            continue
-        bound_master = str(slot.get("master_id") or slot.get("master") or "").strip()
-        bound_srv = str(slot.get("servant_id") or slot.get("servant") or slot.get("char_id") or "").strip()
-        if bound_master == master_id and bound_srv and bound_srv in alive_servants:
-            servant_id = bound_srv
-            break
-    # 2. 次选 bonds 键中仍存活的从者
+    # 1. 优先读取显式 player_servant
+    ps = str(state.get("player_servant") or "").strip()
+    if ps and ps in alive_servants:
+        servant_id = ps
+    # 2. 次选 war_roster.slots 中属于玩家御主的契约席位
+    if not servant_id and wr_slots:
+        for slot in wr_slots.values():
+            if not isinstance(slot, dict):
+                continue
+            origin = str(slot.get("origin") or "").strip().lower()
+            bound_master = str(slot.get("master_id") or "").strip()
+            bound_srv = str(slot.get("servant_id") or "").strip()
+            if bound_srv and bound_srv in alive_servants and (
+                bound_master == master_id or origin in ("player", "midgame_recontract", "midgame_summon")
+            ):
+                servant_id = bound_srv
+                break
+    # 3. 次选 war_roster.masters[master_id].servant_id
+    if not servant_id and isinstance(wr_masters.get(master_id), dict):
+        m_sv = str(wr_masters[master_id].get("servant_id") or "").strip()
+        if m_sv and m_sv in alive_servants:
+            servant_id = m_sv
+    # 4. 兼容旧式 slot_bindings（字典或字符串）
     if not servant_id:
+        sb_ps = str(slot_bindings.get("player_servant") or "").strip()
+        if sb_ps and sb_ps in alive_servants:
+            servant_id = sb_ps
+    if not servant_id:
+        for _, slot in slot_bindings.items():
+            if not isinstance(slot, dict):
+                continue
+            bound_master = str(slot.get("master_id") or slot.get("master") or "").strip()
+            bound_srv = str(slot.get("servant_id") or slot.get("servant") or slot.get("char_id") or "").strip()
+            if bound_master == master_id and bound_srv and bound_srv in alive_servants:
+                servant_id = bound_srv
+                break
+    # 5. 仅在无 war_roster 时（极简单元测试）回退取 bonds 中首个存活从者
+    if not servant_id and (not wr_slots and not wr_masters):
         for cid in bonds:
             c = str(cid).strip()
             if c and c != master_id and c in alive_servants:
                 servant_id = c
                 break
-    # 3. 兼容单局 player_servant 记录
-    if not servant_id:
-        ps = str(state.get("player_servant") or "").strip()
-        if ps and ps in alive_servants:
-            servant_id = ps
     if not servant_id:
         return None
     bond_entry = bonds.get(servant_id) if servant_id in bonds else bonds.get(master_id)
@@ -3288,12 +3589,38 @@ def compute_reachable_timeline_events(
         parts = ev.get("participants") or {}
         req_refs = list(parts.get("required") or [])
         on_missing = ev.get("on_missing") or {}
-        req_policy = str(on_missing.get("required") or "INVALIDATED").upper()
+        req_policy = str(on_missing.get("required") or on_missing.get("policy") or "INVALIDATED").upper()
         missing_permanent = False
+        war_roster_cnt = state.get("war_roster") or {}
+        war_slots_cnt = {
+            str(k).lower(): v
+            for k, v in ((war_roster_cnt.get("slots") or {}).items())
+            if isinstance(v, dict)
+        }
         for ref in req_refs:
             r_str = str(ref)
             if r_str.startswith("slot:"):
                 slot_key = r_str.split(":", 1)[1].strip().lower()
+                slot_info = war_slots_cnt.get(slot_key)
+                if slot_info is not None:
+                    origin = str(slot_info.get("origin") or "").strip().lower()
+                    sv_id = str(slot_info.get("servant_id") or "").strip()
+                    slot_mid = str(slot_info.get("master_id") or "").strip()
+                    if origin and origin not in _CANON_SLOT_ORIGINS:
+                        if origin == "player_servant":
+                            p_mid = str(state.get("master_id") or "").strip()
+                            m_meta = ((war_roster_cnt.get("masters") or {}).get(slot_mid)) or {}
+                            m_status = str(m_meta.get("status") or "").strip().upper()
+                            if not (slot_mid and slot_mid != "player_master" and slot_mid == p_mid and m_status != "DISPLACED"):
+                                missing_permanent = True
+                                break
+                        else:
+                            missing_permanent = True
+                            break
+                    elif sv_id and sv_id in permanent_absent and sv_id not in alive_set:
+                        missing_permanent = True
+                        break
+                    continue
                 bindings = {str(k).lower(): v for k, v in (state.get("slot_bindings") or {}).items()}
                 bound = bindings.get(slot_key)
                 if bound and bound in permanent_absent and bound not in alive_set:

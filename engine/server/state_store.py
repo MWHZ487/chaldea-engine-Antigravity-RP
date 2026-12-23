@@ -43,6 +43,16 @@ SLOT_DEFAULT_HOUR: dict[str, int] = {
     "黄昏": 17,
     "深夜": 22,
 }
+TIME_SLOT_ALIASES: dict[str, str] = {
+    "黎明": "清晨", "破晓": "清晨", "拂晓": "清晨", "早晨": "清晨", "早上": "清晨",
+    "晨间": "清晨", "清早": "清晨", "晨": "清晨", "早": "清晨",
+    "上午": "午后", "正午": "午后", "中午": "午后", "晌午": "午后", "白昼": "午后",
+    "白天": "午后", "日间": "午后", "午间": "午后", "下午": "午后", "午": "午后",
+    "傍晚": "黄昏", "日暮": "黄昏", "薄暮": "黄昏", "日落": "黄昏", "夕阳": "黄昏",
+    "暮色": "黄昏", "晚霞": "黄昏",
+    "入夜": "深夜", "夜晚": "深夜", "夜间": "深夜", "晚上": "深夜", "夜里": "深夜",
+    "子夜": "深夜", "午夜": "深夜", "半夜": "深夜", "凌晨": "深夜", "夜": "深夜",
+}
 BODY_PARTS: tuple[str, ...] = (
     "head", "chest", "left_arm", "right_arm", "legs", "feet", "attire"
 )
@@ -228,6 +238,19 @@ def hour_to_time_slot(hour: int) -> str:
     if 16 <= h <= 18:
         return "黄昏"
     return "深夜"
+
+
+def normalize_time_slot(raw_slot: Any, hour: Any = None) -> str | None:
+    """将时段值归一到 4 档标准 TIME_SLOTS；支持常见中文近义词与 hour 精确推算，无法识别时返回 None。"""
+    s = str(raw_slot or "").strip()
+    if s in TIME_SLOTS:
+        return s
+    has_valid_hour = isinstance(hour, int) and not isinstance(hour, bool) and 0 <= hour <= 23
+    if (not s or s in TIME_SLOT_ALIASES) and has_valid_hour:
+        return hour_to_time_slot(hour)
+    if s in TIME_SLOT_ALIASES:
+        return TIME_SLOT_ALIASES[s]
+    return None
 
 
 def format_hour(hour: int) -> str:

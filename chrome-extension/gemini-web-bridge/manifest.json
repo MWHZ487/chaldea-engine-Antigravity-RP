@@ -3,7 +3,7 @@
   "name": "Chaldea Engine · Gemini 网页桥接",
   "version": "2.0.0",
   "description": "纯 Gemini 网页版极简专版桥接扩展：零切屏连接本地 Chaldea Engine (8765)，支持 Skill 兼容、全/半自动切换、防风控节流与零重发救命重抓。",
-  "permissions": ["tabs", "storage"],
+  "permissions": ["tabs", "storage", "scripting"],
   "host_permissions": [
     "https://gemini.google.com/*",
     "http://127.0.0.1:8765/*",

@@ -26,11 +26,15 @@ async function setPrefs(patch) {
 }
 
 async function getSessionState() {
-  return chrome.storage.session.get({ activeJob: null, lastSendAt: 0 });
+  return chrome.storage.session.get({ activeJob: null, lastSendAt: 0, lastDispatch: null });
 }
 
 async function setActiveJob(job) {
   await chrome.storage.session.set({ activeJob: job });
+}
+
+async function setLastDispatch(item) {
+  await chrome.storage.session.set({ lastDispatch: item });
 }
 
 async function markSentNow() {
@@ -104,7 +108,32 @@ async function broadcastPrefsToStageTabs(prefs) {
   });
 }
 
+async function pingGeminiTab(tabId) {
+  return new Promise((resolve) => {
+    chrome.tabs.sendMessage(tabId, { type: "GEMINI_PING" }, (resp) => {
+      if (chrome.runtime.lastError || !resp || !resp.ok) {
+        resolve(false);
+        return;
+      }
+      resolve(true);
+    });
+  });
+}
+
+async function ensureGeminiContentScript(tabId) {
+  if (await pingGeminiTab(tabId)) return;
+  await chrome.scripting.executeScript({
+    target: { tabId },
+    files: ["gemini_content.js"],
+  });
+  await new Promise((r) => setTimeout(r, 250));
+  if (!(await pingGeminiTab(tabId))) {
+    throw new Error("无法注入或连接 Gemini 内容脚本，请刷新 Gemini 标签页后重试");
+  }
+}
+
 async function dispatchPromptToGemini(geminiTabId, turnToken, promptText, autoSend) {
+  await ensureGeminiContentScript(geminiTabId);
   return new Promise((resolve, reject) => {
     chrome.tabs.sendMessage(
       geminiTabId,
@@ -126,6 +155,7 @@ async function dispatchPromptToGemini(geminiTabId, turnToken, promptText, autoSe
 }
 
 async function grabLatestFromGeminiTab(geminiTabId) {
+  await ensureGeminiContentScript(geminiTabId);
   return new Promise((resolve, reject) => {
     chrome.tabs.sendMessage(geminiTabId, { type: "GEMINI_GRAB_LATEST" }, (resp) => {
       if (chrome.runtime.lastError) {
@@ -142,6 +172,7 @@ async function grabLatestFromGeminiTab(geminiTabId) {
 }
 
 async function startBridgeTurn(stageTabId, eventName, playerText) {
+  await setLastDispatch({ eventName, playerText });
   const { activeJob } = await getSessionState();
   if (activeJob && Date.now() - Number(activeJob.startedAt || 0) < JOB_STALE_MS) {
     sendToStageTab(stageTabId, {
@@ -338,10 +369,17 @@ async function handleNewChat(senderTabId) {
     await setActiveJob(null);
     const gTabs = await chrome.tabs.query({ url: "https://gemini.google.com/*" });
     if (gTabs && gTabs.length > 0) {
-      await chrome.tabs.update(gTabs[0].id, { url: GEMINI_URL, active: false });
+      const curUrl = String(gTabs[0].url || "").replace(/\/+$/, "");
+      if (curUrl === GEMINI_URL) {
+        await chrome.tabs.reload(gTabs[0].id);
+      } else {
+        await chrome.tabs.update(gTabs[0].id, { url: GEMINI_URL, active: false });
+      }
       await waitForTabComplete(gTabs[0].id);
+      await ensureGeminiContentScript(gTabs[0].id).catch(() => {});
     } else {
-      await ensureGeminiTab(false);
+      const created = await ensureGeminiTab(false);
+      await ensureGeminiContentScript(created.id).catch(() => {});
     }
     await fetch(`${ENGINE_BASE}/api/web_bridge/reset_context`, { method: "POST" }).catch(() => {});
     const prefs = await setPrefs({ chatTurnCount: 0 });
@@ -355,6 +393,33 @@ async function handleNewChat(senderTabId) {
     sendToStageTab(targetStageId, { status: "error", message: errMsg });
     return { ok: false, error: errMsg };
   }
+}
+
+async function handleResendLast(senderTabId) {
+  const stageTabs = await chrome.tabs.query({ url: ["http://127.0.0.1:8765/*", "http://localhost:8765/*"] });
+  const targetStageId = senderTabId || (stageTabs && stageTabs[0] ? stageTabs[0].id : null);
+  await setActiveJob(null);
+  const { lastDispatch } = await getSessionState();
+  let eventName = "";
+  let playerText = "";
+  if (lastDispatch && lastDispatch.eventName) {
+    eventName = lastDispatch.eventName;
+    playerText = lastDispatch.playerText || "";
+  } else {
+    const eng = await fetch(`${ENGINE_BASE}/api/web_bridge/status`).then((r) => r.json()).catch(() => ({ ok: false }));
+    if (eng.ok && eng.phase === "ACTIVE" && Number(eng.turn_no || 0) === 0) {
+      eventName = "genesis_complete";
+      playerText = "开团：创世已完成，请严格按玩家设定直接写出第 1 幕（附带 3 项 choices 选项）并落账。";
+    } else {
+      sendToStageTab(targetStageId, {
+        status: "error",
+        message: "当前没有可重发的回合，请在舞台点击行动选项或输入行动。",
+      });
+      return { ok: false };
+    }
+  }
+  await startBridgeTurn(targetStageId, eventName, playerText);
+  return { ok: true };
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
@@ -379,7 +444,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       sendToStageTab(activeJob.stageTabId, {
         status: "waiting_manual",
         eventName: activeJob.eventName,
-        message: "半自动：提示词已填入后台 Gemini 输入框，请切过去点发送，回复完成后自动抓回落盘。",
+        message: msg.message || "半自动：提示词已填入后台 Gemini 输入框，请切过去点发送，回复完成后自动抓回落盘。",
       });
     });
     sendResponse({ ok: true });
@@ -394,6 +459,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   if (msg.type === "BRIDGE_GRAB_LATEST" || msg.type === "POPUP_GRAB_LATEST") {
     handleGrabLatest(senderTabId).then((res) => sendResponse(res));
+    return true;
+  }
+
+  if (msg.type === "BRIDGE_RESEND_LAST" || msg.type === "POPUP_RESEND_LAST") {
+    handleResendLast(senderTabId).then((res) => sendResponse(res));
     return true;
   }
 

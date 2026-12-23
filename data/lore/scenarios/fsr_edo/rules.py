@@ -397,6 +397,9 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "canon_class": "Caster",
             "canon_servant_id": "hieda_no_are",
             "pre_summoned": "caster" in pre_slots,
+            "scheduled_day": -15,
+            "scheduled_hour": 22,
+            "summon_location": "kanei_ji",
             "relic_name": "古事记秘卷",
             "relic_keywords": ["古事记", "稗田", "言灵", "阴阳"],
             "allow_reassign": True,
@@ -415,6 +418,9 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "canon_class": "Rider",
             "canon_servant_id": "ushi_gozen",
             "pre_summoned": "rider" in pre_slots,
+            "scheduled_day": -7,
+            "scheduled_hour": 22,
+            "summon_location": "kanda",
             "relic_name": "牛王神牌残片",
             "relic_keywords": ["丑御前", "源赖光", "牛头天王", "雷"],
             "allow_reassign": True,
@@ -433,6 +439,9 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "canon_class": "Assassin",
             "canon_servant_id": "koga_saburo",
             "pre_summoned": "assassin" in pre_slots,
+            "scheduled_day": -5,
+            "scheduled_hour": 22,
+            "summon_location": "yokosuka",
             "relic_name": "甲贺地穴蛇鳞",
             "relic_keywords": ["甲贺", "三郎", "忍术", "蛇"],
             "allow_reassign": True,
@@ -451,6 +460,9 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "canon_class": "Archer",
             "canon_servant_id": "zhou_yu",
             "pre_summoned": "archer" in pre_slots,
+            "scheduled_day": -4,
+            "scheduled_hour": 22,
+            "summon_location": "shinagawa_port",
             "relic_name": "江东铁羽扇残羽",
             "relic_keywords": ["周瑜", "赤壁", "孙吴", "羽扇", "江东"],
             "allow_reassign": True,
@@ -469,6 +481,9 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "canon_class": "Lancer",
             "canon_servant_id": "jeanne_darc",
             "pre_summoned": "lancer" in pre_slots,
+            "scheduled_day": -2,
+            "scheduled_hour": 22,
+            "summon_location": "zojo_ji",
             "relic_name": "岛原焦十字架",
             "relic_keywords": ["贞德", "圣女", "奥尔良", "旗帜", "黑焰", "岛原"],
             "allow_reassign": True,
@@ -488,6 +503,9 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "canon_class": "Berserker",
             "canon_servant_id": "miyamoto_musashi",
             "pre_summoned": "berserker" in pre_slots,
+            "scheduled_day": -1,
+            "scheduled_hour": 22,
+            "summon_location": "yoshiwara_miuraya",
             "relic_name": "漂流木刀断柄",
             "relic_keywords": ["武藏", "二天一流", "五轮", "剑豪"],
             "allow_reassign": True,
@@ -507,6 +525,9 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "canon_class": "Saber",
             "canon_servant_id": "yamato_takeru",
             "pre_summoned": "saber" in pre_slots,
+            "scheduled_day": 1,
+            "scheduled_hour": 22,
+            "summon_location": "asakusa",
             "reserved_slot": True,
             "relic_name": "浅草剑意共鸣",
             "relic_keywords": ["日本武尊", "天丛云", "草薙", "八岐"],
@@ -529,12 +550,17 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
     ):
         eff_non_slot.discard(ctx.player_servant_id)
 
+    should_defer = (
+        ctx.worldline_mode in ("LOOSE", "SANDBOX")
+        and any(not s.get("pre_summoned") for s in canon_specs)
+    )
     sdk.run_domino_roster_settlement(
         ctx,
         canon_specs,
         allow_reassign=allow_reassign,
         allow_dup=allow_dup,
         extra_non_slot_servants=eff_non_slot,
+        defer_future_summons=should_defer,
         seed=ctx.payload.get("roster_seed"),
     )
 

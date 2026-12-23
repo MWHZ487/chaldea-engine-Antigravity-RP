@@ -37,6 +37,8 @@ from director_bridge import director_manager, list_available_models
 from lint_engine import validate_commit_turn
 from lore_loader import (
     _resolve_worldbook_entries,
+    describe_bond_stage,
+    describe_romance_stage,
     evaluate_auto_worldbook_unlocks,
     get_lore,
     get_world_lore,
@@ -95,6 +97,7 @@ from state_store import (
     hour_to_time_slot,
     is_consumed_clash,
     load_state,
+    normalize_time_slot,
     load_world_shadow,
     reset_runtime_state,
     save_state,
@@ -914,6 +917,7 @@ async def run_commit_turn(
     newly_revealed: list[str] = []
     pending_wb_unlocks: list[dict[str, str]] = []
     pending_withdrawals: list[dict[str, Any]] = []
+    bond_before_snap: dict[str, tuple[dict[str, Any], dict[str, str] | None, dict[str, Any]]] = {}
 
     for ev in events:
         etype = ev["type"]
@@ -932,7 +936,7 @@ async def run_commit_turn(
                 state["glo_day"] = new_day
                 state["glo_hour"] = new_hour
                 state["glo_time"] = new_slot
-            else:
+            elif ev.get("advance_slots") is not None:
                 steps = int(ev["advance_slots"])
                 total_adv += steps
                 new_day, new_slot = advance_day_and_slot(
@@ -943,6 +947,18 @@ async def run_commit_turn(
                 state["glo_day"] = new_day
                 state["glo_time"] = new_slot
                 state["glo_hour"] = SLOT_DEFAULT_HOUR.get(new_slot, 22)
+            elif ev.get("day") is not None or ev.get("hour") is not None:
+                cur_d = int(state["glo_day"]) if state.get("glo_day") is not None else 1
+                cur_h = int(state["glo_hour"]) if state.get("glo_hour") is not None else SLOT_DEFAULT_HOUR.get(str(state.get("glo_time", "深夜")), 22)
+                norm_ev_slot = normalize_time_slot(ev.get("time_slot"), hour=ev.get("hour"))
+                tgt_d = int(ev["day"]) if ev.get("day") is not None else cur_d
+                tgt_h = int(ev["hour"]) % 24 if ev.get("hour") is not None else (SLOT_DEFAULT_HOUR[norm_ev_slot] if norm_ev_slot in TIME_SLOTS else cur_h)
+                delta_h = max(0, hour_to_absolute_index(tgt_d, tgt_h) - hour_to_absolute_index(cur_d, cur_h))
+                used_hours_adv = True
+                total_adv_hours += delta_h
+                state["glo_day"] = tgt_d
+                state["glo_hour"] = tgt_h
+                state["glo_time"] = normalize_time_slot(ev.get("time_slot"), hour=tgt_h) or hour_to_time_slot(tgt_h)
         elif etype == "entity_enter":
             eid = ev["entity_id"]
             if eid not in present:
@@ -1003,6 +1019,19 @@ async def run_commit_turn(
                     "trust": 15, "respect": 15, "affection": 10,
                     "understanding": 5, "awe": 0, "betrayal_risk": 10,
                 })
+                _p = {}
+                pf_path = get_session_dir(sid) / "characters" / eid / "profile.json"
+                if pf_path.is_file():
+                    try:
+                        _p = json.loads(pf_path.read_text(encoding="utf-8"))
+                    except Exception:
+                        _p = {}
+                if eid not in bond_before_snap:
+                    bond_before_snap[eid] = (
+                        describe_bond_stage(b_entry),
+                        describe_romance_stage(b_entry, _p),
+                        _p,
+                    )
                 raw_step = _BOND_DELTA_MAP[delta_tag]
                 cur_diff = str(state.get("difficulty") or "STANDARD").strip().upper()
                 # 按难度加权羁绊与背叛代价：硬核/绝望下赢得信任更难、触雷与背叛风险飙升更快
@@ -1013,13 +1042,6 @@ async def run_commit_turn(
                         raw_step *= {"HARDCORE": 0.85, "DESPAIR": 0.70}.get(cur_diff, 1.0)
                 else:
                     w_val = 0.2
-                    _p = {}
-                    pf_path = get_session_dir(sid) / "characters" / eid / "profile.json"
-                    if pf_path.is_file():
-                        try:
-                            _p = json.loads(pf_path.read_text(encoding="utf-8"))
-                        except Exception:
-                            _p = {}
                     if dim == "romance":
                         _ROMANCE_DELTA_MAP = {
                             "up_small": 2.0,
@@ -1129,8 +1151,9 @@ async def run_commit_turn(
 
     state["present_entities"] = present
     state["glo_location"] = scene["location_id"]
-    if scene.get("time_slot"):
-        state["glo_time"] = scene["time_slot"]
+    norm_scene_slot = normalize_time_slot(scene.get("time_slot"), hour=scene.get("hour"))
+    if norm_scene_slot:
+        state["glo_time"] = norm_scene_slot
     elif scene.get("hour") is not None:
         state["glo_time"] = hour_to_time_slot(int(scene["hour"]))
     # AI 直接输出 scene.day / scene.hour 时以 AI 输出为准（支持 Day <= 0），并自动推导推进了多少小时给暗箱
@@ -1360,6 +1383,35 @@ async def run_commit_turn(
 
     save_state(state)
 
+    relationship_transitions: list[dict[str, Any]] = []
+    for eid, (before_bond_desc, before_rom_desc, prof_dict) in bond_before_snap.items():
+        after_entry = (state.get("bonds") or {}).get(eid)
+        after_bond_desc = describe_bond_stage(after_entry)
+        after_rom_desc = describe_romance_stage(after_entry, prof_dict)
+        if after_bond_desc["label"] != before_bond_desc["label"]:
+            relationship_transitions.append({
+                "char_id": eid,
+                "track": "bond",
+                "from": before_bond_desc["label"],
+                "to": after_bond_desc["label"],
+                "cue": after_bond_desc["cue"],
+            })
+        if after_bond_desc["high_betrayal"] != before_bond_desc["high_betrayal"]:
+            relationship_transitions.append({
+                "char_id": eid,
+                "track": "betrayal",
+                "active": after_bond_desc["high_betrayal"],
+                "cue": after_bond_desc["betrayal_warning"] or "背叛警戒解除",
+            })
+        if before_rom_desc is not None and after_rom_desc is not None and after_rom_desc["label"] != before_rom_desc["label"]:
+            relationship_transitions.append({
+                "char_id": eid,
+                "track": "romance",
+                "from": before_rom_desc["label"],
+                "to": after_rom_desc["label"],
+                "cue": after_rom_desc["cue"],
+            })
+
     # 4. 写 run_log（仅 scene）并静默归档进局内 SQLite 记忆库
     turn_deaths = [str(rep["killed_entity"]) for rep in known_clash_reports if rep.get("death_verdict") and rep.get("killed_entity")]
     append_run_log({
@@ -1371,9 +1423,18 @@ async def run_commit_turn(
         "summary": summary,
         "clash_ids": clash_ids,
         "events": [
-            {"type": "vfx_cue", "vfx_id": ev.get("vfx_id", "")}
+            (
+                {"type": "vfx_cue", "vfx_id": ev.get("vfx_id", "")}
+                if ev.get("type") == "vfx_cue"
+                else {
+                    "type": "bond_shift",
+                    "entity_id": str(ev.get("entity_id") or ""),
+                    "dimension": str(ev.get("dimension") or ""),
+                    "delta": str(ev.get("delta") or ""),
+                }
+            )
             for ev in events
-            if ev.get("type") == "vfx_cue"
+            if ev.get("type") in ("vfx_cue", "bond_shift")
         ],
         "deaths": turn_deaths,
         "seal_used": consumed_seal is not None,
@@ -1580,6 +1641,8 @@ async def run_commit_turn(
         resp["ending_signal_hint"] = ending_signal_hint
     if newly_unlocked_wb:
         resp["worldbook_unlocked"] = newly_unlocked_wb
+    if relationship_transitions:
+        resp["relationship_transitions"] = relationship_transitions
     return resp
 
 
@@ -3400,18 +3463,23 @@ async def get_session_archive_api():
     if state.get("player_servant"):
         player_servant_ids.add(str(state["player_servant"]).strip())
     if player_master_id and isinstance(war_roster, dict):
-        m_entry = war_roster.get(player_master_id) or {}
-        if isinstance(m_entry, dict):
-            if m_entry.get("servant_id"):
-                player_servant_ids.add(str(m_entry["servant_id"]).strip())
-            for sid_item in (m_entry.get("servant_ids") or m_entry.get("servants") or []):
-                if sid_item:
-                    player_servant_ids.add(str(sid_item).strip())
-        # 同时反查 war_roster 中任意 master_id 指向玩家的条目
-        for _k, _v in war_roster.items():
-            if isinstance(_v, dict) and str(_v.get("master_id") or "").strip() == player_master_id:
-                if _v.get("servant_id"):
-                    player_servant_ids.add(str(_v["servant_id"]).strip())
+        masters_map = war_roster.get("masters") if isinstance(war_roster.get("masters"), dict) else {}
+        slots_map = war_roster.get("slots") if isinstance(war_roster.get("slots"), dict) else {}
+        for m_entry in (masters_map.get(player_master_id), war_roster.get(player_master_id)):
+            if isinstance(m_entry, dict):
+                if m_entry.get("servant_id"):
+                    player_servant_ids.add(str(m_entry["servant_id"]).strip())
+                for sid_item in (m_entry.get("servant_ids") or m_entry.get("servants") or []):
+                    if sid_item:
+                        player_servant_ids.add(str(sid_item).strip())
+        for container in (slots_map, masters_map, war_roster):
+            for _k, _v in container.items():
+                if isinstance(_v, dict) and str(_v.get("master_id") or "").strip() == player_master_id:
+                    if _v.get("servant_id"):
+                        player_servant_ids.add(str(_v["servant_id"]).strip())
+                    for sid_item in (_v.get("servant_ids") or _v.get("servants") or []):
+                        if sid_item:
+                            player_servant_ids.add(str(sid_item).strip())
 
     is_servant_start = state.get("start_mode") in ("servant", "inherit_servant")
     player_sv_id = str(state.get("player_servant") or "").strip()

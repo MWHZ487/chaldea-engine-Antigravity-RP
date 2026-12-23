@@ -1,10 +1,16 @@
 /* Chaldea Engine · Gemini 网页版内容脚本 v2（异常早停 + 双模发送 + JSON 完成态检测 + 零重发重抓） */
 
+(() => {
+  if (window.__CHALDEA_GEMINI_CONTENT_V2__) return;
+  window.__CHALDEA_GEMINI_CONTENT_V2__ = true;
+
 function findInputEl() {
   const selectors = [
     'rich-textarea div[contenteditable="true"]',
+    'rich-textarea [contenteditable="true"]',
     'div.ql-editor[contenteditable="true"]',
     'div[contenteditable="true"][role="textbox"]',
+    '[contenteditable="true"][aria-label*="Gemini"]',
     'textarea[aria-label]',
   ];
   for (const sel of selectors) {
@@ -14,17 +20,46 @@ function findInputEl() {
   return null;
 }
 
+async function waitForInputEl(timeoutMs = 12000) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const anomaly = detectAnomaly();
+    if (anomaly) {
+      throw new Error(anomaly.error || anomaly.code || "Gemini 页面异常");
+    }
+    const el = findInputEl();
+    if (el) return el;
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  return null;
+}
+
 function findSendButton() {
   const selectors = [
     "button.send-button",
+    'button[data-test-id="send-button"]',
+    ".send-button-container button",
     'button[aria-label*="Send"]',
     'button[aria-label*="发送"]',
+    'button[aria-label*="提交"]',
     'button[mattooltip*="Send"]',
     'button[mattooltip*="发送"]',
   ];
   for (const sel of selectors) {
     const btn = document.querySelector(sel);
-    if (btn && !btn.disabled && btn.offsetParent !== null) return btn;
+    if (btn && !btn.disabled && btn.getAttribute("aria-disabled") !== "true" && btn.offsetParent !== null) {
+      return btn;
+    }
+  }
+  return null;
+}
+
+async function waitForSendButton(timeoutMs = 1500) {
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    const btn = findSendButton();
+    if (btn) return btn;
+    await new Promise((r) => setTimeout(r, 150));
   }
   return null;
 }
@@ -161,6 +196,7 @@ function getLatestJsonSnapshot() {
 
 function setInputText(el, text) {
   el.focus();
+  if (el.classList) el.classList.remove("ql-blank");
   if (el.tagName === "TEXTAREA") {
     el.value = text;
     el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -173,7 +209,30 @@ function setInputText(el, text) {
     p.textContent = line || "\u200B";
     el.appendChild(p);
   }
-  el.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: text }));
+  el.dispatchEvent(new InputEvent("input", { bubbles: true, cancelable: true, inputType: "insertText", data: text }));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function setInputTextExecCommandFallback(el, text) {
+  el.focus();
+  if (el.classList) el.classList.remove("ql-blank");
+  if (el.tagName === "TEXTAREA") {
+    el.value = text;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    return;
+  }
+  try {
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand("insertText", false, text);
+  } catch {
+    setInputText(el, text);
+    return;
+  }
+  el.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
 async function runPromptAsync(turnToken, promptText, autoSend = true, timeoutMs = 180000) {
@@ -183,7 +242,7 @@ async function runPromptAsync(turnToken, promptText, autoSend = true, timeoutMs 
       chrome.runtime.sendMessage({ type: "GEMINI_TURN_REPLY", turnToken, ok: false, ...anomaly });
       return;
     }
-    const input = findInputEl();
+    const input = await waitForInputEl(12000);
     if (!input) {
       throw new Error("未找到 Gemini 输入框（请确认后台标签页已登录 gemini.google.com）");
     }
@@ -195,13 +254,28 @@ async function runPromptAsync(turnToken, promptText, autoSend = true, timeoutMs 
     await new Promise((r) => setTimeout(r, 350));
 
     if (autoSend) {
-      const sendBtn = findSendButton();
+      let sendBtn = await waitForSendButton(1200);
+      if (!sendBtn) {
+        setInputTextExecCommandFallback(input, promptText);
+        sendBtn = await waitForSendButton(1500);
+      }
       if (sendBtn) {
         sendBtn.click();
       } else {
         input.dispatchEvent(
-          new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true })
+          new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true })
         );
+      }
+      await new Promise((r) => setTimeout(r, 1200));
+      const stillInBox =
+        String(input.innerText || input.value || "").trim().length >= Math.min(40, Math.floor(promptText.length * 0.5));
+      const respGrew = document.querySelectorAll("model-response").length > beforeRespCount;
+      if (stillInBox && !respGrew) {
+        chrome.runtime.sendMessage({
+          type: "GEMINI_WAITING_MANUAL_SEND",
+          turnToken,
+          message: "提示词已填入 Gemini 输入框但未触发自动发送，请切到 Gemini 标签页点一下发送，回复后会自动抓回落盘。",
+        });
       }
     } else {
       chrome.runtime.sendMessage({ type: "GEMINI_WAITING_MANUAL_SEND", turnToken });
@@ -270,6 +344,10 @@ async function grabLatestReply() {
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (!msg || typeof msg !== "object") return false;
+  if (msg.type === "GEMINI_PING") {
+    sendResponse({ ok: true });
+    return false;
+  }
   if (msg.type === "GEMINI_START_TURN") {
     sendResponse({ ok: true });
     runPromptAsync(msg.turnToken, msg.prompt, msg.autoSend !== false);
@@ -283,3 +361,4 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   }
   return false;
 });
+})();

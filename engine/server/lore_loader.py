@@ -726,24 +726,59 @@ def list_facets(
 
 # ==================== get_lore 四步固定组装（只读局内物化档案） ====================
 
+BOND_STAGE_TABLE: tuple[tuple[str, str], ...] = (
+    ("Lv1 初见戒备（公事公办）", "严格保持距离与防备，只论契约与利害，不主动分享私事，对试探保持冷淡或警惕。"),
+    ("Lv2 初步磨合（有限配合）", "承认玩家作为搭档/御主的基本价值，肯配合战术并给出务实建议，但仍严守私人边界与底牌。"),
+    ("Lv3 并肩信赖（显露真性情）", "防备明显松动，会主动替玩家兜底、流露平时藏起的性格棱角或过往执念，态度较初见明显更直率或柔和。"),
+    ("Lv4 生死相托（敞开心扉）", "把玩家视为极少数真正懂自己的人，愿直面自身罪孽、软肋或真正愿望，危急关头本能优先护住玩家。"),
+    ("Lv5 灵魂共鸣（唯一羁绊）", "无条件默契与深层托付，哪怕违背原本处世惯性也愿站在玩家身侧，神态与声线藏着独一无二的偏袒。"),
+)
+HIGH_BETRAYAL_CUE: str = "【高背叛警戒】角色对你的不满或戒心已近临界，表面敷衍下暗藏反水、拒令或倒戈杀意，言辞明显带刺或疏离。"
+ROMANCE_STAGE_CUES: dict[str, str] = {
+    "无恋慕倾向": "无恋慕倾向：严禁平白写脸红、耳根泛红或暧昧肢体接触；若玩家主动撩拨且你确实写出心动/暧昧回应，必须同步提交 bond_shift(dimension='romance')。",
+    "初生好感（偶尔在意）": "初生好感：保持极度克制，外表如常，只允许眼神多停半拍、站距略近或语气微松等极细微反常，绝不动辄脸红娇羞。",
+    "暗生悸动（暧昧试探）": "暗恋克制期：人前依旧维持原人设冷硬/体面，仅在独处或对视过久时偶尔流露耳尖微热、目光轻移、呼吸轻顿等本人未察觉的微动作，切忌频繁脸红或直白调情。",
+    "心意升温（偏爱与拉扯）": "心意升温：克制中透出明显偏爱与试探拉扯，肢体相擦不再立刻抽离，双颊可偶泛浅红，但未到明说表白。",
+    "互明心意（恋人态）": "互明心意（恋人态）：防备已卸，独处时允许主动亲近、搭手与温柔回应，但仍须保留角色本色与声纹。",
+    "深爱执念（生死相托）": "深爱执念：情感浓烈而笃定，视线与步调高度贴近，生死关头愿毫不犹豫相托。",
+}
+
+
 def _bond_stage_index(bond_entry: dict[str, Any] | int | None) -> int:
-    """将 0-5 整数等级或 5 维感情字典映射为阶段索引 0..4（对应 阶段一..阶段五）。"""
+    """将 0-5 整数等级或多维感情字典映射为阶段索引 0..4（四维核心/五维取高 + 恋慕加权）。"""
     if isinstance(bond_entry, int):
         lvl = max(0, min(5, bond_entry))
         return 0 if lvl <= 1 else lvl - 1
     if isinstance(bond_entry, dict):
-        dims = [float(bond_entry.get(k, 0)) for k in ("trust", "respect", "affection", "understanding", "awe")]
-        avg = sum(dims) / len(dims)
-        if avg < 20:
+        core_avg = sum(float(bond_entry.get(k, 0) or 0) for k in ("trust", "respect", "affection", "understanding")) / 4.0
+        avg_5d = sum(float(bond_entry.get(k, 0) or 0) for k in ("trust", "respect", "affection", "understanding", "awe")) / 5.0
+        rom_bonus = min(12.0, max(0.0, float(bond_entry.get("romance", 0) or 0)) * 0.15)
+        score = max(core_avg, avg_5d) + rom_bonus
+        if score < 20:
             return 0
-        if avg < 40:
+        if score < 40:
             return 1
-        if avg < 60:
+        if score < 60:
             return 2
-        if avg < 80:
+        if score < 80:
             return 3
         return 4
     return 0
+
+
+def describe_bond_stage(bond_entry: dict[str, Any] | int | None) -> dict[str, Any]:
+    """返回仅导演可见的定性羁绊阶段与演技控尺（绝不含数值）。"""
+    idx = _bond_stage_index(bond_entry)
+    label, cue = BOND_STAGE_TABLE[idx]
+    betrayal = float(bond_entry.get("betrayal_risk", 0) or 0) if isinstance(bond_entry, dict) else 0.0
+    high_betrayal = betrayal >= 60.0
+    return {
+        "index": idx,
+        "label": label,
+        "cue": cue,
+        "high_betrayal": high_betrayal,
+        "betrayal_warning": HIGH_BETRAYAL_CUE if high_betrayal else None,
+    }
 
 
 def _romance_stage_label(bond_entry: dict[str, Any] | int | None, prof: dict[str, Any] | None = None) -> str | None:
@@ -765,6 +800,17 @@ def _romance_stage_label(bond_entry: dict[str, Any] | int | None, prof: dict[str
     if val < 85:
         return "互明心意（恋人态）"
     return "深爱执念（生死相托）"
+
+
+def describe_romance_stage(
+    bond_entry: dict[str, Any] | int | None,
+    prof: dict[str, Any] | None = None,
+) -> dict[str, str] | None:
+    """返回女性角色定性恋慕阶段与演技控尺；非女性角色返回 None。"""
+    lbl = _romance_stage_label(bond_entry, prof)
+    if lbl is None:
+        return None
+    return {"label": lbl, "cue": ROMANCE_STAGE_CUES.get(lbl, "")}
 
 
 def _slice_facet_by_bond(text: str, bond_entry: dict[str, Any] | int | None) -> str:
@@ -997,18 +1043,43 @@ def get_lore(
     dead_set = set(state.get("dead_servants", [])) | set(state.get("dead_masters", []))
     alive_status = "dead" if char_id in dead_set else ("alive" if char_id in alive_set else "unknown")
 
-    romance_stage = _romance_stage_label(bond_entry, prof)
+    bond_desc = describe_bond_stage(bond_entry)
+    rom_desc = describe_romance_stage(bond_entry, prof)
     romance_somatic = (state.get("romance_somatic") or {}).get(char_id)
     state_facts: dict[str, Any] = {
         "alive_status": alive_status,
         "active_facet": active_facet,
         "bonds": bond_entry,
+        "bond_stage": bond_desc["label"],
+        "bond_cue": bond_desc["cue"],
         "body_status": (state.get("body_status") or {}).get(char_id, {}),
     }
-    if romance_stage is not None:
-        state_facts["romance_stage"] = romance_stage
+    if bond_desc.get("betrayal_warning"):
+        state_facts["betrayal_warning"] = bond_desc["betrayal_warning"]
+    if rom_desc is not None:
+        state_facts["romance_stage"] = rom_desc["label"]
+        state_facts["romance_cue"] = rom_desc["cue"]
         if isinstance(romance_somatic, dict) and romance_somatic:
             state_facts["romance_somatic"] = romance_somatic
+
+    player_own_ids: set[str] = {
+        str(x).strip()
+        for x in (state.get("master_id"), state.get("player_servant"), "player_master", "player_servant")
+        if str(x or "").strip()
+    }
+    for s_info in ((state.get("war_roster") or {}).get("slots") or {}).values():
+        if isinstance(s_info, dict) and str(s_info.get("origin") or "").strip().lower() in ("player", "player_servant", "midgame_recontract"):
+            sv_s = str(s_info.get("servant_id") or "").strip()
+            if sv_s:
+                player_own_ids.add(sv_s)
+    if char_id not in player_own_ids:
+        try:
+            from memory_db import fetch_npc_prior_encounters
+            prior_mem = fetch_npc_prior_encounters(sid, char_id)
+            if prior_mem:
+                state_facts["prior_interaction_memory"] = prior_mem
+        except Exception:
+            pass
 
     return {
         "ok": True,

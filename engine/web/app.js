@@ -6,13 +6,13 @@
  * - 裸浮放大无框无数字令咒 + 回合内阻塞确认弹窗
  */
 
-import { createGenesisLoader } from "./vfx/genesis_loader.js?v=20261222v18";
-import { createGenesisEntry } from "./genesis_entry.js?v=20261222v18";
-import { createInterludeController } from "./interlude.js?v=20261222v18";
-import { COMMAND_SEAL_STYLES, playCommandSealVfx } from "./vfx/command_seal.js?v=20261222v18";
-import { createAudioPlayer } from "./audio_player.js?v=20261222v18";
+import { createGenesisLoader } from "./vfx/genesis_loader.js?v=20261223v24";
+import { createGenesisEntry } from "./genesis_entry.js?v=20261223v24";
+import { createInterludeController } from "./interlude.js?v=20261223v19";
+import { COMMAND_SEAL_STYLES, playCommandSealVfx } from "./vfx/command_seal.js?v=20261223v19";
+import { createAudioPlayer } from "./audio_player.js?v=20261223v19";
 
-const CLIENT_UI_VERSION = "20261222v18";
+const CLIENT_UI_VERSION = "20261223v19";
 const STORAGE_KEY = "chaldea_stage_prefs_v3";
 const SLOTS_KEY = "chaldea_reader_slots_v1";
 
@@ -133,7 +133,7 @@ const FUYUKI_EDGES = [
 ];
 
 const OPENING_PROMPT_STORAGE_KEY = "chaldea_last_opening_prompt_v1";
-const AUTO_PROMPT_ACK_TIMEOUT_MS = 3000;
+const AUTO_PROMPT_ACK_TIMEOUT_MS = 12000;
 let awaitingOpeningReveal = false;
 let openingFallbackTimer = null;
 let pendingOpeningVnRender = false;
@@ -330,6 +330,7 @@ const portraitState = {
   meta: {},
   currentCharId: "",
   currentUrl: "",
+  lastShownSourceIndex: -1,
 };
 
 const EXPRESSION_ALIASES = {
@@ -356,6 +357,9 @@ async function loadPortraitLibrary() {
     portraitState.aliases = data.aliases || {};
     portraitState.meta = data.meta || {};
     portraitState.loaded = true;
+    if (prefs.mode === "vn" && vnCursor.segments.length > 0 && !stageState.activeCgId) {
+      updatePortraitForSegment(vnCursor.segments[vnCursor.index], vnCursor.index);
+    }
     if (Array.isArray(stageState.archiveEntities) && stageState.archiveEntities.length > 0) {
       renderStatusSheet();
     }
@@ -436,36 +440,73 @@ function hidePortrait() {
   portraitImgEl.classList.remove("is-visible", "is-dimmed");
   portraitState.currentCharId = "";
   portraitState.currentUrl = "";
+  portraitState.lastShownSourceIndex = -1;
 }
 
-function updatePortraitForSegment(seg) {
+function doesPortraitReappearInTurn(charId, fromIdx) {
+  if (!charId || !Array.isArray(vnCursor.segments)) return false;
+  for (let i = Math.max(0, Number(fromIdx || 0) + 1); i < vnCursor.segments.length; i += 1) {
+    const s = vnCursor.segments[i];
+    if (!s) continue;
+    if (s.hide_portrait) return false;
+    const nextHint = extractPortraitHint(s.portrait);
+    const nextIsSpeaking = (s.type === "dialogue" || s.type === "thought") && Boolean(s.speaker || s.char_id || nextHint);
+    if (!nextIsSpeaking && !nextHint) continue;
+    if (isPlayerSpeaker(s.speaker) && (!nextHint || isPlayerSpeaker(nextHint))) continue;
+    const nextCid = resolvePortraitCharId(s);
+    if (nextCid === charId) return true;
+    if (nextCid && nextCid !== charId) return false;
+  }
+  return false;
+}
+
+function shouldKeepCurrentPortraitDimmed(seg, segIdx) {
+  if (!portraitState.currentUrl || !portraitState.currentCharId) return false;
+  const idxNum = Number(segIdx || 0);
+  const srcIdx = Number.isFinite(Number(seg && seg._sourceIndex)) ? Number(seg._sourceIndex) : idxNum;
+  const sourceGap = portraitState.lastShownSourceIndex >= 0 ? (srcIdx - portraitState.lastShownSourceIndex) : 99;
+  if (sourceGap < 0) return false;
+  const reappears = doesPortraitReappearInTurn(portraitState.currentCharId, idxNum);
+  if (seg && seg.type === "thought") {
+    return reappears && sourceGap <= 2;
+  }
+  if (reappears) {
+    return sourceGap <= 2;
+  }
+  return sourceGap <= 1;
+}
+
+function updatePortraitForSegment(seg, segIdx = vnCursor.index) {
   if (!portraitImgEl) return;
   if (!seg || seg.hide_portrait || stageState.activeCgId || prefs.mode !== "vn") {
     hidePortrait();
     return;
   }
-  const hasExplicitPortrait = Boolean(extractPortraitHint(seg.portrait));
+  const portraitHint = extractPortraitHint(seg.portrait);
+  const hasExplicitPortrait = Boolean(portraitHint);
+  const isPlayerSeg = isPlayerSpeaker(seg.speaker);
+  const isPlayerOnlyPortrait = isPlayerSeg && (!hasExplicitPortrait || isPlayerSpeaker(portraitHint));
   const isSpeaking = (seg.type === "dialogue" || seg.type === "thought") && Boolean(seg.speaker || seg.char_id || hasExplicitPortrait);
-  if (!isSpeaking && !hasExplicitPortrait) {
-    // 旁白时保留当前场上立绘并轻微压暗，避免画面频闪
-    if (portraitState.currentUrl) {
+  if ((!isSpeaking && !hasExplicitPortrait) || isPlayerOnlyPortrait) {
+    if (shouldKeepCurrentPortraitDimmed(seg, segIdx)) {
       portraitImgEl.classList.remove("is-visible");
       portraitImgEl.classList.add("is-dimmed");
-    }
-    return;
-  }
-  if (isPlayerSpeaker(seg.speaker) && !hasExplicitPortrait) {
-    if (portraitState.currentUrl) {
-      portraitImgEl.classList.remove("is-visible");
-      portraitImgEl.classList.add("is-dimmed");
+    } else {
+      hidePortrait();
     }
     return;
   }
   const cid = resolvePortraitCharId(seg);
   if (!cid) {
-    if (portraitState.currentUrl) {
+    if (isSpeaking && !isPlayerSeg) {
+      hidePortrait();
+      return;
+    }
+    if (shouldKeepCurrentPortraitDimmed(seg, segIdx)) {
       portraitImgEl.classList.remove("is-visible");
       portraitImgEl.classList.add("is-dimmed");
+    } else {
+      hidePortrait();
     }
     return;
   }
@@ -477,12 +518,14 @@ function updatePortraitForSegment(seg) {
     return;
   }
   const shouldDim = seg.type === "thought";
+  const srcIdx = Number.isFinite(Number(seg._sourceIndex)) ? Number(seg._sourceIndex) : Number(segIdx || 0);
   if (portraitState.currentUrl !== url) {
     portraitImgEl.src = url;
     portraitImgEl.alt = cid;
     portraitState.currentCharId = cid;
     portraitState.currentUrl = url;
   }
+  portraitState.lastShownSourceIndex = srcIdx;
   portraitImgEl.classList.toggle("is-visible", !shouldDim);
   portraitImgEl.classList.toggle("is-dimmed", shouldDim);
 }
@@ -592,16 +635,21 @@ const canonEventNum = document.getElementById("canon-event-num");
 const shadowActivitySlider = document.getElementById("shadow-activity-slider");
 const shadowActivityNum = document.getElementById("shadow-activity-num");
 const actCgToggleBtn = document.getElementById("act-cg-toggle");
+const cfgDirectorModelSelect = document.getElementById("cfg-director-model");
+const cfgRefreshModelsBtn = document.getElementById("cfg-refresh-models-btn");
+const cfgDirectorModelStatus = document.getElementById("cfg-director-model-status");
 const cfgResetDefaultsBtn = document.getElementById("cfg-reset-defaults-btn");
 
 const DEFAULT_GAMEPLAY_CFG = Object.freeze({
   canon_event_scale: 100,
   shadow_activity_scale: 100,
-  cg_enabled: true
+  cg_enabled: true,
+  director_model: ""
 });
 
 let gameplayCfg = { ...DEFAULT_GAMEPLAY_CFG };
 let gameplaySaveTimer = null;
+let cachedDirectorModels = [];
 
 function normalizeGameplayCfg(raw) {
   const src = raw && typeof raw === "object" ? raw : {};
@@ -610,8 +658,63 @@ function normalizeGameplayCfg(raw) {
   return {
     canon_event_scale: Number.isFinite(canon) ? Math.max(0, Math.min(100, Math.round(canon))) : 100,
     shadow_activity_scale: Number.isFinite(shadow) ? Math.max(50, Math.min(200, Math.round(shadow))) : 100,
-    cg_enabled: src.cg_enabled !== undefined ? Boolean(src.cg_enabled) : true
+    cg_enabled: src.cg_enabled !== undefined ? Boolean(src.cg_enabled) : true,
+    director_model: String(src.director_model || "").trim()
   };
+}
+
+function getModelDisplayLabel(modelId) {
+  const clean = String(modelId || "").trim();
+  if (!clean) return "agy 默认";
+  const found = cachedDirectorModels.find(m => m.id === clean);
+  return found ? (found.label || clean) : clean;
+}
+
+function updateDirectorModelStatus(labelText = "") {
+  if (!cfgDirectorModelStatus) return;
+  const eff = labelText || getModelDisplayLabel(gameplayCfg.director_model);
+  cfgDirectorModelStatus.textContent = `当前生效：${eff}`;
+}
+
+async function fetchDirectorModels(forceRefresh = false) {
+  if (!cfgDirectorModelSelect) return;
+  try {
+    if (cfgDirectorModelStatus && forceRefresh) {
+      cfgDirectorModelStatus.textContent = "正在刷新可用模型列表……";
+    }
+    const res = await fetch(forceRefresh ? "/api/director/models?refresh=1" : "/api/director/models");
+    if (!res.ok) throw new Error("http_err");
+    const data = await res.json();
+    const list = Array.isArray(data.models) ? data.models : [];
+    cachedDirectorModels = list;
+    const desired = String(gameplayCfg.director_model || data.configured_model || "").trim();
+
+    cfgDirectorModelSelect.innerHTML = "";
+    const defOpt = document.createElement("option");
+    defOpt.value = "";
+    defOpt.textContent = "跟随 agy 默认模型";
+    cfgDirectorModelSelect.appendChild(defOpt);
+    let hasDesired = desired === "";
+    for (const m of list) {
+      const opt = document.createElement("option");
+      opt.value = m.id;
+      opt.textContent = `${m.label || m.id} (${m.id})`;
+      if (m.id === desired) hasDesired = true;
+      cfgDirectorModelSelect.appendChild(opt);
+    }
+    if (!hasDesired && desired) {
+      const customOpt = document.createElement("option");
+      customOpt.value = desired;
+      customOpt.textContent = `${desired}（已保存）`;
+      cfgDirectorModelSelect.appendChild(customOpt);
+    }
+    cfgDirectorModelSelect.value = desired;
+    updateDirectorModelStatus(data.active_model_label || getModelDisplayLabel(desired));
+  } catch {
+    if (cfgDirectorModelStatus) {
+      cfgDirectorModelStatus.textContent = "模型列表读取失败（请确认本机 agy 可用）";
+    }
+  }
 }
 
 async function fetchGameplayConfig() {
@@ -625,6 +728,7 @@ async function fetchGameplayConfig() {
       }
     }
   } catch { /* ignore */ }
+  fetchDirectorModels(false);
 }
 
 function scheduleSaveGameplayConfig() {
@@ -738,6 +842,10 @@ function syncConfigControls() {
     actCgToggleBtn.classList.toggle("active", on);
     actCgToggleBtn.textContent = on ? "实时 CG：开（宿主原生生图）" : "实时 CG：关（纯文字模型模式）";
   }
+  if (cfgDirectorModelSelect) {
+    cfgDirectorModelSelect.value = String(gameplayCfg.director_model || "");
+    updateDirectorModelStatus();
+  }
 
   updateViewportHint();
 }
@@ -803,6 +911,7 @@ document.querySelectorAll("#mode-switch .cfg-preset-btn").forEach(btn => {
 
   if (valid === "novel") {
     clearTimeout(vnCursor.autoTimer);
+    hidePortrait();
     if (typeof activeVfxCleanup === "function") {
       activeVfxCleanup();
       activeVfxCleanup = null;
@@ -835,6 +944,7 @@ function clearActiveCg() {
 function showStageCg(url, cgId) {
   if (!cgImgEl || !url || prefs.mode !== "vn") return;
   stageState.activeCgId = cgId || url;
+  hidePortrait();
   cgImgEl.style.backgroundImage = `url("${url}")`;
   cgImgEl.classList.add("loaded");
 }
@@ -994,17 +1104,44 @@ window.addEventListener("message", (ev) => {
         auditEl.textContent = ev.data.message || "后台 Gemini 网页端正在执行终局成就审计……";
       }
     } else if (ev.data.status === "waiting_manual") {
+      if (typeof GenesisLoader !== "undefined" && GenesisLoader.isRunning()) {
+        GenesisLoader.setWaitingHint({
+          phase: "已填入 Gemini 输入框，请切过去点发送……",
+          log: `[WEB_BRIDGE] ${ev.data.message || ""}`,
+          showSkip: true,
+          showRetry: true
+        });
+      }
       setStagePendingState(true, ev.data.message || "已填入后台 Gemini 输入框，请切过去点发送……");
       if (auditEl && ev.data.eventName === "conclude_campaign") {
         auditEl.textContent = ev.data.message || "审计包已填入 Gemini 输入框，请切过去点发送……";
       }
     } else if (ev.data.status === "done") {
       setStagePendingState(false);
+      if (typeof GenesisLoader !== "undefined" && GenesisLoader.isRunning() && stageState.turns.length === 0) {
+        GenesisLoader.setWaitingHint({
+          phase: "后台 Gemini 已就绪 · 点击下方重试立即生成第 1 幕",
+          log: `[WEB_BRIDGE] ${ev.data.receipt || ""}`,
+          showSkip: true,
+          showRetry: true
+        });
+      }
       if (auditEl && ev.data.eventName === "conclude_campaign") {
         auditEl.textContent = ev.data.receipt || "终局归档完成。";
       }
     } else if (ev.data.status === "error") {
       setStagePendingState(false);
+      choiceState.submittedTurnNo = -1;
+      if (typeof GenesisLoader !== "undefined" && GenesisLoader.isRunning()) {
+        GenesisLoader.setWaitingHint({
+          phase: "后台 Gemini 网页桥接中断 · 可点击下方重试",
+          log: `[WEB_BRIDGE] ${ev.data.message || "桥接失败"}`,
+          showSkip: true,
+          showRetry: true
+        });
+      } else if (stageState.turns.length > 0) {
+        openStageChoices();
+      }
       showInterceptToast({ message: ev.data.message || "Gemini 网页桥接失败" });
       if (auditEl && ev.data.eventName === "conclude_campaign") {
         auditEl.textContent = ev.data.message || "终局审计失败，可在右上角胶囊点「抓最新回复重提交」。";
@@ -1041,22 +1178,23 @@ async function dispatchBackendDirectorFallback(eventName, text, reasonPrefix = "
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
       const cidNote = data.conversation_id ? `（会话 ${String(data.conversation_id).slice(0, 8)}）` : "";
+      const modelNote = data.model_label ? ` · ${data.model_label}` : "";
       const prefix = reasonPrefix ? `${reasonPrefix}；` : "";
       if (eventName === "genesis_complete" && GenesisLoader.isRunning()) {
         GenesisLoader.setProgress(
-          66,
-          `已转交后端 agy 后台会话${cidNote} · 等待编织第 1 幕……`,
-          `[BACKEND] ${prefix}已通过 agy stream-json 自动开团${cidNote}`
+          20,
+          `已转交无项目后台会话${cidNote}${modelNote} · 首次开团可能需要等待约 1–2 分钟，请耐心等候……`,
+          `[BACKEND] ${prefix}已通过无项目后台 agy 会话自动开团${cidNote}${modelNote}`
         );
       } else if (eventName === "player_action") {
-        setStagePendingState(true, `后端 agy 导演会话已接单${cidNote} · 正在推演下一幕……`);
+        setStagePendingState(true, `已转交无项目后台会话${cidNote}${modelNote} · 正在推演下一幕……`);
       } else if (eventName === "conclude_campaign") {
         const stEl = document.getElementById("interlude-audit-status");
         if (stEl) {
-          stEl.textContent = `已转交后端 agy 后台会话${cidNote}执行摘要与成就审计，完成后将自动揭晓幕间……`;
+          stEl.textContent = `已转交无项目后台会话${cidNote}${modelNote}执行摘要与成就审计，完成后将自动揭晓幕间……`;
         }
       } else {
-        showInterceptToast({ message: `${prefix}已在后台拉起 agy 导演会话${cidNote}接续当前局面。` });
+        showInterceptToast({ message: `${prefix}已在无项目后台会话${cidNote}${modelNote}接续当前局面。` });
       }
       return true;
     }
@@ -1104,7 +1242,7 @@ async function notifyParentAutoPrompt(eventName, text) {
         const staleText = pendingAutoPrompt.text;
         const staleEvent = pendingAutoPrompt.event;
         pendingAutoPrompt = null;
-        const backendOk = await dispatchBackendDirectorFallback(staleEvent, staleText, "宿主壳页 3s 无回执");
+        const backendOk = await dispatchBackendDirectorFallback(staleEvent, staleText, "宿主壳页 12s 无回执");
         if (!backendOk) handleAutoPromptFailure(staleEvent, staleText, "host_ack_timeout");
       }, AUTO_PROMPT_ACK_TIMEOUT_MS);
       pendingAutoPrompt = { token: ackToken, event: eventName, text, timer };
@@ -1128,8 +1266,10 @@ window.addEventListener("message", async ev => {
     const cidNote = d.conversationId ? `（${String(d.conversationId).slice(0, 8)}）` : "";
     if (d.event === "genesis_complete" && GenesisLoader.isRunning()) {
       GenesisLoader.setProgress(
-        66,
-        isBgNew ? `已在项目后台新建跑团对话${cidNote} · 正在编织第 1 幕……` : "已发送至当前绑定对话 · 等待编织第 1 幕序章……",
+        22,
+        isBgNew
+          ? `已在项目后台新建跑团对话${cidNote} · 正在编织第 1 幕（可能需要等待约 1–2 分钟）……`
+          : "已发送至当前绑定对话 · 等待编织第 1 幕序章（可能需要等待约 1–2 分钟）……",
         isBgNew ? `[HOST] 已在项目后台新建对话${cidNote}并原地绑定舞台` : "[HOST] 已自动向当前绑定对话发送开团指令"
       );
     } else if (d.event === "player_action") {
@@ -1175,7 +1315,8 @@ const choiceState = {
   turnNo: 0,
   isOpen: false,
   submittedTurnNo: -1,
-  awaitingNextTurn: false
+  awaitingNextTurn: false,
+  lastCustomText: ""
 };
 
 function setStagePendingState(active, text = "已传达抉择 · 等待导演编织下一幕……") {
@@ -1223,9 +1364,10 @@ function openStageChoices() {
   stageChoiceOverlayEl.hidden = false;
 }
 
-function submitStagePlayerAction(rawText) {
+function submitStagePlayerAction(rawText, fromCustom = false) {
   const text = String(rawText || "").trim();
   if (!text) return;
+  choiceState.lastCustomText = fromCustom ? text : "";
   choiceState.submittedTurnNo = stageState.turnNo;
   if (stageChoiceInputEl) stageChoiceInputEl.value = "";
   hideStageChoices();
@@ -1238,7 +1380,7 @@ if (stageChoiceFormEl) {
     e.preventDefault();
     e.stopPropagation();
     const val = (stageChoiceInputEl?.value || "").trim();
-    if (val) submitStagePlayerAction(val);
+    if (val) submitStagePlayerAction(val, true);
   });
 }
 if (stageChoiceOverlayEl) {
@@ -1492,11 +1634,18 @@ function splitSegmentsForVn(segments) {
 function handleSceneEvent(payload) {
   if (!payload || !Array.isArray(payload.segments)) return;
 
-  stageState.turns.push(payload);
+  const incomingTurnNo = payload.turn_no != null ? Number(payload.turn_no) : null;
+  const lastStored = stageState.turns[stageState.turns.length - 1];
+  if (incomingTurnNo != null && lastStored && Number(lastStored.turn_no) === incomingTurnNo) {
+    stageState.turns[stageState.turns.length - 1] = payload;
+  } else {
+    stageState.turns.push(payload);
+  }
   syncMenuHistoryState();
   if (payload.turn_no != null && Number(payload.turn_no) !== Number(stageState.turnNo)) {
     clearActiveCg();
   }
+  hidePortrait();
   if (payload.turn_no != null) stageState.turnNo = payload.turn_no;
   if (payload.location) stageState.location = payload.location;
   if (payload.location_id) stageState.locationId = payload.location_id;
@@ -1578,7 +1727,7 @@ function renderVnSegment(idx, animate = true) {
 
   // 仅显式标 timing="before" 的突发特效在入句前播放；常规真名解放默认 timing="after"（读完该句再点击爆发）
   fireSegmentVfxCues(seg, "before");
-  updatePortraitForSegment(seg);
+  updatePortraitForSegment(seg, idx);
 
   if ((seg.type === "dialogue" || seg.type === "thought") && seg.speaker) {
     const label = resolveSpeakerDisplayName(seg.speaker);
@@ -3011,7 +3160,6 @@ function renderMusicRoom() {
    信息迷雾与 VFX（严格仅 VN 模式触发）
    ===================================================================== */
 function showInterceptToast(payload) {
-  if (prefs.mode !== "vn") return;
   const msg = payload?.message || `信息迷雾拦截：${payload?.actor || "角色"} 当前无从得知该情报`;
   clearTimeout(toastTimer);
   interceptToastEl.textContent = msg;
@@ -3194,6 +3342,7 @@ function connectSSE() {
     }
     stageState.turns = [];
     stageState.activeCgId = null;
+    hidePortrait();
     rebuildNovelStream();
     if (vnSpeakerEl) vnSpeakerEl.textContent = "";
     if (vnTextEl) vnTextEl.textContent = "";
@@ -3208,8 +3357,8 @@ function connectSSE() {
           showRetry: true
         });
       }
-    }, 12000);
-    if (d.phase) GenesisLoader.setProgress(62, d.phase);
+    }, 120000);
+    if (d.phase) GenesisLoader.setProgress(16, d.phase);
   });
   es.addEventListener("director_error", e => {
     const d = parseEventData(e);
@@ -3245,6 +3394,7 @@ function connectSSE() {
     if (!hasTurnCommitted) {
       stageState.turns = [];
       stageState.activeCgId = null;
+      hidePortrait();
       rebuildNovelStream();
     }
     fetch("/api/state").then(r => r.ok ? r.json() : null).then(st => { if (st) applyStatePatch(st); }).catch(() => {});
@@ -3263,7 +3413,21 @@ function connectSSE() {
   es.addEventListener("scene", e => handleSceneEvent(parseEventData(e)));
   es.addEventListener("state", e => applyStatePatch(parseEventData(e)));
   es.addEventListener("vfx", e => handleVfxEvent(parseEventData(e)));
-  es.addEventListener("intercept", e => showInterceptToast(parseEventData(e)));
+  es.addEventListener("intercept", e => {
+    const d = parseEventData(e);
+    setStagePendingState(false);
+    choiceState.submittedTurnNo = -1;
+    showInterceptToast(d);
+    if (stageState.turns.length > 0 && !(typeof GenesisLoader !== "undefined" && GenesisLoader.isRunning())) {
+      openStageChoices();
+      if (stageChoiceInputEl) {
+        if (choiceState.lastCustomText && !stageChoiceInputEl.value) {
+          stageChoiceInputEl.value = choiceState.lastCustomText;
+        }
+        stageChoiceInputEl.focus();
+      }
+    }
+  });
   es.addEventListener("cg_ready", e => handleCgReadyEvent(parseEventData(e)));
   es.addEventListener("worldbook_update", e => {
     const d = parseEventData(e);
@@ -3330,7 +3494,49 @@ async function fetchInitialData() {
       currentDifficulty: stageState.difficulty
     });
   }
-  await Promise.all([refreshLocations(), refreshSessionArchive(), fetchCgArchive(), fetchAudioLibrary(), fetchVfxRegistry(), refreshLegacyArchives(), fetchGameplayConfig()]);
+  const tasks = [refreshLocations(), refreshSessionArchive(), fetchCgArchive(), fetchAudioLibrary(), fetchVfxRegistry(), refreshLegacyArchives(), fetchGameplayConfig()];
+  if (!isDemo && (stageState.phase === "ACTIVE" || stageState.phase === "INTERLUDE")) {
+    tasks.push(hydrateStageHistory());
+  }
+  await Promise.all(tasks);
+}
+
+async function hydrateStageHistory({ force = false } = {}) {
+  try {
+    const res = await fetch("/api/stage/history");
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (!data || !data.ok || !Array.isArray(data.turns) || data.turns.length === 0) return false;
+    const curLast = stageState.turns[stageState.turns.length - 1];
+    const nextLast = data.turns[data.turns.length - 1];
+    if (!force && stageState.turns.length >= data.turns.length && curLast && Number(curLast.turn_no) === Number(nextLast.turn_no)) {
+      return false;
+    }
+    stageState.turns = data.turns;
+    stageState.turnNo = Number(nextLast.turn_no ?? stageState.turnNo ?? 0);
+    if (nextLast.location) stageState.location = nextLast.location;
+    if (nextLast.location_id) stageState.locationId = nextLast.location_id;
+    if (nextLast.time_slot) stageState.timeSlot = nextLast.time_slot;
+    if (nextLast.bg && !stageState.activeCgId) setBackground(nextLast.bg);
+    hideStageChoices();
+    setStagePendingState(false);
+    hidePortrait();
+    choiceState.choices = Array.isArray(nextLast.choices) ? nextLast.choices : [];
+    choiceState.turnNo = stageState.turnNo;
+    syncMenuHistoryState();
+    rebuildNovelStream();
+    if (Array.isArray(nextLast.segments) && nextLast.segments.length > 0) {
+      vnCursor.segments = splitSegmentsForVn(nextLast.segments);
+      vnCursor.index = Math.max(0, vnCursor.segments.length - 1);
+      vnCursor.pendingVfxCues = [];
+      if (prefs.mode === "vn") {
+        renderVnSegment(vnCursor.index, false);
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function refreshLocations() {
@@ -3403,6 +3609,7 @@ function restoreReaderSnapshot(snap) {
   stageState.turnNo = Number(snap.turnNo || 0);
   hideStageChoices();
   setStagePendingState(false);
+  hidePortrait();
   syncMenuHistoryState();
   rebuildNovelStream();
   const lastTurn = snap.turns[snap.turns.length - 1];
@@ -3555,8 +3762,10 @@ async function renderBackendSlots(actionMode) {
               restoreReaderSnapshot(localSnap);
             } else {
               stageState.turns = [];
+              hidePortrait();
               rebuildNovelStream();
               syncMenuHistoryState();
+              await hydrateStageHistory({ force: true });
             }
             await Promise.all([refreshLocations(), refreshSessionArchive()]);
             closeEl("modal-slots");
@@ -3689,6 +3898,7 @@ function openBacklog() {
     backlogListEl.appendChild(div);
   }
   openEl("modal-backlog");
+  backlogListEl.scrollTop = backlogListEl.scrollHeight;
 }
 
 // 令咒待命开关
@@ -3795,6 +4005,7 @@ document.getElementById("menu-btn-load").addEventListener("click", () => openSlo
 document.getElementById("menu-btn-config").addEventListener("click", () => {
   closeEl("modal-menu");
   syncConfigControls();
+  fetchDirectorModels(false);
   openEl("modal-settings");
 });
 document.getElementById("menu-btn-title").addEventListener("click", () => {
@@ -3851,6 +4062,7 @@ if (menuBtnResetEl) {
       setStagePendingState(false);
       stageState.turns = [];
       stageState.archiveEntities = [];
+      hidePortrait();
       rebuildNovelStream();
       if (vnSpeakerEl) vnSpeakerEl.textContent = "";
       if (vnTextEl) vnTextEl.textContent = "";
@@ -4033,6 +4245,19 @@ if (actCgToggleBtn) {
   });
 }
 
+if (cfgDirectorModelSelect) {
+  cfgDirectorModelSelect.addEventListener("change", () => {
+    gameplayCfg.director_model = String(cfgDirectorModelSelect.value || "").trim();
+    updateDirectorModelStatus();
+    scheduleSaveGameplayConfig();
+    showInterceptToast({ message: `后台导演模型已切换为：${getModelDisplayLabel(gameplayCfg.director_model)}（下回合生效）` });
+  });
+}
+
+if (cfgRefreshModelsBtn) {
+  cfgRefreshModelsBtn.addEventListener("click", () => fetchDirectorModels(true));
+}
+
 if (cfgResetDefaultsBtn) {
   cfgResetDefaultsBtn.addEventListener("click", async () => {
     clearTimeout(gameplaySaveTimer);
@@ -4177,6 +4402,7 @@ GenesisEntry = createGenesisEntry({
   onOpenLoadModal: () => openSlotsModal("load"),
   onOpenSettingsModal: () => {
     syncConfigControls();
+    fetchDirectorModels(false);
     openEl("modal-settings");
   },
   onExitStage: () => {

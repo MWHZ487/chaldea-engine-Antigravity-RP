@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chaldea Engine · Stage</title>
-  <link rel="stylesheet" href="./style.css?v=20261222v18" />
+  <link rel="stylesheet" href="./style.css?v=20261223v24" />
 </head>
 <body data-mode="vn">
 
@@ -514,6 +514,22 @@
             <button type="button" id="act-cg-toggle" class="cfg-preset-btn active" aria-pressed="true">实时 CG：开（宿主原生生图）</button>
           </div>
         </div>
+
+        <div class="cfg-row cfg-row-buttons">
+          <div class="cfg-label">
+            <strong>无项目后台导演模型</strong>
+            <span>仅作用于无项目后台 agy 会话 · 下回合生效</span>
+          </div>
+          <div class="cfg-model-col">
+            <div class="cfg-model-picker">
+              <select id="cfg-director-model" class="cfg-select" aria-label="选择后台导演模型">
+                <option value="">跟随 agy 默认模型</option>
+              </select>
+              <button type="button" id="cfg-refresh-models-btn" class="cfg-preset-btn">刷新</button>
+            </div>
+            <div id="cfg-director-model-status" class="cfg-model-status">当前生效：读取中……</div>
+          </div>
+        </div>
       </section>
 
       <!-- 极简辅助行：双模式切换 / 自动阅读开关 / 16:9 适配 -->
@@ -805,6 +821,6 @@
     <div id="cg-lightbox-caption" class="cg-lightbox-caption"></div>
   </div>
 
-  <script type="module" src="./app.js?v=20261222v18"></script>
+  <script type="module" src="./app.js?v=20261223v27"></script>
 </body>
 </html>

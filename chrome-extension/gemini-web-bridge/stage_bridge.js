@@ -13,8 +13,80 @@ const state = {
   expanded: false,
 };
 
+const POS_STORAGE_KEY = "chaldea_bridge_pill_pos_v1";
+const VIEWPORT_PAD = 6;
+
 let pillEls = null;
 let tickTimer = null;
+
+function clampPosition(left, top) {
+  if (!pillEls || !pillEls.host) return { left, top };
+  const w = pillEls.host.offsetWidth || 120;
+  const h = pillEls.host.offsetHeight || 28;
+  const maxLeft = Math.max(VIEWPORT_PAD, window.innerWidth - w - VIEWPORT_PAD);
+  const maxTop = Math.max(VIEWPORT_PAD, window.innerHeight - h - VIEWPORT_PAD);
+  return {
+    left: Math.min(Math.max(VIEWPORT_PAD, left), maxLeft),
+    top: Math.min(Math.max(VIEWPORT_PAD, top), maxTop),
+  };
+}
+
+function updateDrawerPlacement() {
+  if (!pillEls || !pillEls.host || !pillEls.drawer) return;
+  const rect = pillEls.host.getBoundingClientRect();
+  const alignRight = rect.left + rect.width / 2 > window.innerWidth / 2;
+  const placeTop = window.innerHeight - rect.bottom < 220 && rect.top > 220;
+  pillEls.drawer.classList.toggle("align-right", alignRight);
+  pillEls.drawer.classList.toggle("align-left", !alignRight);
+  pillEls.drawer.classList.toggle("place-top", placeTop);
+  pillEls.drawer.classList.toggle("place-bottom", !placeTop);
+}
+
+function applyPosition(left, top) {
+  if (!pillEls || !pillEls.host) return { left, top };
+  const clamped = clampPosition(left, top);
+  pillEls.host.style.left = `${clamped.left}px`;
+  pillEls.host.style.top = `${clamped.top}px`;
+  pillEls.host.style.right = "auto";
+  pillEls.host.style.bottom = "auto";
+  updateDrawerPlacement();
+  return { left: clamped.left, top: clamped.top };
+}
+
+function savePosition(pos) {
+  try {
+    localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(pos));
+  } catch {}
+  try {
+    if (chrome.storage && chrome.storage.local) {
+      chrome.storage.local.set({ pillPos: pos });
+    }
+  } catch {}
+}
+
+function restorePosition() {
+  try {
+    const raw = localStorage.getItem(POS_STORAGE_KEY);
+    if (raw) {
+      const pos = JSON.parse(raw);
+      if (pos && Number.isFinite(pos.left) && Number.isFinite(pos.top)) {
+        applyPosition(pos.left, pos.top);
+      }
+    }
+  } catch {}
+  try {
+    if (chrome.storage && chrome.storage.local) {
+      chrome.storage.local.get("pillPos", (res) => {
+        if (chrome.runtime && chrome.runtime.lastError) return;
+        const pos = res && res.pillPos;
+        if (pos && Number.isFinite(pos.left) && Number.isFinite(pos.top)) {
+          applyPosition(pos.left, pos.top);
+        }
+      });
+    }
+  } catch {}
+  updateDrawerPlacement();
+}
 
 function announce() {
   window.postMessage({ type: "CHALDEA_BRIDGE_READY", enabled: Boolean(state.bridgeEnabled) }, "*");
@@ -29,29 +101,35 @@ function mountPill() {
 
   shadow.innerHTML = `
     <style>
-      .wrap { display:flex; flex-direction:column; align-items:flex-end; gap:6px; user-select:none; }
+      .wrap { position:relative; user-select:none; }
       .pill {
         display:flex; align-items:center; gap:7px; padding:5px 11px;
         border-radius:999px; font-size:11.5px; line-height:1;
         color:#e2e8f0; background:rgba(15,23,42,0.82);
         border:1px solid rgba(148,163,184,0.28);
-        backdrop-filter:blur(8px); cursor:pointer;
+        backdrop-filter:blur(8px); cursor:grab; touch-action:none;
         box-shadow:0 4px 14px rgba(0,0,0,0.35);
         transition:border-color .18s, background .18s;
       }
       .pill:hover { border-color:rgba(125,211,252,0.65); background:rgba(15,23,42,0.95); }
+      .pill.dragging { cursor:grabbing; transition:none; border-color:rgba(125,211,252,0.85); }
       .dot { width:7px; height:7px; border-radius:50%; background:#22c55e; flex-shrink:0; }
       .dot.busy { background:#38bdf8; box-shadow:0 0 8px #38bdf8; }
       .dot.warn { background:#f59e0b; box-shadow:0 0 6px #f59e0b; }
       .dot.err { background:#ef4444; box-shadow:0 0 8px #ef4444; }
       .dot.off { background:#64748b; }
       .drawer {
+        position:absolute; top:calc(100% + 6px); right:0; left:auto; bottom:auto;
         width:238px; padding:10px; border-radius:10px;
         background:rgba(15,23,42,0.94); border:1px solid rgba(148,163,184,0.28);
         backdrop-filter:blur(10px); color:#e2e8f0;
         box-shadow:0 10px 26px rgba(0,0,0,0.45);
         display:none; flex-direction:column; gap:7px; font-size:11.5px;
       }
+      .drawer.align-left { left:0; right:auto; }
+      .drawer.align-right { right:0; left:auto; }
+      .drawer.place-top { bottom:calc(100% + 6px); top:auto; }
+      .drawer.place-bottom { top:calc(100% + 6px); bottom:auto; }
       .drawer.open { display:flex; }
       .msg { color:#cbd5e1; line-height:1.45; word-break:break-word; }
       .meta { color:#94a3b8; font-size:10.5px; display:flex; justify-content:space-between; }
@@ -65,8 +143,8 @@ function mountPill() {
       button.primary:hover { background:#0284c7; }
     </style>
     <div class="wrap">
-      <div class="pill" id="pill">
-        <img id="logo" alt="" style="width:14px;height:14px;flex-shrink:0;display:block;" />
+      <div class="pill" id="pill" title="点击展开面板，按住拖动位置">
+        <img id="logo" alt="" draggable="false" style="width:14px;height:14px;flex-shrink:0;display:block;pointer-events:none;" />
         <span class="dot" id="dot"></span>
         <span id="label">Gemini · 0/20</span>
       </div>
@@ -78,6 +156,7 @@ function mountPill() {
         <div class="msg" id="msg">Gemini 网页桥接就绪</div>
         <div class="btns">
           <button class="primary" id="btn-grab">抓最新回复重提交（零重发）</button>
+          <button id="btn-resend" style="grid-column:span 2;">重发本轮 / 发送首幕</button>
           <button id="btn-focus">切去 Gemini</button>
           <button id="btn-new">换新对话续团</button>
           <button id="btn-auto" style="grid-column:span 2;">切换：全自动 / 半自动</button>
@@ -92,6 +171,7 @@ function mountPill() {
     logoEl.src = chrome.runtime.getURL("icons/logo.svg");
   }
   pillEls = {
+    host,
     pill: shadow.getElementById("pill"),
     dot: shadow.getElementById("dot"),
     label: shadow.getElementById("label"),
@@ -100,17 +180,83 @@ function mountPill() {
     metaTurn: shadow.getElementById("meta-turn"),
     msg: shadow.getElementById("msg"),
     btnGrab: shadow.getElementById("btn-grab"),
+    btnResend: shadow.getElementById("btn-resend"),
     btnFocus: shadow.getElementById("btn-focus"),
     btnNew: shadow.getElementById("btn-new"),
     btnAuto: shadow.getElementById("btn-auto"),
   };
 
+  let dragging = false;
+  let moved = false;
+  let suppressClick = false;
+  let startX = 0;
+  let startY = 0;
+  let origLeft = 0;
+  let origTop = 0;
+  let activePointerId = null;
+
+  pillEls.pill.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const rect = host.getBoundingClientRect();
+    startX = e.clientX;
+    startY = e.clientY;
+    origLeft = rect.left;
+    origTop = rect.top;
+    dragging = true;
+    moved = false;
+    activePointerId = e.pointerId;
+    try {
+      pillEls.pill.setPointerCapture(e.pointerId);
+    } catch {}
+  });
+
+  pillEls.pill.addEventListener("pointermove", (e) => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (!moved && Math.hypot(dx, dy) <= 4) return;
+    if (!moved) {
+      moved = true;
+      pillEls.pill.classList.add("dragging");
+    }
+    applyPosition(origLeft + dx, origTop + dy);
+  });
+
+  function finishDrag(e) {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    dragging = false;
+    activePointerId = null;
+    try {
+      pillEls.pill.releasePointerCapture(e.pointerId);
+    } catch {}
+    pillEls.pill.classList.remove("dragging");
+    if (moved) {
+      const rect = host.getBoundingClientRect();
+      savePosition({ left: Math.round(rect.left), top: Math.round(rect.top) });
+      suppressClick = true;
+      setTimeout(() => {
+        suppressClick = false;
+      }, 0);
+    }
+  }
+
+  pillEls.pill.addEventListener("pointerup", finishDrag);
+  pillEls.pill.addEventListener("pointercancel", finishDrag);
+
   pillEls.pill.addEventListener("click", () => {
+    if (suppressClick) {
+      suppressClick = false;
+      return;
+    }
     state.expanded = !state.expanded;
     renderPill();
+    updateDrawerPlacement();
   });
   pillEls.btnGrab.addEventListener("click", () => {
     chrome.runtime.sendMessage({ type: "BRIDGE_GRAB_LATEST" });
+  });
+  pillEls.btnResend.addEventListener("click", () => {
+    chrome.runtime.sendMessage({ type: "BRIDGE_RESEND_LAST" });
   });
   pillEls.btnFocus.addEventListener("click", () => {
     chrome.runtime.sendMessage({ type: "BRIDGE_FOCUS_GEMINI" });
@@ -122,7 +268,16 @@ function mountPill() {
     chrome.runtime.sendMessage({ type: "BRIDGE_SET_PREFS", autoSend: !state.autoSend });
   });
 
+  window.addEventListener("resize", () => {
+    if (host.style.left) {
+      applyPosition(parseFloat(host.style.left), parseFloat(host.style.top));
+    } else {
+      updateDrawerPlacement();
+    }
+  });
+
   renderPill();
+  restorePosition();
 }
 
 function renderPill() {
@@ -153,7 +308,10 @@ function renderPill() {
   pillEls.metaTurn.textContent = `${state.chatTurnCount} / 20 轮`;
   pillEls.msg.textContent = state.message || "Gemini 网页桥接就绪";
   pillEls.btnAuto.textContent = state.autoSend ? "当前全自动（点切半自动）" : "当前半自动（点切全自动）";
-  pillEls.drawer.className = state.expanded ? "drawer open" : "drawer";
+  pillEls.drawer.classList.toggle("open", state.expanded);
+  if (state.expanded) {
+    updateDrawerPlacement();
+  }
 
   if (state.phase === "progress" && !tickTimer) {
     tickTimer = setInterval(renderPill, 1000);

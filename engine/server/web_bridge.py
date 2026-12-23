@@ -30,11 +30,13 @@ from memory_db import (
     _compute_memory_tasks,
     _connect as _mem_connect,
     commit_memory_digest,
+    fetch_npc_prior_encounters,
+    fetch_rollover_chronicle_and_dossiers,
     has_memory_db,
     recall_memory,
 )
 from scenario_sdk import execute_midgame_summon_or_contract
-from state_store import DATA_DIR, DEFAULT_SESSION_ID, ROOT_DIR, load_state
+from state_store import DATA_DIR, DEFAULT_SESSION_ID, ROOT_DIR, load_state, load_world_shadow
 from tm_lore_kb import search_tm_lore
 from world_sim import build_scene_brief, commit_shadow_act, inspect_scene_facts
 
@@ -43,6 +45,63 @@ GENESIS_MD_PATH = Path(ROOT_DIR) / ".agents" / "skills" / "run-trpg" / "referenc
 LAST_REPLY_BACKUP_PATH = Path(DATA_DIR) / "saves" / "_web_bridge_last_reply.txt"
 
 FULL_SKILL_INTERVAL = 6  # 未启用外部 Skill 时，每 6 回合本地附带一次完整 SKILL.md
+
+_RISK_CHECK_ACTION_RE = re.compile(
+    r"潜行|隐匿|匿迹|敛息|藏身|躲藏|躲进|阴影|跟踪|尾随|偷听|窃听|暗听|盯梢|窥听|暗中观察|"
+    r"埋伏|伏击|偷袭|耳目符|炼符|画符|制符|炼制|炼成|布阵|设阵|绊线符|"
+    r"破阵|破解|拆陷阱|拆除|解咒|解除结界|识破幻术|驱散|"
+    r"抗毒|抵抗|豁免|急救|拔毒|进攻|攻击|拔剑|开战|突袭|宝具|解放真名"
+)
+
+
+def _collect_same_location_shadow_actors(
+    state: dict[str, Any],
+    sid: str,
+    dossier_map: dict[str, dict[str, Any]],
+) -> list[dict[str, Any]]:
+    shadow = load_world_shadow(sid) or {}
+    cur_loc = str(state.get("glo_location") or "").strip()
+    actors = shadow.get("actors") if isinstance(shadow, dict) else None
+    if not cur_loc or not isinstance(actors, dict):
+        return []
+    present_set = {str(x).strip() for x in (state.get("present_entities") or []) if str(x).strip()}
+    alive_set = {
+        str(x).strip()
+        for x in (list(state.get("alive_servants") or []) + list(state.get("alive_masters") or []))
+        if str(x).strip()
+    }
+    player_own_ids = {
+        str(x).strip()
+        for x in (state.get("master_id"), state.get("player_servant"), "player_master", "player_servant")
+        if str(x or "").strip()
+    }
+    out: list[dict[str, Any]] = []
+    for cid, ameta in actors.items():
+        cid_s = str(cid).strip()
+        if not cid_s or not isinstance(ameta, dict):
+            continue
+        if str(ameta.get("location_id") or "").strip() != cur_loc:
+            continue
+        if cid_s in present_set or cid_s in player_own_ids:
+            continue
+        if alive_set and cid_s not in alive_set:
+            continue
+        item: dict[str, Any] = {
+            "char_id": cid_s,
+            "true_name_known": bool((dossier_map.get(cid_s) or {}).get("true_name_known", False)),
+        }
+        prior = fetch_npc_prior_encounters(sid, cid_s)
+        if prior:
+            item["previously_met"] = True
+            item["known_alias"] = prior.get("known_alias") or (dossier_map.get(cid_s) or {}).get("known_alias") or ""
+            item["impression_note"] = prior.get("impression_note") or (dossier_map.get(cid_s) or {}).get("impression_note") or ""
+            if prior.get("prior_encounters"):
+                item["prior_encounters"] = prior["prior_encounters"]
+            item["director_note"] = prior.get("director_note") or ""
+        out.append(item)
+        if len(out) >= 6:
+            break
+    return out
 
 _BRIDGE_CONTEXT_CACHE: dict[str, Any] = {
     "session_id": None,
@@ -91,12 +150,28 @@ def _load_dossier_map(sid: str) -> dict[str, dict[str, Any]]:
         try:
             with _mem_connect(sid) as conn:
                 for r in conn.execute(
-                    "SELECT char_id, true_name_known, known_alias, known_class FROM entity_dossier"
+                    """
+                    SELECT char_id, true_name_known, known_alias, known_class,
+                           impression_note, status_note, last_seen_day, last_seen_location,
+                           known_abilities_json
+                    FROM entity_dossier
+                    """
                 ).fetchall():
+                    try:
+                        abilities = json.loads(r["known_abilities_json"] or "[]")
+                        if not isinstance(abilities, list):
+                            abilities = []
+                    except Exception:
+                        abilities = []
                     dossier_map[str(r["char_id"])] = {
                         "true_name_known": bool(r["true_name_known"]),
                         "known_alias": str(r["known_alias"] or ""),
                         "known_class": str(r["known_class"] or ""),
+                        "impression_note": str(r["impression_note"] or ""),
+                        "status_note": str(r["status_note"] or ""),
+                        "last_seen_day": int(r["last_seen_day"]) if r["last_seen_day"] is not None else None,
+                        "last_seen_location": str(r["last_seen_location"] or ""),
+                        "known_abilities": abilities,
                     }
         except Exception:
             pass
@@ -128,8 +203,12 @@ def _collect_present_lore_with_fp(
         )
         active_facet = str(sf.get("active_facet") or "")
         bond_stage = _bond_stage_index(sf.get("bonds"))
+        bond_stage_label = str(sf.get("bond_stage") or "")
+        bond_cue = str(sf.get("bond_cue") or "")
+        betrayal_warning = str(sf.get("betrayal_warning") or "")
         romance_stage = str(sf.get("romance_stage") or "")
-        fp = (active_facet, bond_stage, romance_stage, tn_known)
+        romance_cue = str(sf.get("romance_cue") or "")
+        fp = (active_facet, bond_stage, romance_stage, bool(betrayal_warning), tn_known)
 
         full_entry: dict[str, Any] = {
             "char_id": cid,
@@ -141,6 +220,8 @@ def _collect_present_lore_with_fp(
             "alignment": prof.get("alignment"),
             "active_facet": active_facet,
             "bond_stage_index": bond_stage,
+            "bond_stage": bond_stage_label,
+            "bond_cue": bond_cue,
             "body_status": sf.get("body_status"),
             "base_body": prof.get("base_body") or {},
             "motivation_profile": res.get("motivation_profile") or prof.get("motivation_profile") or {},
@@ -154,8 +235,13 @@ def _collect_present_lore_with_fp(
             "char_id": cid,
             "true_name_known": tn_known,
             "known_alias": known_alias,
+            "bond_stage": bond_stage_label,
+            "bond_cue": bond_cue,
             "body_status": sf.get("body_status"),
         }
+        if betrayal_warning:
+            full_entry["betrayal_warning"] = betrayal_warning
+            delta_entry["betrayal_warning"] = betrayal_warning
         if not tn_known:
             warn = (
                 "【真名未揭晓】玩家尚不知此人真名与历史称号！正文旁白与玩家台词严禁直呼其真名或称号，"
@@ -166,14 +252,20 @@ def _collect_present_lore_with_fp(
         if romance_stage:
             full_entry["romance_stage"] = romance_stage
             delta_entry["romance_stage"] = romance_stage
+            if romance_cue:
+                full_entry["romance_cue"] = romance_cue
+                delta_entry["romance_cue"] = romance_cue
         if sf.get("romance_somatic"):
             full_entry["romance_somatic"] = sf["romance_somatic"]
             delta_entry["romance_somatic"] = sf["romance_somatic"]
+        if sf.get("prior_interaction_memory"):
+            full_entry["prior_interaction_memory"] = sf["prior_interaction_memory"]
+            delta_entry["prior_interaction_memory"] = sf["prior_interaction_memory"]
         out.append((full_entry, delta_entry, fp))
     return out
 
 
-def _fetch_recent_turns(sid: str, limit: int = 4) -> list[dict[str, Any]]:
+def _fetch_recent_turns(sid: str, limit: int = 6) -> list[dict[str, Any]]:
     if not has_memory_db(sid):
         return []
     try:
@@ -191,7 +283,7 @@ def _fetch_recent_turns(sid: str, limit: int = 4) -> list[dict[str, Any]]:
                 {
                     "turn": int(r["turn_no"]),
                     "summary": str(r["summary"] or ""),
-                    "excerpt": str(r["plain_text"] or "")[:450],
+                    "excerpt": str(r["plain_text"] or "")[:900],
                 }
                 for r in reversed(rows)
             ]
@@ -218,14 +310,14 @@ def _fetch_memory_extras(sid: str) -> dict[str, Any]:
                 for r in reversed(bs_rows)
             ]
             pl_rows = conn.execute(
-                "SELECT category, title, detail, deadline_note FROM covenants_and_plots WHERE status = 'ACTIVE' ORDER BY updated_turn DESC LIMIT 6"
+                "SELECT category, title, detail, deadline_note FROM covenants_and_plots WHERE LOWER(status) = 'active' ORDER BY updated_turn DESC LIMIT 6"
             ).fetchall()
             out["active_plots"] = [
                 {"category": r["category"], "title": r["title"], "detail": str(r["detail"] or "")[:180], "deadline": r["deadline_note"] or ""}
                 for r in pl_rows
             ]
             as_rows = conn.execute(
-                "SELECT asset_type, name, owner_or_holder, location_id, significance_and_effect FROM mystic_assets WHERE status = 'ACTIVE' ORDER BY updated_turn DESC LIMIT 8"
+                "SELECT asset_type, name, owner_or_holder, location_id, significance_and_effect FROM mystic_assets WHERE LOWER(status) IN ('intact', 'damaged', 'active') ORDER BY updated_turn DESC LIMIT 8"
             ).fetchall()
             out["mystic_assets"] = [
                 {
@@ -255,7 +347,21 @@ def _fetch_memory_extras(sid: str) -> dict[str, Any]:
                 else:
                     slim_tasks["pending_chronicle_backfill"] = raw_bf
             if tasks.get("pending_big_summary"):
-                slim_tasks["pending_big_summary"] = tasks["pending_big_summary"]
+                raw_pbs = tasks["pending_big_summary"]
+                raw_entries = list(raw_pbs.get("entries") or [])
+                batch_entries = raw_entries[:20]
+                if batch_entries:
+                    slim_tasks["pending_big_summary"] = {
+                        "total_unarchived": int(raw_pbs.get("count") or len(raw_entries)),
+                        "batch_count": len(batch_entries),
+                        "from_code": batch_entries[0].get("code_index"),
+                        "to_code": batch_entries[-1].get("code_index"),
+                        "previous_arc": raw_pbs.get("previous_arc"),
+                        "entries": [
+                            f"{e.get('code_index')}|T{e.get('turn_no')}(D{e.get('day')}{e.get('time_slot')}·{e.get('location')}) {str(e.get('chronicle_text') or e.get('summary') or '')[:100]}"
+                            for e in batch_entries
+                        ],
+                    }
             out["memory_tasks"] = slim_tasks
     except Exception:
         pass
@@ -301,16 +407,48 @@ def _build_conclude_audit_prompt(
     }
 
 
+_SHADOW_JOB_KEEP_KEYS: tuple[str, ...] = (
+    "job_id", "kind", "char_id", "co_actors", "current_location",
+    "candidate_locations", "home_base", "return_home_hint", "dynamic_goal",
+    "goal_stage", "day", "time_slot", "clash_verdict", "interaction_policy",
+    "event_id", "title",
+)
+
+
+def _compact_shadow_jobs_for_bridge(raw_jobs: Any, limit: int = 2) -> list[dict[str, Any]]:
+    if not isinstance(raw_jobs, list) or not raw_jobs:
+        return []
+    out: list[dict[str, Any]] = []
+    for j in raw_jobs[-max(1, int(limit)):]:
+        if not isinstance(j, dict):
+            continue
+        out.append({k: j[k] for k in _SHADOW_JOB_KEEP_KEYS if k in j and j[k] not in (None, "", [])})
+    return out
+
+
 def _output_contract_block() -> list[str]:
     return [
         "",
         "【输出格式硬要求】",
         "你必须只输出 **1 个** ```txt ... ``` 代码块，里面放纯合法 JSON（严禁用 ```json 标签以免网页折叠成树形视图，也不要在代码块外写多余说明）。二选一：",
-        "1) 若本回合需先过战斗/隐匿/造物/破解/豁免检定，或需临时查不在场角色/设定/回忆/中途召唤（且上面尚未给出工具结果），输出：",
-        '{"mode": "need_tools", "calls": [{"tool": "resolve_clash|get_lore|inspect_scene|list_world_lore|get_world_lore|search_tm_lore|recall_memory|request_seal_confirm|midgame_summon_or_contract", "args": {...}}]}',
-        "2) 否则直接输出最终落账（含可选 shadow_acts 处理 pending_shadow_jobs、可选 memory_digest 处理 memory_tasks、可选 propose_ending 弹出结团提案）：",
-        '{"mode": "commit", "shadow_acts": [], "memory_digest": null, "propose_ending": null, "commit_turn": {"turn_kind": "scene", "pov": "<主角char_id>", "scene": {"location_id": "...", "time_slot": "...", "tags": ["日常"]}, "segments": [{"type": "narration|dialogue|thought", "speaker": "<在场char_id或空>", "expression": "normal", "portrait": "<char_id>", "text": "..."}], "events": [], "clash_ids": [], "summary": "≤32字简短摘要", "choices": [{"id": "c1", "text": "10~26字行动选项", "tone": "advance"}, {"id": "c2", "text": "10~26字行动选项", "tone": "caution"}, {"id": "c3", "text": "10~26字行动选项", "tone": "confront"}]}}',
-        "注意：scene.tags 仅限 ['日常','黄昏','温柔','回忆','冬木','深夜','地下工房','静谧','神秘','潜行','悬疑','怪谈','诡谲','雨夜','紧张','压迫','异变','悲剧','交锋','决战','史诗','悲怆','离别','古风','中世纪']；summary 必须 ≤32 字；expression 仅限 normal|neutral|smile|happy|angry|battle|serious|surprised|sad|blush|smug；网页桥接模式严禁输出 cg_request。",
+        "1) 若本回合涉及交锋、潜行/隐匿/跟踪/偷听（stealth）、炼符/制器/布阵（craft）、破阵/拆陷阱/识幻术（dispel）、抗毒/魔眼/诅咒豁免与急救（resist），或需临时查不在场角色/设定/回忆/中途召唤（且上面尚未给出工具结果），严禁直接判成功，必须先输出：",
+        '{"mode": "need_tools", "calls": [{"tool": "resolve_clash", "args": {"attacker": "<行动者char_id>", "defender": "<察觉者/对手char_id或空>", "tactic": "stealth|craft|dispel|resist|assault|ambush|defend|retreat|np_release", "concept_tags": [], "terrain_tags": []}}]}',
+        "（其他可用工具：get_lore / inspect_scene / list_world_lore / get_world_lore / search_tm_lore / recall_memory / request_seal_confirm / midgame_summon_or_contract）",
+        "2) 否则直接输出最终落账（含 shadow_acts 处理 pending_shadow_jobs、可选 memory_digest 处理 memory_tasks、可选 propose_ending 弹出结团提案）：",
+        '{"mode": "commit", "shadow_acts": [], "memory_digest": null, "propose_ending": null, "commit_turn": {"turn_kind": "scene", "pov": "<主角char_id>", "scene": {"location_id": "...", "day": 1, "hour": 22, "time_slot": "深夜", "tags": ["日常"]}, "segments": [{"type": "narration|dialogue|thought", "speaker": "<在场char_id或空>", "expression": "normal", "portrait": "<char_id>", "text": "..."}], "events": [], "memory_patch": null, "clash_ids": [], "summary": "≤32字简短摘要", "choices": [{"id": "c1", "text": "10~26字行动选项", "tone": "advance"}, {"id": "c2", "text": "10~26字行动选项", "tone": "caution"}, {"id": "c3", "text": "10~26字行动选项", "tone": "confront"}]}}',
+        '若 pending_shadow_jobs 非空，请在 shadow_acts 中逐条顺手提交轻推演（不占正文、不剧透玩家）：{"job_id":"...","char_id":"...","target_location":"<candidate_locations之一>","action_summary":"≤50字幕后微动作","surface_clue":"≤45字无剧透表层痕迹(可空)","deep_clue":"≤60字勘查深层线索(可空)","next_dynamic_goal":"≤40字新阶段目标(可选)"}。',
+        "注意：scene.time_slot 仅限 清晨|午后|黄昏|深夜（可省略只填 scene.hour 0..23 自动映射）；scene.tags 仅限 ['日常','黄昏','温柔','回忆','冬木','深夜','地下工房','静谧','神秘','潜行','悬疑','怪谈','诡谲','雨夜','紧张','压迫','异变','悲剧','交锋','决战','史诗','悲怆','离别','古风','中世纪']；summary 必须 ≤32 字；expression 仅限 normal|neutral|smile|happy|angry|battle|serious|surprised|sad|blush|smug；网页桥接模式严禁输出 cg_request。",
+        '立绘退场规则：角色退场、进入独处/无人空镜时在该 segment 设 "hide_portrait": true；无立绘的玩家独白/旁白不要把 player_master 填进 portrait（留空 "" 即可）。',
+        "events[] 精确格式（严禁把 memory_patch 放进 events[]）：",
+        '- 移动：{"type":"location_change","location_id":"<地点id>"}',
+        '- 推进时间：{"type":"time_advance","advance_hours":<非负整数>}（或 {"type":"time_advance","day":<整数>,"hour":<0..23>}，也直接支持改 scene.day/scene.hour）',
+        '- 角色进退场：{"type":"entity_enter|entity_exit","entity_id":"<char_id>"}；弃权/退场：{"type":"entity_withdraw","entity_id":"<char_id>","reason":"departed|abandoned_war|incapacitated|relic_stolen","note":"..."}',
+        '- 好感/恋情：{"type":"bond_shift","entity_id":"<char_id>","dimension":"trust|respect|affection|understanding|awe|betrayal_risk|romance","delta":"up_small|up_medium|up_large|down_small|down_medium|down_large","reason":"≤48字"}（affection 仅记战友情/普通默契，无恋爱暧昧；romance 仅女性，专记恋爱/暧昧心动如爱称动摇、近身整衣领、耳热、吃醋、表白。文账一致：严禁在无恋慕倾向时平白写脸红暧昧，一旦写出心动/暧昧回应必须同步记 dimension:"romance" 勿偷懒只记 affection，并严格遵循 romance_cue 控尺不抢跑）',
+        '- 体况/恋情体征：{"type":"somatic_update","entity_id":"<char_id>","updates":{"head|chest|left_arm|right_arm|legs|feet|attire":"≤25字"}}；{"type":"romance_somatic_update","entity_id":"<char_id>","updates":{"face|chest|abdomen|feet|hands":"≤25字"}}（仅女性）',
+        '- 揭晓/世界书/特效：{"type":"reveal_fact","fact_id":"..."}、{"type":"unlock_worldbook","topic_id":"...","stage":"hint|revealed","reason":"≤60字"}、{"type":"vfx_cue","vfx_id":"...","clash_id":"<交锋时必填>"}',
+        '顶层 commit_turn.memory_patch：{"dossier_updates":[{"char_id":"...","true_name_known":true,"known_alias":"...","impression_note":"..."}],"plot_updates":[{"category":"vow|debt|secret|alliance|geas|foreshadow|objective","title":"≤24字","detail":"≤100字","status":"active|resolved|broken"}],"asset_updates":[...]}。',
+        '顶层 memory_digest（仅在 memory_tasks.pending_big_summary 非空时顺手提交）：{"big_summary":{"arc_title":"≤18字","from_code":"...","to_code":"...","summary_text":"120~260字客观阶段总结"},"plot_updates":[...]}。',
+        "旧识连续性硬约束：凡 prior_interaction_memory / known_dossiers / chronicle_digest 中已有交集的角色，重逢时必须按旧识衔接（承接此前称呼与互动，严禁当成初次见面）；重要约定、私密昵称与据点暗标应写入 memory_patch.plot_updates。",
     ]
 
 
@@ -392,6 +530,7 @@ def build_web_bridge_prompt(
             else:
                 present_delta_to_send.append(delta_entry)
 
+    compact_shadow_jobs = _compact_shadow_jobs_for_bridge(brief.get("pending_shadow_jobs"), limit=2)
     ctx: dict[str, Any] = {
         "prompt_mode": "full_refresh" if (send_static_world or present_full_to_send) else "delta",
         "event_name": event_name,
@@ -416,7 +555,7 @@ def build_web_bridge_prompt(
             "surface_facts": brief.get("surface_facts"),
             "prep_foreshadow": brief.get("prep_foreshadow"),
             "active_ties_triggers": brief.get("active_ties_triggers"),
-            "pending_shadow_jobs": brief.get("pending_shadow_jobs"),
+            "pending_shadow_jobs": compact_shadow_jobs,
             "pending_scene_events": brief.get("pending_scene_events"),
         },
         "active_plots": mem_extras["active_plots"],
@@ -430,8 +569,20 @@ def build_web_bridge_prompt(
     if present_delta_to_send:
         ctx["present_dynamic_state"] = present_delta_to_send
 
+    dossier_map = _load_dossier_map(sid)
+    same_loc_actors = _collect_same_location_shadow_actors(state, sid, dossier_map)
+    if same_loc_actors:
+        ctx["same_location_actors_director_only"] = {
+            "fog_note": "仅供导演暗面推演与 resolve_clash(defender) 传参，未遭遇/未看破前正文与台词严禁剧透真名与职阶",
+            "actors": same_loc_actors,
+        }
+
     if send_static_world:
-        recent_turns = _fetch_recent_turns(sid, limit=4)
+        recent_turns = _fetch_recent_turns(sid, limit=6)
+        rollover_mem = fetch_rollover_chronicle_and_dossiers(
+            sid,
+            exclude_char_ids={str(state.get("master_id") or "").strip(), "player_master"},
+        )
         wb_index = list_world_lore(state, session_id=sid)
         wb_topics = [
             {"id": e.get("id"), "title": e.get("title")}
@@ -444,6 +595,8 @@ def build_web_bridge_prompt(
         ]
         ctx["mystic_assets"] = mem_extras["mystic_assets"]
         ctx["big_summaries"] = mem_extras["big_summaries"]
+        ctx["chronicle_digest"] = rollover_mem["chronicle_digest"]
+        ctx["known_dossiers"] = rollover_mem["known_dossiers"]
         ctx["worldbook_topics"] = wb_topics
         ctx["recent_turns"] = recent_turns
         _BRIDGE_CONTEXT_CACHE["sent_static_world"] = True
@@ -482,10 +635,35 @@ def build_web_bridge_prompt(
         str(player_text or "继续推进开场/当前局面").strip(),
     ])
 
+    pending_bs = (mem_extras.get("memory_tasks") or {}).get("pending_big_summary")
+    if (not is_followup) and isinstance(pending_bs, dict) and pending_bs.get("entries"):
+        parts.extend([
+            "",
+            f"【阶段大总结归档提醒】当前有 {pending_bs.get('total_unarchived', 0)} 条未归并纪要，本批请优先归并 {pending_bs.get('from_code')} ~ {pending_bs.get('to_code')}（共 {pending_bs.get('batch_count', 0)} 条，见 memory_tasks.pending_big_summary）。",
+            "请在顶层 memory_digest 中顺手提交精炼阶段总结（不占正文、严禁剧透未看破真名），并把重要约定/私密称呼/长期伏笔写进 plot_updates：",
+            '{"big_summary":{"arc_title":"≤18字阶段标题","from_code":"' + str(pending_bs.get("from_code") or "") + '","to_code":"' + str(pending_bs.get("to_code") or "") + '","summary_text":"120~260字客观阶段总结（含地点、人物交集、重要约定与伏笔）"},"plot_updates":[{"category":"vow|debt|secret|alliance|geas|foreshadow|objective","title":"≤24字标题","detail":"≤100字详情","status":"active"}]}',
+        ])
+
+    if (not is_followup) and compact_shadow_jobs:
+        parts.extend([
+            "",
+            f"【幕后 NPC 工单提醒】当前有 {len(compact_shadow_jobs)} 条待落盘的幕后 NPC 行动工单（见 scene_brief.pending_shadow_jobs）。",
+            "请在不占用正文篇幅、不向玩家剧透真名与行动的前提下，在顶层 shadow_acts 中顺手提交对应轻推演：",
+            '{"job_id":"...","char_id":"...","target_location":"<candidate_locations之一>","action_summary":"≤50字幕后微动作","surface_clue":"≤45字无剧透表层痕迹(可空)","deep_clue":"≤60字勘查深层线索(可空)","next_dynamic_goal":"≤40字新阶段目标(可选)"}',
+        ])
+
+    if (not is_followup) and _RISK_CHECK_ACTION_RE.search(str(player_text or "")):
+        parts.extend([
+            "",
+            "【黑盒掷骰门禁提醒】检测到本轮玩家行动涉及潜行/隐匿/偷听/造物/破阵/豁免或交锋。",
+            "若存在失败风险或对方察觉可能，严禁直接输出 commit 凭空判成功！必须先只输出 need_tools 让本地 Python 掷骰裁决：",
+            '{"mode":"need_tools","calls":[{"tool":"resolve_clash","args":{"attacker":"<行动者char_id>","defender":"<察觉者/对手char_id或空>","tactic":"stealth|craft|dispel|resist|assault|ambush|defend|retreat|np_release","concept_tags":[],"terrain_tags":[]}}]}',
+        ])
+
     if tool_results:
         parts.extend([
             "",
-            "【本地黑盒工具已执行并返回结果（你必须严格服从以下战报/档案，直接进入最终 commit 输出）】",
+            "【本地黑盒工具已执行并返回结果（你必须严格服从以下战报/档案，直接进入最终 commit 输出；若含 clash_id 必须全部原样填入 commit_turn.clash_ids，严禁将失败/暴露战报改写成成功）】",
             json.dumps(tool_results, ensure_ascii=False),
         ])
 
@@ -698,11 +876,13 @@ _EXPR_ALIAS = {"cold": "serious", "calm": "neutral", "smirk": "smug", "shock": "
 
 
 def sanitize_web_bridge_commit(payload: dict[str, Any], valid_audio_tags: set[str]) -> dict[str, Any]:
-    """在提交 run_commit_turn 前自动兜底修正网页端常见的轻量格式小偏差，并移除 cg_request。"""
+    """在提交 run_commit_turn 前自动兜底修正网页端常见的轻量展示格式小偏差，并移除 cg_request。"""
     if not isinstance(payload, dict):
         return payload
     out = dict(payload)
     out.pop("cg_request", None)
+    if str(out.get("turn_kind") or "").strip().lower() == "intercept":
+        return out
 
     scene = dict(out.get("scene") or {}) if isinstance(out.get("scene"), dict) else {}
     raw_tags = scene.get("tags") if isinstance(scene.get("tags"), list) else []
