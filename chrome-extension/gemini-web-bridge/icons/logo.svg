@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <!-- Chaldea Astrolabe + Command Crest inspired emblem (10% safe margin, dual-theme contrast) -->
+  <circle cx="128" cy="128" r="96" fill="#0B1628" stroke="#4CC9FA" stroke-width="6"/>
+  <circle cx="128" cy="128" r="78" stroke="#7AD8FF" stroke-width="2" stroke-dasharray="10 6" opacity="0.8"/>
+  <ellipse cx="128" cy="128" rx="88" ry="34" transform="rotate(-28 128 128)" stroke="#4CC9FA" stroke-width="3.5" opacity="0.9"/>
+  <ellipse cx="128" cy="128" rx="88" ry="34" transform="rotate(28 128 128)" stroke="#9CE2FF" stroke-width="2.5" opacity="0.75"/>
+  <!-- Stylized diamond / Grail star -->
+  <path d="M128 56 L146 112 L198 128 L146 144 L128 200 L110 144 L58 128 L110 112 Z" fill="#132A4A" stroke="#E6F5FF" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M128 84 L138 118 L172 128 L138 138 L128 172 L118 138 L84 128 L118 118 Z" fill="#4CC9FA"/>
+  <circle cx="128" cy="128" r="9" fill="#FFFFFF"/>
+</svg>

@@ -66,6 +66,7 @@ function mountPill() {
     </style>
     <div class="wrap">
       <div class="pill" id="pill">
+        <img id="logo" alt="" style="width:14px;height:14px;flex-shrink:0;display:block;" />
         <span class="dot" id="dot"></span>
         <span id="label">Gemini · 0/20</span>
       </div>
@@ -86,6 +87,10 @@ function mountPill() {
   `;
 
   document.body.appendChild(host);
+  const logoEl = shadow.getElementById("logo");
+  if (logoEl && chrome.runtime && chrome.runtime.getURL) {
+    logoEl.src = chrome.runtime.getURL("icons/logo.svg");
+  }
   pillEls = {
     pill: shadow.getElementById("pill"),
     dot: shadow.getElementById("dot"),
