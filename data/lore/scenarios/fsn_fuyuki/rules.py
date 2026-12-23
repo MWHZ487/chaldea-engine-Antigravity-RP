@@ -401,6 +401,16 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             player_classes.add(pcls)
 
     allow_dup = bool(ctx.sandbox_switches.get("allow_duplicate_class", False))
+    ep = (
+        _resolve_loose_anchor(ctx.time_anchor_id, ctx.glo_day)
+        if ctx.worldline_mode == "LOOSE"
+        else (_ANCHOR_BY_ID.get(ctx.time_anchor_id) if ctx.worldline_mode == "STRICT" else None)
+    )
+    pre_slots = set(ep.get("pre_summoned_slots") or []) if ep else (
+        {"berserker", "caster", "lancer", "assassin", "rider", "archer", "saber"}
+        if ctx.worldline_mode == "STRICT" or ctx.glo_day >= 1
+        else {"berserker"}
+    )
     is_pre_bazett_ambush = (
         ctx.time_anchor_id in ("semi_s1_month_prior", "semi_s2_pre_bazett")
         or ctx.glo_day <= -10
@@ -592,6 +602,9 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "canon_class": "Berserker",
             "canon_servant_id": "heracles",
             "pre_summoned": True,
+            "scheduled_day": -60,
+            "scheduled_hour": 22,
+            "summon_location": "einzbern_forest",
             "relic_name": "神殿巨石（赫拉克勒斯触媒）",
             "relic_keywords": ["赫拉克勒斯", "十二试炼", "神殿巨石", "斧剑"],
             "allow_reassign": False,
@@ -607,7 +620,10 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "master_id": "kuzuki",
             "canon_class": "Caster",
             "canon_servant_id": "medea",
-            "pre_summoned": (ctx.glo_day >= -9),
+            "pre_summoned": "caster" in pre_slots,
+            "scheduled_day": -21,
+            "scheduled_hour": 22,
+            "summon_location": "ryuudou_temple",
             "relic_name": "金羊毛/科尔喀斯触媒",
             "relic_keywords": ["金羊毛", "阿尔戈", "科尔喀斯", "美狄亚"],
             "allow_reassign": False,
@@ -624,7 +640,10 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "master_id": "kirei",
             "canon_class": "Lancer",
             "canon_servant_id": "cu_chulainn",
-            "pre_summoned": (ctx.glo_day >= -10),
+            "pre_summoned": "lancer" in pre_slots,
+            "scheduled_day": -10,
+            "scheduled_hour": 22,
+            "summon_location": "kotomine_church",
             "relic_name": "巴泽特凯尔特卢恩耳环",
             "relic_keywords": ["赤枝", "穿刺死棘", "卢恩耳环", "库丘林", "库·丘林", "凯尔特耳环"],
             "allow_reassign": False,
@@ -635,14 +654,35 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "on_displaced": _on_kirei_lancer_displaced,
         },
         {
+            "master_id": "medea",
+            "canon_class": "Assassin",
+            "canon_servant_id": "sasaki_kojirou",
+            "servant_summoner": True,
+            "allow_missing_master_in_session": True,
+            "pre_summoned": "assassin" in pre_slots,
+            "scheduled_day": -7,
+            "scheduled_hour": 22,
+            "summon_location": "ryuudou_temple",
+            "relic_name": "柳洞寺山门",
+            "relic_keywords": ["小次郎", "燕返", "物干竿"],
+            "allow_reassign": False,
+            "intact_note": "美狄亚占据柳洞寺后以山门为媒介违规召唤伪 Assassin 佐佐木小次郎。",
+            "displaced_reason": "Assassin 席位已被占据，柳洞寺山门未召唤出伪 Assassin 佐佐木小次郎。",
+            "displaced_flags": ["assassin_slot_open", "true_assassin_slot_open"],
+        },
+        {
             "master_id": "sakura",
             "canon_class": "Rider",
             "canon_servant_id": "medusa",
-            "pre_summoned": (ctx.glo_day >= -5),
+            "pre_summoned": "rider" in pre_slots,
+            "scheduled_day": -5,
+            "scheduled_hour": 22,
+            "summon_location": "matou_residence",
             "relic_name": "戈耳工神殿古镜",
             "relic_keywords": ["戈耳工", "美杜莎", "古神殿镜", "间桐古镜"],
             "allow_reassign": True,
             "allow_reassign_when_stolen": True,
+            "anti_hero_only": True,
             "extra_filter_context": {"anti_hero_only": True},
             "fallback_on_relic_miss": "affinity_fallback",
             "stolen_fallback": "affinity_fallback",
@@ -664,7 +704,10 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "master_id": "rin",
             "canon_class": "Archer",
             "canon_servant_id": "emiya",
-            "pre_summoned": (ctx.glo_day >= 1 and ctx.glo_hour >= 2),
+            "pre_summoned": "archer" in pre_slots,
+            "scheduled_day": -1,
+            "scheduled_hour": 2,
+            "summon_location": "tohsaka_residence",
             "relic_name": "远坂宝石吊坠",
             "relic_keywords": ["宝石吊坠", "远坂吊坠", "红宝石吊坠", "红A", "emiya"],
             "allow_reassign": True,
@@ -690,7 +733,10 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
             "master_id": "shirou",
             "canon_class": "Saber",
             "canon_servant_id": "artoria_pendragon",
-            "pre_summoned": (ctx.glo_day >= 1 and ctx.glo_hour >= 1),
+            "pre_summoned": "saber" in pre_slots,
+            "scheduled_day": 1,
+            "scheduled_hour": 1,
+            "summon_location": "emiya_residence",
             "reserved_slot": True,
             "relic_name": "阿瓦隆（遗世独立的理想乡）",
             "relic_keywords": ["阿瓦隆", "avalon", "剑鞘", "理想乡", "誓约胜利之剑", "石中剑"],
@@ -709,12 +755,17 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
         },
     ]
 
+    should_defer = (
+        ctx.worldline_mode in ("LOOSE", "SANDBOX")
+        and any(not s.get("pre_summoned") for s in canon_specs)
+    )
     domino_res = sdk.run_domino_roster_settlement(
         ctx,
         canon_specs,
         allow_reassign=allow_reassign,
         allow_dup=allow_dup,
         extra_non_slot_servants={"gilgamesh"},
+        defer_future_summons=should_defer,
         seed=ctx.payload.get("roster_seed"),
     )
 
@@ -767,12 +818,132 @@ def settle_genesis_roster(ctx: sdk.GenesisSettlementContext) -> None:
 
 # ==================== 钩子 4：正式跑团期间的动态圣杯席位事件 ====================
 
+def resolve_pending_summon_spec(
+    entry: dict[str, Any],
+    state: dict[str, Any],
+    shadow: dict[str, Any],
+    session_id: str,
+) -> dict[str, Any] | None:
+    """
+    美狄亚（Caster）未能据守柳洞寺（未现界、已退场、或被玩家截胡签约）时，
+    取消伪 Assassin 佐佐木小次郎的违规山门召唤，并开放真 Assassin 席位。
+    """
+    if str(entry.get("master_id") or "") == "medea" and str(entry.get("canon_servant_id") or "") == "sasaki_kojirou":
+        flags = set(shadow.get("world_flags") or [])
+        medea_alive = "medea" in (state.get("alive_servants") or [])
+        player_sv = str(state.get("player_servant") or "").strip()
+        p_master = str(state.get("master_id") or "").strip()
+        caster_slot = ((state.get("war_roster") or {}).get("slots") or {}).get("caster") or {}
+        medea_taken_by_player = (player_sv == "medea") or (
+            caster_slot.get("servant_id") == "medea" and str(caster_slot.get("master_id") or "") == p_master
+        )
+        blocked_flags = {"caster_preempted", "kuzuki_civilian", "medea_contracted_midgame"}
+        if (not medea_alive) or medea_taken_by_player or (flags & blocked_flags):
+            return {
+                "cancel": True,
+                "cancel_reason": "caster_not_at_ryuudou",
+                "set_flags": ["assassin_slot_open", "true_assassin_slot_open"],
+            }
+        allow_dup = bool(
+            (state.get("slot_locks") or {}).get("allow_duplicate_class")
+            or (state.get("sandbox_switches") or {}).get("allow_duplicate_class", False)
+        )
+        open_classes = sdk._refresh_slot_locks_from_alive(state, session_id)
+        remaining_human_need = sum(
+            1
+            for q in ((state.get("war_roster") or {}).get("pending_summons") or [])
+            if not q.get("servant_summoner")
+            and q.get("status") in ("SCHEDULED", "WAITLISTED")
+            and not (bool(q.get("relic_stolen")) and not bool(q.get("allow_reassign_when_stolen")))
+        )
+        if not allow_dup and len(open_classes) <= remaining_human_need:
+            return {
+                "cancel": True,
+                "cancel_reason": "no_spare_slot_for_false_assassin",
+                "set_flags": ["assassin_slot_open", "true_assassin_slot_open"],
+            }
+    return None
+
+
 def on_turn_event(event_type: str, event_data: dict[str, Any], ctx: sdk.TurnEventContext) -> None:
     slot_locks = ctx.state.setdefault("slot_locks", {})
     war_roster = ctx.state.setdefault("war_roster", {})
     alive_servants = set(ctx.state.get("alive_servants") or [])
 
-    if event_type == "entity_death":
+    if event_type == "pending_summon_resolved":
+        mid = str(event_data.get("char_id") or "").strip()
+        outcome = str(event_data.get("outcome") or "").upper()
+        if mid == "kirei" and outcome == "INTACT":
+            if "bazett" in (ctx.state.get("alive_masters") or []) and str(ctx.state.get("master_id") or "") != "bazett":
+                sdk.remove_character_from_active_war(
+                    "bazett",
+                    state=ctx.state,
+                    manifest={},
+                    session_id=ctx.session_id,
+                )
+                ctx.add_note("言峰绮礼于 1 月 23 日夜暗算巴泽特并夺取 Lancer 库·丘林令咒。")
+        elif mid == "sakura" and outcome == "REASSIGNED":
+            if "shinji" in (ctx.state.get("alive_masters") or []):
+                war_roster.setdefault("masters", {})["shinji"] = {
+                    "status": "PROXY_MASTER",
+                    "has_servant": True,
+                    "servant_id": event_data.get("servant_id") or None,
+                    "class_name": event_data.get("class_name") or None,
+                    "command_seals": 0,
+                    "revealed_to_player": False,
+                    "reason": f"间桐樱以自身阴暗相性改召出反英雄从者（{event_data.get('class_name') or '未知职阶'}），并依然通过伪臣之书暂交间桐慎二操作。",
+                }
+
+    elif event_type == "pending_summon_displaced":
+        mid = str(event_data.get("char_id") or "").strip()
+        masters_map = war_roster.setdefault("masters", {})
+        if mid == "kirei":
+            ctx.add_flag("lancer_preempted")
+            if "bazett" in (ctx.state.get("alive_masters") or []) and str(ctx.state.get("master_id") or "") != "bazett":
+                ctx.add_flag("bazett_alive")
+                ctx.add_flag("bazett_enforcer_active")
+                masters_map["bazett"] = {
+                    "status": "SURVIVED_ENFORCER",
+                    "has_servant": False,
+                    "servant_id": None,
+                    "class_name": None,
+                    "command_seals": 0,
+                    "revealed_to_player": False,
+                    "reason": "Lancer 席位在 1月23日前已被他人抢占，巴泽特未召出从者亦无令咒可夺，因此逃过言峰绮礼暗算，以魔术协会封印指定执行者身份存活留驻冬木。",
+                }
+                ctx.state.setdefault("plot_anchors_override", {})["bazett"] = {
+                    "tier": "major",
+                    "hooks": [
+                        "传家宝具「斩击战神之剑（Fragarach）」与卢恩强化礼装在杀招临体瞬间自发迎击，硬生生逼退偷袭",
+                        "封印指定执行者百战磨砺的体术本能在毫厘之间错开心脏要害",
+                    ],
+                }
+            has_gil = "gilgamesh" in alive_servants
+            masters_map["kirei"] = {
+                "status": "OVERSEER_ONLY",
+                "has_servant": has_gil,
+                "servant_id": "gilgamesh" if has_gil else None,
+                "class_name": "Archer" if has_gil else None,
+                "command_seals": 0,
+                "revealed_to_player": False,
+                "reason": "未取得 Lancer 库·丘林的控制权，仍手握圣堂教会、地下室魔力精炼、备用令咒与受肉吉尔伽美什暗中催化战局。",
+            }
+            ctx.add_note("Lancer 席位已被占据，言峰绮礼未夺契，巴泽特以封印指定执行者身份存活留驻冬木。")
+        elif mid == "sakura":
+            shadow = sdk.load_world_shadow(ctx.session_id)
+            if isinstance(shadow, dict) and "shinji" in (shadow.get("actors") or {}):
+                shadow["actors"]["shinji"]["activity_weight"] = 0.05
+                sdk.save_world_shadow(shadow, ctx.session_id)
+        elif mid == "kuzuki":
+            ctx.add_flag("kuzuki_civilian")
+            ctx.add_flag("assassin_slot_open")
+            ctx.add_flag("true_assassin_slot_open")
+            for q in (war_roster.get("pending_summons") or []):
+                if q.get("master_id") == "medea" and q.get("canon_servant_id") == "sasaki_kojirou" and q.get("status") not in ("COMPLETED", "CANCELLED"):
+                    q["status"] = "CANCELLED"
+                    q["cancel_reason"] = "caster_displaced"
+
+    elif event_type == "entity_death":
         dead_id = str(event_data.get("char_id") or "").strip()
         # 隐藏规则 1：伪 Assassin 佐佐木小次郎退场时，若场上尚无真 Assassin，则解锁冬木圣杯唯一的真 Assassin 空席！
         if dead_id == "sasaki_kojirou":

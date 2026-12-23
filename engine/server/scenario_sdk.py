@@ -1233,7 +1233,8 @@ def run_domino_roster_settlement(
         # 5a) 战前延迟召唤队列：未来时间点才召唤的阵营暂不物化从者、不提前判死挤出
         s_day = spec.get("scheduled_day")
         s_hour = int(spec.get("scheduled_hour", 22))
-        if can_defer and not spec.get("pre_summoned") and s_day is not None:
+        already_full_no_reassign = (not open_classes) and (not allow_dup) and (not pending_summons) and (not spec.get("allow_reassign", True))
+        if can_defer and not spec.get("pre_summoned") and s_day is not None and not already_full_no_reassign:
             s_day_int = int(s_day)
             if hour_to_absolute_index(s_day_int, s_hour) > cur_abs_h:
                 if c_sv and c_sv not in ctx.player_servants and c_sv in (ctx.state.get("alive_servants") or []):
@@ -1248,19 +1249,21 @@ def run_domino_roster_settlement(
                     ctx.state.get("slot_bindings", {}).pop(cls.lower(), None)
                     ctx.war_roster.get("slots", {}).pop(cls.lower(), None)
                 relic_stolen = mid in stolen_set
-                ctx.war_roster.setdefault("masters", {})[mid] = {
-                    "status": "PENDING_SUMMON",
-                    "has_servant": False,
-                    "servant_id": None,
-                    "class_name": None,
-                    "command_seals": 0,
-                    "pre_summoned": False,
-                    "revealed_to_player": False,
-                    "scheduled_day": s_day_int,
-                    "scheduled_hour": s_hour,
-                    "pending_status": "SCHEDULED",
-                    "note": f"尚未至召唤日程（预计 Day {s_day_int} {s_hour:02d}:00 举行仪式）。",
-                }
+                is_sv_summoner = bool(spec.get("servant_summoner", False))
+                if not is_sv_summoner:
+                    ctx.war_roster.setdefault("masters", {})[mid] = {
+                        "status": "PENDING_SUMMON",
+                        "has_servant": False,
+                        "servant_id": None,
+                        "class_name": None,
+                        "command_seals": 0,
+                        "pre_summoned": False,
+                        "revealed_to_player": False,
+                        "scheduled_day": s_day_int,
+                        "scheduled_hour": s_hour,
+                        "pending_status": "SCHEDULED",
+                        "note": f"尚未至召唤日程（预计 Day {s_day_int} {s_hour:02d}:00 举行仪式）。",
+                    }
                 pending_summons.append({
                     "master_id": mid,
                     "canon_class": cls,
@@ -1269,6 +1272,9 @@ def run_domino_roster_settlement(
                     "scheduled_hour": s_hour,
                     "location_id": str(spec.get("summon_location") or ""),
                     "status": "SCHEDULED",
+                    "reserved_slot": bool(spec.get("reserved_slot", False)),
+                    "servant_summoner": is_sv_summoner,
+                    "extra_drop_servants": list(spec.get("extra_drop_servants") or []),
                     "relic_name": str(spec.get("relic_name") or ""),
                     "relic_keywords": list(spec.get("relic_keywords") or []),
                     "relic_stolen": relic_stolen,
@@ -1283,7 +1289,7 @@ def run_domino_roster_settlement(
                     "preferred_reassign_classes": list(spec.get("preferred_reassign_classes") or []),
                     "master_alignment": str(spec.get("master_alignment") or ""),
                     "master_traits": list(spec.get("master_traits") or []),
-                    "anti_hero_only": bool(spec.get("anti_hero_only", False)),
+                    "anti_hero_only": bool(spec.get("anti_hero_only", False) or (spec.get("extra_filter_context") or {}).get("anti_hero_only", False)),
                     "allow_chaos_evil_fallback": bool(spec.get("allow_chaos_evil_fallback", False)),
                     "intact_note": str(spec.get("intact_note") or ""),
                     "keep_relic_reassign_reason": str(spec.get("keep_relic_reassign_reason") or ""),
@@ -1524,6 +1530,7 @@ def recompute_pending_summon_queue(
         or (state.get("sandbox_switches") or {}).get("allow_duplicate_class", False)
     )
     dead_set = set(state.get("dead_masters") or [])
+    dead_sv_set = set(state.get("dead_servants") or [])
     departed_set = set(state.get("departed_masters") or [])
     masters_map = war_roster.setdefault("masters", {})
 
@@ -1536,23 +1543,35 @@ def recompute_pending_summon_queue(
     promoted: list[str] = []
     demoted: list[str] = []
 
+    alloc_entries: list[dict[str, Any]] = []
     for entry in queue:
         mid = str(entry.get("master_id") or "").strip()
+        is_sv_summoner = bool(entry.get("servant_summoner", False))
         prev_st = str(entry.get("status") or "").upper()
         if prev_st in ("COMPLETED", "CANCELLED"):
             if prev_st == "CANCELLED":
                 cancelled.append(mid)
             continue
 
-        if mid in dead_set or mid in departed_set:
+        if (is_sv_summoner and mid in dead_sv_set) or ((not is_sv_summoner) and (mid in dead_set or mid in departed_set)):
             entry["status"] = "CANCELLED"
-            entry["cancel_reason"] = "dead" if mid in dead_set else str(entry.get("cancel_reason") or "departed")
+            entry["cancel_reason"] = "dead" if (mid in dead_sv_set or mid in dead_set) else str(entry.get("cancel_reason") or "departed")
             cancelled.append(mid)
-            if isinstance(masters_map.get(mid), dict):
+            if (not is_sv_summoner) and isinstance(masters_map.get(mid), dict):
                 masters_map[mid]["pending_status"] = "CANCELLED"
                 masters_map[mid]["status"] = "DEAD" if mid in dead_set else "DEPARTED"
             continue
 
+        alloc_entries.append(entry)
+
+    # 先为正式人类御主预留席位，再将剩余空席分给从者违规召唤（如 FSN 伪 Assassin 佐佐木小次郎）
+    ordered_for_alloc = [e for e in alloc_entries if not e.get("servant_summoner", False)] + [
+        e for e in alloc_entries if e.get("servant_summoner", False)
+    ]
+    for entry in ordered_for_alloc:
+        mid = str(entry.get("master_id") or "").strip()
+        is_sv_summoner = bool(entry.get("servant_summoner", False))
+        prev_st = str(entry.get("status") or "").upper()
         will_consume = not (bool(entry.get("relic_stolen")) and not bool(entry.get("allow_reassign_when_stolen")))
         if not will_consume:
             # 圣遗物已失且无后手：到点时将自然转为 DISPLACED，不预占后续席位
@@ -1564,7 +1583,7 @@ def recompute_pending_summon_queue(
             new_st = "WAITLISTED"
 
         entry["status"] = new_st
-        if isinstance(masters_map.get(mid), dict):
+        if (not is_sv_summoner) and isinstance(masters_map.get(mid), dict):
             masters_map[mid]["pending_status"] = new_st
         if new_st == "SCHEDULED":
             scheduled.append(mid)
@@ -1716,8 +1735,9 @@ def resolve_due_pending_summons(
             results.append({"master_id": mid, "outcome": "CANCELLED", "reason": entry["cancel_reason"]})
             continue
 
-        # 允许剧本规则钩子按当前局势动态覆写该待召唤条目（例如 FZ 肯尼斯在韦伯离场后保留大帝披风）
+        # 允许剧本规则钩子按当前局势动态覆写该待召唤条目（例如 FZ 肯尼斯在韦伯离场后保留大帝披风，或 FSN 美狄亚未据守柳洞寺时取消小次郎）
         eff_entry = dict(entry)
+        is_sv_summoner = bool(eff_entry.get("servant_summoner", False))
         if mod is not None and hasattr(mod, "resolve_pending_summon_spec"):
             hook_out = mod.resolve_pending_summon_spec(eff_entry, state, shadow, session_id)
             if isinstance(hook_out, dict):
@@ -1727,6 +1747,11 @@ def resolve_due_pending_summons(
                 for fl in hook_out.get("clear_flags") or []:
                     flags.discard(str(fl))
                     shadow_dirty = True
+                if hook_out.get("cancel"):
+                    entry["status"] = "CANCELLED"
+                    entry["cancel_reason"] = str(hook_out.get("cancel_reason") or "rule_cancelled")
+                    results.append({"master_id": mid, "outcome": "CANCELLED", "reason": entry["cancel_reason"]})
+                    continue
 
         open_classes = _refresh_slot_locks_from_alive(state, session_id)
         used_ids = set(state.get("alive_servants") or []) | set(state.get("dead_servants") or [])
@@ -1740,10 +1765,10 @@ def resolve_due_pending_summons(
         relic_stolen = bool(eff_entry.get("relic_stolen"))
         c_prof = read_session_char_profile(session_id, c_sv) if c_sv else None
         if not c_prof and c_sv:
-            src_hit = resolve_char_source(c_sv, scenario_id=scenario_id, allow_fgo=allow_fgo)
-            if src_hit and (src_hit[1] / "profile.json").is_file():
+            src_hit = resolve_char_source(c_sv, scenario_id=scenario_id, allow_global=True)
+            if src_hit and (src_hit[0] / "profile.json").is_file():
                 try:
-                    c_prof = json.loads((src_hit[1] / "profile.json").read_text(encoding="utf-8"))
+                    c_prof = json.loads((src_hit[0] / "profile.json").read_text(encoding="utf-8"))
                 except Exception:
                     c_prof = None
         c_hroot = str((c_prof or {}).get("hero_root") or c_sv)
@@ -1765,16 +1790,17 @@ def resolve_due_pending_summons(
                 cls_norm = normalize_class_name(cls or mat.get("class_name"))
                 cls_key = cls_norm.lower()
                 state.setdefault("slot_bindings", {})[cls_key] = c_sv
-                masters_map[mid] = {
-                    "status": "INTACT",
-                    "has_servant": True,
-                    "servant_id": c_sv,
-                    "class_name": cls_norm,
-                    "command_seals": 3,
-                    "pre_summoned": False,
-                    "revealed_to_player": False,
-                    "note": str(eff_entry.get("intact_note") or ""),
-                }
+                if not is_sv_summoner:
+                    masters_map[mid] = {
+                        "status": "INTACT",
+                        "has_servant": True,
+                        "servant_id": c_sv,
+                        "class_name": cls_norm,
+                        "command_seals": 3,
+                        "pre_summoned": False,
+                        "revealed_to_player": False,
+                        "note": str(eff_entry.get("intact_note") or ""),
+                    }
                 slots_map[cls_key] = {
                     "class_name": cls_norm,
                     "servant_id": c_sv,
@@ -1796,6 +1822,25 @@ def resolve_due_pending_summons(
                 entry["outcome"] = "INTACT"
                 entry["summoned_servant_id"] = c_sv
                 entry["summoned_class"] = cls_norm
+                if mod is not None and hasattr(mod, "on_turn_event"):
+                    ev_ctx = TurnEventContext(
+                        scenario_id=scenario_id,
+                        session_id=session_id,
+                        state=state,
+                        scenario_meta=load_scenario_meta(scenario_id) or {},
+                        worldline_mode=normalize_worldline_mode(state.get("worldline_mode")),
+                    )
+                    mod.on_turn_event(
+                        "pending_summon_resolved",
+                        {"char_id": mid, "outcome": "INTACT", "servant_id": c_sv, "class_name": cls_norm, "relic_stolen": relic_stolen},
+                        ev_ctx,
+                    )
+                    for fl in ev_ctx.set_flags:
+                        flags.add(str(fl))
+                        shadow_dirty = True
+                    for fl in ev_ctx.clear_flags:
+                        flags.discard(str(fl))
+                        shadow_dirty = True
                 results.append({"master_id": mid, "outcome": "INTACT", "class_name": cls_norm, "servant_id": c_sv})
                 _refresh_slot_locks_from_alive(state, session_id)
                 continue
@@ -1803,8 +1848,17 @@ def resolve_due_pending_summons(
         # ---- 分支 2A：无触媒混沌·恶顺延兜底（如 FZ 3-A 龙之介在 Caster 被占时改召他职恶/反英雄从者） ----
         draw: dict[str, Any] | None = None
         reassigned_via = ""
-        if bool(eff_entry.get("allow_chaos_evil_fallback")) and open_classes:
-            disallowed = all_known_lower - {c.lower() for c in open_classes}
+        reserved_other = {
+            normalize_class_name(q.get("canon_class"))
+            for q in queue
+            if q.get("master_id") != mid
+            and q.get("reserved_slot")
+            and q.get("status") in ("SCHEDULED", "WAITLISTED")
+        }
+        reassign_open_classes = [c for c in open_classes if c not in reserved_other]
+        extra_filter_ctx = {"anti_hero_only": True} if bool(eff_entry.get("anti_hero_only")) else None
+        if bool(eff_entry.get("allow_chaos_evil_fallback")) and reassign_open_classes:
+            disallowed = all_known_lower - {c.lower() for c in reassign_open_classes}
             cand_draw = summon_servant(
                 scenario_id=scenario_id,
                 class_name=None,
@@ -1826,14 +1880,14 @@ def resolve_due_pending_summons(
         # ---- 分支 2B：标准三路径改召（直连白名单 -> 触媒词条严格匹配 -> 相性兜底） ----
         elif (
             bool(eff_entry.get("allow_reassign", True))
-            and open_classes
+            and reassign_open_classes
             and (not relic_stolen or bool(eff_entry.get("allow_reassign_when_stolen", False)))
         ):
             linked_ids = list(eff_entry.get("backup_linked_servants") or []) if relic_stolen else list(eff_entry.get("relic_linked_servants") or [])
             clean_cat = str(eff_entry.get("backup_catalyst_query") or "") if relic_stolen else str(eff_entry.get("relic_catalyst_query") or "")
             fb_policy = str(eff_entry.get("stolen_fallback") or "affinity_fallback") if relic_stolen else str(eff_entry.get("fallback_on_relic_miss") or "affinity_fallback")
             pref_classes = [normalize_class_name(c) for c in (eff_entry.get("preferred_reassign_classes") or []) if normalize_class_name(c)]
-            disallowed = all_known_lower - {c.lower() for c in open_classes}
+            disallowed = all_known_lower - {c.lower() for c in reassign_open_classes}
             local_seed = int(rng.randint(1, 999999)) if rng is not None else None
 
             if linked_ids:
@@ -1849,7 +1903,7 @@ def resolve_due_pending_summons(
                 cand_map = {
                     str(c.get("id")): c
                     for c in all_cands
-                    if normalize_class_name(c.get("class_name")) in open_classes
+                    if normalize_class_name(c.get("class_name")) in reassign_open_classes
                 }
                 picked_cid = next((lcid for lcid in linked_ids if lcid in cand_map), None)
                 if picked_cid:
@@ -1861,6 +1915,7 @@ def resolve_due_pending_summons(
                         exclude_hero_roots=used_roots,
                         allow_fgo=allow_fgo,
                         allow_extra_classes=allow_extra,
+                        extra_filter_context=extra_filter_ctx,
                         seed=local_seed,
                     )
                     if cd.get("ok"):
@@ -1879,6 +1934,7 @@ def resolve_due_pending_summons(
                     exclude_classes=disallowed,
                     allow_fgo=allow_fgo,
                     allow_extra_classes=allow_extra,
+                    extra_filter_context=extra_filter_ctx,
                     require_catalyst_hit=True,
                     seed=local_seed,
                 )
@@ -1887,8 +1943,8 @@ def resolve_due_pending_summons(
                     reassigned_via = "relic_catalyst"
 
             if draw is None and fb_policy.strip().lower() != "displace":
-                pref_open = [c for c in pref_classes if c in open_classes]
-                target_pool = pref_open or open_classes
+                pref_open = [c for c in pref_classes if c in reassign_open_classes]
+                target_pool = pref_open or reassign_open_classes
                 fb_exclude = all_known_lower - {c.lower() for c in target_pool}
                 cd = summon_servant(
                     scenario_id=scenario_id,
@@ -1901,6 +1957,7 @@ def resolve_due_pending_summons(
                     exclude_classes=fb_exclude,
                     allow_fgo=allow_fgo,
                     allow_extra_classes=allow_extra,
+                    extra_filter_context=extra_filter_ctx,
                     seed=local_seed,
                 )
                 if cd.get("ok"):
@@ -1970,6 +2027,25 @@ def resolve_due_pending_summons(
                 entry["reassigned_via"] = reassigned_via
                 entry["summoned_servant_id"] = new_cid
                 entry["summoned_class"] = cls_norm
+                if mod is not None and hasattr(mod, "on_turn_event"):
+                    ev_ctx = TurnEventContext(
+                        scenario_id=scenario_id,
+                        session_id=session_id,
+                        state=state,
+                        scenario_meta=load_scenario_meta(scenario_id) or {},
+                        worldline_mode=normalize_worldline_mode(state.get("worldline_mode")),
+                    )
+                    mod.on_turn_event(
+                        "pending_summon_resolved",
+                        {"char_id": mid, "outcome": "REASSIGNED", "reassigned_via": reassigned_via, "servant_id": new_cid, "class_name": cls_norm, "relic_stolen": relic_stolen},
+                        ev_ctx,
+                    )
+                    for fl in ev_ctx.set_flags:
+                        flags.add(str(fl))
+                        shadow_dirty = True
+                    for fl in ev_ctx.clear_flags:
+                        flags.discard(str(fl))
+                        shadow_dirty = True
                 results.append({"master_id": mid, "outcome": "REASSIGNED", "reassigned_via": reassigned_via, "class_name": cls_norm, "servant_id": new_cid})
                 _refresh_slot_locks_from_alive(state, session_id)
                 continue
@@ -1986,15 +2062,27 @@ def resolve_due_pending_summons(
         entry["status"] = "CANCELLED"
         entry["outcome"] = "DISPLACED"
         entry["cancel_reason"] = "relic_stolen" if relic_stolen else ("squeezed_out" if squeezed_out else "no_match")
-        masters_map[mid] = {
-            "status": "DISPLACED",
-            "has_servant": False,
-            "servant_id": None,
-            "class_name": None,
-            "command_seals": 0,
-            "revealed_to_player": False,
-            "displaced_reason": d_reason,
-        }
+        if not is_sv_summoner:
+            masters_map[mid] = {
+                "status": "DISPLACED",
+                "has_servant": False,
+                "servant_id": None,
+                "class_name": None,
+                "command_seals": 0,
+                "revealed_to_player": False,
+                "displaced_reason": d_reason,
+            }
+        player_sv_id_now = str(state.get("player_servant") or "").strip()
+        for drop_sv in (eff_entry.get("extra_drop_servants") or []):
+            drop_sid = str(drop_sv or "").strip()
+            if not drop_sid or drop_sid == player_sv_id_now:
+                continue
+            if drop_sid in (state.get("alive_servants") or []):
+                state["alive_servants"].remove(drop_sid)
+            for q in queue:
+                if q.get("canon_servant_id") == drop_sid and q.get("status") not in ("COMPLETED", "CANCELLED"):
+                    q["status"] = "CANCELLED"
+                    q["cancel_reason"] = "summoner_displaced"
         if eff_entry.get("displaced_hooks"):
             state.setdefault("plot_anchors_override", {})[mid] = {
                 "tier": str(eff_entry.get("displaced_tier") or "major"),

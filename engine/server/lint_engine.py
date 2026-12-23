@@ -31,7 +31,9 @@ from state_store import (
     TIME_SLOTS,
     advance_day_and_hour,
     advance_time_slot,
+    hour_to_absolute_index,
     hour_to_time_slot,
+    normalize_time_slot,
 )
 
 RULES_FILE = Path(DATA_DIR) / "lint" / "rules_v01.json"
@@ -218,11 +220,10 @@ def validate_commit_turn(
     scene = payload.get("scene") if isinstance(payload.get("scene"), dict) else {}
     loc_id = scene.get("location_id")
     scene_hour = scene.get("hour")
-    time_slot = scene.get("time_slot")
-    if (time_slot is None or time_slot == "") and isinstance(scene_hour, int) and not isinstance(scene_hour, bool) and 0 <= scene_hour <= 23:
-        time_slot = hour_to_time_slot(scene_hour)
+    raw_time_slot = scene.get("time_slot")
+    time_slot = normalize_time_slot(raw_time_slot, hour=scene_hour)
     if time_slot not in TIME_SLOTS:
-        errors.append(_err("ENUM_INVALID", "scene.time_slot", f"非法时段: {time_slot}", f"传入 scene.hour（0..23，自动推算）或取自 {list(TIME_SLOTS)}"))
+        errors.append(_err("ENUM_INVALID", "scene.time_slot", f"非法时段: {raw_time_slot}", f"传入 scene.hour（0..23，自动推算）或取自 {list(TIME_SLOTS)}"))
     if locations and loc_id not in locations:
         errors.append(_err("ENUM_INVALID", "scene.location_id", f"未知地点: {loc_id}", "取自当前剧本 locations_patch.json"))
     tags = scene.get("tags") or []
@@ -449,6 +450,8 @@ def validate_commit_turn(
     total_adv_hours = 0
     used_hours_adv = False
     used_slots_adv = False
+    sim_day = int(state["glo_day"]) if state.get("glo_day") is not None else 1
+    sim_hour = int(state["glo_hour"]) if state.get("glo_hour") is not None else SLOT_DEFAULT_HOUR.get(str(state.get("glo_time", "深夜")), 22)
     somatic_max = int(limits.get("somatic_max_length", 25))
     for i, ev in enumerate(events):
         p = f"events[{i}]"
@@ -475,6 +478,7 @@ def validate_commit_turn(
                 else:
                     used_hours_adv = True
                     total_adv_hours += hrs
+                    sim_day, sim_hour, _ = advance_day_and_hour(sim_day, sim_hour, hrs)
             elif has_slots:
                 slots = ev.get("advance_slots")
                 if isinstance(slots, bool) or not isinstance(slots, int) or slots <= 0:
@@ -482,8 +486,34 @@ def validate_commit_turn(
                 else:
                     used_slots_adv = True
                     total_adv += slots
+            elif (ev.get("day") is not None) or (ev.get("hour") is not None):
+                raw_day = ev.get("day")
+                raw_hour = ev.get("hour")
+                raw_slot = ev.get("time_slot")
+                norm_slot = normalize_time_slot(raw_slot, hour=raw_hour) if raw_slot is not None else None
+                time_target_err = False
+                if raw_day is not None and (isinstance(raw_day, bool) or not isinstance(raw_day, int) or not (-30 <= raw_day <= 999)):
+                    errors.append(_err("EVENT_REJECTED", f"{p}.day", f"非法目标天数: {raw_day}", "取 -30..999 整数"))
+                    time_target_err = True
+                if raw_hour is not None and (isinstance(raw_hour, bool) or not isinstance(raw_hour, int) or not (0 <= raw_hour <= 23)):
+                    errors.append(_err("EVENT_REJECTED", f"{p}.hour", f"非法目标小时值: {raw_hour}", "取 0..23 整数"))
+                    time_target_err = True
+                if raw_slot is not None and norm_slot is None:
+                    errors.append(_err("ENUM_INVALID", f"{p}.time_slot", f"非法时段: {raw_slot}", f"取自 {list(TIME_SLOTS)}"))
+                    time_target_err = True
+                if not time_target_err:
+                    tgt_day = raw_day if raw_day is not None else sim_day
+                    tgt_hour = raw_hour if raw_hour is not None else (SLOT_DEFAULT_HOUR[norm_slot] if norm_slot in TIME_SLOTS else sim_hour)
+                    cur_abs = hour_to_absolute_index(sim_day, sim_hour)
+                    tgt_abs = hour_to_absolute_index(tgt_day, tgt_hour)
+                    if tgt_abs < cur_abs:
+                        errors.append(_err("EVENT_REJECTED", p, "time_advance 目标时间早于当前时间，时间只能向前推进", "确认目标 day/hour 不早于当前时刻"))
+                    else:
+                        used_hours_adv = True
+                        total_adv_hours += (tgt_abs - cur_abs)
+                        sim_day, sim_hour = tgt_day, tgt_hour
             else:
-                errors.append(_err("EVENT_REJECTED", p, "time_advance 必须提供 advance_hours 或 advance_slots", "推荐使用 advance_hours（整点小时）"))
+                errors.append(_err("EVENT_REJECTED", p, "time_advance 必须提供 advance_hours、advance_slots 或目标 day/hour", "推荐使用 advance_hours（整点小时）或 day+hour"))
         elif etype == "entity_enter":
             eid = ev.get("entity_id")
             if eid not in alive_set:

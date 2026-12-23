@@ -36,7 +36,10 @@ description: Runs a Type-Moon (Fate/Tsukihime) TRPG narrative session as directo
 
 ### Q4：提交 `commit_turn` 前，账和表现对齐了吗？
 - `speaker` 都是**在场且存活的 `char_id`** 吗？表情 `expression`（`normal|neutral|smile|happy|angry|battle|serious|surprised|sad|blush|smug`）、立绘 `portrait`（真名未明也传 `portrait: "<char_id>"` 显立绘）、`hide_portrait` 配好了吗？
-- 战损/破衣提交 `somatic_update`（7 部位 ≤25 字无数值）；显著触及喜好/底线提交 `bond_shift`（普通交情/战友情推 `affection`，仅女性角色在真正心动/暧昧/表白时推 `romance`，其恋情体征可用 `romance_somatic_update` 更新 `face/chest/abdomen/feet/hands`）；真名看破/誓约据点变动附 `memory_patch`；响应带 `pending_chronicle_backfill` 或 `pending_big_summary` 时静默调 `commit_memory_digest`。
+- 战损/破衣提交 `somatic_update`（7 部位 ≤25 字无数值）；显著触及喜好/底线提交 `bond_shift`：
+  - **`affection` vs `romance` 严格分界**：`affection` 仅用于战友情、聊得来、日常照应与主从默契（无恋爱暧昧）；`romance`（仅女性角色）仅用于带有恋爱/暧昧倾向的心动瞬间（私密爱称动摇、近身整理衣领、吃醋、耳热心跳、表白等）。
+  - **文账一致 & 按阶控尺**：严格按 `romance_stage` / `romance_cue` / `romance_somatic` 拿捏克制度（`无恋慕倾向` 严禁平白写脸红/耳根泛红或贴身暧昧；`初生好感` 仅给视线微顿、语气略松等极细微反常，绝不动辄脸红；`暗生悸动` 才偶见独处或对视过久时的耳尖微热、目光轻移或指尖小动作）；一旦玩家主动撩拨且角色在正文确实心动或暧昧回应，**必须**同步记 `bond_shift(dimension="romance", ...)`（勿全记 `affection`），并可按需提交 `romance_somatic_update` 更新 `face/chest/abdomen/feet/hands`。
+- 真名看破/誓约据点变动附 `memory_patch`；响应带 `pending_chronicle_backfill` 或 `pending_big_summary` 时静默调 `commit_memory_digest`。
 - 顶层 `choices` 给了 **3 条**推荐行动吗（每条 `10~28` 字，无 `A.`/`1.` 前缀，不含数值；禁在正文列文本选项，也禁输出“自由行动”占位项）？音频 `scene.tags` 取自 `tags_enum` 吗？
 - **左栏回执**：成功后**原样输出 1 行 `receipt`**，不加字、不贴正文、不复述警告（仅当 `memory_tasks.suggest_rollover === true` 时次行附续团提示）。硬拒修正重试最多 2 次；软警告已提交成功，不要重写本轮。
 

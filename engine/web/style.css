@@ -900,6 +900,45 @@ body[data-mode="vn"] .vn-overlay { display: flex; }
   color: #ffffff;
   border-color: rgba(140, 194, 244, 0.36);
 }
+.cfg-model-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.cfg-model-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cfg-select {
+  min-width: 220px;
+  max-width: 300px;
+  padding: 9px 12px;
+  background: #0b162a;
+  color: #e2e8f0;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  border-radius: 3px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.cfg-select:hover,
+.cfg-select:focus {
+  border-color: rgba(76, 201, 250, 0.78);
+  box-shadow: 0 0 12px rgba(76, 201, 250, 0.24);
+}
+.cfg-select option {
+  background: #0b162a;
+  color: #e2e8f0;
+}
+.cfg-model-status {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(148, 197, 244, 0.86);
+}
 .cfg-preset-btn.active,
 .cfg-preset-btn[aria-pressed="true"] {
   color: #ffffff;

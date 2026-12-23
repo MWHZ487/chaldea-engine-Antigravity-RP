@@ -763,6 +763,15 @@ def _compute_memory_tasks(conn: sqlite3.Connection) -> dict[str, Any]:
         """
     ).fetchall()
 
+    visible_all_rows = conn.execute(
+        """
+        SELECT code_index, turn_no, glo_day, time_slot, location_name, summary, chronicle_text, tags_json
+        FROM chronicle
+        WHERE hidden_by_summary_id IS NULL
+        ORDER BY turn_no ASC
+        """
+    ).fetchall()
+
     turns_since = _get_meta_int(conn, "turns_since_rollover", 0)
     chars_since = _get_meta_int(conn, "chars_since_rollover", 0)
     suggest_rollover = (turns_since >= ROLLOVER_TURN_TRIGGER) or (chars_since >= ROLLOVER_CHAR_TRIGGER)
@@ -791,14 +800,14 @@ def _compute_memory_tasks(conn: sqlite3.Connection) -> dict[str, Any]:
             for r in pending_rows
         ]
 
-    if len(visible_filled_rows) >= BIG_SUMMARY_TRIGGER:
+    if len(visible_all_rows) >= BIG_SUMMARY_TRIGGER:
         last_arc = conn.execute(
             "SELECT arc_code, arc_title, to_code, summary_text FROM big_summary ORDER BY summary_id DESC LIMIT 1"
         ).fetchone()
         tasks["pending_big_summary"] = {
-            "count": len(visible_filled_rows),
-            "from_code": visible_filled_rows[0]["code_index"],
-            "to_code": visible_filled_rows[-1]["code_index"],
+            "count": len(visible_all_rows),
+            "from_code": visible_all_rows[0]["code_index"],
+            "to_code": visible_all_rows[-1]["code_index"],
             "previous_arc": (
                 {
                     "arc_code": last_arc["arc_code"],
@@ -817,10 +826,10 @@ def _compute_memory_tasks(conn: sqlite3.Connection) -> dict[str, Any]:
                     "time_slot": r["time_slot"],
                     "location": r["location_name"],
                     "summary": r["summary"],
-                    "chronicle_text": r["chronicle_text"],
+                    "chronicle_text": r["chronicle_text"] or r["summary"],
                     "tags": _load_json_list(r["tags_json"]),
                 }
-                for r in visible_filled_rows
+                for r in visible_all_rows
             ],
         }
 
@@ -1112,7 +1121,7 @@ def commit_memory_digest(
                 """
                 SELECT row_id, code_index, turn_no, glo_day
                 FROM chronicle
-                WHERE hidden_by_summary_id IS NULL AND detail_status = 'filled'
+                WHERE hidden_by_summary_id IS NULL
                 ORDER BY turn_no ASC
                 """
             ).fetchall()
@@ -1163,7 +1172,14 @@ def commit_memory_digest(
                 row_ids = [int(r["row_id"]) for r in target_rows]
                 placeholders = ",".join("?" for _ in row_ids)
                 conn.execute(
-                    f"UPDATE chronicle SET hidden_by_summary_id = ?, updated_at = ? WHERE row_id IN ({placeholders})",
+                    f"""
+                    UPDATE chronicle
+                    SET hidden_by_summary_id = ?,
+                        chronicle_text = CASE WHEN chronicle_text = '' THEN summary ELSE chronicle_text END,
+                        detail_status = 'filled',
+                        updated_at = ?
+                    WHERE row_id IN ({placeholders})
+                    """,
                     [summary_id, now, *row_ids],
                 )
                 arc_created = {
@@ -2161,3 +2177,176 @@ def get_stage_turn_history(
             last["weather"] = str(last_meta["weather"])
 
     return {"turns": turns, "last_scene_meta": last_meta}
+
+
+def fetch_npc_prior_encounters(
+    session_id: str,
+    char_id: str,
+    *,
+    exclude_turn: int | None = None,
+    max_turns: int = 4,
+) -> dict[str, Any] | None:
+    """
+    只读检索当前局内某角色的历史交集（严守真名迷雾，绝不暴露未看破的 true_name）。
+    选幕策略：命中数 > max_turns 时，保留最早 2 幕（防初遇被挤掉）+ 最近 2 幕。
+    """
+    cid = str(char_id or "").strip()
+    if not cid or not has_memory_db(session_id):
+        return None
+    try:
+        with _connect(session_id) as conn:
+            d_row = conn.execute(
+                """
+                SELECT char_id, true_name_known, known_alias, known_class,
+                       impression_note, status_note, last_seen_day, last_seen_location,
+                       known_abilities_json
+                FROM entity_dossier
+                WHERE char_id = ?
+                """,
+                (cid,),
+            ).fetchone()
+
+            like_tok = f'%"{cid}"%'
+            params: list[Any] = [like_tok, like_tok]
+            excl_sql = ""
+            if exclude_turn is not None:
+                excl_sql = "AND t.turn_no != ?"
+                params.append(int(exclude_turn))
+
+            rows = conn.execute(
+                f"""
+                SELECT t.turn_no, t.glo_day, t.time_slot, t.location_name,
+                       COALESCE(c.summary, '') AS summary, t.segments_json
+                FROM turn_transcripts t
+                LEFT JOIN chronicle c ON c.turn_no = t.turn_no
+                WHERE (t.segments_json LIKE ? OR COALESCE(c.present_chars_json, '') LIKE ?)
+                {excl_sql}
+                ORDER BY t.turn_no ASC
+                """,
+                tuple(params),
+            ).fetchall()
+    except Exception:
+        return None
+
+    if d_row is None and not rows:
+        return None
+
+    lim = max(2, int(max_turns))
+    if len(rows) > lim:
+        head_n = 2
+        tail_n = max(1, lim - head_n)
+        picked_map: dict[int, sqlite3.Row] = {}
+        for r in rows[:head_n]:
+            picked_map[int(r["turn_no"])] = r
+        for r in rows[-tail_n:]:
+            picked_map[int(r["turn_no"])] = r
+        picked_rows = [picked_map[k] for k in sorted(picked_map.keys())]
+    else:
+        picked_rows = list(rows)
+
+    encounters: list[dict[str, Any]] = []
+    for r in picked_rows:
+        quote_parts: list[str] = []
+        try:
+            segs = json.loads(r["segments_json"] or "[]")
+            if isinstance(segs, list):
+                for s in segs:
+                    if isinstance(s, dict) and str(s.get("speaker") or "").strip() == cid:
+                        txt = str(s.get("text") or "").strip().replace("\n", " ")
+                        if txt:
+                            quote_parts.append(txt[:55])
+                            if len(quote_parts) >= 2:
+                                break
+        except Exception:
+            pass
+        quote = " / ".join(quote_parts)
+        if len(quote) > 75:
+            quote = quote[:74] + "…"
+        encounters.append({
+            "turn": int(r["turn_no"]),
+            "day": int(r["glo_day"] or 1),
+            "time_slot": str(r["time_slot"] or ""),
+            "location": str(r["location_name"] or ""),
+            "summary": str(r["summary"] or "")[:80],
+            "quote": quote,
+        })
+
+    abilities: list[str] = []
+    if d_row is not None:
+        try:
+            parsed_ab = json.loads(d_row["known_abilities_json"] or "[]")
+            if isinstance(parsed_ab, list):
+                abilities = [str(x).strip() for x in parsed_ab if str(x).strip()][:8]
+        except Exception:
+            abilities = []
+
+    out: dict[str, Any] = {
+        "previously_met": True,
+        "director_note": "【旧识重逢记忆】你与该角色此前已经打过照面！严禁当成初次见面重写，必须自然衔接过往交集与称呼。",
+        "known_alias": str(d_row["known_alias"] or "") if d_row is not None else "",
+        "true_name_known": bool(d_row["true_name_known"]) if d_row is not None else False,
+        "last_seen_day": int(d_row["last_seen_day"]) if (d_row is not None and d_row["last_seen_day"] is not None) else None,
+        "last_seen_location": str(d_row["last_seen_location"] or "") if d_row is not None else "",
+        "impression_note": str(d_row["impression_note"] or "") if d_row is not None else "",
+        "known_abilities": abilities,
+        "prior_encounters": encounters,
+    }
+    return out
+
+
+def fetch_rollover_chronicle_and_dossiers(
+    session_id: str,
+    *,
+    max_chronicle: int = 120,
+    exclude_char_ids: set[str] | None = None,
+) -> dict[str, Any]:
+    """
+    跨对话/全量刷新的只读接力记忆包：
+    - chronicle_digest: 未归并单行编年史（紧凑格式 T{n}(D{d}{slot}·{loc}) {summary}）
+    - known_dossiers: 全量已遭遇人物簿（严守真名迷雾，不输出未看破 true_name）
+    """
+    out: dict[str, Any] = {"chronicle_digest": [], "known_dossiers": []}
+    if not has_memory_db(session_id):
+        return out
+    excl = {str(x).strip() for x in (exclude_char_ids or set()) if str(x).strip()}
+    try:
+        with _connect(session_id) as conn:
+            c_rows = conn.execute(
+                """
+                SELECT turn_no, glo_day, time_slot, location_name, summary
+                FROM chronicle
+                WHERE hidden_by_summary_id IS NULL
+                ORDER BY turn_no ASC
+                """
+            ).fetchall()
+            if len(c_rows) > max_chronicle:
+                c_rows = c_rows[-int(max_chronicle):]
+            out["chronicle_digest"] = [
+                f"T{int(r['turn_no'])}(D{int(r['glo_day'] or 1)}{r['time_slot'] or ''}·{r['location_name'] or ''}) {str(r['summary'] or '').strip()}"
+                for r in c_rows
+            ]
+
+            d_rows = conn.execute(
+                """
+                SELECT char_id, true_name_known, known_alias, known_class,
+                       last_seen_day, last_seen_location, impression_note
+                FROM entity_dossier
+                ORDER BY COALESCE(last_seen_day, -9999) ASC, char_id ASC
+                """
+            ).fetchall()
+            for r in d_rows:
+                cid = str(r["char_id"] or "").strip()
+                if not cid or cid in excl:
+                    continue
+                out["known_dossiers"].append({
+                    "char_id": cid,
+                    "known_alias": str(r["known_alias"] or ""),
+                    "true_name_known": bool(r["true_name_known"]),
+                    "known_class": str(r["known_class"] or ""),
+                    "last_seen_day": int(r["last_seen_day"]) if r["last_seen_day"] is not None else None,
+                    "last_seen_location": str(r["last_seen_location"] or ""),
+                    "impression_note": str(r["impression_note"] or "")[:160],
+                })
+    except Exception:
+        return out
+    return out

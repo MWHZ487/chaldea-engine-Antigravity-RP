@@ -27,8 +27,33 @@ export function createGenesisLoader({ onSkip, onRetry } = {}) {
   let targetPct = 0;
   let creepTimer = null;
   let emberTimer = null;
+  let elapsedTimer = null;
+  let waitStartMs = 0;
   let isDespair = false;
   let isRunning = false;
+
+  function ensureWaitNoticeEl() {
+    let el = document.getElementById("g-wait-eta");
+    if (!el && logEl && logEl.parentElement) {
+      el = document.createElement("div");
+      el.id = "g-wait-eta";
+      el.style.cssText =
+        "margin-top:6px;font-size:12px;letter-spacing:0.06em;opacity:0.86;" +
+        "color:rgba(186,230,253,0.92);text-shadow:0 1px 6px rgba(2,6,23,0.85);";
+      logEl.insertAdjacentElement("afterend", el);
+    }
+    return el;
+  }
+
+  function updateWaitNotice() {
+    const el = ensureWaitNoticeEl();
+    if (!el) return;
+    const sec = Math.max(0, Math.floor((Date.now() - waitStartMs) / 1000));
+    const mm = String(Math.floor(sec / 60)).padStart(2, "0");
+    const ss = String(sec % 60).padStart(2, "0");
+    el.style.color = isDespair ? "rgba(253,164,175,0.94)" : "rgba(186,230,253,0.92)";
+    el.textContent = `首次开团初始化与编织第 1 幕可能需要等待约 1–2 分钟，请勿关闭页面 · 已等待 ${mm}:${ss}`;
+  }
 
   if (skipBtn) {
     skipBtn.addEventListener("click", () => {
@@ -110,6 +135,7 @@ export function createGenesisLoader({ onSkip, onRetry } = {}) {
     start({ mode = "summon", difficulty = "STANDARD", worldline = "A.D.2004 // FUYUKI 5TH HGW", bgTextureUrl = "" } = {}) {
       clearInterval(creepTimer);
       clearInterval(emberTimer);
+      clearInterval(elapsedTimer);
 
       const diffUpper = String(difficulty || "").toUpperCase();
       applyTheme(mode === "despair" || diffUpper === "DESPAIR" || diffUpper === "HARDCORE");
@@ -122,21 +148,27 @@ export function createGenesisLoader({ onSkip, onRetry } = {}) {
       swords.forEach(s => s.classList.remove("ignited"));
       setActionsVisibility({ showSkip: false, showRetry: false });
       currentPct = 0;
-      targetPct = 8;
-      renderProgress(3);
+      targetPct = 4;
+      renderProgress(2);
+
+      waitStartMs = Date.now();
+      updateWaitNotice();
+      elapsedTimer = setInterval(() => {
+        if (isRunning) updateWaitNotice();
+      }, 1000);
 
       overlay.style.opacity = "1";
       overlay.classList.add("active");
       isRunning = true;
 
-      // 后台 AI 思考耗时较长时极慢呼吸蠕动，绝不假死，但永远不会自行冲到 100%
+      // 后台 AI 思考耗时较长时极慢呼吸蠕动，平滑跨越 1–2 分钟等待，绝不假死也不自行冲到 100%
       creepTimer = setInterval(() => {
         if (!isRunning) return;
-        const cap = Math.min(96, targetPct + 7);
+        const cap = Math.min(94, targetPct + 12);
         if (currentPct < cap) {
-          renderProgress(currentPct + 0.35);
+          renderProgress(currentPct + 0.12);
         }
-      }, 300);
+      }, 500);
 
       emberTimer = setInterval(spawnAmbientEmber, 180);
     },
@@ -168,6 +200,7 @@ export function createGenesisLoader({ onSkip, onRetry } = {}) {
       isRunning = false;
       clearInterval(creepTimer);
       clearInterval(emberTimer);
+      clearInterval(elapsedTimer);
       setActionsVisibility({ showSkip: false, showRetry: false });
       overlay.style.opacity = "0";
       setTimeout(() => {
@@ -184,6 +217,7 @@ export function createGenesisLoader({ onSkip, onRetry } = {}) {
       isRunning = false;
       clearInterval(creepTimer);
       clearInterval(emberTimer);
+      clearInterval(elapsedTimer);
       setActionsVisibility({ showSkip: false, showRetry: false });
 
       renderProgress(100);

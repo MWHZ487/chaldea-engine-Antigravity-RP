@@ -725,6 +725,11 @@ def commit_turn(payload: dict[str, Any]) -> dict[str, Any]:
       * hide_portrait: true 时收起当前舞台立绘（画外音/无人空镜）
     - events 支持 entity_withdraw（不同于仅离开当前房间的 entity_exit），用于记录御主离开战场/弃权/被拘留失能或战前圣遗物被夺：
       {"type": "entity_withdraw", "entity_id": "waver", "reason": "departed|abandoned_war|incapacitated|relic_stolen", "note": "简述"}。
+    - events 支持 bond_shift 与 romance_somatic_update：
+      * {"type": "bond_shift", "entity_id": "<char_id>", "dimension": "trust|respect|affection|understanding|awe|betrayal_risk|romance", "delta": "up_small|up_medium|up_large|down_small|down_medium|down_large", "reason": "≤48字"}
+        affection 仅记战友情/普通默契（无恋爱暧昧）；romance 仅女性角色，专记恋爱/暧昧心动（私密爱称动摇、近身整衣领、耳热、吃醋、表白等）。
+        文账一致：严禁在无恋慕倾向时平白写脸红暧昧，一旦写出心动/暧昧回应必须同步记 dimension="romance"（勿全记 affection），并严格遵循 get_lore 返回的 bond_cue / romance_cue 控尺不抢跑。
+      * {"type": "romance_somatic_update", "entity_id": "<char_id>", "updates": {"face|chest|abdomen|feet|hands": "≤25字"}}（仅女性角色）。
     - vfx_cue（专属宝具与非 Fate 王牌技能动画）须在 resolve_clash(tactic="np_release") 后触发；
       专属 support 宝具未挂 clash_id 时，其 owner 须为本回合在场存活角色。
     """
